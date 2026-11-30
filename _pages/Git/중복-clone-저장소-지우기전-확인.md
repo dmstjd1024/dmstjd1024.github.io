@@ -113,6 +113,7 @@ f6f8ceb 없음
 브랜치를 원격에 올렸다.
 
 ```
+$ cd /Users/<user>/dmstjd1024.github.io      # 지울 clone 으로 돌아온다
 $ for b in redact-a redact-b redact-c redact-d redact-e; do
     git push origin "$b"
   done
@@ -146,8 +147,11 @@ $ git log --branches --not --remotes --oneline
 **1. 원격에 없는 커밋이 있는지 — 브랜치 전체 기준으로 본다**
 
 ```
+git fetch --all --prune
 git log --branches --not --remotes --oneline
 ```
+
+`fetch` 를 먼저 해야 원격 추적 정보가 지금 원격과 맞는다. 원격에서 지워진 브랜치의 옛 정보가 남아 있으면, 실제로는 원격에 없는 커밋이 목록에서 빠질 수 있다.
 
 `git status` 로는 부족하다. 그건 지금 체크아웃된 브랜치만 본다.
 
@@ -157,14 +161,16 @@ git log --branches --not --remotes --oneline
 git branch -vv
 ```
 
-원격에 없는 커밋을 가진 브랜치가 대상이다. 업스트림이 있으면 `ahead N` 으로,
-없으면 위 `git log --branches --not --remotes` 로 확인한다.
+원격에 없는 커밋을 가진 브랜치가 대상이다. 업스트림이 있으면 `ahead N` 으로 차이를 본다.
+1번 목록의 커밋이 어느 브랜치에 있는지는 `git branch --contains <해시>` 로 확인한다.
 
 **3. 다른 clone 에 이미 있는지 해시로 조회한다**
 
 ```
-git cat-file -e <해시>^{commit} && echo 있음 || echo 없음
+git -C <다른 clone 경로> cat-file -e <해시>^{commit} && echo 있음 || echo 없음
 ```
+
+`-C` 로 조회할 clone 을 지정한다. 지울 clone 안에서 그냥 치면 그 커밋은 당연히 `있음` 으로 나온다.
 
 객체가 있다는 것만으로는 부족하다. 다른 clone에서 `git branch --all --contains <해시>`나 `git tag --contains <해시>`로 그 커밋을 보존하는 참조도 확인한다. 참조가 없으면 먼저 브랜치나 태그를 만들어 보존한다. 없으면 아래로 간다.
 
