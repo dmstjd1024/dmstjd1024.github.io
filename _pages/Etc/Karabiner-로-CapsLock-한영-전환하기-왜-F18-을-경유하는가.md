@@ -24,7 +24,7 @@ Karabiner-Elements 에는 키 변환 규칙이 두 층으로 있다.
 - **simple modification**: "이 키를 저 키로" 라는 1:1 치환. `caps_lock → f18` 같은 것.
 - **complex modification**: 조건·타이밍이 붙는 규칙. "짧게 누르면 A, 길게 누르면 B" 같은 `to_if_alone` 이 여기 속한다.
 
-중요한 것은 **처리 순서**다. Karabiner 는 simple modification 을 complex 보다 먼저 처리한다. 그래서 simple 쪽에서 키가 이미 다른 것으로 바뀌었거나 죽었다면, complex 규칙은 볼 신호 자체가 없다.
+중요한 것은 **처리 순서**다. Karabiner 는 simple modification 을 complex 보다 먼저 처리한다. 그래서 simple 쪽에서 키가 이미 다른 키로 바뀌었다면 원래 키를 조건으로 건 complex 규칙은 맞지 않고, 아예 죽었다면(아래 `vk_none`) complex 규칙은 볼 신호 자체가 없다.
 
 `vk_none` 은 Karabiner 에서 "이 키를 아무것도 아닌 것으로 만든다" 는 뜻의 특수 대상이다. device 별 매핑에 `caps_lock → vk_none` 이 들어 있으면 CapsLock 은 눌러도 아무 이벤트를 내지 않는다.
 
@@ -44,7 +44,7 @@ macOS 네이티브 체크박스 방식과 Karabiner 의 `to_if_alone` 방식은 
 
 결과적으로 살짝 누르고 바로 타자를 치면, 전환이 끝나기 전에 들어간 글자가 하나 먼저 찍힌다.
 
-F18 은 다르다. 기능이 하나뿐이라 짧게/길게를 판별할 게 없고, 그래서 **누르는 즉시** 나간다.
+F18 은 다르다. 기능이 하나뿐이라 짧게/길게를 판별할 필요가 없다. 그래서 `to_if_alone` 대신 `caps_lock → f18` 단순 치환을 쓰고, 단순 치환은 **누르는 즉시** 나간다.
 
 대가도 있다:
 
