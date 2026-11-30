@@ -16,13 +16,13 @@ date: 2026-11-03
 ---
 ## 한 줄로
 
-skip-worktree 는 `git status` 에서만 로컬 변경을 가린다. merge 할 때는 git 이 그 변경을 그대로 보고 `local changes would be overwritten` 으로 거부한다. dotfiles 자동 동기화에 stash 가 계속 쌓이던 이유가 이것이었다. 근본 원인은 `install.sh` 가 실행될 때마다 공유 설정 파일을 고치던 것이었다.
+skip-worktree 는 `git status`·`git diff` 같은 변경 표시에서만 로컬 변경을 가린다. merge 할 때는 git 이 그 변경을 그대로 보고 `local changes would be overwritten` 으로 거부한다. dotfiles 자동 동기화에 stash 가 계속 쌓이던 이유가 이것이었다. 근본 원인은 `install.sh` 가 실행될 때마다 공유 설정 파일을 고치던 것이었다.
 
 ## skip-worktree 가 가리는 범위
 
 skip-worktree 는 git 이 특정 파일의 로컬 변경을 못 본 척하게 만드는 플래그다.
 
-핵심은 "못 본 척"이 어디까지냐다. 가려지는 곳은 `git status` 하나다. 원격에서 같은 파일이 바뀌어 merge 해야 하면 git 은 로컬 변경을 그대로 본다. 그리고 그 변경을 덮어쓰지 않으려고 merge 를 거부한다.
+핵심은 "못 본 척"이 어디까지냐다. 가려지는 곳은 `git status`·`git diff` 같은 변경 표시다. 원격에서 같은 파일이 바뀌어 merge 해야 하면 git 은 로컬 변경을 그대로 본다. 그리고 그 변경을 덮어쓰지 않으려고 merge 를 거부한다.
 
 ```text
 local changes would be overwritten
@@ -70,14 +70,14 @@ stash 가 생기는 것 자체는 설계대로 돌아간 결과다. 그러니 �
 
 남은 드리프트 키 하나는 herdr 가 넣는 절대경로 훅이다.
 
-로컬 전용 값이니 `settings.local.json` 으로 옮기면 될 것처럼 보인다. 하지만 실제로 해 보니 훅만 `settings.local.json` 으로 옮기면 실행되지 않았다. `advisorModel`·`theme` 같은 값은 local 에 있어도 적용된다. 반면 훅 배열은 두 파일 사이에서 병합되지 않는다.
+로컬 전용 값이니 `settings.local.json` 으로 옮기면 될 것처럼 보인다. 하지만 실제로 해 보니 훅만 `settings.local.json` 으로 옮기면 실행되지 않았다. `advisorModel`·`theme` 같은 값은 local 에 있어도 적용된다. 반면 훅 배열은 두 파일 사이에서 병합되지 않는 것으로 보인다. 원인을 문서로 확인하지는 않았다.
 
-그래서 원격에서 `settings.json` 이 바뀌는 날에는 stash 가 다시 생길 수 있다. 그래도 pull 은 정상으로 끝나므로, 피해는 stash 가 쌓이는 것에 그친다.
+그래서 원격에서 `settings.json` 이 바뀌는 날에는 stash 가 다시 생길 수 있다. 지금까지 확인한 실행에서는 pull 이 정상으로 끝났으므로, 피해는 stash 가 쌓이는 것에 그쳤다.
 
 선택지는 세 가지였다. 파일을 미추적으로 바꾸기, herdr 연동 끊기, 그대로 두기다. 결국 그대로 두기로 했고, 지금은 손댈 것이 없다.
 
 ## 정리
 
-- skip-worktree 는 `git status` 만 가린다. merge 는 로컬 변경을 보고 거부한다.
+- skip-worktree 는 `git status` 같은 변경 표시만 가린다. merge 는 로컬 변경을 보고 거부한다.
 - 자동 동기화가 stash 를 쌓는 것은 증상이다. 원인은 그 파일에 계속 쓰는 쪽에 있다. 이번에는 심링크를 거쳐 공유본을 고치던 `install.sh` 였다.
-- 훅처럼 병합되지 않는 설정은 `settings.local.json` 으로 옮겨도 동작하지 않는다. 그런 값은 공유본에 남아 드리프트가 된다.
+- 이번 환경에서 훅은 `settings.local.json` 으로 옮기면 동작하지 않았다. 그래서 훅은 공유본에 남아 드리프트가 된다.
