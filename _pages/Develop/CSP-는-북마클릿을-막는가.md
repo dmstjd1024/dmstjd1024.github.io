@@ -41,7 +41,7 @@ PR [#78](https://github.com/dmstjd1024/dmstjd1024.github.io/pull/78) → `fd05b3
 
 결론은 작법으로 이어진다 — **의존성 없이 한 덩어리로 쓴다.** 라이브러리를 불러다 쓰면 이번 GitHub 처럼 CSP 가 엄격한 사이트에서 막힌다.
 
-클립보드도 확인했다. HTTPS 인 GitHub 에서 `navigator.clipboard` 가 `NotAllowedError` 를 냈다. secure context(HTTPS 같은 안전한 실행 맥락) 문제가 아니라 **사용자 제스처** 문제였다. 예전에 쓴 [clipboard는-https에서만-동작한다](https://dmstjd1024.github.io/React/clipboard는-https에서만-동작한다.html) 와 증상은 같지만 원인이 달라서, 같은 설명을 두 번 쓰는 대신 링크로 연결했다.
+클립보드도 확인했다. HTTPS 인 GitHub 에서 `navigator.clipboard` 가 `NotAllowedError` 를 냈다. secure context(HTTPS 같은 안전한 실행 맥락) 문제는 아니었고, 이번 측정에서는 **실제 클릭 여부**에 따라 결과가 갈렸다. 예전에 쓴 [clipboard는-https에서만-동작한다](https://dmstjd1024.github.io/React/clipboard는-https에서만-동작한다.html) 와 증상은 같지만 원인이 달라서, 같은 설명을 두 번 쓰는 대신 링크로 연결했다.
 
 인코딩 실측:
 
@@ -98,7 +98,7 @@ javascript:document.body.style.zoom='150%';void 0;
 
 - 이번 Chrome/GitHub 실측에서는 `default-src 'none'`에서도 북마클릿 본문이 실행됐다
 - 삽입한 `<script>`는 인라인·외부 로드 모두 해당 페이지의 CSP에 차단됐다. 허용 출처·nonce 등 정책이 다르면 결과도 달라진다
-- 클립보드는 secure context뿐 아니라 사용자 활성화·권한·포커스 등의 조건을 함께 확인해야 한다
+- 클립보드는 이번 측정에서 실제 클릭 여부에 따라 결과가 갈렸다. 권한·포커스 같은 다른 조건은 [북마클릿 글](/Etc/북마클릿.html)에 적었다
 - `decodeURI` 테스트의 예외를 실제 URL 실행 실패로 읽으면 안 된다. `%`·`#`는 URL을 저장·전달하는 경로에 맞춰 인코딩한다
 
 2차에서는 “네트워크를 타야 걸린다”는 일반화가 틀렸다. 3차에서는 가설보다 테스트 방식이 문제였다. `btn.click()`은 실제 사용자 클릭과 달라, 제스처가 필요한 조건을 재지 못했다.
