@@ -102,7 +102,7 @@ paseo workspace create --isolation worktree --path ~/dev/my-app --base origin/ma
 - Paseo 가 만든 worktree — 그 worktree 를 쓰는 **마지막 워크스페이스가 보관될 때** 지운다
 - `git worktree add` 로 직접 만든 worktree — Existing worktree 목록에는 나오지만 Paseo 가 지우지 않는다
 
-## 에이전트: 탭 하나가 에이전트 세션 하나다
+## 에이전트: 에이전트 세션 하나가 탭 하나로 열린다
 
 - Agent session — 워크스페이스 안에서 도는 에이전트 하나다. Provider 하나, Model 하나, 작업 폴더 하나, 대화 기록 하나를 갖는다. 앱 화면에서는 **탭**으로 열린다. UI 에는 아직 "Agent" 라고 적힌 곳이 있지만 용어집은 Agent session 쪽으로 옮겨 가는 중이라고 밝힌다
 - Provider — 에이전트를 실제로 돌리는 백엔드다. Claude Code, Codex, GitHub Copilot, OpenCode 등이 있다
@@ -126,7 +126,7 @@ When to use 메모는 사람보다 에이전트를 위한 칸이다. 다른 에�
 
 같은 명령도 누가 치느냐에 따라 결과가 다르다. 사람이 자기 터미널에서 `paseo run` 을 치면 새 워크스페이스에 에이전트가 생긴다. Paseo 안의 에이전트가 치면 **그 에이전트의 워크스페이스에 subagent 로** 생긴다.
 
-에이전트가 MCP 도구로 다른 에이전트를 다루게 하려면 Host 설정의 **Enable Paseo tools** 를 켜야 한다. [오케스트레이션 문서](https://paseo.sh/docs/orchestration.md)에 따르면 기본값은 꺼짐이다. 셸을 쓸 수 있는 에이전트는 이걸 켜지 않아도 CLI 로 같은 일을 한다.
+에이전트가 MCP(에이전트와 외부 도구를 잇는 규약) 도구로 다른 에이전트를 다루게 하려면 Host 설정의 **Enable Paseo tools** 를 켜야 한다. [오케스트레이션 문서](https://paseo.sh/docs/orchestration.md)에 따르면 기본값은 꺼짐이다. 셸을 쓸 수 있는 에이전트는 이걸 켜지 않아도 CLI 로 같은 일을 한다.
 
 ### Queue · Steer · Interrupt
 
