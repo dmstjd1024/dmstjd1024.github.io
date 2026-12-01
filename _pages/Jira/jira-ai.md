@@ -92,7 +92,7 @@ JQL을 외우지 않고 한국어(또는 영어)로 질문해 이슈를 찾는 �
 3. 질문을 입력하고 엔터
 4. 닫으려면 **x** 를 눌러 기본 검색으로 돌아간다
 
-**Ask AI 버튼이 안 보이면** 관리자가 AI 기능을 켜지 않은 것이다.
+**Ask AI 버튼이 안 보이면** 관리자에게 AI 기능이 켜져 있는지 확인한다.
 
 ## JQL 공부용으로 쓰기
 
@@ -146,7 +146,7 @@ Rovo Chat과 Agent
 | Work Readiness Checker | 이슈가 착수 가능한 상태인지 점검 |
 | Rovo Dev | JIRA 이슈에서 코드로 연결 |
 
-**Work Breakdown**은 [3편](/Jira/jira-team.html)에서 다룬 "13포인트 넘으면 쪼개라"와 맞물린다. 다만 AI가 쪼갠 결과를 그대로 쓰지 말고 반드시 검토해야 한다. 도메인 맥락을 모르는 상태에서 쪼갠 것이기 때문이다.
+**Work Breakdown**은 [3편](/Jira/jira-team.html)에서 다룬 "13포인트 이상이면 분할이나 추가 조사를 검토한다"와 맞물린다. 다만 AI가 쪼갠 결과를 그대로 쓰지 말고, 팀의 도메인 맥락을 반영했는지 반드시 검토해야 한다.
 
 ## 자동화 규칙을 자연어로 만들기
 
@@ -204,7 +204,7 @@ claude mcp add --transport http atlassian https://mcp.atlassian.com/v1/mcp/authv
 
 엔드포인트 URL
 
-- 현재: `https://mcp.atlassian.com/v1/mcp/authv2`
+- 작성 당시: `https://mcp.atlassian.com/v1/mcp/authv2` (신규 연결은 위 메모의 `/v2/mcp`)
 - 구형(SSE): `https://mcp.atlassian.com/v1/sse` — 아직 동작하지만 이전을 권장
 
 ## 인증 방식
@@ -257,7 +257,7 @@ MCP를 붙이면 이런 흐름이 한 대화 안에서 끝난다.
 → 사용자 관점 릴리스 노트로 정리
 ```
 
-두 번째 예시는 [2편에서 만든 JQL](/Jira/jira-automation.html)을 AI가 대신 실행하는 셈이다.
+두 번째 예시는 [2편의 릴리스 조회 JQL](/Jira/jira-automation.html)을 완료 이슈용으로 바꿔 AI가 대신 실행하는 셈이다.
 
 > **확인 못 한 것**: 제공되는 개별 도구(tool)의 전체 목록은 공식 문서에서 열거 형태로 찾지 못했다.
 > 조회·생성·수정·검색이 가능하다는 것은 확인했다. 정확한 목록은 연결 후 `/mcp`로 직접 확인하는 편이 확실하다.
@@ -363,7 +363,7 @@ curl --request GET \
 ## AI에게 맡기면 안 되는 것
 
 - **스토리 포인트 추정** — [3편](/Jira/jira-team.html)에서 봤듯 추정의 목적은 숫자가 아니라 **팀의 이해 차이를 발견하는 것**이다. AI가 대신 하면 그 대화가 사라진다
-- **우선순위 결정** — 비즈니스 맥락은 AI가 모른다
+- **우선순위 결정** — 비즈니스 맥락을 AI가 충분히 알기 어렵다
 - **완료 판정** — Definition of Done 충족 여부는 사람이 본다
 - **검토 없는 이슈 생성** — AI가 만든 이슈를 그대로 두면 백로그만 늘어난다
 

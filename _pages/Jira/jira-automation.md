@@ -57,10 +57,10 @@ project = SHOP AND status = "In Progress" ORDER BY created DESC
 |---|---|---|
 | `=` / `!=` | 같다 / 다르다 | `status = Done` |
 | `>` `<` `>=` `<=` | 크다 / 작다 (날짜, 숫자) | `created >= -7d` |
-| `IN` / `NOT IN` | 목록 중 하나 | `status IN (Done, Closed)` |
+| `IN` / `NOT IN` | 목록에 포함됨 / 포함되지 않음 | `status IN (Done, Closed)` |
 | `~` / `!~` | 포함한다 / 포함하지 않는다 (텍스트) | `summary ~ "결제"` |
 | `IS EMPTY` / `IS NOT EMPTY` | 비어 있다 / 값이 있다 | `assignee IS EMPTY` |
-| `WAS` / `WAS NOT` | 과거에 그 값이었다 | `status WAS "Rejected"` |
+| `WAS` / `WAS NOT` | 과거에 그 값이었던 적이 있다 / 없다 | `status WAS "Rejected"` |
 | `CHANGED` | 값이 바뀐 적 있다 | `status CHANGED AFTER -1d` |
 
 `~`는 텍스트 검색 연산자다. 단순한 문자열 포함 검사와 같지 않으며, 토큰화·어간 분석 등 검색 규칙을 따른다. `summary ~ "결제"`도 제목에 그 문자열이 든 모든 이슈를 반드시 찾는다는 뜻은 아니다. [Atlassian 텍스트 검색 문서](https://support.atlassian.com/jira-software-cloud/docs/search-for-issues-using-the-text-field/)
@@ -150,8 +150,8 @@ project = SHOP AND sprint IS EMPTY AND updated <= -30d
 -- 9. 내가 보고했는데 아직 안 끝난 이슈
 reporter = currentUser() AND resolution = Unresolved
 
--- 10. 우리 팀 이슈 중 마감 임박
-assignee IN membersOf("backend-team") AND duedate <= 3d AND statusCategory != Done
+-- 10. 우리 팀 이슈 중 마감 임박 (이미 지난 것 제외)
+assignee IN membersOf("backend-team") AND duedate >= startOfDay() AND duedate <= 3d AND statusCategory != Done
 ```
 
 4번 쿼리는 생성된 지 3일 이상 지났고, 현재 진행 중이면서 최근 3일 동안 상태 변경이 없던 이슈를 찾는다. `status CHANGED BEFORE -3d`만 쓰면 과거의 오래된 변경 이력 때문에 오늘 다시 진행 중이 된 이슈도 포함될 수 있다.
@@ -265,7 +265,7 @@ assignee IN membersOf("backend-team") AND duedate <= 3d AND statusCategory != Do
 
 ```
 트리거: 예약 (매일 오전 9시)
-       JQL: duedate <= 2d AND statusCategory != Done
+       JQL: duedate >= startOfDay() AND duedate <= 2d AND statusCategory != Done
 액션: 담당자에게 이메일 발송
 ```
 
@@ -327,7 +327,7 @@ git commit -m "SHOP-102 #time 2h 30m #comment 리팩터링 완료 #done"
 
 - 여러 명령어를 한 줄에 이어 쓸 수 있다
 - 상태 전환 이름에 공백이 있으면 하이픈으로 바꾼다 (`In Review` → `#in-review`)
-- **동작하려면 JIRA 계정과 Git 호스팅 계정의 이메일이 같아야 한다.** 안 되는 대부분의 원인이 이것이다
+- **동작하려면 JIRA 계정과 Git 호스팅 계정의 이메일이 같아야 한다.** 안 되면 이것부터 확인한다
 
 ## 브랜치 전략과 이슈 키
 
