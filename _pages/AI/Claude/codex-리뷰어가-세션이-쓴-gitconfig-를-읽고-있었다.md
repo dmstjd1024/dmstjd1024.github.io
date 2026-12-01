@@ -1,8 +1,7 @@
 ---
-title:  "codex 리뷰어가 세션이 쓴 .git/config 를 읽고 있었다"
-subtitle: "GIT_CONFIG_* 로 덮어써도 textconv·filter·gpg.program 이 남아, 오케스트레이터가 diff 를 직접 만들어 넘기도록 바꿨다"
-description: "GIT_CONFIG_* 로 덮어써도 textconv·filter·gpg.program 이 남아, 오케스트레이터가 diff 를 직접 만들어 넘기도록 바꿨다"
-
+title:  "Codex 리뷰용 Git diff의 외부 프로그램 실행 제한"
+subtitle: "오케스트레이터가 외부 diff 프로그램과 텍스트 변환을 끈 상태에서 diff를 만들어 전달하고, 리뷰 전후 저장소 상태를 비교했다"
+description: "오케스트레이터가 외부 diff 프로그램과 텍스트 변환을 끈 상태에서 diff를 만들어 전달하고, 리뷰 전후 저장소 상태를 비교했다"
 categories:
   - AI
 tags:

@@ -1,5 +1,5 @@
 ---
-title:  "VAPID 란?"
+title:  "Collie에서 VAPID 키를 설정하고 웹 푸시 확인"
 subtitle: "collie의 VAPID 키와 subject를 설정하고 서비스를 재시작해 iPhone 푸시 수신까지 확인했다"
 description: "collie의 VAPID 키와 subject를 설정하고 서비스를 재시작해 iPhone 푸시 수신까지 확인했다"
 

@@ -1,7 +1,7 @@
 ---
-title:  "SFTP 동시성 오류를 고치다 같은 패턴을 상위 계층에서 둘 더 찾았다"
-description: "SFTP 한 건이 아니라 check-then-act 패턴 전체를"
-
+title:  "SFTP 업로드와 네트워크 생성의 TOCTOU 수정"
+subtitle: "네트워크 생성 경로에서는 중복 진입과 진행 상태 검증 후 저장 구간에서 경쟁 조건을 확인했다"
+description: "네트워크 생성 경로에서는 중복 진입과 진행 상태 검증 후 저장 구간에서 경쟁 조건을 확인했다"
 categories:
   - Spring
 tags:

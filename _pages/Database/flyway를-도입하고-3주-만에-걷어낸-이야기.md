@@ -1,7 +1,7 @@
 ---
-title:  "Flyway 를 22일 만에 걷어냈다"
-subtitle: "도입보다 철수에서 배운 것"
-description: "도입보다 철수에서 배운 것"
+title:  "Flyway 제거 후 스키마 덤프로 로컬 DB 구성"
+subtitle: "Flyway 도입 22일 만에 사용을 중단하고 기준 환경의 스키마 덤프로 로컬 DB를 구성했다"
+description: "Flyway 도입 22일 만에 사용을 중단하고 기준 환경의 스키마 덤프로 로컬 DB를 구성했다"
 categories:
   - Database
 tags:

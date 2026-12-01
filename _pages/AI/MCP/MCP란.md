@@ -1,7 +1,7 @@
 ---
-title:  "MCP 란"
-subtitle: "LLM 에이전트 개발이 왜 표준을 필요로 했나"
-description: "LLM 에이전트 개발이 왜 표준을 필요로 했나"
+title:  "MCP의 Host·Client·Server 구조와 호출 흐름"
+subtitle: "MCP는 LLM 에이전트가 외부 도구와 데이터에 연결하는 인터페이스를 표준화한다"
+description: "MCP는 LLM 에이전트가 외부 도구와 데이터에 연결하는 인터페이스를 표준화한다"
 categories:
   - AI
 tags:

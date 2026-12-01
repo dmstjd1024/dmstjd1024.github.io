@@ -1,7 +1,7 @@
 ---
-title:  "N+1에 fetch join 반사가 통하지 않은 네 가지 조회 성능 문제"
-subtitle: "fetch join 이 답이 아닐 때 네 가지"
-description: "fetch join 이 답이 아닐 때 네 가지"
+title:  "JPA N+1 조회와 집계 처리 최적화"
+subtitle: "배치 조회, IN 조건 집계, SQL SUM, EntityGraph를 적용한 네 가지 사례를 정리했다"
+description: "배치 조회, IN 조건 집계, SQL SUM, EntityGraph를 적용한 네 가지 사례를 정리했다"
 categories:
   - Spring
 tags:

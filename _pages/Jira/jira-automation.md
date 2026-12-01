@@ -1,5 +1,5 @@
 ---
-title:  "JQL 심화와 자동화, 그리고 연동"
+title:  "Jira JQL 필터·이슈 자동화와 Git·Slack 연동"
 subtitle: "JIRA 활용"
 description: "JIRA 활용"
 categories:

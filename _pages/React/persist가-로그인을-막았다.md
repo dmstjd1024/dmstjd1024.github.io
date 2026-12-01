@@ -1,7 +1,7 @@
 ---
-title:  "localStorage 에 남은 플래그가 로그인을 막았다"
-subtitle: "isAuthenticated: true 하나가 남긴 것"
-description: "isAuthenticated: true 하나가 남긴 것"
+title:  "토큰 만료 시 Zustand 인증 상태 초기화와 로그인 렌더 가드 수정"
+subtitle: "토큰이 만료된 뒤에도 persist로 저장한 isAuthenticated가 true로 남아 로그인 화면이 로딩 상태에 머물렀다"
+description: "토큰이 만료된 뒤에도 persist로 저장한 isAuthenticated가 true로 남아 로그인 화면이 로딩 상태에 머물렀다"
 categories:
   - React
 tags:

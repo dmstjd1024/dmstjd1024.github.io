@@ -1,7 +1,7 @@
 ---
-title:  "AI 에게 스펙과 자기검토까지 시켰다"
-subtitle: "구현은 그 다음이다"
-description: "구현은 그 다음이다"
+title:  "Claude Code·Cursor를 활용한 명세 작성·검토와 계획 기반 구현"
+subtitle: "조직 재배정 엑셀 업로드 기능의 명세를 커밋하고 새 세션에서 검토한 뒤, 구현 계획 항목별로 커밋을 나눴다"
+description: "조직 재배정 엑셀 업로드 기능의 명세를 커밋하고 새 세션에서 검토한 뒤, 구현 계획 항목별로 커밋을 나눴다"
 categories:
   - AI
 tags:

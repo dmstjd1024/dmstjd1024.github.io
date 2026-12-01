@@ -1,5 +1,5 @@
 ---
-title:  "Fabric Explorer에 조회용 PostgreSQL을 따로 두는 이유"
+title:  "Fabric Explorer 조회용 PostgreSQL 구성"
 subtitle: "PostgreSQL 을 클러스터 안에 두기"
 description: "PostgreSQL 을 클러스터 안에 두기"
 categories:

@@ -1,5 +1,5 @@
 ---
-title:  "AWS 콘솔의 KeyName이란?"
+title:  "AWS EC2의 KeyName과 실제 SSH 공개키 대조"
 subtitle: "키 회전 티켓의 전제를 실제 SSH 접속과 공개키 본문 대조로 확인했고, 콘솔 기록과 현재 키가 다름을 발견했다"
 description: "키 회전 티켓의 전제를 실제 SSH 접속과 공개키 본문 대조로 확인했고, 콘솔 기록과 현재 키가 다름을 발견했다"
 

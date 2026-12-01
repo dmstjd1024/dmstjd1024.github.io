@@ -1,7 +1,7 @@
 ---
-title:  "도커 교과서 5장"
-subtitle: "레지스트리·리포지터리·이미지 태그"
-description: "레지스트리·리포지터리·이미지 태그"
+title:  "도커 교과서 5장 · 레지스트리와 이미지 태그를 이용한 이미지 공유"
+subtitle: "Docker Hub 푸시와 사설 레지스트리 운영을 실습하고 버전 태그와 골든 이미지를 정리한다"
+description: "Docker Hub 푸시와 사설 레지스트리 운영을 실습하고 버전 태그와 골든 이미지를 정리한다"
 categories:
  - Docker
 tags:

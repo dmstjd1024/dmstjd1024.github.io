@@ -1,7 +1,7 @@
 ---
-title:  "도커 교과서 3장"
-subtitle: "이미지 만들기와 Dockerfile 작성"
-description: "이미지 만들기와 Dockerfile 작성"
+title:  "도커 교과서 3장 · Dockerfile 작성과 이미지 빌드"
+subtitle: "이미지 레이어 구조와 빌드 캐시를 재사용하는 Dockerfile 작성 순서를 정리한다"
+description: "이미지 레이어 구조와 빌드 캐시를 재사용하는 Dockerfile 작성 순서를 정리한다"
 categories:
  - Docker
 tags:

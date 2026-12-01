@@ -1,7 +1,7 @@
 ---
 title:  "공유 설정 파일의 로컬 변경 때문에 git pull이 충돌했다"
-subtitle: "skip-worktree 로 흡수하기"
-description: "skip-worktree 로 흡수하기"
+subtitle: "공유 설정 파일을 계속 추적하면서 작업 디렉터리의 로컬 변경을 기본 변경 목록에서 제외했다"
+description: "공유 설정 파일을 계속 추적하면서 작업 디렉터리의 로컬 변경을 기본 변경 목록에서 제외했다"
 categories:
   - AI
 tags:

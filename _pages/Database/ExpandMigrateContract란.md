@@ -1,8 +1,7 @@
 ---
-title:  "Expand/Migrate/Contract란?"
-subtitle: "컬럼 이관은 Expand/Migrate/Contract를 따랐지만, 인스턴스 1대와 AllAtOnce 배포가 무중단을 막았다"
-description: "컬럼 이관은 Expand/Migrate/Contract를 따랐지만, 인스턴스 1대와 AllAtOnce 배포가 무중단을 막았다"
-
+title:  "Expand/Migrate/Contract 컬럼 이관과 무중단 배포 조건 검토"
+subtitle: "운영 DB의 파일 경로와 사유를 별도 컬럼으로 나누는 이관 계획을 검토했다. 무중단 배포를 제약한 조건은 인스턴스 1대와 AllAtOnce 배포였다"
+description: "운영 DB의 파일 경로와 사유를 별도 컬럼으로 나누는 이관 계획을 검토했다. 무중단 배포를 제약한 조건은 인스턴스 1대와 AllAtOnce 배포였다"
 categories:
   - Database
 tags:

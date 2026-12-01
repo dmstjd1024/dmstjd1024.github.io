@@ -1,7 +1,7 @@
 ---
 title:  "ddl-auto: update가 처리하지 못하는 스키마 변경을 SQL로 자동 적용하기"
-subtitle: "보완 DDL 자동화로 채운 것"
-description: "보완 DDL 자동화로 채운 것"
+subtitle: "애플리케이션 시작 시 보완 SQL 파일을 자동으로 실행한다"
+description: "애플리케이션 시작 시 보완 SQL 파일을 자동으로 실행한다"
 categories:
   - Database
 tags:

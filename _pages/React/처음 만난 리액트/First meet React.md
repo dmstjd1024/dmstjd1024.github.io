@@ -1,5 +1,5 @@
 ---
-title:  "리액트 시작하기 (1 ~ 5장)"
+title:  "리액트 JSX와 컴포넌트 렌더링"
 subtitle: "JSX 문법과 렌더링 원리"
 description: "JSX 문법과 렌더링 원리"
 categories:

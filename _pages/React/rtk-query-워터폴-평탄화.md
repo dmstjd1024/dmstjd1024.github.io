@@ -1,7 +1,7 @@
 ---
 title:  "RTK Query 요청 흐름을 개선하고 캐시 갱신 누락을 찾았다"
-subtitle: "캐시를 켠 대가"
-description: "캐시를 켠 대가"
+subtitle: "캐시 보관 시간을 120초로 늘리고, 화면을 다시 열 때 데이터를 재요청하도록 설정했다"
+description: "캐시 보관 시간을 120초로 늘리고, 화면을 다시 열 때 데이터를 재요청하도록 설정했다"
 categories:
   - React
 tags:

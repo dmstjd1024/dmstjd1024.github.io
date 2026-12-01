@@ -1,8 +1,7 @@
 ---
-title:  "MCP 3종을 전역에서 빼고 재시작하자 메모리가 10GB 줄었다"
-subtitle: "세션마다 하나씩 뜨는 줄 몰랐다"
-description: "세션마다 하나씩 뜨는 줄 몰랐다"
-
+title:  "Claude Code 전역 MCP 등록 해제와 세션 재시작"
+subtitle: "MCP 서버 3종의 전역 등록을 해제하고 터미널 세션을 관리하는 서버를 재시작한 뒤, Node.js와 Claude 프로세스의 합산 메모리가 15.4GB에서 5.7GB로 줄었다"
+description: "MCP 서버 3종의 전역 등록을 해제하고 터미널 세션을 관리하는 서버를 재시작한 뒤, Node.js와 Claude 프로세스의 합산 메모리가 15.4GB에서 5.7GB로 줄었다"
 categories:
   - AI
 tags:

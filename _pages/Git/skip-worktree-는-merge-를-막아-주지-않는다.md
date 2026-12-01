@@ -1,7 +1,7 @@
 ---
-title:  "skip-worktree 는 merge 를 막아 주지 않는다"
-subtitle: "dotfiles 자동 동기화가 stash 를 쌓던 원인은 install.sh 가 심링크된 공유 settings.json 을 실행할 때마다 고치던 것이었다"
-description: "dotfiles 자동 동기화가 stash 를 쌓던 원인은 install.sh 가 심링크된 공유 settings.json 을 실행할 때마다 고치던 것이었다"
+title:  "Git skip-worktree 파일의 로컬 변경으로 생긴 병합 실패"
+subtitle: "install.sh가 실행될 때마다 심링크를 통해 공유 settings.json을 수정했고, 이 변경으로 병합이 실패해 자동 동기화 과정에서 stash가 반복해서 생성됐다"
+description: "install.sh가 실행될 때마다 심링크를 통해 공유 settings.json을 수정했고, 이 변경으로 병합이 실패해 자동 동기화 과정에서 stash가 반복해서 생성됐다"
 
 categories:
   - Git

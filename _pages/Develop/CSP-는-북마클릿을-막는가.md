@@ -1,5 +1,5 @@
 ---
-title:  "CSP 는 북마클릿을 막는가?"
+title:  "GitHub에서 CSP의 북마클릿 차단 범위 검증"
 subtitle: "인라인 북마클릿과 DOM에 삽입한 script의 차이, 합성 클릭과 실제 클릭의 차이를 검증했다"
 description: "인라인 북마클릿과 DOM에 삽입한 script의 차이, 합성 클릭과 실제 클릭의 차이를 검증했다"
 

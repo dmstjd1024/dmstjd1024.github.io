@@ -1,7 +1,7 @@
 ---
-title:  "RDS 란"
-subtitle: "Aurora·OLTP/OLAP·백업 정리"
-description: "Aurora·OLTP/OLAP·백업 정리"
+title:  "Amazon RDS의 Aurora 엔진과 백업·복구·복제 구성"
+subtitle: "거래 처리용 OLTP와 분석용 OLAP를 비교하고, 다중 가용 영역의 장애 전환과 읽기 복제본의 읽기 분산을 구분한다"
+description: "거래 처리용 OLTP와 분석용 OLAP를 비교하고, 다중 가용 영역의 장애 전환과 읽기 복제본의 읽기 분산을 구분한다"
 categories:
   - AWS
 tags:

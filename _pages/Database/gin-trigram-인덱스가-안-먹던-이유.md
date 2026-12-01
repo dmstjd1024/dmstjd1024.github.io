@@ -1,5 +1,5 @@
 ---
-title:  "GIN trigram 인덱스를 만들었는데 왜 안 빨라지지?"
+title:  "GIN trigram 인덱스를 사용하도록 ILIKE 적용"
 description: "인덱스가 쿼리 플랜에 오르기까지 13일"
 
 categories:

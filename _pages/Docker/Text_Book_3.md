@@ -1,7 +1,7 @@
 ---
-title:  "도커 교과서 4장"
-subtitle: "소스 코드에서 이미지까지, 멀티 스테이지 빌드"
-description: "소스 코드에서 이미지까지, 멀티 스테이지 빌드"
+title:  "도커 교과서 4장 · 멀티 스테이지 이미지 빌드"
+subtitle: "Maven으로 만든 JAR를 런타임 이미지에 복사하는 Dockerfile 예제를 다룬다"
+description: "Maven으로 만든 JAR를 런타임 이미지에 복사하는 Dockerfile 예제를 다룬다"
 categories:
  - Docker
 tags:

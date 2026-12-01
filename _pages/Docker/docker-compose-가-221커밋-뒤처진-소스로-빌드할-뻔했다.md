@@ -1,8 +1,7 @@
 ---
-title:  "docker compose 가 221커밋 뒤처진 소스로 빌드할 뻔했다"
-subtitle: "자동매매 v2 실전 전환 전 deploy-p8.sh 점검: project-directory 옵션, 고정된 되돌림 태그, git 이 아닌 배포 폴더"
-description: "자동매매 v2 실전 전환 전 deploy-p8.sh 점검: project-directory 옵션, 고정된 되돌림 태그, git 이 아닌 배포 폴더"
-
+title:  "Docker Compose 배포 이미지의 빌드 경로 수정"
+subtitle: "배포 전 점검에서 빌드 경로가 221커밋 뒤처진 체크아웃을 가리키는 것을 발견했다. 배포 디렉터리를 다시 만들고 롤백용 이미지 태그 검사도 수정했다"
+description: "배포 전 점검에서 빌드 경로가 221커밋 뒤처진 체크아웃을 가리키는 것을 발견했다. 배포 디렉터리를 다시 만들고 롤백용 이미지 태그 검사도 수정했다"
 categories:
   - Docker
 tags:

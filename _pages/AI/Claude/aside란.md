@@ -1,7 +1,7 @@
 ---
-title:  "Aside 는 로그인한 채로 브라우저를 조종한다"
-subtitle: "로그인 상태를 물려받는 AI 브라우저"
-description: "로그인 상태를 물려받는 AI 브라우저"
+title:  "Aside의 로그인 세션 재사용과 브라우저 자동화 구성"
+subtitle: "CLI·MCP 서버·Claude Code 스킬의 설치 경로와 exec·repl의 용도를 정리했다"
+description: "CLI·MCP 서버·Claude Code 스킬의 설치 경로와 exec·repl의 용도를 정리했다"
 categories:
   - AI
 tags:

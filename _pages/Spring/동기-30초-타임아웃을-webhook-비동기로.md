@@ -1,7 +1,7 @@
 ---
-title:  "OCR 파싱에 30초 타임아웃으로는 부족했다"
-subtitle: "webhook 비동기로 옮기기"
-description: "webhook 비동기로 옮기기"
+title:  "OCR 파싱에 웹훅 기반 비동기 처리 추가"
+subtitle: "모델 초기 로딩과 문서 처리 지연으로 기존 동기 요청이 30초 제한을 반복해서 초과했다"
+description: "모델 초기 로딩과 문서 처리 지연으로 기존 동기 요청이 30초 제한을 반복해서 초과했다"
 categories:
   - Spring
 tags:

@@ -1,7 +1,7 @@
 ---
-title:  "Github Action VS Code Pipeline"
-subtitle: "코어 개념과 가격 비교"
-description: "코어 개념과 가격 비교"
+title:  "GitHub Actions와 CodePipeline의 구성·과금 비교"
+subtitle: "워크플로와 파이프라인의 구성 요소, 서비스별 요금 산정 기준을 정리한다"
+description: "워크플로와 파이프라인의 구성 요소, 서비스별 요금 산정 기준을 정리한다"
 categories:
   - Git
 tags:

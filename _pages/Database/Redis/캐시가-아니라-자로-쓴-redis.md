@@ -1,7 +1,7 @@
 ---
-title:  "Redis를 캐시가 아니라 응답시간 재는 자로 썼다"
-subtitle: "통계 API 응답시간을 직접 재기"
-description: "통계 API 응답시간을 직접 재기"
+title:  "Redis List를 이용한 통계 API 응답시간 표본 저장과 평균 집계"
+subtitle: "서블릿 필터에서 응답시간을 측정하고, Redis List에 최근 표본을 저장해 평균을 계산했다"
+description: "서블릿 필터에서 응답시간을 측정하고, Redis List에 최근 표본을 저장해 평균을 계산했다"
 categories:
  - Database
 tags:

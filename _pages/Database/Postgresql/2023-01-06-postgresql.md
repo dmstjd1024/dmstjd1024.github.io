@@ -1,5 +1,5 @@
 ---
-title:  "PostgreSQL이란"
+title:  "PostgreSQL의 클라이언트·서버 구조와 테이블 상속·함수"
 subtitle: "구조와 기능, 그리고 내 생각"
 description: "구조와 기능, 그리고 내 생각"
 categories:

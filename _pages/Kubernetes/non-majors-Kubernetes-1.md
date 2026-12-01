@@ -1,7 +1,7 @@
 ---
-title:  "쿠버네티스"
-subtitle: "파드로 띄운 프로그램에 접속이 안 되는 이유"
-description: "파드로 띄운 프로그램에 접속이 안 되는 이유"
+title:  "쿠버네티스 파드 생성과 포트 포워딩"
+subtitle: "Nginx 파드에 로컬에서 접속하고, Spring Boot 파드 예제로 이미지 풀 정책을 설명한다"
+description: "Nginx 파드에 로컬에서 접속하고, Spring Boot 파드 예제로 이미지 풀 정책을 설명한다"
 categories:
   - Kubernetes
 tags:

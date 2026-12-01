@@ -1,8 +1,7 @@
 ---
-title:  "감사로그 IP 컬럼은 왜 varchar(45)여야 하는가 — STRICT 모드가 드러낸 것"
-subtitle: "STRICT 모드가 드러낸 감사로그 IP 잘림을 컬럼 확장과 길이 제한으로 처리했다"
-description: "STRICT 모드가 드러낸 감사로그 IP 잘림을 컬럼 확장과 길이 제한으로 처리했다"
-
+title:  "MySQL STRICT 모드의 감사 로그 IPv6 저장 오류 대응"
+subtitle: "IP 컬럼을 varchar(16)에서 varchar(45)로 확장하는 SQL을 작성하고, 애플리케이션에서 45자 초과분을 자르도록 했다. 개발 DB에는 권한 제한으로 컬럼 변경을 적용하지 못했다"
+description: "IP 컬럼을 varchar(16)에서 varchar(45)로 확장하는 SQL을 작성하고, 애플리케이션에서 45자 초과분을 자르도록 했다. 개발 DB에는 권한 제한으로 컬럼 변경을 적용하지 못했다"
 categories:
   - Database
 tags:

@@ -1,8 +1,7 @@
 ---
-title:  "RICE 1위가 MoSCoW 에서는 Won't 가 될 수 있다"
-subtitle: "점수로 줄 세우기와 이번 범위 합의는 다른 질문이고, 순위는 Confidence 한 칸에 뒤집힌다"
-description: "점수로 줄 세우기와 이번 범위 합의는 다른 질문이고, 순위는 Confidence 한 칸에 뒤집힌다"
-
+title:  "서비스 기획 5편 · RICE 우선순위와 MoSCoW 범위 결정"
+subtitle: "배달앱 예시의 RICE 1위 후보는 이번 개발 범위에서 제외된다"
+description: "배달앱 예시의 RICE 1위 후보는 이번 개발 범위에서 제외된다"
 categories:
   - Planning
 tags:

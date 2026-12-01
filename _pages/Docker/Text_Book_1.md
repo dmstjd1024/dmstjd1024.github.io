@@ -1,7 +1,7 @@
 ---
-title:  "도커 교과서 2장"
-subtitle: "컨테이너 실행과 웹사이트 호스팅"
-description: "컨테이너 실행과 웹사이트 호스팅"
+title:  "도커 교과서 2장 · 컨테이너 실행과 웹사이트 호스팅"
+subtitle: "컨테이너 로그와 상태를 확인하고 포트를 공개해 웹사이트를 실행한다"
+description: "컨테이너 로그와 상태를 확인하고 포트를 공개해 웹사이트를 실행한다"
 categories:
  - Docker
 tags:

@@ -1,7 +1,7 @@
 ---
-title:  "폰에서 에이전트를 조종했다"
-subtitle: "Collie 로 승인 대기를 풀어낸 3일"
-description: "Collie 로 승인 대기를 풀어낸 3일"
+title:  "Collie로 모바일에서 코딩 에이전트 실행 승인"
+subtitle: "3일간 모바일에서 전송한 키 입력 10건 중 8건이 승인 대화상자 응답이었다"
+description: "3일간 모바일에서 전송한 키 입력 10건 중 8건이 승인 대화상자 응답이었다"
 categories:
   - AI
 tags:

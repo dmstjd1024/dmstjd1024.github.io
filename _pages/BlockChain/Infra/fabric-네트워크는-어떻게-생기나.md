@@ -1,5 +1,5 @@
 ---
-title:  "Fabric 채널 조인이 실패했는데도 설치가 계속 진행됐다"
+title:  "Hyperledger Fabric 설치에 채널 가입 검증 추가"
 subtitle: "kubectl hlf 20단계로 Hyperledger Fabric 을 올린 기록"
 description: "kubectl hlf 20단계로 Hyperledger Fabric 을 올린 기록"
 categories:

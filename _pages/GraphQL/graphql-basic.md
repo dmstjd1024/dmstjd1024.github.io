@@ -1,7 +1,7 @@
 ---
-title:  "GraphQL과 REST는 데이터를 요청하는 방식이 어떻게 다를까"
-subtitle: "GraphQL 입문"
-description: "GraphQL 입문"
+title:  "GraphQL의 요청·실행 방식과 REST 비교"
+subtitle: "스키마와 리졸버를 설명하고 Spring for GraphQL 예제로 조회와 변경 요청을 구현한다"
+description: "스키마와 리졸버를 설명하고 Spring for GraphQL 예제로 조회와 변경 요청을 구현한다"
 categories:
  - GraphQL
 tags:

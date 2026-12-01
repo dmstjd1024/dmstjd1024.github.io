@@ -1,7 +1,7 @@
 ---
-title:  "MCP 12개, 도구 281개"
-subtitle: "무엇을 왜 붙였나"
-description: "무엇을 왜 붙였나"
+title:  "Claude Code의 MCP 도구 구성과 등록 경로"
+subtitle: "당시 로컬 설정·플러그인·계정 커넥터를 통한 MCP 연동 12개와 도구 281개를 기록했다"
+description: "당시 로컬 설정·플러그인·계정 커넥터를 통한 MCP 연동 12개와 도구 281개를 기록했다"
 categories:
   - AI
 tags:

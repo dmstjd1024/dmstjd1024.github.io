@@ -1,8 +1,7 @@
 ---
-title:  "herdr 세션 32개 중 29개만 Paseo로 넘어왔다"
-subtitle: "데몬 네 대를 Tailscale IP에서만 듣게 묶었다. 남은 3개는 모두 Codex 세션이었다"
-description: "데몬 네 대를 Tailscale IP에서만 듣게 묶었다. 남은 3개는 모두 Codex 세션이었다"
-
+title:  "Herdr 세션의 Paseo 이관과 데몬의 Tailscale 접속 설정"
+subtitle: "세션 32개 중 29개를 이관했고, 실패한 3개는 모두 Codex 세션이었다. 처음에는 맥 4대의 데몬이 각자의 Tailscale IP로만 접속을 받도록 설정했다. 이후 회사 맥의 데몬은 로컬 접속만 받도록 되돌리고, 다른 기기에서는 릴레이로 접속했다"
+description: "세션 32개 중 29개를 이관했고, 실패한 3개는 모두 Codex 세션이었다. 처음에는 맥 4대의 데몬이 각자의 Tailscale IP로만 접속을 받도록 설정했다. 이후 회사 맥의 데몬은 로컬 접속만 받도록 되돌리고, 다른 기기에서는 릴레이로 접속했다"
 categories:
   - AI
 tags:

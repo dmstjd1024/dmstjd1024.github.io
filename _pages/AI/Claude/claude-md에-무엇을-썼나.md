@@ -1,5 +1,5 @@
 ---
-title:  "CLAUDE.md 에 무엇을 썼나"
+title:  "전역 CLAUDE.md의 작업·출력·도구 사용 규칙"
 subtitle: "4개월간 쌓인 규칙 14개"
 description: "4개월간 쌓인 규칙 14개"
 categories:

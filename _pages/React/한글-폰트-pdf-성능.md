@@ -1,7 +1,7 @@
 ---
-title:  "PDF 생성에 7초가 걸린 원인은 한글 폰트 처리였다"
-subtitle: "폰트 로딩을 들여다본 기록"
-description: "폰트 로딩을 들여다본 기록"
+title:  "한글 리포트 PDF 생성을 react-pdf에서 화면 캡처 방식으로 전환"
+subtitle: "리포트 PDF 생성 시간이 6.4초에서 약 0.7초로 줄었다"
+description: "리포트 PDF 생성 시간이 6.4초에서 약 0.7초로 줄었다"
 categories:
   - React
 tags:

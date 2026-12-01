@@ -1,7 +1,7 @@
 ---
 title:  "readOnly 트랜잭션의 쓰기 SQL을 감지하는 테스트 만들기"
-subtitle: "테스트 가드레일 만들기"
-description: "테스트 가드레일 만들기"
+subtitle: "읽기 전용 트랜잭션에서 INSERT·UPDATE·DELETE·MERGE를 감지하면 테스트가 실패하도록 했다"
+description: "읽기 전용 트랜잭션에서 INSERT·UPDATE·DELETE·MERGE를 감지하면 테스트가 실패하도록 했다"
 categories:
   - Spring
 tags:

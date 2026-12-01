@@ -1,7 +1,7 @@
 ---
-title:  "Besu 검증자를 4개 요청했는데 합의에는 2개만 참여했다"
-subtitle: "Helm 설치 묶음 5개로 Hyperledger Besu 네트워크를 올리기"
-description: "Helm 설치 묶음 5개로 Hyperledger Besu 네트워크를 올리기"
+title:  "Besu의 Helm 배포 절차와 QBFT 검증자 설정 점검"
+subtitle: "Helm 설치 묶음은 5개였다. 검증자 4개를 요청하면 파드 4개가 생성된다. 합의에 참여하는 노드는 제네시스(초기 체인 설정)의 고정값에 따라 2개다"
+description: "Helm 설치 묶음은 5개였다. 검증자 4개를 요청하면 파드 4개가 생성된다. 합의에 참여하는 노드는 제네시스(초기 체인 설정)의 고정값에 따라 2개다"
 categories:
   - BlockChain
 tags:

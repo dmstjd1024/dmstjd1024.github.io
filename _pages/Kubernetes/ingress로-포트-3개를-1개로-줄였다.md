@@ -1,7 +1,7 @@
 ---
-title:  "Ingress로 포트 3개를 통합한 뒤 리다이렉트가 반복됐다"
-subtitle: "Ingress 로 클러스터 입구를 하나로 모으기"
-description: "Ingress 로 클러스터 입구를 하나로 모으기"
+title:  "관측 도구의 Ingress 포트 통합과 경로 재작성"
+subtitle: "Grafana·Prometheus·Kubernetes Dashboard를 한 포트로 노출하고, Prometheus의 routePrefix를 제거해 리다이렉트 루프를 해결했다"
+description: "Grafana·Prometheus·Kubernetes Dashboard를 한 포트로 노출하고, Prometheus의 routePrefix를 제거해 리다이렉트 루프를 해결했다"
 categories:
   - Kubernetes
 tags:

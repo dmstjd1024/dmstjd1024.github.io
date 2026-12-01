@@ -1,7 +1,7 @@
 ---
 title:  "Redis Pub/Sub 은 메시지를 보관하지 않는다"
-subtitle: "Pub/Sub · List · Streams 중 무엇을 고르나"
-description: "Pub/Sub · List · Streams 중 무엇을 고르나"
+subtitle: "Pub/Sub, List, Streams를 메시지 보존 방식과 재처리 지원 여부로 비교했다"
+description: "Pub/Sub, List, Streams를 메시지 보존 방식과 재처리 지원 여부로 비교했다"
 categories:
  - Database
 tags:

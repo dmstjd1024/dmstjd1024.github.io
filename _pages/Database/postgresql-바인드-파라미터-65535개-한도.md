@@ -1,7 +1,7 @@
 ---
-title:  "바인드 파라미터 65,535개 한도에 부딪혔다"
-subtitle: "PostgreSQL 이 한 번에 받는 값의 상한"
-description: "PostgreSQL 이 한 번에 받는 값의 상한"
+title:  "PostgreSQL 바인드 파라미터 한도에 맞춘 배치 분할"
+subtitle: "PostgreSQL 바인드 파라미터의 65,535개 한도에 맞춰 행당 파라미터 수로 배치 크기를 계산했다"
+description: "PostgreSQL 바인드 파라미터의 65,535개 한도에 맞춰 행당 파라미터 수로 배치 크기를 계산했다"
 categories:
   - Database
 tags:

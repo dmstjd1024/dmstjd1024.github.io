@@ -1,5 +1,5 @@
 ---
-title:  "Jira의 기본 개념과 사용법"
+title:  "Jira 이슈 관리와 프로젝트 설정"
 subtitle: "JIRA 입문"
 description: "JIRA 입문"
 categories:

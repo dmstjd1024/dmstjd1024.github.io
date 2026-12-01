@@ -1,7 +1,7 @@
 ---
-title:  "ML 설정 누락을 고치고도 자동매매에서 ML을 켜지 않은 이유"
-subtitle: "'ML 을 켜는 게 맞나'"
-description: "'ML 을 켜는 게 맞나'"
+title:  "자동매매 ML 설정 누락 수정과 백테스트 검증"
+subtitle: "ML을 활성화한 백테스트에서 평균 수익률과 승률이 낮아져 기본값을 비활성화 상태로 유지했다"
+description: "ML을 활성화한 백테스트에서 평균 수익률과 승률이 낮아져 기본값을 비활성화 상태로 유지했다"
 categories:
   - Etc
 tags:

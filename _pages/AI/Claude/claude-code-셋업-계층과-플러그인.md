@@ -1,5 +1,5 @@
 ---
-title:  "맥 4대의 Claude Code 설정을 공통 규칙과 환경별 규칙으로 나누기"
+title:  "Claude Code 설정 1편 · 맥 4대의 공통 규칙과 환경별 규칙 분리"
 subtitle: "계층, 플러그인, 그리고 상시 로드 비용"
 description: "계층, 플러그인, 그리고 상시 로드 비용"
 categories:
@@ -10,7 +10,7 @@ tags:
   - dotfiles
   - 개발환경
 
-date: 2026-08-26
+date: 2026-08-26 10:01:00 +0900
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---

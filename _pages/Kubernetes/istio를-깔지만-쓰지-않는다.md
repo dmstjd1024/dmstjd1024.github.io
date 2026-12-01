@@ -1,7 +1,7 @@
 ---
-title:  "Istio 를 깔아두고 트래픽은 안 보냈다"
-subtitle: "서비스 메시를 넣되 아직 태우지 않은 이유"
-description: "서비스 메시를 넣되 아직 태우지 않은 이유"
+title:  "Fabric용 Istio 설치와 kind 포트 매핑"
+subtitle: "Fabric 트래픽은 kind의 호스트 포트 매핑으로 전달된다"
+description: "Fabric 트래픽은 kind의 호스트 포트 매핑으로 전달된다"
 categories:
   - Kubernetes
 tags:

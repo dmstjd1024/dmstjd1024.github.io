@@ -1,7 +1,7 @@
 ---
-title:  "EC2 란"
-subtitle: "요금제와 EBS, 가용영역까지"
-description: "요금제와 EBS, 가용영역까지"
+title:  "Amazon EC2의 구매 옵션·EBS·가용 영역·ELB"
+subtitle: "가상 서버의 구매 옵션과 블록 스토리지를 정리하고, 로드 밸런서 유형과 요청 처리 방식을 설명한다"
+description: "가상 서버의 구매 옵션과 블록 스토리지를 정리하고, 로드 밸런서 유형과 요청 처리 방식을 설명한다"
 categories:
   - AWS
 tags:

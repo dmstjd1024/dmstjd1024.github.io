@@ -1,5 +1,5 @@
 ---
-title:  "오퍼레이터 버그를 CRD 패치로 우회했다"
+title:  "hlf-operator 상태 갱신 오류를 CRD 패치로 우회"
 subtitle: "오픈소스를 포크하지 않고 고치기"
 description: "오픈소스를 포크하지 않고 고치기"
 categories:

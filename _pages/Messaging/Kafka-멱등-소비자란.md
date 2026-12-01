@@ -1,8 +1,7 @@
 ---
-title:  "Kafka 멱등 소비자란?"
-subtitle: "중복은 소비자가 막고, 유실은 감수한 이유"
-description: "중복은 소비자가 막고, 유실은 감수한 이유"
-
+title:  "Kafka 예약 이벤트에 멱등 소비자 적용"
+subtitle: "소비자는 event_id의 UNIQUE 제약으로 중복 저장을 막고, 생산자는 아웃박스 없이 발행해 장애 시 이벤트가 유실될 수 있다"
+description: "소비자는 event_id의 UNIQUE 제약으로 중복 저장을 막고, 생산자는 아웃박스 없이 발행해 장애 시 이벤트가 유실될 수 있다"
 categories:
   - Messaging
 tags:

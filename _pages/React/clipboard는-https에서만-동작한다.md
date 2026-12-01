@@ -1,5 +1,5 @@
 ---
-title:  "navigator.clipboard는 HTTPS에서만 동작한다"
+title:  "navigator.clipboard의 보안 컨텍스트와 복사 폴백"
 description: "로컬은 되는데 배포 환경에서만 안 된 이유"
 
 categories:

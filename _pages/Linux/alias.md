@@ -1,5 +1,5 @@
 ---
-title:  "Alias 명령어 처리"
+title:  "Bash alias로 로그 조회 명령에 별칭 등록"
 subtitle: "자주 쓰는 명령을 줄여 쓰기"
 description: "자주 쓰는 명령을 줄여 쓰기"
 categories:

@@ -1,7 +1,7 @@
 ---
-title:  "직접 SSH로 접속하면 찾는 명령어를 Herdr에서는 못 찾는 이유"
-subtitle: ".zshrc 가 아니라 .zshenv 였던 이유"
-description: ".zshrc 가 아니라 .zshenv 였던 이유"
+title:  "Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정"
+subtitle: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
+description: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
 categories:
   - Linux
 tags:
