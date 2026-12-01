@@ -10,6 +10,7 @@ tags:
   - Claude Code
   - 에이전트
   - Git
+  - loop
 
 date: 2026-10-23
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

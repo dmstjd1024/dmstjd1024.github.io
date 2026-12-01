@@ -9,6 +9,7 @@ tags:
   - Claude Code
   - 자동화
   - 에이전트
+  - loop
 
 date: 2026-10-01
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

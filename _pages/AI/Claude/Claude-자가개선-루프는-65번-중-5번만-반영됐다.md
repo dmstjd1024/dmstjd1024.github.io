@@ -11,6 +11,7 @@ tags:
   - 자가개선 루프
   - Human-in-the-loop
   - Pull Request
+  - loop
 
 date: 2026-10-08
 ---
