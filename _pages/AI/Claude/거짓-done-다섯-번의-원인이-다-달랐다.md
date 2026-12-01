@@ -1,7 +1,7 @@
 ---
-title:  "머지되지 않은 작업이 완료로 기록된 다섯 가지 원인"
-subtitle: "머지되지 않았는데 done 이 찍혔다 — 셸·프롬프트·호출·세션·저장소 설정 다섯 층에서 각각"
-description: "머지되지 않았는데 done 이 찍혔다 — 셸·프롬프트·호출·세션·저장소 설정 다섯 층에서 각각"
+title:  "무인 코딩 루프 3편 · 머지되지 않은 작업이 완료로 기록된 원인"
+subtitle: "같은 증상이 다섯 번 났고 원인은 셸·프롬프트·CLI 호출·세션·저장소 설정으로 모두 달랐다. 그래서 서로 독립인 검사를 여러 단계에 두었다"
+description: "같은 증상이 다섯 번 났고 원인은 셸·프롬프트·CLI 호출·세션·저장소 설정으로 모두 달랐다. 그래서 서로 독립인 검사를 여러 단계에 두었다"
 
 categories:
   - AI
@@ -12,7 +12,7 @@ tags:
   - Git
   - loop
 
-date: 2026-10-23
+date: 2026-10-23 10:03:00 +0900
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
