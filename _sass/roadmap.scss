@@ -355,3 +355,95 @@ $roadmap-spine:3px;
     }
   }
 }
+
+// --- 탭 (기술 지도 / 역량) ---------------------------------------------------
+
+.rm-tabs {
+  display:flex;
+  gap:.25rem;
+  padding-top:2rem;
+  border-bottom:1px solid var(--border);
+
+  a {
+    padding:.5rem .9rem;
+    border:1px solid transparent;
+    border-bottom:none;
+    border-radius:var(--r) var(--r) 0 0;
+    color:var(--fg-muted);
+    font-size:.9rem;
+    text-decoration:none;
+  }
+
+  a:hover { color:var(--fg); }
+
+  a[aria-current="page"] {
+    margin-bottom:-1px;
+    border-color:var(--border);
+    background:var(--bg);
+    color:var(--fg);
+    font-weight:600;
+  }
+}
+
+.rm-tabs + .roadmap__head { padding-top:2rem; }
+
+// --- 역량 (/roadmap/competency/) ---------------------------------------------
+// 공고 한 건의 항목을 카드로 놓고, 카드마다 "이 블로그의 관련 기록"을 단다.
+// 경력 단계 사다리와 섞이지 않게 단계 색은 쓰지 않는다.
+
+.cp-note {
+  margin-top:1.25rem;
+  padding:.85rem 1rem;
+  border-left:3px solid var(--fg-subtle);
+  background:var(--bg-sunken);
+  font-size:.85rem;
+  line-height:1.7;
+  color:var(--fg-muted);
+
+  p { margin:0; }
+  p + p { margin-top:.5rem; }
+  a { text-decoration:underline; text-underline-offset:2px; }
+}
+
+.cp-section {
+  margin-top:2.5rem;
+
+  > h2 { font-size:1.15rem; letter-spacing:-.02em; margin:0; }
+  > p { margin:.4rem 0 0; font-size:.85rem; color:var(--fg-subtle); line-height:1.6; }
+}
+
+.cp-cards {
+  list-style:none;
+  margin:1rem 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap:.75rem;
+}
+
+.cp-card {
+  padding:1rem;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:var(--bg-sunken);
+
+  h3 { margin:0; font-size:1rem; }
+
+  ul { margin:.5rem 0 0; padding-left:1.1rem; font-size:.85rem; line-height:1.6; }
+  li + li { margin-top:.15rem; }
+
+  &__ask { color:var(--fg-muted); }
+
+  &__rec {
+    margin-top:.75rem;
+    padding-top:.6rem;
+    border-top:1px dashed var(--border);
+    font-size:.82rem;
+    line-height:1.6;
+
+    > small { display:block; color:var(--fg-subtle); font-weight:600; }
+    a { text-decoration:underline; text-underline-offset:2px; }
+  }
+
+  &__none { color:var(--fg-subtle); }
+}

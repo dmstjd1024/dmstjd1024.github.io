@@ -1,0 +1,181 @@
+---
+layout: default
+title: 역량
+description: "채용공고 한 건(모두닥)의 주요업무 5영역과 자격요건 5개를 펼치고, 이 블로그에 남은 관련 기록을 붙였다"
+permalink: /roadmap/competency/
+---
+
+{%- comment -%}
+  /roadmap/ 의 두 번째 탭. 기술 지도와 달리 "어떤 일을 맡는 사람이 되는가"를 적는다.
+
+  형태는 독자용 지도다 — 공고 항목마다 이 블로그의 관련 글을 단다. "내 상태·증거·다음 행동"을
+  적는 점검표로 만들지 않은 이유는, 그 칸을 채울 근거가 블로그 밖(경력 이력)에 있어서다.
+  링크한 글은 그 항목을 "해냈다"는 증거가 아니라 그 주제를 다룬 기록이다.
+
+  출처가 공고 한 건이라 일반화하지 않는다. 다른 공고가 쌓이면 항목을 합치거나 고친다.
+  스타일은 _sass/roadmap.scss 의 .rm-tabs · .cp-*.
+{%- endcomment -%}
+
+<div class="roadmap">
+
+  {% include roadmap-tabs.html %}
+
+  <header class="roadmap__head">
+    <h1 class="roadmap__title">역량</h1>
+    <p class="roadmap__lead">기술 지도가 "무엇을 아는가"라면, 이 탭은 "어떤 일을 맡는가"다.
+      채용공고 한 건(모두닥, 2026-11 열람)이 적은 주요업무 5영역과 자격요건 5개를 그대로 펼치고,
+      항목마다 이 블로그에 남은 관련 기록을 붙였다.</p>
+
+    <div class="cp-note">
+      <p><b>공고 한 건에서 나온 목록이다.</b> 다른 회사·다른 직급의 공고와 비교해 추린 것이 아니므로,
+        이 목록을 업계의 기준처럼 읽으면 안 된다. 공고가 더 쌓이면 겹치는 항목만 남기는 식으로 고친다.</p>
+      <p><b>기술 지도의 경력 단계와의 관계</b> — 이 공고가 요구하는 범위(여러 사업부의 아키텍처,
+        직속 2명 이상 또는 Tech Lead, 비개발 직군과 공동 KPI)는
+        <a href="{{ '/roadmap/' | prepend: site.baseurl }}#rm-career-title">기술 지도의 경력 단계</a>로 보면
+        시니어(팀)에서 스태프(여러 팀·여러 해) 쪽이다. 이 대응은 내 해석이고 공고에 적힌 말이 아니다.</p>
+      <p><b>관련 기록은 증거가 아니다.</b> 아래 링크는 그 주제를 다룬 글일 뿐, 공고가 말하는 수준으로
+        해냈다는 뜻이 아니다. 관련 글이 없는 칸은 비워 두고 그렇다고 적었다.</p>
+    </div>
+  </header>
+
+  <section class="cp-section" aria-labelledby="cp-work">
+    <h2 id="cp-work">주요업무 — 이런 일을 맡는다</h2>
+    <p>공고의 다섯 영역과 영역별 업무를 요약했다.</p>
+    <ul class="cp-cards" role="list">
+      <li class="cp-card">
+        <h3>1. 기술 방향 수립</h3>
+        <ul class="cp-card__ask">
+          <li>사업부마다 각자의 속도로 성장하면서도 전사 자산이 쌓이는 아키텍처 뼈대 (아키텍처 백본)</li>
+          <li>공통 데이터 모델·인증·결제·검색 같은 코어 컴포넌트 표준화</li>
+          <li>새 사업의 기술 온보딩 로드맵</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/Kubernetes/회사마다-클러스터-하나씩-띄운다.html' | prepend: site.baseurl }}">kind로 회사별 Kubernetes 클러스터 생성</a> ·
+          <a href="{{ '/Develop/v1-v2-이중-스택-정리.html' | prepend: site.baseurl }}">월 업데이트 화면의 V2 이관과 V1 스택 제거</a>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>2. 레거시 안정성 확보</h3>
+        <ul class="cp-card__ask">
+          <li>코어 시스템의 안정성 약점(핫스팟)을 찾고 다시 지을 순서 정하기</li>
+          <li>레거시의 점진적 마이그레이션 전략과 실행</li>
+          <li>장애·보안 사고 사후 분석과 재발 방지 자동화</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/Database/ExpandMigrateContract란.html' | prepend: site.baseurl }}">Expand/Migrate/Contract 컬럼 이관과 무중단 배포 조건 검토</a> ·
+          <a href="{{ '/Infra/배포-파이프라인-연쇄-장애.html' | prepend: site.baseurl }}">크롤러 배포 장애 분석과 점진적 캐시 갱신 적용</a> ·
+          <a href="{{ '/AI/Claude/Codex-교차-리뷰로-실주문-API-외부-노출을-막았다.html' | prepend: site.baseurl }}">Codex 교차 리뷰로 실주문 API 외부 노출을 막았다</a>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>3. 개발 자원 정렬</h3>
+        <ul class="cp-card__ask">
+          <li>사업부 PO 리더와 주간 리소스 조율</li>
+          <li>개발 시간·공통 플랫폼·데이터 같은 공유 자원 할당 모델</li>
+          <li>장기 투자(보안·AX·안정성)와 단기 성과(기능 개발) 사이의 조율</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/Planning/RICE-1위가-MoSCoW-에서는-Wont-가-될-수-있다.html' | prepend: site.baseurl }}">서비스 기획 5편 · RICE 우선순위와 MoSCoW 범위 결정</a>
+          <span class="cp-card__none">— 우선순위 기법을 정리한 글이다. 리소스를 실제로 조율한 기록은 없다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>4. 개발 기준 정립</h3>
+        <ul class="cp-card__ask">
+          <li>코드 리뷰·CI/CD·보안 정책 같은 전사 엔지니어링 표준</li>
+          <li>엔지니어 채용·온보딩·성과 평가 기준</li>
+          <li>사업부 속도를 늦추지 않는 선에서 적용하기</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/AI/Claude/Claude-Code-규칙-심볼릭-링크를-submodule로-바꿨다.html' | prepend: site.baseurl }}">Claude Code 규칙 심볼릭 링크를 submodule로 바꿨다</a> ·
+          <a href="{{ '/CI/로컬에서-빨라진-테스트가-ci에서는-느려졌다.html' | prepend: site.baseurl }}">Gradle 테스트 병렬화의 CI 성능 측정과 철회</a> ·
+          <a href="{{ '/Jira/jira-team.html' | prepend: site.baseurl }}">Jira로 스프린트 운영하고 차트 읽기</a>
+          <span class="cp-card__none">— 채용·평가 기준을 다룬 기록은 없다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>5. 내부 시스템 개선 · 전사 AX화</h3>
+        <ul class="cp-card__ask">
+          <li>리뷰 검수·광고주 관리·CS 응대 같은 반복 운영 업무의 패턴 분석</li>
+          <li>AI 에이전트·자동화 파이프라인의 설계·운영·성능 추적</li>
+          <li>AI 모델이 바뀌는 주기에 맞춘 사내 워크플로우 재설계</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/AI/Claude/무인-루프에서-완료-판정은-누가-하나.html' | prepend: site.baseurl }}">무인 코딩 루프 1편 · 테스트와 Git으로 완료를 판정하는 구조</a> ·
+          <a href="{{ '/Develop/프롬프트로-막은-줄-알았는데-새고-있었다-자동-발행-파이프라인에-게이트를-붙인-이야기.html' | prepend: site.baseurl }}">자동 생성한 블로그 초안에 포함된 로컬 경로를 검사로 차단하기</a> ·
+          <a href="{{ '/AI/Claude/Claude-자가개선-루프는-65번-중-5번만-반영됐다.html' | prepend: site.baseurl }}">자동매매 봇의 Claude 자가개선 루프 운영 기록</a>
+          <span class="cp-card__none">— 모두 개인·소규모 팀 범위다. 운영 부서의 반복 업무를 분석한 기록은 없다.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cp-section" aria-labelledby="cp-req">
+    <h2 id="cp-req">자격요건 — 이런 이력을 묻는다</h2>
+    <p>공고가 적은 다섯 가지다. 블로그로 보여 줄 수 있는 것과 없는 것을 나눠 적었다.</p>
+    <ul class="cp-cards" role="list">
+      <li class="cp-card">
+        <h3>End-to-End 시스템 오너십 3년 이상</h3>
+        <ul class="cp-card__ask">
+          <li>한 서비스·플랫폼을 설계부터 운영 안정화까지 혼자 책임진 이력</li>
+          <li>공고는 "기능 하나" 수준이나 나눠 맡은 영역만 한 경우는 해당하지 않는다고 적었다</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <span class="cp-card__none">경력 이력으로 증명할 항목이라 블로그 글로는 보여 주기 어렵다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>정량 임팩트 입증</h3>
+        <ul class="cp-card__ask">
+          <li>주도한 프로젝트의 사업·기술 지표를 숫자·측정 방법·비교군까지 설명</li>
+        </ul>
+        <div class="cp-card__rec"><small>측정 방법과 비교 대상을 적은 글</small>
+          <a href="{{ '/Etc/수수료율-4배-오차.html' | prepend: site.baseurl }}">자동매매 체결 대조로 수수료율과 거래세 수정</a> ·
+          <a href="{{ '/Database/MySQL-정렬-규칙-2278쌍-비교-불일치는-0이었다.html' | prepend: site.baseurl }}">MySQL 정렬 규칙 2,278쌍 비교, 불일치는 0이었다</a> ·
+          <a href="{{ '/AI/Claude/무인-루프는-빨간-시험만-다시-돌려도-됐다.html' | prepend: site.baseurl }}">무인 코딩 루프 8편 · 기준선 측정 단축과 운영 중 고친 네 가지</a>
+          <span class="cp-card__none">— 기술 지표다. 사업 지표(매출·전환 등)를 다룬 기록은 없다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>팀 리더십 경험</h3>
+        <ul class="cp-card__ask">
+          <li>직속 리포트 2명 이상 매니징, 또는 Tech Lead·Chapter Lead·Engineering Lead로 팀 성과를 이끈 이력</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <span class="cp-card__none">없다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>다직군 협업 리딩</h3>
+        <ul class="cp-card__ask">
+          <li>세일즈·마케팅·사업 조직과 공동 KPI 아래 기술 결정을 조율·설득한 이력</li>
+          <li>보안·AX·안정성처럼 효과가 바로 안 보이는 기술 비용을 비개발 직군에 설득해 리소스를 얻은 사례</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/Planning/서비스-기획-용어-17개는-쓰이는-단계로-나누면-안-헷갈린다.html' | prepend: site.baseurl }}">서비스 기획 1편 · 역할과 단계별 기획 용어 분류</a>
+          <span class="cp-card__none">— 기획 쪽 언어를 익힌 기록이다. 설득해 리소스를 얻은 사례는 없다.</span>
+        </div>
+      </li>
+      <li class="cp-card">
+        <h3>AI-native 워크플로우 설계·구축 이력</h3>
+        <ul class="cp-card__ask">
+          <li>LLM 을 설계·구현·분석·자동화 전반에 적용한 경험</li>
+          <li>사내 지식베이스·에이전트·자동화 파이프라인을 직접 설계·운영한 이력</li>
+        </ul>
+        <div class="cp-card__rec"><small>이 블로그의 관련 기록</small>
+          <a href="{{ '/AI/Claude/에이전틱-워크플로우-설계란.html' | prepend: site.baseurl }}">Claude Code 워크플로우 1편 · 전역 설정·스킬·훅 분리</a> ·
+          <a href="{{ '/AI/Claude/무인-루프에서-완료-판정은-누가-하나.html' | prepend: site.baseurl }}">무인 코딩 루프 연재</a>
+          <span class="cp-card__none">— 개인 환경과 소규모 팀 범위의 기록이다.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="roadmap__src">
+    <p>출처 — 모두닥 채용공고의 "주요업무"·"자격 요건" 절(2026-11 열람). 원문 링크는 남기지 않았고,
+      문장은 요약했다. 공고는 내려가거나 바뀔 수 있다.</p>
+    <p>경력 단계와의 대응은 <a href="{{ '/roadmap/' | prepend: site.baseurl }}">기술 지도</a>의
+      CircleCI·Dropbox 범위를 기준으로 한 내 해석이다.</p>
+  </footer>
+
+</div>

@@ -1,0 +1,7 @@
+{%- comment -%}
+  /roadmap/ 과 /roadmap/competency/ 를 오가는 탭. 두 페이지가 각자 page.url 로 현재 탭을 고른다.
+{%- endcomment -%}
+<nav class="rm-tabs" aria-label="로드맵 보기">
+  <a href="{{ '/roadmap/' | prepend: site.baseurl }}"{% if page.url == '/roadmap/' %} aria-current="page"{% endif %}>기술 지도</a>
+  <a href="{{ '/roadmap/competency/' | prepend: site.baseurl }}"{% if page.url == '/roadmap/competency/' %} aria-current="page"{% endif %}>역량</a>
+</nav>
