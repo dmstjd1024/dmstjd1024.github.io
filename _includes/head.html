@@ -111,3 +111,11 @@
   <meta property="og:image" content="{{ site.image | absolute_url }}">
   <meta name="twitter:image" content="{{ site.image | absolute_url }}">
 {%- endif -%}
+
+{%- comment -%}
+  AdSense 자동 광고. 광고 위치는 AdSense 화면에서 정한다.
+  로컬(jekyll serve)에서는 넣지 않는다 — 내 노출·클릭이 무효 트래픽으로 잡히지 않게.
+{%- endcomment -%}
+{%- if site.google_adsense and jekyll.environment == 'production' %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.google_adsense }}" crossorigin="anonymous"></script>
+{%- endif %}

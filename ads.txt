@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /ads.txt
+sitemap: false
+---
+{%- comment -%} 구글이 이 사이트 광고를 팔 수 있다고 밝히는 파일. ID 는 _config.yml 의 google_adsense 하나로 관리한다 {%- endcomment -%}
+{%- if site.google_adsense -%}
+google.com, {{ site.google_adsense | remove_first: 'ca-' }}, DIRECT, f08c47fec0942fa0
+{% endif -%}
