@@ -33,7 +33,7 @@ layout: default
         <span class="career__when">2023 — 현재</span>
         <span class="career__what">
           <b>ESG 컨설팅 기업</b> 백엔드 개발
-          <em>탄소배출 산정 웹앱 · 블록체인 DevOps 플랫폼 · 장비 관리 시스템</em>
+          <em>탄소배출 산정 웹앱 · 블록체인 DevOps 플랫폼 · 원격검침 시스템</em>
         </span>
       </li>
       <li>
@@ -67,7 +67,7 @@ layout: default
       </li>
       <li>
         <a href="/Database/gin-trigram-인덱스가-안-먹던-이유.html">
-          <b>장비 관리 시스템 — 검색 인덱스가 사용되도록 쿼리 수정</b>
+          <b>원격검침 시스템 — 검색 인덱스가 사용되도록 쿼리 수정</b>
           <code>검색 조건 약 130곳 수정</code>
         </a>
       </li>
@@ -334,11 +334,11 @@ layout: default
     </details>
 
     <details class="fold proj">
-      <summary><span class="proj__title">장비 관리 시스템 <em>레거시</em></span><span class="proj__stack">PostgreSQL · MyBatis · Spring · JSP</span></summary>
+      <summary><span class="proj__title">원격검침 시스템 <em>레거시</em></span><span class="proj__stack">PostgreSQL · MyBatis · Spring · JSP</span></summary>
       <div class="fold__body">
         <p class="proj__what">
           JSP와 JavaScript로 구현한 업무 화면 수십 개를 운영하는 시스템입니다.
-          장비의 조직 소속 모델, 권한 관리, 검색 쿼리를 개선했습니다.
+          그중 단말·계량기를 다루는 장비관리 화면에서 장비의 조직 소속 모델, 권한 관리, 검색 쿼리를 개선했습니다.
         </p>
         <ul class="cases" role="list">
           <li>
