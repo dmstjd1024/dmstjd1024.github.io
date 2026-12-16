@@ -79,7 +79,7 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 (대소문자·띄어쓰기 포함: `Claude Code`, `CI/CD`, `타임아웃·재시도`).
 
 ```bash
-cat _data/tags.yml    # 그룹 9개, 102개 — 이 안에서만 고른다
+cat _data/tags.yml    # 이 안에서만 고른다
 ```
 
 붙이는 규칙:

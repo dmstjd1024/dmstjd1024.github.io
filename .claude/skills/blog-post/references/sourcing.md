@@ -113,7 +113,9 @@ git show <sha> --shortstat              # "130개소 남짓", "373줄 변경"의
 고약한 점은 **일부만 틀린다**는 것이다. `Claude Code` 는 78/78로 정확했다 —
 본문에 그 문자열이 안 나오기 때문이다. 결과를 훑어봐서는 이상한 줄 모른다.
 
-프론트매터 통계는 `references/frontmatter.md` 의 파이썬 파서를 쓴다.
+프론트매터 통계는 `script/check-frontmatter.py` 의 `tags_of()` 를 쓴다.
+예: `python3 -c "import sys; sys.path.insert(0, 'script'); from importlib import import_module as i; m = i('check-frontmatter'); print(m.tags_of(m.front_matter(open(sys.argv[1]).read())))" _pages/글.md`
+(파일 이름에 하이픈이 있어 `import` 문 대신 `import_module` 로 부른다.)
 
 ### 같은 함정의 세 얼굴
 

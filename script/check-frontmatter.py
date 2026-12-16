@@ -62,19 +62,31 @@ def tags_of(fm):
     return [t.strip().strip("\"'") for t in items if t.strip()]
 
 
+def bad_tags_key(fm):
+    """`tags: 값`(대괄호 없는 한 줄)이나 단수 키 `tag:` 면 True. Jekyll 은 한 줄 값을 공백으로 쪼갠다."""
+    if re.search(r"^tag:", fm, re.M):
+        return True
+    m = re.search(r"^tags:[ \t]*(\S.*)$", fm, re.M)
+    return bool(m and not m.group(1).startswith("["))
+
+
 def selfcheck():
     assert tags_of("tags:\n  - A\n  - B\ndate: x") == ["A", "B"]
     assert tags_of("tags:\n- A\n- B") == ["A", "B"]
     assert tags_of("tags: [A, B]") == ["A", "B"]
     assert tags_of("title: t") == []
+    assert bad_tags_key("tags: Redis") and bad_tags_key("tag: Redis")
+    assert not bad_tags_key("tags: [A]") and not bad_tags_key("tags:\n  - A") and not bad_tags_key("tags:\ndate: x")
     import tempfile
 
-    with tempfile.NamedTemporaryFile("w", suffix=".yml", encoding="utf-8", delete=False) as t:
-        t.write(
+    with tempfile.TemporaryDirectory() as d:
+        t = pathlib.Path(d) / "tags.yml"
+        t.write_text(
             "tags:\n- group: 데이터\n  tags: [Java, Python, TypeScript]\n"
-            "- group: 핵심 기술\n  tags: [PostgreSQL, MySQL, Redis, CI/CD, N+1, 타임아웃·재시도]\n"
+            "- group: 핵심 기술\n  tags: [PostgreSQL, MySQL, Redis, CI/CD, N+1, 타임아웃·재시도]\n",
+            encoding="utf-8",
         )
-    got = load_vocab(pathlib.Path(t.name))
+        got = load_vocab(t)
     assert got == {"Java", "Python", "TypeScript", "PostgreSQL", "MySQL", "Redis", "CI/CD", "N+1", "타임아웃·재시도"}, got
     assert "CI/CD" in load_vocab(TAGS_YML), "실제 어휘 파일을 못 읽었다"
     print("selfcheck ok")
@@ -110,6 +122,10 @@ def main():
             problems.append((rel, "title 이 없다"))
 
         tags = tags_of(fm)
+        if bad_tags_key(fm):
+            problems.append((rel, "tags 는 목록으로 쓴다 — 한 줄 값은 Jekyll 이 공백으로 쪼갠다"))
+        for tag in sorted({t for t in tags if tags.count(t) > 1}):
+            problems.append((rel, f'태그 "{tag}" 가 두 번 들어 있다'))
         if not MIN_TAGS <= len(tags) <= MAX_TAGS:
             problems.append((rel, f"태그가 {len(tags)}개다 — {MIN_TAGS}~{MAX_TAGS}개"))
         for tag in tags:
