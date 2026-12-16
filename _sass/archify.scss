@@ -13,14 +13,14 @@
     display: block;
     width: 100%;
     height: var(--archify-h, 640px);
-    // .diagram svg 는 52rem 까지 넓어지지만 이쪽은 46rem 으로 둔다.
+    // 상자(.archify)는 .diagram 처럼 52rem 까지 넓어지지만(post.scss 의 is-wide) iframe 은 46rem 으로 둔다.
     // 저쪽은 SVG 라 넓히면 전체가 비율대로 커지는데, 여기는 높이가 640px 로
     // 고정된 iframe 이라 넓히면 가로만 늘어나 비율이 틀어진다.
     max-width: 46rem;
     margin: 0 auto;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--bg-sunken);
+    background: var(--surface);
   }
 
   // 아직 로드되지 않은 자리. 높이를 미리 잡아 스크롤이 튀지 않게 한다.

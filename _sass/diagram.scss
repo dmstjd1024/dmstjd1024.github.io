@@ -6,7 +6,7 @@
 // 흰 도식이 뜨는 문제가 실제로 있었다.
 //
 // 그래서 SVG 를 페이지에 그대로 심고(인라인), 색은 여기서 준다.
-// 테마 토큰(--fg, --accent ...)을 쓰므로 전환이 본문과 항상 일치한다.
+// 테마 토큰(--text, --accent ...)을 쓰므로 전환이 본문과 항상 일치한다.
 .diagram {
   margin: 1.75rem 0;
 
@@ -18,9 +18,10 @@
   // 그래서 "내용 폭"(720 - 48 = 672)을 기준으로 크기를 잡고, 빈 여백만큼
   // 왼쪽으로 당긴다.
   //
-  // 내용 폭 상한은 52rem 이다. 본문 폭(최대 62rem)을 꽉 채우면 1.42 배로
-  // 확대되는데, 도식 글자는 viewBox 단위로 크기가 정해져 있어(노드 제목 12) 그만큼
-  // 커진다 — 17px. 52rem 이면 15px 이고, 넓은 화면에서는 오른쪽이 빈다.
+  // 내용 폭 상한은 52rem(--w-wide) 이다. 상한이 없이 넓어지면 도식 글자는 viewBox 단위로 크기가
+  // 정해져 있어(노드 제목 12) 같이 커진다 — 62rem 에서 17px. 52rem 이면 15px 이다.
+  // 이 상자 자신이 이미 52rem 까지만 넓어지므로(post.scss 의 is-wide) 아래 min() 은 100% 와 같은
+  // 값을 낸다 — 상자 밖에서 쓰는 도식(목록 안 등)이 열 폭에 맞춰 줄어들도록 남겨 둔다.
   //
   // 폭과 마진을 같은 min(100%, 52rem) 으로 계산하는 이유: % 는 둘 다 부모
   // 폭 기준이라, 마진을 부모 폭 비율로만 주면 상한에 걸린 뒤로는 SVG 자신의
@@ -31,9 +32,9 @@
   // 오른쪽 여백만큼 스크롤바가 생긴다.
   svg {
     display: block;
-    width: calc(min(100%, #{$contentwd}) * 720 / 672);
+    width: calc(min(100%, var(--w-wide)) * 720 / 672);
     height: auto;
-    margin-left: calc(min(100%, #{$contentwd}) * -24 / 672);
+    margin-left: calc(min(100%, var(--w-wide)) * -24 / 672);
   }
 
   // 폰에서는 세로본으로 바꾼다.
@@ -50,16 +51,16 @@
     .dg-narrow {
       display: block;
       // 세로본은 viewBox 가 360 이므로 내용 폭이 360-48=312 다.
-      width: calc(min(100%, #{$contentwd}) * 360 / 312);
-      margin-left: calc(min(100%, #{$contentwd}) * -24 / 312);
+      width: calc(min(100%, var(--w-wide)) * 360 / 312);
+      margin-left: calc(min(100%, var(--w-wide)) * -24 / 312);
     }
   }
 
   // 면
-  .dg-card, .dg-lane { fill: var(--bg-sunken); stroke: var(--border); }
-  .dg-row, .dg-item  { fill: var(--bg); stroke: var(--border); }
-  .dg-code           { fill: var(--bg-sunken); stroke: var(--border); }
-  .dg-warn           { fill: var(--bg-sunken); stroke: var(--border); }
+  .dg-card, .dg-lane { fill: var(--surface); stroke: var(--line); }
+  .dg-row, .dg-item  { fill: var(--bg); stroke: var(--line); }
+  .dg-code           { fill: var(--surface); stroke: var(--line); }
+  .dg-warn           { fill: var(--surface); stroke: var(--line); }
 
   // 강조된 면(선택·결과)
   .dg-lead, .dg-sel, .dg-out, .dg-hl {
@@ -68,33 +69,34 @@
   }
 
   // 글자
-  .dg-t, .dg-h, .dg-k, .dg-m { fill: var(--fg); }
-  .dg-s, .dg-d, .dg-v, .dg-cm { fill: var(--fg-subtle); }
+  .dg-t, .dg-h, .dg-k, .dg-m { fill: var(--text); }
+  .dg-s, .dg-d, .dg-v, .dg-cm { fill: var(--text-muted); }
   .dg-n, .dg-b, .dg-path      { fill: var(--accent); }
 
   // 선
-  .dg-arw  { stroke: var(--border-strong); fill: none; }
-  .dg-join { stroke: var(--border-strong); fill: none; }
-  marker path { fill: var(--border-strong); }
+  .dg-arw  { stroke: var(--line-strong); fill: none; }
+  .dg-join { stroke: var(--line-strong); fill: none; }
+  marker path { fill: var(--line-strong); }
 
-  // 브랜치별 색. 다크에서도 읽히도록 아래에서 다시 준다.
-  .dg-master  { stroke: #8250df; }
+  // 브랜치별 색. 태그 색 토큰(tokens.scss)을 쓴다 — 밝은 판·어두운 판 값이 이미 따로 정해져
+  // 있어(어두운 바탕에서 읽히도록 명도를 올린 값) 다크 전용 덮어쓰기가 필요 없다.
+  .dg-master  { stroke: var(--c-tag-purple); }
   .dg-develop { stroke: var(--accent); }
-  .dg-feature { stroke: var(--category); }
-  .dg-release { stroke: #bf8700; }
-  .dg-hotfix  { stroke: #cf222e; }
+  .dg-feature { stroke: var(--c-tag-green); }
+  .dg-release { stroke: var(--c-tag-amber); }
+  .dg-hotfix  { stroke: var(--c-tag-red); }
 
   // 브랜치 위의 커밋 점. 선 색과 같이 움직이도록 클래스로 준다.
-  .dg-dot-master  { fill: #8250df; }
+  .dg-dot-master  { fill: var(--c-tag-purple); }
   .dg-dot-develop { fill: var(--accent); }
 
   // 코드 문법 색
-  .dg-key { fill: #0550ae; }
-  .dg-enc, .dg-g { fill: var(--category); }
-  .dg-f   { fill: #8250df; }
+  .dg-key { fill: var(--c-tag-blue); }
+  .dg-enc, .dg-g { fill: var(--c-tag-green); }
+  .dg-f   { fill: var(--c-tag-purple); }
 
   // 묶음 영역(존). 노드보다 먼저 깔리는 배경 면이라 아주 옅게.
-  .dg-zone   { fill: color-mix(in srgb, var(--fg) 2%, transparent); stroke: var(--border); stroke-width: 0.8; }
+  .dg-zone   { fill: color-mix(in srgb, var(--text) 2%, transparent); stroke: var(--line); stroke-width: 0.8; }
   .dg-zone-a { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: var(--accent);
                stroke-width: 0.8; stroke-dasharray: 4 4; }
 
@@ -105,9 +107,10 @@
   .dg-arw-a  { stroke: var(--accent); fill: none; }
   .br-head-a { fill: var(--accent); }
 
-  // 터미널 화면은 라이트/다크 모두 어두운 배경을 유지한다(실제 터미널처럼)
-  .dg-term { fill: #161b22; stroke: #3d444d; }
-  .dg-tm { fill: #e6edf3; }
+  // 터미널 화면은 라이트/다크 모두 어두운 배경을 유지한다(실제 터미널처럼). 초록·파랑은 어두운 바탕 전용
+  // 터미널 팔레트라 토큰이 아니라 값을 그대로 둔다(태그 색 토큰은 밝은 판에서 어두운 바탕에 가라앉는다).
+  .dg-term { fill: var(--code-bg); stroke: var(--line-strong); }
+  .dg-tm { fill: var(--code-text); }
   .dg-tg { fill: #3fb950; }
   .dg-tb { fill: #79c0ff; }
 }
@@ -126,11 +129,6 @@
 // auto 로 바뀌지만, clip 은 가로만 자르고 아무것도 바꾸지 않는다.
 .wrap--post { overflow-x: clip; }
 
-body.dark-theme .diagram {
-  .dg-master  { stroke: #a371f7; }
-  .dg-release { stroke: #d29922; }
-  .dg-hotfix  { stroke: #f85149; }
-  .dg-key     { fill: #79c0ff; }
-  .dg-dot-master { fill: #a371f7; }
-  .dg-f       { fill: #a371f7; }
-}
+// 1200px 이상에서는 넓은 요소가 본문 열 바깥(목차 격자의 여백)으로 나가는 것이 설계라 자르지 않는다.
+// 거기서는 화면이 충분히 넓어 넘칠 일도 없다.
+@media (min-width:$bp-toc) { .wrap--post { overflow-x: visible; } }

@@ -1,37 +1,74 @@
 // ---------------------------------------------------------------------------
-// 글 본문
+// 글 화면
 //
-// 읽기가 유일한 목적인 화면이다. 폭은 --content-w(52~62rem, vars.scss)로 묶어 한글
-// 한 줄이 50자 근처에 오게 했다 — 너무 길면 눈이 다음 줄 첫 글자를 놓친다.
+// 읽기가 유일한 목적인 화면이다. 글줄은 42rem(한글 34~40자)에 묶고, 도식·표·코드처럼 넓어야 읽히는
+// 것만 52rem 까지 본문 열 가운데를 기준으로 양쪽에 걸친다(base.scss 의 is-wide).
+//
+// 1200px 이상은 article 이 [본문 42rem | 6.5rem | 목차 13rem] 격자가 된다. 6.5rem 은 넓은 요소가
+// 본문 열 밖으로 내미는 5rem((52-42)/2) 에 목차와 숨 쉴 간격 1.5rem 을 더한 값이다 — 그래서 어느
+// 스크롤 위치에서도 목차가 도식·코드·표와 겹치지 않는다(1b97495 에서 겹쳤던 자리).
+// 그 아래 폭에서는 격자 없이 한 열이고 목차가 본문 위에서 접힌다.
+// ---------------------------------------------------------------------------
+$toc-w:13rem;
+$toc-gap:6.5rem;
+
+// 글 전체를 감싸는 article(.wrap--post). 좁은 화면에서 도식이 내미는 빈 여백은 diagram.scss 가 여기서 자른다.
+.wrap--post {
+  @media (min-width:$bp-toc) {
+    max-width:calc(var(--w-text) + #{$toc-gap} + #{$toc-w} + 2.5rem);
+    display:grid;
+    grid-template-columns:minmax(0, var(--w-text)) $toc-w;
+    column-gap:$toc-gap;
+    justify-content:center;
+
+    // 격자 항목은 마진이 안 합쳐진다 — 각 덩어리의 위쪽 간격은 아래에서 직접 준다.
+    > * { grid-column:1; min-width:0; }
+  }
+}
+
+// 읽은 정도 막대 — 상단바 바로 아래 가장자리. 상단바(z-index:50) 밑에 깔아 서랍·카테고리 패널이
+// 막대 위로 열리고, 상단바 안의 포커스 표시를 덮지 않는다. 너비를 바꾸지 않고 scaleX 로 늘려 레이아웃을 건드리지 않는다.
+.read-progress {
+  position:fixed;
+  top:var(--nav-h);
+  left:0;
+  right:0;
+  z-index:49;
+  height:3px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:0 50%;
+  pointer-events:none;
+}
+
+// ---------------------------------------------------------------------------
+// 머리
 // ---------------------------------------------------------------------------
 .post-head {
   padding-bottom:2rem;
   margin-bottom:2.5rem;
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid var(--line);
 
   &__meta {
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
-    gap:.6rem;
+    gap:.25rem .6rem;
     font-family:var(--font-mono);
-    font-size:.8125rem;
-    color:var(--fg-subtle);
+    font-size:var(--fs-small);
+    color:var(--text-muted);
     margin-bottom:.75rem;
 
     time { font-variant-numeric:tabular-nums; }
   }
 
   &__cat {
-    color:var(--category);
+    color:var(--accent);
     font-weight:600;
     &:hover { text-decoration:underline; }
   }
 
-  &__title {
-    font-size:clamp(1.75rem, 4.5vw, 2.5rem);
-    letter-spacing:-.03em;
-    line-height:1.25;
-  }
+  &__title { letter-spacing:-.03em; }
 
   // 부제. 제목에서 덜어낸 구체적 사실이 여기 온다.
   //
@@ -41,7 +78,7 @@
     margin-top:.6rem;
     font-size:clamp(.9375rem, 1.6vw, 1.0625rem);
     line-height:1.55;
-    color:var(--fg-muted);
+    color:var(--text-muted);
     font-weight:400;
     letter-spacing:-.01em;
   }
@@ -55,21 +92,17 @@
 
     // 태그는 /tags/<slug>/ 로 가는 링크다. 모양은 li 가 아니라 a 에 준다 —
     // 클릭 영역과 보이는 칩이 어긋나면 테두리 밖을 눌렀을 때 반응이 없다.
+    // 색은 tag.scss 가 a.tag--* 로 덮는다(태그마다 색이 다르다).
     a {
       display:inline-block;
       font-family:var(--font-mono);
       font-size:.75rem;
-      color:var(--fg-subtle);
-      background:var(--bg-sunken);
-      border:1px solid var(--border);
+      color:var(--text-muted);
+      background:var(--surface);
+      border:1px solid var(--line);
       padding:.15rem .5rem;
       border-radius:var(--r-sm);
       transition:border-color .15s ease, color .15s ease;
-
-      &:hover {
-        color:var(--fg);
-        border-color:var(--border-strong);
-      }
     }
   }
 }
@@ -83,14 +116,14 @@
 //
 // 크기는 높이가 아니라 폭으로 잡는다. 높이를 묶으면 다시 여백이 생기지만,
 // 폭을 줄이면 비율이 유지된 채 전체가 작아진다. 세로로 가장 긴 docker(1.15)
-// 기준으로 본문 폭(좌우 여백을 뺀 792~952px)을 그대로 쓰면 높이가 689~828px
-// 까지 커져 첫 화면을 거의 다 먹는다. 26rem(416px) 이면 그 그림이 362px 이다.
+// 기준으로 본문 폭을 그대로 쓰면 높이가 600px 대까지 커져 첫 화면을 거의 다 먹는다.
+// 26rem(416px) 이면 그 그림이 362px 이다.
 .post-hero {
   // 로고형 썸네일은 배경이 흰색이라 여백이 없으면 구분선·본문에 바로 붙는다.
-  // 위쪽은 지정값이 없어 브라우저 기본 margin(16px) 에 기대고 있었다.
   //
   // 위 값이 아래보다 큰 이유: .post-head 의 margin-bottom(2.5rem) 과 병합돼
   // 둘 중 큰 값만 남는다. 2.5rem 을 주면 실제 간격이 그대로 2.5rem 이다.
+  // (격자에서는 마진이 안 합쳐져 두 값이 더해진다 — 그래서 넓은 화면에서는 위쪽을 1.5rem 으로 줄여 같은 4rem 을 만든다.)
   margin:4rem 0 3.5rem;
 
   img {
@@ -101,30 +134,31 @@
     margin:0 auto;        // 폭을 줄인 만큼 좌우로 남는 자리를 균등하게
     border-radius:var(--r);
   }
+
+  @media (min-width:$bp-toc) { margin-top:1.5rem; }
 }
 
+// ---------------------------------------------------------------------------
+// 본문
+// ---------------------------------------------------------------------------
 .post-body {
-  font-size:1.0625rem;
-  line-height:1.85;
-
+  // 본문 글자(17px)와 줄 간격(1.75)은 body 에서 물려받는다(tokens.scss).
   > * + * { margin-top:1.25rem; }
 
-  h2, h3, h4 { margin-top:3rem; margin-bottom:1rem; scroll-margin-top:calc(var(--nav-h) + 1rem); }
-  h2 { font-size:1.5rem; }
-  h3 { font-size:1.25rem; }
-  h4 { font-size:1.0625rem; }
+  h2, h3, h4 { margin-top:3rem; margin-bottom:1rem; }
+  h4 { font-size:var(--fs-body); }
 
   a {
     color:var(--accent);
     text-decoration:underline;
     text-underline-offset:.2em;
     text-decoration-thickness:1px;
-    &:hover { color:var(--accent-hover); }
+    &:hover { text-decoration-thickness:2px; }
   }
 
   ul, ol { padding-left:1.25rem; }
   li + li { margin-top:.4rem; }
-  li::marker { color:var(--fg-subtle); }
+  li::marker { color:var(--text-muted); }
 
   img {
     display:block;
@@ -135,32 +169,34 @@
   blockquote {
     margin-inline:0;
     padding:.25rem 0 .25rem 1.25rem;
-    border-left:3px solid var(--border-strong);
-    color:var(--fg-muted);
+    border-left:3px solid var(--line-strong);
+    color:var(--text-muted);
   }
 
   // 인라인 코드
   :not(pre) > code {
-    background:var(--bg-sunken);
+    background:var(--surface-2);
     padding:.15em .4em;
     border-radius:var(--r-sm);
     font-size:.9em;
     overflow-wrap:anywhere;   // 넘칠 때만 끊는다 — break-all 은 JWT 같은 짧은 코드도 글자 중간에서 끊었다
   }
 
-  // 코드 블록 — 가로로 길면 이 안에서만 스크롤된다(페이지는 안 밀린다)
+  // 코드 블록 — 가로로 길면 이 안에서만 스크롤된다(페이지는 안 밀린다).
+  // 밝은 판에서도 어둡다(--code-bg). 구문 색은 어두운 바탕 기준 한 벌이다(syntax.scss).
   pre {
     margin:0;
     padding:1.1rem 1.25rem;
-    background:var(--bg-sunken);
-    border:1px solid var(--border);
+    background:var(--code-bg);
+    color:var(--code-text);
     border-radius:var(--r);
     overflow-x:auto;
     font-size:.875rem;
     line-height:1.6;
 
-    code { background:none; padding:0; }
+    code { background:none; padding:0; font-size:inherit; }
   }
+  .highlight { margin:0; }
 
   // 표도 마찬가지로 자기 영역 안에서 스크롤한다.
   //
@@ -174,20 +210,32 @@
     overflow-x:auto;
     border-collapse:collapse;
     font-size:.9375rem;
-    border:1px solid var(--border);
+    line-height:1.6;
+    border:1px solid var(--line);
     border-radius:var(--r);
 
     th, td {
       padding:.6rem .8rem;
-      border-bottom:1px solid var(--border);
+      border-bottom:1px solid var(--line);
       text-align:left;
     }
-    th { background:var(--bg-sunken); font-weight:500; }
+    th { background:var(--surface); font-weight:600; }
     // anywhere 는 칸의 최소 폭까지 줄여, 표가 스크롤되는 대신 코드를 글자 단위로 잘랐다
     :not(pre) > code { overflow-wrap:normal; }
     tr:last-child td { border-bottom:0; }
   }
+
+  // 도식·코드·표는 본문 열보다 넓게 — 목록 안에 들어간 것은 열 폭을 지킨다(그래서 직계 자식만).
+  // 둘레 여백은 목차 격자가 비워 둔다(위 .wrap--post 의 6.5rem).
+  > .diagram,
+  > .archify,
+  > .highlighter-rouge,
+  > pre,
+  > table { @include is-wide; }
 }
+
+// 어두운 판은 코드 블록이 바탕과 비슷해져 테두리로 경계를 준다
+body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
 
 // ---------------------------------------------------------------------------
 // 요약 카드 — 글 맨 앞에서 다섯 줄로 전체를 보여준다.
@@ -196,9 +244,12 @@
 // auto 로 두면 글마다 라벨 폭이 달라져 카드가 들쑥날쑥해 보인다.
 // ---------------------------------------------------------------------------
 .post-sum {
-  margin:2.5rem 0 0;
-  border:1px solid var(--border);
-  border-radius:.75rem;   // --r-lg(1rem)보다 덜 둥글게. 시안 값이다
+  // 아래 2rem 은 뒤따르는 목차·본문과의 간격이다. 위쪽 2.5rem 은 .post-head 의 아래 여백과 합쳐지는데
+  // 격자(1200px 이상)에서는 안 합쳐져 두 배가 되므로 거기서는 0 으로 둔다.
+  margin:2.5rem 0 2rem;
+  @media (min-width:$bp-toc) { margin-top:0; }
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
   overflow:hidden;
 
   &__head {
@@ -208,20 +259,20 @@
     align-items:baseline;
     gap:.5rem;
     padding:.85rem 1.25rem;
-    background:var(--bg-sunken);
-    border-bottom:1px solid var(--border);
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
   }
 
   &__label {
     font-size:.8125rem;
     font-weight:700;
     letter-spacing:.04em;
-    color:var(--fg-muted);
+    color:var(--text-muted);
   }
 
   &__ctx {
     font-size:.8125rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 
   &__body {
@@ -234,14 +285,14 @@
     line-height:1.65;
 
     dt {
-      color:var(--fg-subtle);
-      font-size:.875rem;
+      color:var(--text-muted);
+      font-size:var(--fs-small);
       padding-top:.125rem;
     }
     dd { margin:0; }
 
     code {
-      background:var(--bg-sunken);
+      background:var(--surface-2);
       padding:.1em .375em;
       border-radius:var(--r-sm);
       font-size:.875em;
@@ -255,11 +306,12 @@
     gap:.5rem;
   }
 
+  // 글자는 --text 다. accent 글자는 --accent-soft 위의 대비가 검증 쌍(tokens.scss)에 없다.
   &__badge {
     font-family:var(--font-mono);
-    font-size:.875rem;
-    color:var(--accent);
-    background:color-mix(in srgb, var(--accent) 8%, var(--bg));   // 12% 면 글자 대비가 4.4:1 로 모자랐다
+    font-size:var(--fs-small);
+    color:var(--text);
+    background:var(--accent-soft);
     padding:.2rem .5rem;
     border-radius:var(--r-sm);
   }
@@ -277,37 +329,75 @@
 }
 
 // ---------------------------------------------------------------------------
-// 본문 안 접는 목차 — 옆쪽 목차(.toc)가 숨는 좁은 화면에서만 보인다.
+// 목차 — nav 하나가 두 자리를 맡는다.
 //
-// 둘을 같이 보이면 같은 목록이 한 화면에 두 번 나온다. 기준은 .toc 를
-// 숨기는 값과 같은 1544px 이어야 한다. 어긋나면 어느 구간에서는 목차가
-// 둘 다 보이거나 둘 다 사라진다.
+// 1200px 이상: 오른쪽 칸에 붙어 스크롤을 따라다니고 늘 펼쳐져 있다(summary 는 숨김).
+// 그 아래: 요약 카드와 본문 사이에서 <details> 로 접힌다. 열린 상태는 post.js 가 폭에 맞춘다.
 // ---------------------------------------------------------------------------
-.post-toc {
-  margin:2rem 0 0;
-  padding:.75rem 0;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  font-size:.9375rem;
+.toc {
+  margin:0 0 2rem;
+  font-size:var(--fs-small);
+
+  &__box {
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:.75rem 0;
+  }
 
   &__sum {
     cursor:pointer;
-    color:var(--fg-muted);
-    font-weight:500;
+    color:var(--text-muted);
+    font-weight:600;
     &:hover { color:var(--accent); }
   }
 
-  &__list {
-    margin:.75rem 0 .25rem;
-    padding-left:1.25rem;
-    line-height:2;
-    color:var(--fg-muted);
+  &__label { display:none; }
 
-    a { color:inherit; }
-    a:hover { color:var(--accent); }
+  &__list {
+    list-style:none;
+    margin:.75rem 0 .25rem;
+    line-height:1.45;
+
   }
 
-  @media (min-width:96.5rem) { display:none; }
+  // 항목마다 왼쪽 선을 그어 이어 붙이면 목록 전체가 한 줄의 세로선이 된다. 간격은 마진이 아니라 안쪽 여백으로 줘야 선이 안 끊긴다.
+  a {
+    display:block;
+    padding:.25rem 0 .25rem .75rem;
+    border-left:2px solid var(--line);
+    color:var(--text-muted);
+    transition:color .15s ease, border-color .15s ease;
+    &:hover { color:var(--text); }
+  }
+
+  &__sub a { padding-left:1.5rem; }
+
+  // 지금 읽고 있는 절(post.js 가 붙인다). 굵기가 아니라 색·막대로 알린다 — 굵기가 바뀌면 글자 폭이 달라져 줄바꿈이 흔들린다.
+  .is-active > a { color:var(--accent); border-left-color:var(--accent); }
+
+  @media (min-width:$bp-toc) {
+    grid-column:2;
+    grid-row:1 / span 12;       // 머리부터 끝까지 이어진 칸 — 그 안에서 sticky 가 움직인다
+    align-self:start;
+    position:sticky;
+    top:calc(var(--nav-h) + 2rem);
+    max-height:calc(100vh - var(--nav-h) - 4rem);
+    overflow-y:auto;
+    margin:0;
+    width:$toc-w;
+
+    &__box { border:0; padding:0; }
+    &__sum { display:none; }
+    &__label {
+      display:block;
+      margin:0 0 .6rem;
+      font-size:.75rem;
+      font-weight:700;
+      letter-spacing:.06em;
+      color:var(--text-muted);
+    }
+    &__list { margin:0; }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -322,9 +412,9 @@
   &__link {
     display:block;
     padding:1.1rem 1.25rem;
-    border:1px solid var(--border);
+    border:1px solid var(--line);
     border-radius:var(--r);
-    color:var(--fg);
+    color:var(--text);
 
     &:hover { border-color:var(--accent); }
     &--next { text-align:right; }
@@ -333,13 +423,13 @@
   &__dir {
     display:block;
     font-size:.8125rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 
   &__title {
     display:block;
     margin-top:.35rem;
-    font-weight:500;
+    font-weight:600;
     line-height:1.5;
   }
 }
@@ -347,91 +437,13 @@
 .post-foot {
   margin-top:4rem;
   padding-top:2rem;
-  border-top:1px solid var(--border);
+  border-top:1px solid var(--line);
 
   &__back {
     font-size:.9375rem;
-    color:var(--fg-muted);
+    color:var(--text-muted);
     &:hover { color:var(--accent); }
   }
 }
 
 #comments { margin-top:3rem; }
-
-// ---------------------------------------------------------------------------
-// 목차 — 본문 옆 여백에 띄운다. 자리가 없으면(작은 화면) 숨긴다.
-// ---------------------------------------------------------------------------
-.toc {
-  position:fixed;
-  top:calc(var(--nav-h) + 3rem);
-  width:13rem;
-  max-height:70vh;
-  overflow-y:auto;
-  font-size:.8125rem;
-
-  &__label {
-    font-weight:600;
-    color:var(--fg-subtle);
-    margin-bottom:.6rem;
-    font-size:.75rem;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-  }
-
-  &__list li + li { margin-top:.35rem; }
-
-  a {
-    color:var(--fg-subtle);
-    line-height:1.45;
-    display:block;
-    transition:color .15s ease;
-    &:hover { color:var(--fg); }
-  }
-
-  // 지금 읽고 있는 절 (post.js 가 붙인다)
-  .is-active > a { color:var(--accent); font-weight:600; }
-
-  .toc__sub { padding-left:.75rem; }
-}
-
-// 목차 위치는 "본문 오른쪽 끝" 을 기준으로 잡는다.
-//
-// 왼쪽 메뉴가 생기면서 body 가 --rail-w 만큼 밀렸다. 본문 중앙이 화면
-// 중앙이 아니라 (50% + rail/2) 로 옮겨갔는데, 목차는 fixed 라 그 밀림을
-// 받지 않는다. 그래서 화면 중앙(50%)이나 화면 오른쪽 끝(right)을 기준으로
-// 두면 본문이 목차 밑으로 파고든다 — 1280~1568px 구간에서 최대 112px 겹쳤다.
-//
-// left = 50% + rail/2 + 본문폭/2 + 2rem 이면 폭과 무관하게 항상 본문
-// 바로 오른쪽에 선다.
-// 본문 폭이 고정이 아니라 --content-w 로 유동하므로 여기서도 그 변수를 쓴다.
-// SCSS 변수를 박아두면 본문이 62rem 까지 넓어졌을 때 목차가 본문 위로 파고든다.
-@media (min-width:1544px) {
-  .toc {
-    left:calc(50% + var(--rail-w) / 2 + var(--content-w) / 2 + 2rem);
-  }
-}
-
-// 1544px 미만에서는 왼쪽 메뉴(12rem)와 본문 최소폭(52rem)을 빼고 나면 목차가
-// 들어갈 자리가 없다. 억지로 띄우면 본문 위에 겹치므로 숨긴다.
-//
-// 기준이 1510 에서 1544 로 올라갔다. 1510 은 목차 오른쪽 바깥 여백을 2rem 에서
-// 깎아 만든 값이라, 실제로는 그 구간에서 목차 글자가 화면 밖으로 잘렸다.
-// 본문 왼쪽 끝 = 50% + 레일/2 - 본문폭/2 기준으로 다시 계산하면
-//   52rem + 12rem + 2 x (2rem + 13rem + 1.25rem) = 96.5rem = 1544px 이다.
-// (예전 기준은 1260px 이었는데, 그때는 왼쪽 메뉴가 없어 자리가 있었다.)
-@media (max-width:1543px) {
-  .toc { display:none; }
-
-  // 목차가 없으면 그 자리를 본문이 쓴다.
-  //
-  // 위 clamp 는 목차(13rem)와 그 여백을 좌우 양쪽에서 빼고 있다. 목차가
-  // 숨는 이 구간에서도 그대로 두면, 있지도 않은 목차 자리를 계속 비워둔
-  // 채 본문이 52rem 에 묶인다 — 1366px 에서 레일과 본문 사이가 171px
-  // 비었던 것이 이 때문이다.
-  //
-  // 목차가 없을 때 필요한 여백은 바깥 1.25rem 뿐이므로 빼는 값은
-  // 레일 12rem + 2 x 1.25rem = 14.5rem 이다.
-  :root {
-    --content-w:clamp(#{$contentwd}, 100vw - 14.5rem, #{$contentwd-max});
-  }
-}

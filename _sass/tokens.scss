@@ -27,6 +27,7 @@ $bp-toc:1200px;
   --text:#0f2a44;
   --text-muted:#52647a;       // 보조 글자 — bg 6.06 / surface 5.74
   --line:#e3e8ee;
+  --line-strong:#a9b6c5;      // 화살표·구분 강조선(도식)
   --accent:#4b3fe0;
   --accent-ink:#fff;          // accent 바탕 위 글자
   --accent-soft:#eeedfc;      // 칩·현재 위치 바탕
@@ -60,7 +61,7 @@ $bp-toc:1200px;
   --nav-h:4rem;
 
   // 태그 색조 — 그 기술의 브랜드색을 어둡게 눌러 쓴다(원색이면 한 줄 4~5개 태그가 본문보다 먼저 보인다).
-  // 대비는 태그 배경(이 색 8% + --bg) 기준 4.5:1 이상이다. 이름은 Task 3 에서 tag-hue 와 함께 정리한다.
+  // 대비는 태그 배경(이 색 8% + --bg) 기준 4.5:1 이상이다. 이름(--c-tag-*)은 tag-hue.html·tag.scss·roadmap 이 같이 쓰므로 그대로 둔다.
   --c-tag-red:#c4382f;     // Redis, 트러블슈팅
   --c-tag-orange:#b1540f;  // Java, JPA, Gradle
   --c-tag-amber:#986500;   // 자동매매, 성능
@@ -83,6 +84,7 @@ body.dark-theme {
   --text:#e8eef6;
   --text-muted:#a3b4c8;       // bg 8.20 / surface 7.24
   --line:#26405c;
+  --line-strong:#4a6585;
   --accent:#9a92ff;
   --accent-ink:#0b1b2e;
   --accent-soft:#25295c;
@@ -107,7 +109,7 @@ body.dark-theme {
 }
 
 // ---------------------------------------------------------------------------
-// 임시: 아직 새로 쓰지 않은 부분 파일(list·home·roadmap·post·tag·syntax·diagram·archify)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
+// 임시: 아직 새로 쓰지 않은 부분 파일(list·home·roadmap)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
 // var() 가 :root 에서 먼저 풀려(밝은 값) body.dark-theme 로 상속되지 않는다.
 // 각 파일을 새로 쓰는 Task 가 새 이름으로 옮기고, 마지막 사용처가 사라지면 이 블록을 지운다.
 // ---------------------------------------------------------------------------
@@ -120,17 +122,13 @@ body.dark-theme {
   --border-strong:color-mix(in srgb, var(--line), var(--text) 25%);
   --bg-raised:var(--bg);
   --bg-sunken:var(--surface);
-  --accent-hover:color-mix(in srgb, var(--accent), var(--text) 30%);
   --category:var(--accent);
-  --content-w:52rem;
-  --rail-w:0px;                // 왼쪽 메뉴 레일은 없어졌다. post.scss 의 목차 위치 계산이 아직 이 이름을 읽는다(Task 5 에서 지운다)
   --font-display:'Poppins','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
   --shadow-sm:0 1px 2px rgba(15,42,68,.05);
 }
 
 // 임시: Task 2~7 에서 지운다 (옛 부분 파일의 @import 변수)
 $contentwd:52rem;
-$contentwd-max:62rem;
 $listwd:70rem;
 $widewd:76rem;
 $bp-mobile:640px;

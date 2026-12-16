@@ -115,15 +115,15 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
 }
 .wrap--text { max-width:calc(var(--w-text) + 2.5rem); }
 
-.wrap .is-wide {
+@mixin is-wide {
   width:min(var(--w-wide), 100vw - 2.5rem);
   max-width:none;
   margin-inline:calc(50% - min(var(--w-wide), 100vw - 2.5rem) / 2);
 }
+.wrap .is-wide { @include is-wide; }
 
-// 임시: 옛 템플릿(post·post-list·tag-list)이 쓰는 폭 클래스. Task 3·4 에서 지운다
+// 임시: 옛 템플릿(post-list·tag-list)이 쓰는 폭 클래스. Task 4 에서 지운다
 .wrap--list { max-width:$listwd; }
-.wrap--post { max-width:var(--content-w); }
 
 #content {
   min-height:60vh;

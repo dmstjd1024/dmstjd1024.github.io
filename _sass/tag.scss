@@ -1,11 +1,11 @@
 // ---------------------------------------------------------------------------
 // 태그 색
 //
-// 모양(크기·여백)은 쓰는 자리(post.scss 의 .post-head__tags)에 그대로 두고,
+// 모양(크기·여백)은 쓰는 자리(post.scss 의 .post-head__tags)에 두고,
 // 여기서는 색만 준다. 그래서 선택자가 `a.tag--red` 하나뿐이다.
 //
 // 어느 태그가 어느 색인지는 _includes/tag-hue.html 이 정한다.
-// 색값은 _sass/vars.scss 의 --c-tag-* 이고 다크모드에서 다시 정의된다.
+// 색값은 _sass/tokens.scss 의 --c-tag-* 이고 다크모드에서 다시 정의된다.
 // ---------------------------------------------------------------------------
 
 // 글자와 테두리에 그 색을, 배경에는 아주 옅게 섞어 깐다.
@@ -43,13 +43,13 @@ a.tag {
   // 색을 주지 않은 태그. 태그 223개 중 1편짜리가 134개(2026-11)라 이쪽이 오히려 기본값이다.
   // 회색 글자에 다른 색 태그와 같은 모양(테두리+옅은 배경)을 준다.
   &--slate {
-    color:var(--fg-subtle);
-    border-color:var(--border);
-    background:var(--bg-sunken);
+    color:var(--text-muted);
+    border-color:var(--line);
+    background:var(--surface);
 
     &:hover {
-      color:var(--fg);
-      border-color:var(--border-strong);
+      color:var(--text);
+      border-color:var(--line-strong);
     }
   }
 }

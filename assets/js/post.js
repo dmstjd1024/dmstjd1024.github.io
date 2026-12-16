@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// 글 페이지 전용: 목차 생성, 읽는 위치 표시, 댓글 지연 로드.
+// 글 페이지 전용: 가로 스크롤 영역 접근, 목차 생성, 읽은 정도 막대, 댓글 지연 로드.
 // ---------------------------------------------------------------------------
 (function () {
   'use strict';
@@ -9,20 +9,32 @@
   // --- 가로 스크롤 영역에 키보드로 닿게 ----------------------------------
   // 코드 블록과 표는 넘치면 자기 안에서 가로로 스크롤한다(post.scss). 마우스가
   // 없으면 그 안으로 들어갈 방법이 없어, 넘치는 것에만 tab 으로 닿게 한다.
+  // 포커스를 받는 요소는 이름이 있어야 낭독기가 "무엇이 포커스를 받았는지" 알려 준다.
+  // pre 는 역할이 없어(generic) 이름을 못 가지므로 group 을 준다. 표는 이미 table 역할이다.
   if (body) {
     var markScrollable = function () {
       Array.prototype.forEach.call(body.querySelectorAll('pre, table'), function (el) {
-        if (el.scrollWidth > el.clientWidth) el.setAttribute('tabindex', '0');
-        else el.removeAttribute('tabindex');
+        var isPre = el.tagName === 'PRE';
+        if (el.scrollWidth > el.clientWidth) {
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', isPre ? '가로로 스크롤되는 코드' : '가로로 스크롤되는 표');
+          if (isPre) el.setAttribute('role', 'group');
+        } else {
+          el.removeAttribute('tabindex');
+          el.removeAttribute('aria-label');
+          if (isPre) el.removeAttribute('role');
+        }
       });
     };
     markScrollable();
     window.addEventListener('resize', markScrollable);
+    // 웹폰트가 늦게 들어오면 글자 폭이 달라져 넘침 여부가 바뀐다
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markScrollable);
   }
 
   // --- 목차 ---------------------------------------------------------------
-  // 본문의 h2/h3 를 훑어 옆쪽 목차를 만든다. 제목이 2개도 안 되면
-  // 목차가 의미 없으므로 그냥 숨긴 채로 둔다.
+  // 본문의 h2/h3 를 훑어 목차를 만든다. 제목이 2개도 안 되면 목차가 의미 없으므로
+  // hidden 인 채로 둔다(통째로 없는 것과 같다).
   var toc = document.getElementById('toc');
   if (body && toc) {
     var heads = body.querySelectorAll('h2, h3');
@@ -46,31 +58,17 @@
         items.push({ head: h, li: li });
       });
 
+      var h2s = Array.prototype.filter.call(heads, function (h) { return h.tagName === 'H2'; }).length;
+      toc.querySelector('.toc__sum').textContent = '목차 · ' + h2s + '개 절';
       toc.hidden = false;
 
-      // 같은 제목 목록으로 본문 안 접는 목차도 채운다. 옆쪽 목차가 숨는
-      // 좁은 화면에서만 보이지만, 여기서 같이 만들어 두 목차가 어긋나지
-      // 않게 한다 (CSS 가 어느 쪽을 보일지 정한다).
-      var inline = document.getElementById('post-toc');
-      if (inline) {
-        var ol = inline.querySelector('.post-toc__list');
-        var h2s = 0;
-        items.forEach(function (it) {
-          if (it.head.tagName === 'H3') return;   // 접는 목차는 h2 만
-          h2s += 1;
-          var li = document.createElement('li');
-          var a = document.createElement('a');
-          a.href = '#' + it.head.id;
-          a.textContent = it.head.textContent;
-          li.appendChild(a);
-          ol.appendChild(li);
-        });
-        if (h2s >= 2) {
-          inline.querySelector('.post-toc__sum').textContent =
-            '목차 · ' + h2s + '개 절';
-          inline.hidden = false;
-        }
-      }
+      // 넓은 화면(1200px 이상, post.scss 의 $bp-toc)에서는 늘 펼치고, 좁은 화면에서는 접는다.
+      // summary 가 숨어 있어도 details 는 열려야 내용이 보이므로 폭이 바뀔 때마다 맞춘다.
+      var box = toc.querySelector('details');
+      var wide = window.matchMedia('(min-width:1200px)');
+      var fit = function () { box.open = wide.matches; };
+      fit();
+      wide.addEventListener('change', fit);
 
       // 화면에 보이는 제목을 목차에서 강조한다.
       // 스크롤 이벤트마다 계산하면 버벅이므로 IntersectionObserver 를 쓴다.
@@ -92,6 +90,27 @@
 
       items.forEach(function (it) { io.observe(it.head); });
     }
+  }
+
+  // --- 읽은 정도 막대 -----------------------------------------------------
+  // 글이 끝나는 곳(댓글 자리 시작)에서 100% 가 된다. 문서 끝으로 재면 댓글(giscus)이 붙어 문서가
+  // 길어질 때 막대가 줄어든다. 너비 대신 scaleX 로 늘려 스크롤마다 레이아웃을 건드리지 않는다.
+  var bar = document.querySelector('.read-progress');
+  var end = document.getElementById('comments');
+  if (bar && end) {
+    var queued = false;
+    var paint = function () {
+      queued = false;
+      var span = end.getBoundingClientRect().top + window.scrollY - window.innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+    };
+    var schedule = function () {
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    paint();
   }
 
   // --- 댓글 --------------------------------------------------------------

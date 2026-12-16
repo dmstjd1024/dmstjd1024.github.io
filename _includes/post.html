@@ -1,12 +1,20 @@
 {%- comment -%}
   글 본문.
 
-  목차(TOC)는 h2/h3 를 훑어 post.js 가 채운다. 여기서는 자리만 만든다.
+  격자: 1200px 이상에서 article(.wrap--post)이 [본문 42rem | 목차 13rem] 두 칸 격자가 된다(post.scss). 목차 nav 는
+  요약 카드와 본문 사이에 두고, 넓은 화면에서만 오른쪽 칸으로 옮겨 따라다닌다 — 좁은 화면에서는
+  제자리(본문 위)에서 접힌다. 목차 하나가 두 자리를 모두 맡으므로 같은 목록이 두 번 나오지 않는다.
+  목차는 h2/h3 를 훑어 post.js 가 채운다. 여기서는 자리만 만든다.
 {%- endcomment -%}
 {%- assign seg = page.path | remove_first: '_pages/' | split: '/' -%}
 {%- assign parent_url = page.url | split: '/' -%}
 
-<article class="wrap wrap--post">
+{%- comment -%}
+  읽은 정도 막대. 상단바 바로 아래 가장자리에 붙는다(post.scss). 장식이라 낭독기에는 숨긴다.
+{%- endcomment -%}
+<div class="read-progress" aria-hidden="true"></div>
+
+<article class="wrap wrap--text wrap--post">
   <header class="post-head">
     <div class="post-head__meta">
       <a class="post-head__cat" href="{{ '/' | append: seg[0] | append: '/' | prepend: site.baseurl }}">{{ seg[0] }}</a>
@@ -119,15 +127,17 @@
   {%- endif -%}
 
   {%- comment -%}
-    본문 안의 접는 목차. 옆쪽 목차(.toc)는 1544px 미만에서 자리가 없어
-    숨으므로, 좁은 화면에서는 글의 구조를 볼 방법이 없었다. 여기가 그
-    자리다. 내용은 post.js 가 같은 제목 목록으로 채우고, 채우기 전까지는
-    hidden 이라 빈 상자가 보이지 않는다.
+    목차. 제목(h2/h3)이 2개 미만이면 post.js 가 채우지 않고 hidden 인 채로 남아 통째로 없는 것과 같다.
+    1200px 이상은 늘 펼쳐진 채 오른쪽 칸에서 따라다니고(summary 는 숨김), 그 아래는 본문 위에서
+    <details> 로 접힌다. 펼침 상태는 post.js 가 폭에 맞춰 맞춘다.
   {%- endcomment -%}
-  <details class="post-toc" id="post-toc" hidden>
-    <summary class="post-toc__sum"></summary>
-    <ol class="post-toc__list"></ol>
-  </details>
+  <nav class="toc" id="toc" aria-label="목차" hidden>
+    <details class="toc__box">
+      <summary class="toc__sum"></summary>
+      <p class="toc__label">목차</p>
+      <ul class="toc__list" role="list"></ul>
+    </details>
+  </nav>
 
   <div class="post-body" id="post-body">
     {{ content }}
@@ -189,7 +199,3 @@
   <div id="comments" data-giscus></div>
 </article>
 
-<aside class="toc" id="toc" hidden>
-  <p class="toc__label">목차</p>
-  <ul class="toc__list" role="list"></ul>
-</aside>
