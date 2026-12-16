@@ -20,7 +20,7 @@
   // 글꼴이 늦게 바뀌며 항목 높이가 달라질 때 브라우저가 스크롤을 보정하면(스크롤 앵커링) 복원한 위치가 페이지를 옮길 때마다
   // 1px 씩 흘러간다(2026-12 실측: 60 → 61 → 62 → 63). 메뉴는 위치를 스스로 복원하므로 보정을 끈다.
   overflow-anchor:none;
-  padding:0;
+  padding:0 0 2rem;
   background:var(--bg);
   font-size:var(--fs-small);
   line-height:1.4;
@@ -62,10 +62,46 @@
   }
   a[aria-current] .rail__n { color:var(--accent); }
 
-  &__top a { color:var(--text); &[aria-current] { color:var(--accent); } }
+  // 전체 글 · 연재 · 로드맵 · 태그 — 카테고리보다 상위 개념이라 본문색이고, 구분선으로 카테고리와 나뉜다.
+  &__top {
+    padding-bottom:.5rem;
+    border-bottom:1px solid var(--line);
+    a { color:var(--text); &[aria-current] { color:var(--accent); } }
+  }
+
+  // 글 화면의 카테고리 접힘 — 요약은 현재 최상위 카테고리를 알려 준다. 모양은 메뉴 링크와 같고 오른쪽 화살표만 다르다.
+  &__cats {
+    margin-top:.5rem;
+  }
+  &__cats > summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    padding:.3rem .75rem;
+    border-radius:var(--r);
+    color:var(--text);
+    cursor:pointer;
+    list-style:none;
+    transition:background-color .15s ease;
+    &::-webkit-details-marker { display:none; }
+    &::after {
+      content:'';
+      width:.5rem;
+      height:.5rem;
+      margin-right:.25rem;
+      border-right:2px solid currentColor;
+      border-bottom:2px solid currentColor;
+      rotate:45deg;
+      translate:0 -.1rem;
+      transition:rotate .15s ease;
+    }
+    &:hover { background:var(--surface); }
+  }
+  &__cats[open] > summary::after { rotate:-135deg; translate:0 .1rem; }
 
   &__label {
-    margin:1.25rem 0 .25rem;
+    margin:.75rem 0 .25rem;
     padding-inline:.75rem;
     font-size:var(--fs-xs);
     font-weight:600;
@@ -121,18 +157,12 @@
 
   // 목차 — 글 화면에서만. 항목마다 왼쪽 선을 그어 이어 붙이면 목록 전체가 한 줄의 세로선이 되고,
   // 지금 읽는 절만 선과 글자가 강조색이다. 굵기는 바꾸지 않는다(글자 폭이 달라져 줄바꿈이 흔들린다).
-  // 카테고리가 21개라 목차가 메뉴 맨 아래로 밀려 첫 화면 밖에 있게 된다. 그래서 목차 상자는 스크롤하는 메뉴의 아래쪽 가장자리에 붙는다
-  // (sticky bottom) — 메뉴를 스크롤하지 않아도 목차가 보이고, 카테고리는 그 뒤로 스크롤된다. 메뉴 맨 끝까지 내리면 제자리다.
-  // 높이는 메뉴의 45% 까지만 쓰고 넘치면 상자 안에서 스크롤한다.
+  // 목차 상자. 카테고리가 21개라 펼쳐 두면 목차가 첫 화면 밖으로 밀리므로 글 화면에서는 카테고리를 접어 두고(.rail__cats) 목차를 그 바로 뒤에 둔다.
+  // 예전에 목차 상자를 메뉴 아래 가장자리에 붙여(sticky) 첫 화면에 보이게 해 봤지만, 현재 카테고리·뒤쪽 카테고리·키보드 포커스를 가렸다.
   &__toc {
     display:none;               // 900px 이상에서만(아래 미디어쿼리). 미만에서는 본문 위 접힘 목차가 맡는다
-    position:sticky;
-    bottom:0;
-    max-height:45%;
-    overflow-y:auto;
     margin-top:1rem;
-    padding:.25rem 0 .5rem;
-    background:var(--bg);
+    padding-top:.25rem;
     border-top:1px solid var(--line);
     &[hidden] { display:none !important; }
   }
@@ -156,13 +186,6 @@
     .is-active > a { color:var(--accent); border-left-color:var(--accent); }
   }
 
-  // 연재 · 로드맵 · 태그
-  // 아래 여백은 메뉴가 아니라 여기에 둔다 — 메뉴에 padding-bottom 이 있으면 sticky 목차 상자가 그만큼 위에 뜬다
-  &__more {
-    margin-top:1rem;
-    padding:.75rem 0 2rem;
-    border-top:1px solid var(--line);
-  }
 }
 
 // JS 가 없으면 접고 펼 수 없다 — 하위를 전부 펼쳐 두고 버튼은 숨긴다.

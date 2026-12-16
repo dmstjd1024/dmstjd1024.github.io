@@ -55,7 +55,7 @@
   {%- endif -%}
   {%- if include.inc_feature -%}
 <article class="feature">
-  {% include thumb.html inc_page=p %}
+  {% include thumb.html inc_page=p inc_eager=true %}
   <div class="feature__body">
     <span class="pill">{{ seg[0] }}</span>
     <h2 class="feature__title"><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></h2>
