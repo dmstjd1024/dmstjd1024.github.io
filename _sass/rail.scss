@@ -5,7 +5,8 @@
 // 화면 높이 안에서 자체 스크롤한다. 메뉴 왼쪽 끝이 머리글 카드 왼쪽 끝과 같은 선이다.
 // 900px 미만: 같은 마크업이 왼쪽에서 밀려 나오는 서랍이 된다. 서랍의 접근성 동작(포커스 가둠·Esc·inert)은 common.js 가 맡는다.
 //
-// 순서: 전체 글 → 카테고리(글 수) → 목차(글 화면에서만, 900px 이상) → 연재·로드맵·태그. 하위 카테고리는 화살표 버튼으로 접고 편다.
+// 순서: 프로필 카드 → 전체 글·연재·로드맵·태그(아이콘) → 카테고리(글 수, 모든 화면에서 펼침) → 목차(글 화면에서만, 900px 이상). 하위 카테고리는 화살표 버튼으로 접고 편다.
+// 메뉴가 화면보다 길면(글 화면: 카테고리 아래 목차) 메뉴 안에서 스크롤한다.
 //
 // 현재 위치는 굵기가 아니라 옅은 배경 알약 + 강조색 글자로 그린다. 굵기가 바뀌면 글자 폭이 달라져 옆 항목이 밀리고,
 // 페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677). 각 항목의 굵기는 현재 위치와 무관하게 늘 같다.
@@ -62,43 +63,60 @@
   }
   a[aria-current] .rail__n { color:var(--accent); }
 
+  // 프로필 카드 — 메뉴 맨 위. 옅은 --surface 바탕 + 1px 선 + 12px 모서리. 위의 `.rail a` 규칙(알약 링크)과 선택자 무게가 같아
+  // 뒤에 두어 이기게 한다. 서랍의 `body.js .rail a` 는 더 무거워 padding-block 만 따라온다(손가락으로 누르기 좋게 그대로 둔다).
+  &__profile {
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:.25rem .7rem;
+    align-items:center;
+    margin-bottom:1rem;
+    padding:1rem;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface);
+
+    img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+    p { grid-column:1 / -1; margin:.5rem 0 .2rem; font-size:.8125rem; color:var(--text-muted); }
+  }
+  &__who {
+    min-width:0;
+    strong { display:block; font-size:1rem; font-weight:600; color:var(--text); }
+    span { font-size:.8125rem; color:var(--text-muted); }
+  }
+  &__links {
+    grid-column:1 / -1;
+    display:flex;
+    gap:.4rem;
+  }
+  &__links a {
+    flex:1;
+    justify-content:center;
+    padding:.35rem;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--bg);
+    color:var(--text);
+    font-size:.8125rem;
+    &:hover { background:var(--surface-2); color:var(--text); }
+  }
+
   // 전체 글 · 연재 · 로드맵 · 태그 — 카테고리보다 상위 개념이라 본문색이고, 구분선으로 카테고리와 나뉜다.
+  // 아이콘은 16px 인라인 SVG(currentColor)라 글자색을 따라 현재 항목에서 강조색이 된다. 글자는 아이콘 오른쪽에서 왼쪽 정렬.
   &__top {
     padding-bottom:.5rem;
     border-bottom:1px solid var(--line);
-    a { color:var(--text); &[aria-current] { color:var(--accent); } }
+    a {
+      justify-content:flex-start;
+      color:var(--text);
+      &[aria-current] { color:var(--accent); }
+    }
+    svg { flex-shrink:0; width:16px; height:16px; fill:currentColor; opacity:.7; }
   }
 
-  // 글 화면의 카테고리 접힘 — 요약은 현재 최상위 카테고리를 알려 준다. 모양은 메뉴 링크와 같고 오른쪽 화살표만 다르다.
   &__cats {
     margin-top:.5rem;
   }
-  &__cats > summary {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:.5rem;
-    padding:.3rem .75rem;
-    border-radius:var(--r);
-    color:var(--text);
-    cursor:pointer;
-    list-style:none;
-    transition:background-color .15s ease;
-    &::-webkit-details-marker { display:none; }
-    &::after {
-      content:'';
-      width:.5rem;
-      height:.5rem;
-      margin-right:.25rem;
-      border-right:2px solid currentColor;
-      border-bottom:2px solid currentColor;
-      rotate:45deg;
-      translate:0 -.1rem;
-      transition:rotate .15s ease;
-    }
-    &:hover { background:var(--surface); }
-  }
-  &__cats[open] > summary::after { rotate:-135deg; translate:0 .1rem; }
 
   &__label {
     margin:.75rem 0 .25rem;
@@ -157,8 +175,9 @@
 
   // 목차 — 글 화면에서만. 항목마다 왼쪽 선을 그어 이어 붙이면 목록 전체가 한 줄의 세로선이 되고,
   // 지금 읽는 절만 선과 글자가 강조색이다. 굵기는 바꾸지 않는다(글자 폭이 달라져 줄바꿈이 흔들린다).
-  // 목차 상자. 카테고리가 21개라 펼쳐 두면 목차가 첫 화면 밖으로 밀리므로 글 화면에서는 카테고리를 접어 두고(.rail__cats) 목차를 그 바로 뒤에 둔다.
+  // 목차 상자. 카테고리 목록 아래에 오며, 카테고리가 21개라 첫 화면 밖이다 — 메뉴 안에서 스크롤해 닿는다.
   // 예전에 목차 상자를 메뉴 아래 가장자리에 붙여(sticky) 첫 화면에 보이게 해 봤지만, 현재 카테고리·뒤쪽 카테고리·키보드 포커스를 가렸다.
+  // 그래서 sticky·max-height 없이 메뉴 전체가 한 덩어리로 스크롤한다.
   &__toc {
     display:none;               // 900px 이상에서만(아래 미디어쿼리). 미만에서는 본문 위 접힘 목차가 맡는다
     margin-top:1rem;
