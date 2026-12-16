@@ -153,7 +153,6 @@
           posts:
             - "_pages/Spring/jwt를-걷어내고-spring-session으로.md"
             - "_pages/Spring/인증-필터가-매-요청-db를-네번-때렸다.md"
-            - "_pages/Spring/권한-체크를-세션에-캐싱하고-무효화-지점을-찾기.md"
         - name: "JWT"
           tag: "추천"
           posts:
@@ -219,8 +218,6 @@
           tag: "추천"
         - name: "HTTPS"
           tag: "추천"
-          posts:
-            - "_pages/React/clipboard는-https에서만-동작한다.md"
         - name: "OWASP 위험"
           tag: "추천"
         - name: "CORS"
@@ -338,7 +335,6 @@
             - "_pages/Database/JPA-비관적-잠금-주문번호-순번에만-빠져-있었다.md"
             - "_pages/Spring/소프트-삭제-전환과-filter가-새는-곳.md"
             - "_pages/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.md"
-            - "_pages/BlockChain/Backend/같은-user인데-권한-검사가-깨졌다.md"
             - "_pages/Spring/TICKET-EXPEDITIONARY-FORCE/2023-01-06-SETTING-ACCOUNT-ENTITY.md"
         - name: "ACID"
           tag: "추천"
