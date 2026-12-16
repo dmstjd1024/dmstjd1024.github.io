@@ -1,0 +1,22 @@
+// ---------------------------------------------------------------------------
+// 연재 — 항목은 list.scss 의 .post-item 을 그대로 쓴다. 여기에는 묶음 머리만 있다.
+// ---------------------------------------------------------------------------
+.series {
+  & + & { margin-top:2.5rem; }
+
+  &__title {
+    margin-bottom:.5rem;
+    font-size:var(--fs-h3);
+    letter-spacing:-.02em;
+    overflow-wrap:anywhere;
+  }
+
+  &__n {
+    margin-left:.25rem;
+    font-family:var(--font-mono);
+    font-size:.8125rem;
+    font-weight:400;
+    color:var(--text-muted);
+    font-variant-numeric:tabular-nums;
+  }
+}
