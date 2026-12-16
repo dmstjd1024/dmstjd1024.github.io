@@ -71,6 +71,18 @@
     }
   }
 
+  // 여백 규칙이 없는 손으로 그린 도식은 당기지 않고 상자 폭에 그대로 맞춘다.
+  //
+  // 위 확대·당김은 "viewBox 720(세로본 360)에 좌우 24 씩 비웠다" 는 gen.py 도식을 전제로 한다. git-flow 도식은
+  // viewBox 가 820 이고 세로본은 글이 336 을 넘어서서, 같은 식을 쓰면 왼쪽 글자가 상자 밖으로 나가고 오른쪽이 잘렸다
+  // (1280 에서 라벨 왼쪽, 768~1280 에서 레인 오른쪽 8px, 375~480 에서 캡션 9~12px). SVG 는 고치지 않으므로
+  // viewBox 로 그 둘을 집어 예외로 둔다. 상자 폭에 맞추면 글자는 (832/820 배로) 거의 그대로다.
+  svg[viewBox="0 0 820 360"],
+  svg[viewBox="0 0 360 464"] {
+    width: 100%;
+    margin-left: 0;
+  }
+
   // 면
   .dg-card, .dg-lane { fill: var(--surface); stroke: var(--line); }
   .dg-row, .dg-item  { fill: var(--bg); stroke: var(--line); }
