@@ -9,7 +9,8 @@
 // 스크롤 복원 문제도 없다. 추가되는 JS 는 1KB 남짓이다.
 //
 // 안전장치:
-//   - 같은 출처의 문서 링크만 (외부 링크·앵커·다운로드 제외)
+//   - 같은 출처의 문서 링크만 (외부 링크·앵커·다운로드·RSS 피드 제외 — 푸터의 RSS 링크가
+//     /posts.xml 이라 올려 두기만 해도 문서가 아닌 XML 을 미리 받았다)
 //   - 데이터 절약 모드나 느린 회선에서는 동작하지 않는다
 //   - 한 페이지에서 최대 6개까지만
 //   - 이미 방문한 URL 은 다시 받지 않는다
@@ -42,7 +43,7 @@
 
     var url = a.href.split('#')[0];
     if (url === location.href.split('#')[0]) return null; // 같은 페이지 앵커
-    if (/\.(zip|pdf|png|jpe?g|webp|svg|gz)$/i.test(url)) return null;
+    if (/\.(zip|pdf|png|jpe?g|webp|svg|gz|xml)$/i.test(url)) return null;
 
     return url;
   }
