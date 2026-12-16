@@ -2,7 +2,7 @@
 ---
 $baseurl: "{{ site.baseurl }}";
 
-@import "vars";
+@import "tokens";
 
 // ---------------------------------------------------------------------------
 // 웹폰트 — 전부 자체 호스팅한다(외부 CDN 요청 없음).
@@ -37,6 +37,7 @@ $baseurl: "{{ site.baseurl }}";
   src:url("#{$baseurl}/assets/fonts/pretendard-core.woff2") format("woff2");
 }
 
+// 임시: 옛 nav·list 가 로고·숫자에 쓰는 동안만 둔다(--font-display). 그 파일들을 새로 쓰는 Task 가 쓰는 곳을 없애면 같이 지운다.
 @font-face {
   font-family:'Poppins';
   font-style:normal;
@@ -55,6 +56,8 @@ $baseurl: "{{ site.baseurl }}";
 }
 
 @import "base";
+// 임시: nav 는 Task 2 에서 header 로 바뀐다. 아래 파일들은 각 Task 가 새 토큰으로 다시 쓸 때까지 그대로 둔다.
+// 최종 순서: tokens, base, header, list, home, roadmap, series, post, tag, syntax, diagram, archify, search, transitions
 @import "nav";
 @import "list";
 @import "home";

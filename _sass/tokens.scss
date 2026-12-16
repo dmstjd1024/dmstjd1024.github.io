@@ -1,0 +1,139 @@
+// ---------------------------------------------------------------------------
+// 디자인 토큰 — 모든 부분 파일은 여기 이름만 쓴다.
+//
+// 색은 CSS 변수로 둔다. 밝은 판은 :root, 어두운 판은 body.dark-theme 에서 값만 다시 정의하므로
+// 쓰는 쪽 규칙은 테마를 모른다(다크모드 전용 스타일시트가 필요 없다). 다크 판정은 지금처럼
+// body.dark-theme 클래스 + localStorage.theme 이다(첫 페인트 전 인라인 스크립트가 클래스를 붙인다).
+//
+// 구조는 "남색 글자 하나 + 보라 강조 하나 + 얇은 선". 값은 밝음·어두움 모두 대비 4.5:1 을
+// 계산해 정했다(검증: 컴파일한 CSS 를 contrast.mjs 에 넣는다). 쓰는 쌍은 이것들이다 —
+//   text/bg, text/surface, text-muted/bg, text-muted/surface, accent/bg, accent/surface,
+//   accent-ink/accent, code-text/code-bg, text/accent-soft
+// 이 밖의 쌍(예: accent 위에 text)을 새로 쓰면 먼저 계산한다.
+//
+// 미디어쿼리 조건절에는 CSS 변수를 못 써서 폭 경계만 SCSS 변수로 둔다.
+// ---------------------------------------------------------------------------
+
+// 폭 경계: 이 아래는 서랍 메뉴, 이 위는 상단 메뉴를 펼친다 / 이 위에서 목차가 본문 오른쪽에 붙는다.
+$bp-drawer:900px;
+$bp-toc:1200px;
+
+:root {
+  color-scheme:light;
+
+  --bg:#fff;
+  --surface:#f6f9fc;          // 한 단 낮은 면(요약 카드, 표 머리)
+  --surface-2:#eef2f7;        // 두 단 낮은 면(눌린 영역, 호버)
+  --text:#0f2a44;
+  --text-muted:#52647a;       // 보조 글자 — bg 6.06 / surface 5.74
+  --line:#e3e8ee;
+  --accent:#4b3fe0;
+  --accent-ink:#fff;          // accent 바탕 위 글자
+  --accent-soft:#eeedfc;      // 칩·현재 위치 바탕
+  --code-bg:#0c2037;          // 밝은 판에서도 코드 블록은 어둡다
+  --code-text:#e3ebf4;
+  --focus:#4b3fe0;
+
+  // 글자 단계. 본문 17px · 줄 간격 1.75 는 한글 한 줄 34~40자(42rem)에서 읽히는 값이다.
+  --fs-body:1.0625rem;
+  --fs-small:.875rem;
+  --fs-h1:clamp(1.75rem, 1.35rem + 1.7vw, 2.25rem);
+  --fs-h2:1.5rem;
+  --fs-h3:1.1875rem;
+  --lh-body:1.75;
+  --lh-tight:1.3;
+
+  // 본문 열과 넓은 요소(도식·넓은 표·코드) 최대폭
+  --w-text:42rem;
+  --w-wide:52rem;
+
+  // 서체. 제목도 Pretendard — 굵기 400/600/700 과 음수 자간으로 결을 낸다.
+  --font-sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+
+  --r-sm:.25rem;
+  --r:.5rem;
+  --r-lg:.75rem;
+  --shadow:0 2px 8px rgba(15,42,68,.08);
+  --shadow-lg:0 8px 24px rgba(15,42,68,.14);
+
+  --nav-h:4rem;
+
+  // 태그 색조 — 그 기술의 브랜드색을 어둡게 눌러 쓴다(원색이면 한 줄 4~5개 태그가 본문보다 먼저 보인다).
+  // 대비는 태그 배경(이 색 8% + --bg) 기준 4.5:1 이상이다. 이름은 Task 3 에서 tag-hue 와 함께 정리한다.
+  --c-tag-red:#c4382f;     // Redis, 트러블슈팅
+  --c-tag-orange:#b1540f;  // Java, JPA, Gradle
+  --c-tag-amber:#986500;   // 자동매매, 성능
+  --c-tag-green:#1a7f37;   // Spring, 테스트
+  --c-tag-teal:#1b7a81;    // Database, SQL, PostgreSQL
+  --c-tag-blue:#0969da;    // Docker, Kubernetes, AWS
+  --c-tag-cyan:#0a6e8a;    // React, TypeScript, Frontend
+  --c-tag-purple:#8250df;  // AI, Claude Code, MCP
+  --c-tag-pink:#bf3989;    // Git, GitHub Actions, CI
+  --c-tag-slate:#4a5568;   // 회색 — /roadmap/ 의 첫 단계
+}
+
+// 어두운 판은 남색 바탕 + 같은 계열의 밝은 글자. 보라는 어두운 바탕에서 명도를 올려야 읽힌다.
+body.dark-theme {
+  color-scheme:dark;
+
+  --bg:#0b1b2e;
+  --surface:#12263d;
+  --surface-2:#1a3350;
+  --text:#e8eef6;
+  --text-muted:#a3b4c8;       // bg 8.20 / surface 7.24
+  --line:#26405c;
+  --accent:#9a92ff;
+  --accent-ink:#0b1b2e;
+  --accent-soft:#25295c;
+  --code-bg:#071322;
+  --code-text:#e3ebf4;
+  --focus:#9a92ff;
+
+  --shadow:0 2px 8px rgba(2,8,16,.5);
+  --shadow-lg:0 8px 24px rgba(2,8,16,.6);
+
+  // 밝은 쪽 값은 이 바탕에서 가라앉으므로 명도를 올린다.
+  --c-tag-red:#ff7b72;
+  --c-tag-orange:#ffa657;
+  --c-tag-amber:#d29922;
+  --c-tag-green:#3fb950;
+  --c-tag-teal:#39c5cf;
+  --c-tag-blue:#4493f8;
+  --c-tag-cyan:#56d4dd;
+  --c-tag-purple:#bc8cff;
+  --c-tag-pink:#f778ba;
+  --c-tag-slate:#a3b4c8;
+}
+
+// ---------------------------------------------------------------------------
+// 임시: 아직 새로 쓰지 않은 부분 파일(nav·list·home·roadmap·post·tag·syntax·diagram·archify·search·
+// transitions)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
+// var() 가 :root 에서 먼저 풀려(밝은 값) body.dark-theme 로 상속되지 않는다.
+// 각 파일을 새로 쓰는 Task 가 새 이름으로 옮기고, 마지막 사용처가 사라지면 이 블록을 지운다.
+// ---------------------------------------------------------------------------
+:root, body.dark-theme {
+  // 임시: Task 2~7 에서 지운다
+  --fg:var(--text);
+  --fg-muted:var(--text-muted);
+  --fg-subtle:var(--text-muted);
+  --border:var(--line);
+  --border-strong:color-mix(in srgb, var(--line), var(--text) 25%);
+  --bg-raised:var(--bg);
+  --bg-sunken:var(--surface);
+  --accent-hover:color-mix(in srgb, var(--accent), var(--text) 30%);
+  --link:var(--text);
+  --category:var(--accent);
+  --content-w:52rem;
+  --font-body:var(--font-sans);
+  --font-display:'Poppins','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  --shadow-sm:0 1px 2px rgba(15,42,68,.05);
+}
+
+// 임시: Task 2~7 에서 지운다 (옛 부분 파일의 @import 변수)
+$contentwd:52rem;
+$contentwd-max:62rem;
+$listwd:70rem;
+$widewd:76rem;
+$bp-mobile:640px;
+$bp-tablet:900px;
