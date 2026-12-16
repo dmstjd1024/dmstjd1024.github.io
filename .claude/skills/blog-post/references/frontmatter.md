@@ -14,10 +14,9 @@ subtitle: "SFTP 한 건이 아니라 check-then-act 패턴 전체를"
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - 동시성
-  - Spring
+  - 동시성 제어
+  - 트랜잭션
+  - JPA
 
 date: 2026-05-10
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
@@ -75,43 +74,30 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 
 ## 태그
 
-**`AI` 와 `Claude Code` 는 거의 모든 글에 붙는다** (140편 중 80편·78편 —
-최근 글 기준 사실상 전부). Claude Code 로 작업한 내용이면 둘 다 붙인다.
-
-여기에 **주제 태그 2~3개**를 더한다. 기존에 쓰던 것을 재사용한다 —
-새 태그를 만들면 태그 페이지에 한 편짜리가 늘어난다.
-
-실제 사용 중인 주제 태그 (괄호는 사용 글 수):
-
-```
-Spring(18)  Kubernetes(18)  개발환경(16)  React(15)  Java(13)  Docker(11)
-성능최적화(8)  JPA(8)  자동화(7)  데이터베이스(6)  폐쇄망(6)  자동매매(6)
-Next.js(6)  Git(6)  BlockChain(6)  PostgreSQL(5)  셸스크립트(5)
-```
-
-숫자는 2026-09 기준 사용 글 수(140편 중)다. 현재 목록은 이렇게 센다 —
-**본문 불릿이 섞이지 않게 프론트매터만 파싱해야 한다:**
+**`_data/tags.yml` 에 있는 이름만 쓴다.** 글마다 **1~5개**. 어휘에 없는 태그는
+`script/check-frontmatter.py` 가 빌드를 세운다. 표기는 어휘의 것 그대로다
+(대소문자·띄어쓰기 포함: `Claude Code`, `CI/CD`, `타임아웃·재시도`).
 
 ```bash
-python3 - <<'EOF'
-import pathlib, re, collections
-c = collections.Counter()
-for f in pathlib.Path("_pages").rglob("*.md"):
-    if f.name == "index.md": continue
-    m = re.match(r"^---\n(.*?)\n---", f.read_text(errors="replace"), re.S)
-    if not m: continue
-    tm = re.search(r"^tags:\s*\n((?:\s*-\s*.+\n?)+)", m.group(1), re.M)
-    if tm:
-        for line in tm.group(1).splitlines():
-            t = line.strip().lstrip("-").strip()
-            if t: c[t] += 1
-for t, n in c.most_common(25): print(f"{n:4d}  {t}")
-EOF
+cat _data/tags.yml    # 그룹 9개, 102개 — 이 안에서만 고른다
 ```
 
-⚠️ `grep -rhF '  - '` 로 세지 않는다 — 본문의 들여쓴 불릿까지 잡혀 값이 부풀려진다.
-실측(2026-09-18): `AI` 80편이 106으로, `Spring` 18편이 34로, `React` 15편이 30으로 나왔다.
-`Claude Code` 처럼 본문에 안 나오는 문자열만 우연히 정확해서, 훑어봐서는 안 걸린다.
+붙이는 규칙:
+
+- 글 안에 그 개념·패턴·기술로 **실제로 무언가를 한 흔적**(코드·설정·명령·측정·장애 원인)이
+  있을 때만 붙인다. 비교 대상, 지나가는 언급, "다음에 해볼 것"은 붙이지 않는다.
+- 개발 용어는 **그 개념이 글의 문제나 해법의 중심**일 때 붙인다.
+- **AI 도구(Claude Code·Codex·MCP 등)는 그 도구 자체가 글의 주제일 때만** 붙인다.
+  Claude Code 로 작업했다는 사실만으로는 붙이지 않는다.
+- **카테고리 이름**(AWS·Docker·Git·Java·Kubernetes·Spring 등)은 태그로 쓰지 않는다 —
+  카테고리가 이미 보여준다.
+- 기술을 다루지 않는 글(기획·일반론)은 **방법론** 그룹(PRD·JTBD·애자일 등)에서 고른다.
+  같은 규칙 — 글이 그 방법을 실제로 적용·설명할 때만. "자동화·협업·개발문화·트러블슈팅"
+  같은 막연한 주제어와 "자동매매·폐쇄망" 같은 도메인어는 어휘에 없고, 만들지도 않는다.
+- 순서는 **글의 중심에 가까운 순**이다. 이 순서가 글 머리 칩 순서로 그대로 나가고,
+  5개가 넘으면 뒤에서 자른다.
+- 맞는 어휘가 없으면 새 태그를 만들지 말고 먼저 어휘를 늘릴지 묻는다
+  (`_data/tags.yml` 에 그룹 하나를 골라 넣고, `_includes/tag-hue.html` 의 색 목록에도 같은 이름을 넣는다).
 
 ## 썸네일
 

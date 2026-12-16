@@ -57,8 +57,9 @@ a.tag {
 // ---------------------------------------------------------------------------
 // 태그 목록(/tags/)
 //
-// 칩을 줄줄이 세우면 찾을 기준이 없다. 카테고리 이름 아래에 태그를 쉼표로
-// 이어 붙인 사전식 색인으로 둔다.
+// _data/tags.yml 의 그룹마다 제목 아래에 칩(글 머리 칩과 같은 모양)을 세우고
+// 칩 옆에 글 수를 붙인다. 칩 색은 a.tag--* 가 준다(위) — 여기서 color·border-color·
+// background 를 다시 주면 선택자 우선순위가 같아 뒤에 온 이쪽이 색을 덮는다.
 // ---------------------------------------------------------------------------
 .tag-index {
   margin-top:1.5rem;
@@ -74,16 +75,30 @@ a.tag {
       letter-spacing:.06em;
       color:var(--text-muted);
     }
+  }
 
-    p {
-      margin-top:.5rem;
-      line-height:2;
-      color:var(--text-muted);
-    }
+  &__tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem 1rem;
+    margin-top:.75rem;
+    list-style:none;
 
     a {
-      color:var(--text);
-      &:hover { color:var(--accent); }
+      display:inline-block;
+      font-family:var(--font-mono);
+      font-size:var(--fs-xs);
+      border-width:1px;
+      border-style:solid;
+      padding:.15rem .5rem;
+      border-radius:var(--r-sm);
+      transition:border-color .15s ease, color .15s ease;
     }
+  }
+
+  &__n {
+    font-family:var(--font-mono);
+    font-size:var(--fs-xs);
+    color:var(--text-muted);
   }
 }

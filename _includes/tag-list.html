@@ -1,5 +1,5 @@
 {%- comment -%}
-  태그 목록 / 태그별 글 목록.
+  태그 목록(어휘 그룹별) / 태그별 글 목록.
 
   카테고리(post-list.html)는 폴더 경로로 글을 모은다. 태그는 그 축과 달라서
   같은 include 를 쓸 수 없다 — 글 하나가 폴더는 하나지만 태그는 여럿이다.
@@ -106,27 +106,51 @@
 {%- else -%}
   {%- comment -%} ── 태그 전체 목록 ── {%- endcomment -%}
   {%- comment -%}
-    카테고리(= _pages 아래 첫 폴더)별로 그 폴더 글에 달린 태그를 모은다.
-    분류를 손으로 관리하지 않아도 되고, 두 폴더에 걸친 태그는 양쪽에 나온다.
-  {%- endcomment -%}
-  {%- capture cat_joined -%}
-    {%- for p in posts -%}
-      {%- unless p.url contains 'index.html' -%}
-        {%- assign seg = p.path | remove_first: '_pages/' | split: '/' -%}
-        {{ seg[0] }}|
-      {%- endunless -%}
-    {%- endfor -%}
-  {%- endcapture -%}
-  {%- assign cats = cat_joined | split: '|' | sort_natural | uniq -%}
+    _data/tags.yml 의 그룹 순서대로 묶는다. 글이 0편인 어휘는 숨기고, 보이는 태그가
+    하나도 없는 그룹은 제목째 숨긴다. 어휘 밖의 태그(옛 태그)는 여기 나오지 않는다 —
+    태그 페이지(/tags/<slug>/)는 플러그인이 따로 만든다.
 
-  {%- capture all_joined -%}
+    글 수는 모든 글의 태그를 한 줄 배열(occ)로 펴 놓고 어휘마다 같은 것을 센다.
+    머리의 "태그 N개"는 그룹을 다 돈 뒤에야 알 수 있어서 본문을 먼저 capture 한다.
+  {%- endcomment -%}
+  {%- capture occ_joined -%}
     {%- for p in posts -%}
       {%- unless p.url contains 'index.html' -%}
         {%- for t in p.tags -%}{{ t }}|{%- endfor -%}
       {%- endunless -%}
     {%- endfor -%}
   {%- endcapture -%}
-  {%- assign all_tags = all_joined | split: '|' | uniq -%}
+  {%- assign occ = occ_joined | split: '|' -%}
+  {%- assign shown = 0 -%}
+
+  {%- capture index_body -%}
+    {%- for g in site.data.tags -%}
+      {%- capture group_items -%}
+        {%- for vt in g.tags -%}
+          {%- assign n = occ | where_exp: "x", "x == vt" | size -%}
+          {%- if n > 0 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- comment -%}
+              _plugins/tag_pages.rb 의 slug_for 와 같은 규칙이어야 한다.
+              소문자로 낮추고 공백만 하이픈으로 바꾼다 — 기본 slugify 는 한글을
+              통째로 지워 서로 다른 태그가 같은 주소가 된다. 경로 조각 앞의 '.' 은 뗀다.
+              'CI/CD' 의 '/' 는 하위 폴더이므로 url_encode 가 만든 %2F 를 되돌린다.
+            {%- endcomment -%}
+            {%- assign slug = vt | downcase | strip | replace: ' ', '-' | prepend: '/' | replace: '/.', '/' | remove_first: '/' | url_encode | replace: '%2F', '/' -%}
+            {%- assign hue = vt | downcase | strip -%}
+            <li><a class="tag tag--{% include tag-hue.html inc_tag=hue %}" href="{{ '/tags/' | append: slug | append: '/' | prepend: site.baseurl }}">{{ vt }}</a> <span class="tag-index__n">{{ n }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign group_items = group_items | strip -%}
+      {%- if group_items != "" -%}
+        <section class="tag-index__group">
+          <h2>{{ g.group }}</h2>
+          <ul class="tag-index__tags" role="list">{{ group_items }}</ul>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
 
   <div class="wrap wrap--list">
     <header class="list-head">
@@ -134,37 +158,11 @@
         <a href="{{ '/글/' | prepend: site.baseurl }}">전체 글</a>
       </p>
       <h1 class="list-head__title">태그</h1>
-      <p class="list-head__count">태그 {{ all_tags.size }}개</p>
+      <p class="list-head__count">태그 {{ shown }}개</p>
     </header>
 
     <div class="tag-index">
-      {%- for c in cats -%}
-        {%- capture joined -%}
-          {%- for p in posts -%}
-            {%- unless p.url contains 'index.html' -%}
-              {%- assign seg = p.path | remove_first: '_pages/' | split: '/' -%}
-              {%- if seg[0] == c -%}{%- for t in p.tags -%}{{ t }}|{%- endfor -%}{%- endif -%}
-            {%- endunless -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- assign ctags = joined | split: '|' | sort_natural | uniq -%}
-        {%- if ctags.size > 0 -%}
-          <section class="tag-index__group">
-            <h2>{{ c }}</h2>
-            <p>
-              {%- for t in ctags -%}
-                {%- comment -%}
-                  _plugins/tag_pages.rb 의 slug_for 와 같은 규칙이어야 한다.
-                  소문자로 낮추고 공백만 하이픈으로 바꾼다 — 기본 slugify 는 한글을
-                  통째로 지워 서로 다른 태그가 같은 주소가 된다. 경로 조각 앞의 '.' 은 뗀다.
-                {%- endcomment -%}
-                {%- assign slug = t | downcase | strip | replace: ' ', '-' | prepend: '/' | replace: '/.', '/' | remove_first: '/' | url_encode -%}
-                <a href="{{ '/tags/' | append: slug | append: '/' | prepend: site.baseurl }}">{{ t }}</a>{% unless forloop.last %}, {% endunless %}
-              {%- endfor -%}
-            </p>
-          </section>
-        {%- endif -%}
-      {%- endfor -%}
+      {{ index_body }}
     </div>
   </div>
 {%- endif -%}

@@ -57,7 +57,7 @@
       {%- endcomment -%}
       <ul class="post-head__tags" role="list">
         {%- for tag in page.tags -%}
-          {%- assign slug = tag | downcase | strip | replace: ' ', '-' | prepend: '/' | replace: '/.', '/' | remove_first: '/' | url_encode -%}
+          {%- assign slug = tag | downcase | strip | replace: ' ', '-' | prepend: '/' | replace: '/.', '/' | remove_first: '/' | url_encode | replace: '%2F', '/' -%}
           {%- assign hue = tag | downcase | strip -%}
           <li><a class="tag tag--{% include tag-hue.html inc_tag=hue %}"
                  href="{{ '/tags/' | append: slug | append: '/' | prepend: site.baseurl }}">#{{ tag }}</a></li>

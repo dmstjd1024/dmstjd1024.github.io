@@ -5,28 +5,31 @@
 
   받는 변수: inc_tag — 소문자로 낮춘 태그 이름
 
-  기준은 "그 기술의 브랜드색" 이다. Redis 는 빨강, Java 는 주황처럼 이미
-  아는 색이면 글자를 읽기 전에 무엇인지 짐작이 된다. 브랜드가 없는 개념
-  태그는 성격이 가까운 색을 나눠 쓴다.
+  어휘(_data/tags.yml) 안의 이름만 칠한다. 기준은 두 가지다.
+  1. 핵심 기술 그룹은 그 기술의 브랜드색 — Redis 는 빨강, PostgreSQL 은 청록처럼
+     이미 아는 색이면 글자를 읽기 전에 무엇인지 짐작이 된다.
+  2. 개발 용어 그룹은 그룹마다 색 하나 — 아키텍처·설계 green, 데이터 teal, 성능·안정성 amber,
+     운영·배포 blue, 보안·인증 red, 프론트엔드 cyan, 방법론 pink, AI 활용 purple.
+     같은 줄에 같은 그룹의 태그가 서면 같은 색이라, 색만 봐도 어느 영역인지 읽힌다.
 
-  여기 없는 태그는 전부 slate(회색)로 떨어진다. 태그 148개 중 81개가
-  1편짜리라(2026-09 실측) 전부 칠하면 색이 의미를 잃는다 — 자주 쓰는
-  것에만 색을 준다.
+  여기 없는 이름(Kafka·WebSocket 처럼 브랜드색을 정하지 않은 것, 어휘 밖의 옛 태그)은
+  slate(회색)로 떨어진다. 어휘를 고치면 이 목록도 같이 고친다.
 
   ⚠️ 목록은 쉼표로 감싸 비교한다(`,redis,`). 그냥 contains 로 하면
-  `git` 이 `github` 에 걸려 둘이 같은 색이 된다.
+  `git` 이 `github` 에 걸려 둘이 같은 색이 된다. 이름은 소문자다.
 {%- endcomment -%}
 {%- assign t = ',' | append: include.inc_tag | append: ',' -%}
 
-{%- assign c_red    = ',redis,트러블슈팅,장애,동시성,' -%}
-{%- assign c_orange = ',java,jpa,gradle,entity,spring boot,백기선 live study,sap,sap-ui5,' -%}
-{%- assign c_amber  = ',자동매매,성능,성능최적화,모니터링,v2-model,' -%}
-{%- assign c_green  = ',spring,테스트,spring security,리팩터링,api설계,api,backend,' -%}
-{%- assign c_teal   = ',database,sql,postgresql,데이터베이스,트랜잭션,세션,messaging,' -%}
-{%- assign c_blue   = ',docker,kubernetes,aws,helm,폐쇄망,멀티테넌시,배포,infra,tailscale,' -%}
-{%- assign c_cyan   = ',react,typescript,javascript,frontend,next.js,tanstack query,zustand,브라우저 api,' -%}
-{%- assign c_purple = ',ai,claude code,mcp,omc,에이전틱 워크플로우,herdr,자동화,blockchain,hyperledger fabric,hyperledger besu,' -%}
-{%- assign c_pink   = ',git,github,github actions,ci,jekyll,dotfiles,개발환경,셸스크립트,jira,atlassian,협업,개발문화,' -%}
+{%- comment -%} 핵심 기술은 브랜드색이 먼저다 — 아래 그룹색 줄에 같은 이름을 두지 않는다. {%- endcomment -%}
+{%- assign c_red    = ',redis,flyway,세션 관리,권한 관리,비밀 관리,csp,보안 취약점,' -%}
+{%- assign c_orange = ',jpa,jvm,java 문법,prometheus,sapui5,' -%}
+{%- assign c_amber  = ',병렬 처리,타임아웃·재시도,메모리 누수,로깅·모니터링,계측,회귀 테스트,고가용성,' -%}
+{%- assign c_green  = ',아웃박스 패턴,멱등성,비동기 처리,멀티테넌시,소프트 삭제,서킷 브레이커,점진적 마이그레이션,api 설계,외부 api 연동,객체지향,예외 처리,dto,입력 검증,spring security,' -%}
+{%- assign c_teal   = ',postgresql,mysql,역정규화,물질화 뷰,인덱스,n+1,쿼리 최적화,스키마 마이그레이션,트랜잭션,동시성 제어,배치 처리,문자 인코딩,캐시 전략,엑셀 처리,' -%}
+{%- assign c_blue   = ',무중단 배포,헬스체크·롤백,배포 자동화,ci/cd,셸 스크립트,설정 동기화,컨테이너 이미지,컨테이너 볼륨,쿠버네티스 오브젝트,셸 환경 설정,helm,' -%}
+{%- assign c_cyan   = ',상태 관리,렌더링 최적화,ssr·ssg,react hooks,브라우저 자동화,웹 푸시,next.js,tanstack query,ag grid,' -%}
+{%- assign c_purple = ',무인 코딩 루프,교차 리뷰,에이전틱 워크플로우,훅,스킬,프롬프트 설계,근거 검증,claude.md,에이전트 세션 관리,claude code,codex,mcp,hyperledger fabric,hyperledger besu,' -%}
+{%- assign c_pink   = ',prd,jtbd,페르소나,유저 스토리,유저 플로우,정책서,역기획,우선순위화,a/b 테스트,스크럼,애자일,브랜치 전략,클린 코드,인수 조건,지표 설계,백테스트,기술 문서화,학습 로드맵,github actions,' -%}
 
 {%- if c_red contains t -%}red
 {%- elsif c_orange contains t -%}orange
