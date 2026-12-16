@@ -1,50 +1,52 @@
 {%- comment -%}
-  목록 카드 한 장. post-list.html 의 두 묶음(실무 글 / 학습 노트)과
+  목록 항목 한 줄. post-list.html 의 두 묶음(실무 글 / 학습 노트)과
   tag-list.html 이 같은 모양을 써야 해서 따로 뺐다.
 
   받는 변수:
     inc_page - 그릴 글 (Jekyll 은 include 인자를 include. 접두사로 읽는다)
+
+  data-cat 은 글의 첫 폴더(_pages/<이름>/)다 — /글/ 의 칩이 이 값으로 거른다(list.js).
+  썸네일은 없다. 44편이 같은 sample.png 를 공유해 글이 서로 구분되지 않았고, 이미지가 줄을 키워
+  첫 화면에 4편밖에 안 보였다.
 {%- endcomment -%}
 {%- assign p = include.inc_page -%}
 {%- assign seg = p.path | remove_first: '_pages/' | split: '/' -%}
-<li class="card">
-  <a class="card__link" href="{{ p.url | prepend: site.baseurl }}">
-    <div class="card__body">
-      <div class="card__meta">
-        <span class="card__cat">{{ seg[0] }}</span>
-        {%- assign d = p.date | date: "%Y-%m-%d" -%}
-        {%- if d != "1900-01-01" -%}
-          <time datetime="{{ d }}">{{ p.date | date: "%Y.%m.%d" }}</time>
-        {%- endif -%}
-      </div>
-      <h2 class="card__title">{{ p.title }}</h2>
-      {%- if p.subtitle -%}
-        <p class="card__subtitle">{{ p.subtitle | escape }}</p>
-      {%- endif -%}
-      {%- comment -%}
-        p.content 는 Liquid 가 처리되기 전의 원본이라 도식 삽입에 쓰는
-        include 태그가 문자 그대로 남는다. strip_html 은 이걸 못 지우므로
-        요약을 만들기 전에 걷어낸다. 도식이 글 앞부분에 있으면 요약
-        160자 안에 태그가 그대로 노출되기 때문이다.
+<li class="post-item" data-cat="{{ seg[0] }}">
+  <p class="post-item__meta">
+    <span class="post-item__cat">{{ seg[0] }}</span>
+    {%- assign d = p.date | date: "%Y-%m-%d" -%}
+    {%- if d != "1900-01-01" -%}
+      <time datetime="{{ d }}">{{ p.date | date: "%Y.%m.%d" }}</time>
+    {%- endif -%}
+  </p>
+  <h2 class="post-item__title"><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></h2>
+  {%- if p.subtitle -%}
+    <p class="post-item__sub">{{ p.subtitle | escape }}</p>
+  {%- else -%}
+    {%- comment -%}
+      부제가 없는 글(12편, 2026-12 실측)만 본문 앞부분을 대신 보인다.
 
-        태그 문법을 직접 쓸 수 없으므로 여는 기호를 조각내 만든다.
-      {%- endcomment -%}
-      {%- assign lq_open = "{" | append: "%" -%}
-      {%- assign lq_close = "%" | append: "}" -%}
-      {%- assign summary_src = "" -%}
-      {%- assign chunks = p.content | split: lq_open -%}
-      {%- for chunk in chunks -%}
-        {%- if forloop.first -%}
-          {%- assign summary_src = chunk -%}
-        {%- else -%}
-          {%- assign rest = chunk | split: lq_close -%}
-          {%- if rest.size > 1 -%}
-            {%- assign summary_src = summary_src | append: rest[1] -%}
-          {%- endif -%}
+      p.content 는 Liquid 가 처리되기 전의 원본이라 도식 삽입에 쓰는
+      include 태그가 문자 그대로 남는다. strip_html 은 이걸 못 지우므로
+      요약을 만들기 전에 걷어낸다. 도식이 글 앞부분에 있으면 요약
+      160자 안에 태그가 그대로 노출되기 때문이다.
+
+      태그 문법을 직접 쓸 수 없으므로 여는 기호를 조각내 만든다.
+    {%- endcomment -%}
+    {%- assign lq_open = "{" | append: "%" -%}
+    {%- assign lq_close = "%" | append: "}" -%}
+    {%- assign summary_src = "" -%}
+    {%- assign chunks = p.content | split: lq_open -%}
+    {%- for chunk in chunks -%}
+      {%- if forloop.first -%}
+        {%- assign summary_src = chunk -%}
+      {%- else -%}
+        {%- assign rest = chunk | split: lq_close -%}
+        {%- if rest.size > 1 -%}
+          {%- assign summary_src = summary_src | append: rest[1] -%}
         {%- endif -%}
-      {%- endfor -%}
-      <p class="card__summary">{{ summary_src | markdownify | strip_html | normalize_whitespace | truncate: 160 }}</p>
-    </div>
-    {% include thumb.html inc_page=p %}
-  </a>
+      {%- endif -%}
+    {%- endfor -%}
+    <p class="post-item__sub">{{ summary_src | markdownify | strip_html | normalize_whitespace | truncate: 160 }}</p>
+  {%- endif -%}
 </li>

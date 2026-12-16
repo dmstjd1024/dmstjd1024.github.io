@@ -62,36 +62,43 @@
     {%- if total == 0 -%}
       <p class="empty">아직 글이 없습니다.</p>
     {%- else -%}
+      {%- comment -%} 두 묶음이 다 있을 때만 제목을 붙인다 (post-list.html 과 같다) {%- endcomment -%}
+      {%- assign split_head = false -%}
+      {%- if n_main > 0 and n_note > 0 -%}{%- assign split_head = true -%}{%- endif -%}
+
       {%- if n_main > 0 -%}
-        <ul class="cards" role="list">
-          {%- for p in posts -%}
-            {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
-            {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}
-            {%- assign pd = p.date | date: '%Y-%m-%d' -%}
-            {%- if pd < split_date -%}{%- continue -%}{%- endif -%}
-            {% include post-card.html inc_page=p %}
-          {%- endfor -%}
-        </ul>
+        <section class="list-group" data-group="main">
+          {%- if split_head -%}
+            <h2 class="list-group__title">실무 글 <span class="list-group__n">{{ n_main }}</span></h2>
+          {%- endif -%}
+          <ul class="post-list" role="list">
+            {%- for p in posts -%}
+              {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
+              {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}
+              {%- assign pd = p.date | date: '%Y-%m-%d' -%}
+              {%- if pd < split_date -%}{%- continue -%}{%- endif -%}
+              {% include post-card.html inc_page=p %}
+            {%- endfor -%}
+          </ul>
+        </section>
       {%- endif -%}
 
       {%- if n_note > 0 -%}
-        {%- if n_main > 0 -%}
-          <header class="list-split">
-            <h2 class="list-split__title">학습 노트</h2>
-            <p class="list-split__desc">
-              책·강의를 따라 적은 정리 {{ n_note }}편. 2026 이전에 쓴 것이다.
-            </p>
-          </header>
-        {%- endif -%}
-        <ul class="cards cards--note" role="list">
-          {%- for p in posts -%}
-            {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
-            {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}
-            {%- assign pd = p.date | date: '%Y-%m-%d' -%}
-            {%- unless pd < split_date -%}{%- continue -%}{%- endunless -%}
-            {% include post-card.html inc_page=p %}
-          {%- endfor -%}
-        </ul>
+        <section class="list-group list-group--note" data-group="note">
+          {%- if split_head -%}
+            <h2 class="list-group__title">학습 노트 <span class="list-group__n">{{ n_note }}</span></h2>
+            <p class="list-group__desc">책·강의를 따라 적은 정리. 2026 이전에 쓴 것이다.</p>
+          {%- endif -%}
+          <ul class="post-list" role="list">
+            {%- for p in posts -%}
+              {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
+              {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}
+              {%- assign pd = p.date | date: '%Y-%m-%d' -%}
+              {%- unless pd < split_date -%}{%- continue -%}{%- endunless -%}
+              {% include post-card.html inc_page=p %}
+            {%- endfor -%}
+          </ul>
+        </section>
       {%- endif -%}
     {%- endif -%}
   </div>

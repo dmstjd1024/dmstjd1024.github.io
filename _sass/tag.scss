@@ -53,3 +53,37 @@ a.tag {
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// 태그 목록(/tags/)
+//
+// 칩을 줄줄이 세우면 찾을 기준이 없다. 카테고리 이름 아래에 태그를 쉼표로
+// 이어 붙인 사전식 색인으로 둔다.
+// ---------------------------------------------------------------------------
+.tag-index {
+  margin-top:1.5rem;
+
+  &__group {
+    padding:1.25rem 0;
+    border-top:1px solid var(--line);
+
+    h2 {
+      font-family:var(--font-mono);
+      font-size:.8125rem;
+      font-weight:600;
+      letter-spacing:.06em;
+      color:var(--text-muted);
+    }
+
+    p {
+      margin-top:.5rem;
+      line-height:2;
+      color:var(--text-muted);
+    }
+
+    a {
+      color:var(--text);
+      &:hover { color:var(--accent); }
+    }
+  }
+}

@@ -41,7 +41,7 @@ h3 { font-size:var(--fs-h3); }
 
 p { margin:0; }
 ul, ol { margin:0; padding:0; }
-.header ul, .foot ul, .cards, .search__results, .toc__list { list-style:none; }
+.header ul, .foot ul, .search__results, .toc__list { list-style:none; }
 
 a { color:var(--text); text-decoration:none; }
 
@@ -121,9 +121,6 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
   margin-inline:calc(50% - min(var(--w-wide), 100vw - 2.5rem) / 2);
 }
 .wrap .is-wide { @include is-wide; }
-
-// 임시: 옛 템플릿(post-list·tag-list)이 쓰는 폭 클래스. Task 4 에서 지운다
-.wrap--list { max-width:$listwd; }
 
 #content {
   min-height:60vh;
