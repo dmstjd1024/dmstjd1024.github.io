@@ -12,7 +12,7 @@
 $toc-w:13rem;
 $toc-gap:6.5rem;
 
-// 글 전체를 감싸는 article(.wrap--post). 좁은 화면에서 도식이 내미는 빈 여백은 diagram.scss 가 여기서 자른다.
+// 글 전체를 감싸는 article(.wrap--post). 넓은 요소(is-wide)가 본문 열 밖으로 나가므로 여기서는 아무것도 자르지 않는다.
 .wrap--post {
   @media (min-width:$bp-toc) {
     max-width:calc(var(--w-text) + #{$toc-gap} + #{$toc-w} + 2.5rem);

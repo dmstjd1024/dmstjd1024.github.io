@@ -64,9 +64,9 @@
 
       // 넓은 화면(1200px 이상, post.scss 의 $bp-toc)에서는 늘 펼치고, 좁은 화면에서는 접는다.
       // summary 가 숨어 있어도 details 는 열려야 내용이 보이므로 폭이 바뀔 때마다 맞춘다.
-      var box = toc.querySelector('details');
+      var tocBox = toc.querySelector('details');
       var wide = window.matchMedia('(min-width:1200px)');
-      var fit = function () { box.open = wide.matches; };
+      var fit = function () { tocBox.open = wide.matches; };
       fit();
       wide.addEventListener('change', fit);
 
