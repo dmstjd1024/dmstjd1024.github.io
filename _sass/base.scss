@@ -6,7 +6,7 @@
 html {
   -webkit-text-size-adjust:100%;
   scroll-behavior:smooth;
-  scroll-padding-top:calc(var(--nav-h) + 1rem);   // 앵커 이동 시 상단바에 안 가리게
+  scroll-padding-top:calc(var(--nav-h) + .5rem);   // 앵커 이동 시 머리글 카드에 안 가리게
 }
 
 html, body { margin:0; padding:0; }
@@ -101,32 +101,46 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
 // ---------------------------------------------------------------------------
 // 폭 격자
 //
-// .wrap        — 좌우 여백이 있는 가운데 정렬 컨테이너(목록·홈 등 넓은 화면용 최대 70rem)
-// .wrap--text  — 본문 열. 글줄은 42rem(한글 34~40자)을 넘지 않는다
-// is-wide      — (믹스인) 열보다 넓어야 하는 요소(도식·코드)가 쓴다. 최대 52rem 까지 넓히되
-//                열의 가운데를 기준으로 양쪽에 걸친다. 좁은 화면에서는 열 폭 그대로다.
-//                100vw 는 스크롤바를 포함하지만 여백 2.5rem 을 빼서 가로 넘침은 생기지 않는다.
-//                900px 이상에서는 왼쪽 레일(--rail-w)이 화면 폭을 차지하므로 그만큼도 뺀다 — 그러지 않으면
-//                넓은 요소가 레일 밑으로 들어간다. 본문 열은 레일 오른쪽 칸의 가운데라 양쪽 여유가 같다.
+// @mixin frame — 가운데 한 틀. 머리글 카드·메뉴·본문이 모두 이 폭 안에 서서 왼쪽 끝을 공유한다.
+//                좌우 여백 1.25rem 은 틀 바깥에 있으므로 안쪽 요소는 따로 안쪽 여백을 두지 않는다.
+// .wrap        — 본문 열 안의 컨테이너. 폭은 열이 정하므로 여백이 없다(목록·홈 등)
+// .wrap--text  — 글줄 42rem(한글 34~40자) 이하의 한 열. 안내 화면처럼 열 가운데에 둔다
+// is-wide      — (믹스인) 열보다 넓어야 하는 요소(도식·코드)가 쓴다. 본문 열의 왼쪽 끝에서 오른쪽으로 최대 52rem 까지
+//                뻗는다. 남는 폭(--col-w, tokens.scss)을 넘지 않으므로 왼쪽 메뉴와 겹치지 않고 가로 넘침도 없다.
 // ---------------------------------------------------------------------------
+@mixin frame {
+  width:min(var(--w-frame), 100% - 2.5rem);
+  margin-inline:auto;
+}
+
 .wrap {
   width:100%;
-  max-width:70rem;
   margin-inline:auto;
-  padding-inline:1.25rem;
 }
-.wrap--text { max-width:calc(var(--w-text) + 2.5rem); }
+.wrap--text { max-width:var(--w-text); }
 
 @mixin is-wide {
-  width:min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem);
+  width:var(--col-w);
   max-width:none;
-  margin-inline:calc(50% - min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem) / 2);
+  margin-inline:0;
 }
 
 #content {
   min-height:60vh;
-  padding-top:2.5rem;
+  padding-top:1.5rem;
   padding-bottom:5rem;
+}
+
+// 카테고리 알약 배지 — 글 머리와 목록 카드가 같이 쓴다. 글자(accent)와 배경(accent-soft)의 대비는 tokens.scss 의 검증 쌍이다.
+.pill {
+  display:block;
+  width:fit-content;
+  padding:.1rem .65rem;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:var(--fs-xs);
+  line-height:1.6;
 }
 
 // 푸터
@@ -135,9 +149,6 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
   padding:2rem 0;
 
   &__inner {
-    max-width:70rem;
-    margin-inline:auto;
-    padding-inline:1.25rem;
     display:flex;
     align-items:center;
     justify-content:space-between;

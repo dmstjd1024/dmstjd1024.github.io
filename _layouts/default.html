@@ -14,14 +14,14 @@
 
   {% include header.html %}
 
-  {%- comment -%} 레일과 본문 열이 나란히 서는 틀. 푸터는 본문 열 안에 둬서 레일 오른쪽에 맞춘다. {%- endcomment -%}
+  {%- comment -%} 가운데 틀 안에 왼쪽 메뉴와 본문 열이 나란히 선다. 푸터는 본문 열 안에 둬서 메뉴 오른쪽에 맞춘다. {%- endcomment -%}
   <div class="shell">
   {% include rail.html %}
   <div class="shell__col">
 
   {%- comment -%}
-    홈(포트폴리오)과 /roadmap/·/roadmap/competency/·/series/ 는 자체 폭·리듬을 갖는다. 본문 열(42rem)에 가두면
-    카드와 그리드가 눌린다. 그 외(404 등)는 본문 열(.wrap--text)을 쓴다.
+    홈(포트폴리오)과 /roadmap/·/roadmap/competency/·/series/ 는 자체 폭·리듬을 갖는다. 글줄 폭(42rem)에 가두면
+    카드와 그리드가 눌린다. 그 외(404 등)는 글줄 폭(.wrap--text)을 쓴다.
   {%- endcomment -%}
   <main id="content">
     {%- if page.url == '/' or page.url == '/index.html' or page.url == '/roadmap/' or page.url == '/roadmap/competency/' or page.url == '/series/' -%}

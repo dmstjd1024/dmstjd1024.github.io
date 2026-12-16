@@ -33,45 +33,48 @@
   }
 
   // --- 목차 ---------------------------------------------------------------
-  // 본문의 h2/h3 를 훑어 목차를 만든다. 제목이 2개도 안 되면 목차가 의미 없으므로
-  // hidden 인 채로 둔다(통째로 없는 것과 같다).
+  // 본문의 h2/h3 를 훑어 목차를 만든다. 같은 목록을 두 자리에 채운다 — 900px 이상은 왼쪽 메뉴 안(#rail-toc),
+  // 그 미만은 본문 위 접힘(#toc). 어느 쪽이 보일지는 CSS 가 폭으로 정하고(display:none) 여기서는 둘 다 채운다.
+  // 제목이 2개도 안 되면 목차가 의미 없으므로 두 자리 모두 hidden 인 채로 둔다(통째로 없는 것과 같다).
   var toc = document.getElementById('toc');
+  var railToc = document.getElementById('rail-toc');
   if (body && toc) {
     var heads = body.querySelectorAll('h2, h3');
     if (heads.length >= 2) {
-      var list = toc.querySelector('.toc__list');
+      var lists = [toc.querySelector('.toc__list')];
+      if (railToc) lists.push(railToc.querySelector('.rail__toc-list'));
       var items = [];
 
       Array.prototype.forEach.call(heads, function (h, i) {
         // 마크다운이 id 를 안 붙였으면 여기서 붙인다 — 앵커 링크에 필요하다.
         if (!h.id) h.id = 'h-' + i;
 
-        var li = document.createElement('li');
-        if (h.tagName === 'H3') li.className = 'toc__sub';
+        var lis = lists.map(function (list) {
+          var li = document.createElement('li');
+          if (h.tagName === 'H3') li.className = 'toc__sub';
 
-        var a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.textContent = h.textContent;
-        li.appendChild(a);
-        list.appendChild(li);
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          list.appendChild(li);
+          return li;
+        });
 
-        items.push({ head: h, li: li });
+        items.push({ head: h, lis: lis });
       });
 
       var h2s = Array.prototype.filter.call(heads, function (h) { return h.tagName === 'H2'; }).length;
       toc.querySelector('.toc__sum').textContent = '목차 · ' + h2s + '개 절';
       toc.hidden = false;
+      if (railToc) railToc.hidden = false;
 
-      // 넓은 화면(1200px 이상, post.scss 의 $bp-toc)에서는 늘 펼치고, 좁은 화면에서는 접는다.
-      // summary 가 숨어 있어도 details 는 열려야 내용이 보이므로 폭이 바뀔 때마다 맞춘다.
-      var tocBox = toc.querySelector('details');
-      var wide = window.matchMedia('(min-width:1200px)');
-      var fit = function () { tocBox.open = wide.matches; };
-      fit();
-      wide.addEventListener('change', fit);
+      // 본문 위 목차(900px 미만)는 접어 둔다. 900px 이상에서는 display:none 이라 열려 있든 닫혀 있든 보이지 않는다.
+      toc.querySelector('details').open = false;
 
       // 화면에 보이는 제목을 목차에서 강조한다.
       // 스크롤 이벤트마다 계산하면 버벅이므로 IntersectionObserver 를 쓴다.
+      // 머리글 카드가 화면 위 5.5rem(--nav-h)을 가리므로 그 아래 80px 부터를 "보이는 곳" 으로 본다.
       var visible = new Set();
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -84,9 +87,9 @@
           if (visible.has(items[i].head)) { active = items[i]; break; }
         }
         items.forEach(function (it) {
-          it.li.classList.toggle('is-active', it === active);
+          it.lis.forEach(function (li) { li.classList.toggle('is-active', it === active); });
         });
-      }, { rootMargin: '-80px 0px -70% 0px' });
+      }, { rootMargin: '-100px 0px -70% 0px' });
 
       items.forEach(function (it) { io.observe(it.head); });
     }

@@ -1,10 +1,9 @@
 {%- comment -%}
   글 본문.
 
-  격자: 1200px 이상에서 article(.wrap--post)이 [본문 42rem | 목차 13rem] 두 칸 격자가 된다(post.scss). 목차 nav 는
-  요약 카드와 본문 사이에 두고, 넓은 화면에서만 오른쪽 칸으로 옮겨 따라다닌다 — 좁은 화면에서는
-  제자리(본문 위)에서 접힌다. 목차 하나가 두 자리를 모두 맡으므로 같은 목록이 두 번 나오지 않는다.
-  목차는 h2/h3 를 훑어 post.js 가 채운다. 여기서는 자리만 만든다.
+  본문 열은 왼쪽 메뉴 오른쪽에 선다(오른쪽 목차 열은 없다). 900px 이상에서는 목차가 왼쪽 메뉴 안에 있고(rail.html),
+  그 미만에서는 요약 카드와 본문 사이의 접힘 목차(아래 nav#toc)가 맡는다 — 한 폭에서는 둘 중 하나만 보인다.
+  두 목록은 h2/h3 를 훑어 post.js 가 채운다. 여기서는 자리만 만든다.
 {%- endcomment -%}
 {%- assign seg = page.path | remove_first: '_pages/' | split: '/' -%}
 {%- assign parent_url = page.url | split: '/' -%}
@@ -14,21 +13,24 @@
 {%- endcomment -%}
 <div class="read-progress" aria-hidden="true"></div>
 
-{%- comment -%}
-  제목(h2/h3)이 2개 미만이면 목차가 없다 — post.js 의 기준과 같다. 목차 칸을 비워 두면 본문이 왼쪽으로 밀리므로
-  그런 글에는 wrap--notoc 를 붙여 한 열로 둔다(post.scss). JS 가 아니라 여기서 정하는 것은 목차가 나타나며 본문이 움직이지 않게 하려는 것이다.
-{%- endcomment -%}
-{%- assign n_h2 = content | split: '<h2' | size | minus: 1 -%}
-{%- assign n_h3 = content | split: '<h3' | size | minus: 1 -%}
-{%- assign n_heads = n_h2 | plus: n_h3 -%}
-
-<article class="wrap wrap--text wrap--post{% if n_heads < 2 %} wrap--notoc{% endif %}">
+<article class="wrap wrap--text wrap--post">
   <header class="post-head">
+    <a class="post-head__back" href="{{ '/' | append: seg[0] | append: '/' | prepend: site.baseurl }}"><span aria-hidden="true">←</span> {{ seg[0] }} 목록</a>
+    <p class="pill post-head__cat">{{ seg[0] }}</p>
+    <h1 class="post-head__title">{{ page.title }}</h1>
+    {%- comment -%}
+      부제. 제목에서 덜어낸 구체적 사실이 여기로 온다 — 목록에서는 제목만
+      짧게 보이고, 글을 열면 무엇을 다루는지가 한 줄 더 붙는다.
+      없으면 아무것도 그리지 않는다(대부분의 옛 글에는 없다).
+    {%- endcomment -%}
+    {%- if page.subtitle -%}
+      <p class="post-head__subtitle">{{ page.subtitle | escape }}</p>
+    {%- endif -%}
     <div class="post-head__meta">
-      <a class="post-head__cat" href="{{ '/' | append: seg[0] | append: '/' | prepend: site.baseurl }}">{{ seg[0] }}</a>
       {%- assign d = page.date | date: "%Y-%m-%d" -%}
       {%- if d != "1900-01-01" -%}
         <time datetime="{{ d }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        <span aria-hidden="true">·</span>
       {%- endif -%}
       {%- comment -%}
         읽는 시간. 한글은 분당 500자 정도로 읽으므로 그 기준으로 나눈다.
@@ -47,15 +49,6 @@
       {%- assign mins = chars | divided_by: 500 | plus: 1 -%}
       <span>읽는 데 {{ mins }}분</span>
     </div>
-    <h1 class="post-head__title">{{ page.title }}</h1>
-    {%- comment -%}
-      부제. 제목에서 덜어낸 구체적 사실이 여기로 온다 — 목록에서는 제목만
-      짧게 보이고, 글을 열면 무엇을 다루는지가 한 줄 더 붙는다.
-      없으면 아무것도 그리지 않는다(대부분의 옛 글에는 없다).
-    {%- endcomment -%}
-    {%- if page.subtitle -%}
-      <p class="post-head__subtitle">{{ page.subtitle | escape }}</p>
-    {%- endif -%}
     {%- if page.tags and page.tags.size > 0 -%}
       {%- comment -%}
         slug 규칙은 _plugins/tag_pages.rb 의 slug_for 와 같아야 한다.
@@ -133,9 +126,8 @@
   {%- endif -%}
 
   {%- comment -%}
-    목차. 제목(h2/h3)이 2개 미만이면 post.js 가 채우지 않고 hidden 인 채로 남아 통째로 없는 것과 같다.
-    1200px 이상은 늘 펼쳐진 채 오른쪽 칸에서 따라다니고(summary 는 숨김), 그 아래는 본문 위에서
-    <details> 로 접힌다. 펼침 상태는 post.js 가 폭에 맞춰 맞춘다.
+    본문 위 접힘 목차 — 900px 미만에서만 보인다(그 이상은 왼쪽 메뉴 안의 목차가 맡는다, post.scss).
+    제목(h2/h3)이 2개 미만이면 post.js 가 채우지 않고 hidden 인 채로 남아 통째로 없는 것과 같다.
   {%- endcomment -%}
   <nav class="toc" id="toc" aria-label="목차" hidden>
     <details class="toc__box">

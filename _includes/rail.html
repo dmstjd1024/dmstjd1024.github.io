@@ -1,15 +1,16 @@
 {%- comment -%}
-  왼쪽 레일 — 전체 글 · 연재 · 로드맵 · 태그, 그 아래 카테고리 트리. 모든 화면에 있다.
+  왼쪽 메뉴 — 전체 글 · 카테고리(글 수) · (글 화면에서만) 목차 · 연재 · 로드맵 · 태그. 모든 화면에 있다.
 
   카테고리 목록은 _pages 아래의 index.md 들에서 만든다. 디렉터리를 하나 추가하고 빈 index.md 를
   넣으면 메뉴에 자동으로 나타난다 — 설정 파일에 따로 적을 필요가 없다.
 
-  900px 이상에서는 본문 왼쪽에 붙은 고정 열이고, 그 미만에서는 같은 마크업이 왼쪽에서 밀려 나오는 서랍이 된다
+  900px 이상에서는 가운데 틀의 왼쪽 열(세로 테두리선 없음)이고, 그 미만에서는 같은 마크업이 왼쪽에서 밀려 나오는 서랍이 된다
   (common.js · rail.scss). JS 가 없으면 서랍을 열 수 없으므로 body.js 가 붙지 않은 동안은 본문 위에 목록을 그대로 펼쳐 두고,
-  하위 카테고리도 전부 펼친다.
+  하위 카테고리도 전부 펼친다. 목차(.rail__toc)는 post.js 가 글 화면에서만 채우고 900px 이상에서만 보인다 — 그 미만에서는
+  본문 위의 접힘 목차(post.html)가 맡는다.
 
-  현재 위치는 aria-current 로 적고, 보이는 표시는 굵기가 아니라 색·밑줄이다. 굵기가 바뀌면 글자 폭이 달라져 옆 항목이 밀리고,
-  페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677).
+  현재 위치는 aria-current 로 적고, 보이는 표시는 굵기가 아니라 옅은 배경 알약 + 강조색이다. 굵기가 바뀌면 글자 폭이 달라져
+  옆 항목이 밀리고, 페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677).
 {%- endcomment -%}
 {%- comment -%}
   Liquid 의 assign 은 전역이라 레이아웃·다른 include 의 변수를 덮는다. 여기서 만든 이름은 전부 nav_ 로 시작한다.
@@ -30,6 +31,26 @@
   {%- if nav_key != '' and nav_key != '글/' -%}{%- assign nav_keys = nav_keys | push: nav_key -%}{%- endif -%}
 {%- endfor -%}
 {%- assign nav_keys = nav_keys | sort -%}
+
+{%- comment -%}
+  카테고리별 글 수. 키마다 site.pages 를 where_exp 로 훑으면 키 26개 × 글 250편 비교가 페이지마다 돈다(전 페이지 렌더에 곱해진다).
+  그래서 글 하나를 한 번만 보고 그 글이 속한 모든 경로("BlockChain/", "BlockChain/Infra/")를 "[경로]" 꼴로 한 문자열에 이어 붙인 뒤,
+  키마다 그 조각으로 split 해 개수를 센다 — 조각이 서로 겹치지 않아 (조각 수 = split 크기 - 1) 이다. 끝의 "." 은
+  뒤에서 빈 조각이 잘려 나가며 센 수가 줄어드는 것을 막는 말뚝이다. 글 수에 카테고리 표지(index.md)는 들어가지 않는다.
+{%- endcomment -%}
+{%- assign nav_tally = '' -%}
+{%- for p in site.pages -%}
+  {%- unless p.path contains '_pages/' and p.path contains '/index.md' -%}
+    {%- assign nav_ps = p.path | remove_first: '_pages/' | split: '/' -%}
+    {%- assign nav_nd = nav_ps.size | minus: 1 -%}
+    {%- assign nav_acc = '' -%}
+    {%- for s in nav_ps limit: nav_nd -%}
+      {%- assign nav_acc = nav_acc | append: s | append: '/' -%}
+      {%- assign nav_tally = nav_tally | append: '[' | append: nav_acc | append: ']' -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign nav_tally = nav_tally | append: '.' -%}
 
 {%- comment -%}
   깊이가 달라질 때마다 ul 을 열고 닫아 중첩 목록으로 만든다. 부모가 자식보다 먼저 나오므로 깊이는 한 번에 한 단씩만 내려간다.
@@ -58,7 +79,9 @@
       {%- endif -%}
     {%- endif %}
   <li{% if nav_nhead == key %} class="has-sub"{% endif %}>
-    {%- capture nav_link -%}<a href="{{ nav_pre | uri_escape | prepend: site.baseurl }}"{% if nav_mark != '' %} aria-current="{{ nav_mark }}"{% endif %}>{{ nav_nm | replace: '-', '-<wbr aria-hidden="true">' }}</a>{%- endcapture -%}
+    {%- assign nav_tok = '[' | append: key | append: ']' -%}
+    {%- assign nav_cnt = nav_tally | split: nav_tok | size | minus: 1 -%}
+    {%- capture nav_link -%}<a href="{{ nav_pre | uri_escape | prepend: site.baseurl }}"{% if nav_mark != '' %} aria-current="{{ nav_mark }}"{% endif %}><span class="rail__name">{{ nav_nm | replace: '-', '-<wbr aria-hidden="true">' }}</span><span class="rail__n">{{ nav_cnt }}</span></a>{%- endcapture -%}
     {%- if nav_nhead == key %}
     <div class="rail__row">
       {{ nav_link }}
@@ -81,12 +104,24 @@
   <ul class="rail__top">
     {%- comment -%} 표시 이름은 "전체 글", 주소는 /글/ 그대로 — 이미 나가 있는 링크를 깨뜨리지 않는다(디렉터리 이름 = URL). {%- endcomment %}
     <li><a href="{{ '/글/' | prepend: site.baseurl }}"{% if nav_here == '글' %} aria-current="{% if nav_cur == '/글/index.html' %}page{% else %}true{% endif %}"{% endif %}>전체 글</a></li>
+  </ul>
+  <p class="rail__label" aria-hidden="true">카테고리</p>
+  {{ nav_tree }}
+  {%- comment -%}
+    목차 — 글 화면(제목 2개 이상)에서만 자리를 만든다. 목록은 post.js 가 채우고, 채우기 전에는 hidden 이다.
+    n_heads 는 page.html 이 센다(post.html 의 접힘 목차와 같은 기준).
+  {%- endcomment -%}
+  {%- if page_type == "post" and n_heads >= 2 %}
+  <div class="rail__toc" id="rail-toc" hidden>
+    <p class="rail__label" aria-hidden="true">목차</p>
+    <ul class="rail__toc-list" role="list" aria-label="목차"></ul>
+  </div>
+  {%- endif %}
+  <ul class="rail__more">
     <li><a href="{{ '/series/' | prepend: site.baseurl }}"{% if nav_here == 'series' %} aria-current="page"{% endif %}>연재</a></li>
     <li><a href="{{ '/roadmap/' | prepend: site.baseurl }}"{% if nav_here == 'roadmap' %} aria-current="{% if nav_cur == '/roadmap/' or nav_cur == '/roadmap/index.html' %}page{% else %}true{% endif %}"{% endif %}>로드맵</a></li>
     <li><a href="{{ '/tags/' | prepend: site.baseurl }}"{% if nav_here == 'tags' %} aria-current="{% if nav_cur == '/tags/index.html' or nav_cur == '/tags/' %}page{% else %}true{% endif %}"{% endif %}>태그</a></li>
   </ul>
-  <p class="rail__label" aria-hidden="true">카테고리</p>
-  {{ nav_tree }}
 </nav>
 
 {%- comment -%}
@@ -137,7 +172,7 @@
     rows.forEach(function (li) { set(li, !!open[keyOf(li)] || !!li.querySelector('[aria-current]')); });
 
     // 처음 열었는데(저장된 위치가 없는데) 현재 항목이 레일 아래로 잘려 있으면 위쪽 삼분의 일쯤에 오게 한다.
-    // 보이는 항목이면 건드리지 않는다 — 맨 위의 전체 글·연재·로드맵·태그가 밀려 올라가면 낯설다.
+    // 보이는 항목이면 건드리지 않는다 — 맨 위의 전체 글이 밀려 올라가면 낯설다.
     var curs = rail.querySelectorAll('[aria-current]'), cur = curs[curs.length - 1];
     if (st.y != null) rail.scrollTop = st.y;
     else if (cur && cur.offsetTop + cur.offsetHeight > rail.clientHeight) rail.scrollTop = cur.offsetTop - rail.clientHeight / 3;

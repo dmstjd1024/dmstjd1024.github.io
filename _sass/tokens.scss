@@ -8,15 +8,14 @@
 // 구조는 "남색 글자 하나 + 보라 강조 하나 + 얇은 선". 값은 밝음·어두움 모두 대비 4.5:1 을
 // 계산해 정했다(검증: 컴파일한 CSS 를 contrast.mjs 에 넣는다). 쓰는 쌍은 이것들이다 —
 //   text/bg, text/surface, text-muted/bg, text-muted/surface, accent/bg, accent/surface,
-//   accent-ink/accent, code-text/code-bg, text/accent-soft
+//   accent-ink/accent, code-text/code-bg, text/accent-soft, accent/accent-soft(현재 메뉴 항목·알약 배지), text-muted/accent-soft
 // 이 밖의 쌍(예: accent 위에 text)을 새로 쓰면 먼저 계산한다.
 //
 // 미디어쿼리 조건절에는 CSS 변수를 못 써서 폭 경계만 SCSS 변수로 둔다.
 // ---------------------------------------------------------------------------
 
-// 폭 경계: 이 아래는 서랍 메뉴, 이 위는 왼쪽 레일이 고정 열이 된다 / 이 위에서 목차가 본문 오른쪽에 붙는다.
+// 폭 경계: 이 아래는 서랍 메뉴와 본문 위 접힘 목차, 이 위는 왼쪽 메뉴(목차 포함)가 고정 열이 된다.
 $bp-drawer:900px;
-$bp-toc:1200px;
 // 목록·홈이 쓰는 좁은 폭 경계(home.scss·list.scss)
 $bp-mobile:640px;
 
@@ -62,8 +61,15 @@ $bp-mobile:640px;
   --shadow:0 2px 8px rgba(15,42,68,.08);
   --shadow-lg:0 8px 24px rgba(15,42,68,.14);
 
-  --nav-h:4rem;
-  --rail-w:0rem;              // 왼쪽 레일 폭. 서랍인 동안은 흐름에 자리가 없어 0 (아래 미디어쿼리가 키운다)
+  // 가운데 한 틀 — 머리글 카드·왼쪽 메뉴·본문이 이 틀의 왼쪽 끝을 공유한다. 좌우 여백은 1.25rem.
+  --w-frame:72rem;
+  --head-h:3.5rem;            // 머리글 카드 높이
+  --nav-h:5.5rem;             // 화면 위에서 머리글 카드 아래 1rem 까지(위 간격 1rem + 카드 + 아래 간격 1rem). 메뉴가 붙는 자리·앵커 여백의 기준
+  --rail-w:0rem;              // 왼쪽 메뉴 폭. 서랍인 동안은 흐름에 자리가 없어 0 (아래 미디어쿼리가 키운다)
+  --rail-gap:0rem;            // 왼쪽 메뉴와 본문 열 사이
+  // 도식·코드·넓은 표의 폭. 본문 열 왼쪽 끝에서 오른쪽으로 뻗되 남는 폭을 넘지 않는다(그래서 메뉴와 겹치지 않는다).
+  // 100vw 는 스크롤바를 포함해 그만큼 크므로 넓은 화면에서는 1rem 을 더 뺀다(아래 미디어쿼리).
+  --col-w:min(var(--w-wide), 100vw - 2.5rem);
 
   // 태그 색조 — 그 기술의 브랜드색을 어둡게 눌러 쓴다(원색이면 한 줄 4~5개 태그가 본문보다 먼저 보인다).
   // 대비는 태그 배경(이 색 8% + --bg) 기준 4.5:1 이상이다. 이름(--c-tag-*)은 tag-hue.html·tag.scss·roadmap 이 같이 쓰므로 그대로 둔다.
@@ -113,7 +119,12 @@ body.dark-theme {
   --c-tag-slate:#a3b4c8;
 }
 
-// 900px 이상에서 레일은 본문 왼쪽 고정 열이다. 본문 폭을 계산하는 쪽(base.scss 의 is-wide, post.scss)이 이 값을 뺀다.
+// 900px 이상에서 왼쪽 메뉴는 본문 왼쪽 고정 열이다. 본문 폭을 계산하는 쪽(base.scss 의 is-wide)이 이 값들을 뺀다.
+// 12rem 은 가장 긴 카테고리 이름(Kubernetes·BlockChain)과 글 수가 한 줄에 들어가는 폭이다.
 @media (min-width:$bp-drawer) {
-  :root { --rail-w:13rem; }
+  :root {
+    --rail-w:12rem;
+    --rail-gap:2.5rem;
+    --col-w:min(var(--w-wide), 100vw - var(--rail-w) - var(--rail-gap) - 3.5rem);
+  }
 }

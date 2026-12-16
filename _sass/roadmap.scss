@@ -10,15 +10,14 @@
 
 $roadmap-gap:2rem;       // 항목과 노드 사이 — 점선 연결선 길이가 된다
 $roadmap-spine:3px;
-$roadmap-wd:76rem;      // 지도는 본문 열(42rem)보다 넓게 — 가운데 노드 하나에 좌우 항목이 붙는다
 
+// 지도는 글줄 폭(42rem)보다 넓게 — 가운데 노드 하나에 좌우 항목이 붙는다. 폭은 틀의 본문 열(메뉴 오른쪽, 최대 57.5rem)이
+// 정하므로 가로 넘침이 없다. 열이 좁은 900~1100px 에서는 항목 글자가 줄을 바꿔 좁아진다.
 .roadmap {
-  max-width:$roadmap-wd;
-  margin-inline:auto;
-  padding:0 1.25rem 6rem;
+  padding:0 0 6rem;
 
   &__head {
-    padding:4rem 0 1.5rem;
+    padding:1.5rem 0 1.5rem;
     max-width:var(--w-wide);
   }
 

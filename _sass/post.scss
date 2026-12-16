@@ -2,20 +2,11 @@
 // 글 화면
 //
 // 읽기가 유일한 목적인 화면이다. 글줄은 42rem(한글 34~40자)에 묶고, 도식·표·코드처럼 넓어야 읽히는
-// 것만 52rem 까지 본문 열 가운데를 기준으로 양쪽에 걸친다(base.scss 의 is-wide).
+// 것만 본문 열 왼쪽 끝에서 오른쪽으로 52rem 까지 뻗는다(base.scss 의 is-wide). 본문은 왼쪽 메뉴 오른쪽 열의
+// 왼쪽 끝에 서고(오른쪽 목차 열은 없다) 넓은 요소가 쓰는 폭(--col-w)은 메뉴와 겹치지 않게 남는 폭으로 잘려 있다.
 //
-// 1200px 이상은 article 이 [본문 42rem | 간격 | 목차 13rem] 격자가 된다(왼쪽에는 레일이 따로 있다). 간격은 넓은
-// 요소가 본문 열 밖으로 내미는 양(--ext, 한쪽)에 숨 쉴 간격 1.5rem 을 더한 값이다 — 그래서 어느 스크롤 위치에서도
-// 목차가 도식·코드·표와 겹치지 않는다(1b97495 에서 겹쳤던 자리).
-//
-// 레일이 13rem 을 차지하므로 1200px 에서는 본문·목차·양쪽 여유만으로 이미 빠듯하다. 52rem 으로 고정하면 도식이
-// 레일이나 목차를 덮는다. 그래서 내미는 양(e)을 화면 폭에 맞춰 줄인다. 본문 왼쪽 여유와 목차 간격이 각각 e+1.5rem 이어야
-// 하고 이 둘이 본문 열 양쪽에서 같은 폭이므로, 남는 폭(100vw - 레일) = 본문 + 목차 + 3(e+1.5rem) 에서 e 를 푼 값이다.
-// 5rem(= (52-42)/2)을 넘지 않는다 — 1200px 에서 43rem, 1440px 부터 52rem. 빼는 5.5rem 은 1.5rem × 3 에 스크롤바 여유
-// 1rem 을 더한 것이다(100vw 는 스크롤바를 포함한다).
-// 그 아래 폭에서는 격자 없이 한 열이고 목차가 본문 위에서 접힌다(이때는 레일 옆 한 열의 폭이 한계다).
+// 목차: 900px 이상은 왼쪽 메뉴 안(rail.scss 의 .rail__toc), 그 미만은 요약 카드와 본문 사이의 접힘(아래 .toc).
 // ---------------------------------------------------------------------------
-$toc-w:13rem;
 
 // 글 전체를 감싸는 article(.wrap--post). 넓은 요소(is-wide)가 본문 열 밖으로 나가므로 여기서는 아무것도 자르지 않는다.
 .wrap--post {
@@ -24,38 +15,14 @@ $toc-w:13rem;
   // break-word 는 넘칠 때만 끊고 칸의 최소 폭은 줄이지 않는다(표는 anywhere 처럼 글자 단위로 잘리지 않고 스크롤된다).
   // 인라인 코드는 아래에서 자기 값을 따로 갖는다.
   overflow-wrap:break-word;
-
-  @media (min-width:$bp-toc) {
-    // 목차가 없는 글은 오른쪽 칸이 없어 본문 열 양쪽이 넉넉하다 — 52rem 그대로 둔다(아래 notoc).
-    &:not(.wrap--notoc) {
-      --ext:clamp(0rem, calc((100vw - var(--rail-w) - var(--w-text) - #{$toc-w} - 5.5rem) / 3), 5rem);
-      --toc-gap:calc(var(--ext) + 1.5rem);
-      --w-wide:calc(var(--w-text) + 2 * var(--ext));
-    }
-
-    max-width:calc(var(--w-text) + var(--toc-gap, 0rem) + #{$toc-w} + 2.5rem);
-    display:grid;
-    grid-template-columns:minmax(0, var(--w-text)) $toc-w;
-    column-gap:var(--toc-gap);
-    justify-content:center;
-
-    // 격자 항목은 마진이 안 합쳐진다 — 각 덩어리의 위쪽 간격은 아래에서 직접 준다.
-    > * { grid-column:1; min-width:0; }
-
-    // 목차가 없는 글(제목 2개 미만)은 오른쪽 칸을 두지 않는다. 비워 두면 본문이 칸 폭의 절반쯤(1280px 에서 약 10rem)
-    // 왼쪽으로 밀려 화면 가운데에서 벗어난다. 클래스는 post.html 이 제목 수로 붙인다(JS 를 기다리면 목차가 나타나며 본문이 움직인다).
-    &.wrap--notoc {
-      grid-template-columns:minmax(0, var(--w-text));
-      column-gap:0;
-    }
-  }
+  margin-inline:0;      // 열 가운데가 아니라 왼쪽 끝 — 메뉴·머리글과 같은 선에서 시작한다
 }
 
-// 읽은 정도 막대 — 상단바 바로 아래 가장자리. 상단바(z-index:50) 밑에 깔아 서랍이
-// 막대 위로 열리고, 상단바 안의 포커스 표시를 덮지 않는다. 너비를 바꾸지 않고 scaleX 로 늘려 레이아웃을 건드리지 않는다.
+// 읽은 정도 막대 — 화면 맨 위 가장자리. 머리글 카드는 1rem 아래에 떠 있어 서로 겹치지 않는다. 너비를 바꾸지 않고 scaleX 로
+// 늘려 레이아웃을 건드리지 않는다.
 .read-progress {
   position:fixed;
-  top:var(--nav-h);
+  top:0;
   left:0;
   right:0;
   z-index:49;
@@ -70,27 +37,31 @@ $toc-w:13rem;
 // 머리
 // ---------------------------------------------------------------------------
 .post-head {
-  padding-bottom:2rem;
-  margin-bottom:2.5rem;
-  border-bottom:1px solid var(--line);
+  margin-bottom:2rem;
 
+  // "← {카테고리} 목록" — 작은 회색 링크. 목록으로 돌아가는 길이 제목 위에 있다.
+  &__back {
+    display:inline-block;
+    margin-bottom:1rem;
+    font-size:var(--fs-meta);
+    color:var(--text-muted);
+    &:hover { color:var(--accent); }
+  }
+
+  // 카테고리 알약 배지(.pill, base.scss). 링크는 바로 위 "← 목록" 이 맡는다.
+  &__cat { margin-bottom:.75rem; }
+
+  // 날짜 · 읽는 시간
   &__meta {
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    gap:.25rem .6rem;
-    font-family:var(--font-mono);
+    gap:.25rem .5rem;
+    margin-top:1rem;
     font-size:var(--fs-small);
     color:var(--text-muted);
-    margin-bottom:.75rem;
 
     time { font-variant-numeric:tabular-nums; }
-  }
-
-  &__cat {
-    color:var(--accent);
-    font-weight:600;
-    &:hover { text-decoration:underline; }
   }
 
   &__title { letter-spacing:-.03em; }
@@ -144,12 +115,9 @@ $toc-w:13rem;
 // 기준으로 본문 폭을 그대로 쓰면 높이가 600px 대까지 커져 첫 화면을 거의 다 먹는다.
 // 26rem(416px) 이면 그 그림이 362px 이다.
 .post-hero {
-  // 로고형 썸네일은 배경이 흰색이라 여백이 없으면 구분선·본문에 바로 붙는다.
-  //
-  // 위 값이 아래보다 큰 이유: .post-head 의 margin-bottom(2.5rem) 과 병합돼
-  // 둘 중 큰 값만 남는다. 2.5rem 을 주면 실제 간격이 그대로 2.5rem 이다.
-  // (격자에서는 마진이 안 합쳐져 두 값이 더해진다 — 그래서 넓은 화면에서는 위쪽을 1.5rem 으로 줄여 같은 4rem 을 만든다.)
-  margin:4rem 0 3.5rem;
+  // 로고형 썸네일은 배경이 흰색이라 테두리가 없으면 둥근 모서리가 안 보이고 본문에 번져 보인다.
+  // 위 값이 .post-head 의 margin-bottom(2rem)과 병합돼 둘 중 큰 값만 남는다.
+  margin:2rem 0 2.5rem;
 
   img {
     display:block;
@@ -157,10 +125,9 @@ $toc-w:13rem;
     max-width:26rem;
     height:auto;
     margin:0 auto;        // 폭을 줄인 만큼 좌우로 남는 자리를 균등하게
-    border-radius:var(--r);
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
   }
-
-  @media (min-width:$bp-toc) { margin-top:1.5rem; }
 }
 
 // ---------------------------------------------------------------------------
@@ -253,19 +220,13 @@ $toc-w:13rem;
   }
 
   // 도식·코드는 본문 열보다 넓게 — 목록 안에 들어간 것은 열 폭을 지킨다(그래서 직계 자식만).
-  // 둘레 여백은 목차 격자가 비워 둔다(위 .wrap--post 의 6.5rem).
   > .diagram,
   > .archify,
   > .highlighter-rouge,
   > pre { @include is-wide; }
 
-  // 표는 내용 폭 그대로 두되 상한만 넓은 요소와 같다. 열보다 좁으면 본문 왼쪽 가장자리에 붙고, 열보다 넓어지면
-  // 가운데 기준으로 양쪽에 걸친다 — translate 의 % 는 표 자신의 폭 기준이라 "넘친 만큼의 절반"을 자기 폭을 몰라도 옮길 수 있다
-  // (좁은 화면에서는 폭이 열 폭을 못 넘어 0 이다).
-  > table {
-    max-width:min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem);
-    translate:min(0px, calc(var(--w-text) / 2 - 50%));
-  }
+  // 표는 내용 폭 그대로 두되 상한만 넓은 요소와 같다. 본문 왼쪽 가장자리에서 시작해 오른쪽으로 상한까지 뻗는다.
+  > table { max-width:var(--col-w); }
 }
 
 // 어두운 판은 코드 블록이 바탕과 비슷해져 테두리로 경계를 준다
@@ -278,10 +239,8 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
 // auto 로 두면 글마다 라벨 폭이 달라져 카드가 들쑥날쑥해 보인다.
 // ---------------------------------------------------------------------------
 .post-sum {
-  // 아래 2rem 은 뒤따르는 목차·본문과의 간격이다. 위쪽 2.5rem 은 .post-head 의 아래 여백과 합쳐지는데
-  // 격자(1200px 이상)에서는 안 합쳐져 두 배가 되므로 거기서는 0 으로 둔다.
-  margin:2.5rem 0 2rem;
-  @media (min-width:$bp-toc) { margin-top:0; }
+  // 아래 2rem 은 뒤따르는 목차·본문과의 간격이다. 위쪽은 .post-head 의 아래 여백(2rem)과 합쳐진다.
+  margin:2rem 0 2rem;
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   overflow:hidden;
@@ -363,10 +322,10 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
 }
 
 // ---------------------------------------------------------------------------
-// 목차 — nav 하나가 두 자리를 맡는다.
+// 본문 위 접힘 목차 — 900px 미만에서만 보인다.
 //
-// 1200px 이상: 오른쪽 칸에 붙어 스크롤을 따라다니고 늘 펼쳐져 있다(summary 는 숨김).
-// 그 아래: 요약 카드와 본문 사이에서 <details> 로 접힌다. 열린 상태는 post.js 가 폭에 맞춘다.
+// 900px 이상에서는 왼쪽 메뉴 안의 목차(rail.scss)가 맡으므로 이 nav 는 감춘다. 목록의 모양(왼쪽 선·읽는 중 강조)은 두 곳이 같다.
+// 감추는 것은 display:none 이라 낭독기에도 목차가 한 번만 읽힌다.
 // ---------------------------------------------------------------------------
 .toc {
   margin:0 0 2rem;
@@ -409,29 +368,7 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
   // 지금 읽고 있는 절(post.js 가 붙인다). 굵기가 아니라 색·막대로 알린다 — 굵기가 바뀌면 글자 폭이 달라져 줄바꿈이 흔들린다.
   .is-active > a { color:var(--accent); border-left-color:var(--accent); }
 
-  @media (min-width:$bp-toc) {
-    grid-column:2;
-    grid-row:1 / span 12;       // 머리부터 끝까지 이어진 칸 — 그 안에서 sticky 가 움직인다
-    align-self:start;
-    position:sticky;
-    top:calc(var(--nav-h) + 2rem);
-    max-height:calc(100vh - var(--nav-h) - 4rem);
-    overflow-y:auto;
-    margin:0;
-    width:$toc-w;
-
-    &__box { border:0; padding:0; }
-    &__sum { display:none; }
-    &__label {
-      display:block;
-      margin:0 0 .6rem;
-      font-size:var(--fs-xs);
-      font-weight:700;
-      letter-spacing:.06em;
-      color:var(--text-muted);
-    }
-    &__list { margin:0; }
-  }
+  @media (min-width:$bp-drawer) { display:none; }
 }
 
 // ---------------------------------------------------------------------------
