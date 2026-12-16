@@ -5,11 +5,7 @@ description: "사이트맵 날짜와 RSS 빈 항목 32건, 닫는 wbr 태그 등
 categories:
   - Develop
 tags:
-  - Jekyll
-  - RSS
-  - 사이트맵
-  - 접근성
-  - 교차 검토
+  - 교차 리뷰
 
 date: 2026-11-04
 ---

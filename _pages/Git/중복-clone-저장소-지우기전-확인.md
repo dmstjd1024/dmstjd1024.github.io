@@ -4,9 +4,6 @@ description: "두 벌로 clone 된 저장소를 지우기 전에 볼 것"
 
 categories:
   - Git
-tags:
-  - Git
-  - 브랜치
 
 date: 2026-09-09
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"

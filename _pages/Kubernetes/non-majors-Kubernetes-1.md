@@ -5,8 +5,8 @@ description: "Nginx 파드에 로컬에서 접속하고, Spring Boot 파드 예�
 categories:
   - Kubernetes
 tags:
-  - Kubernetes
-  - Docker
+  - 쿠버네티스 오브젝트
+  - 컨테이너 이미지
 
 date: 2025-05-28
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"

@@ -5,10 +5,8 @@ description: "부모 탐색 폴백의 깊이 제한을 10에서 50으로 늘리�
 categories:
   - Java
 tags:
-  - AI
-  - Claude Code
-  - Java
-  - 리팩터링
+  - 예외 처리
+  - 로깅·모니터링
 
 date: 2026-03-25
 thumbnail: "/assets/img/thumbnail/java_thumbnail.png"

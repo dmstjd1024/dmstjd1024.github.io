@@ -5,11 +5,11 @@ description: "변경 적용 후 테스트 합계는 로컬에서 179초에서 10
 categories:
   - CI
 tags:
-  - AI
-  - Claude Code
-  - CI
-  - Gradle
-  - 테스트
+  - 병렬 처리
+  - JVM
+  - CI/CD
+  - 계측
+  - GitHub Actions
 
 date: 2026-08-06
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"

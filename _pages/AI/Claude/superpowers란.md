@@ -5,10 +5,8 @@ description: "플러그인이 강제하는 절차"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Superpowers
-  - 개발환경
+  - 에이전틱 워크플로우
+  - 스킬
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

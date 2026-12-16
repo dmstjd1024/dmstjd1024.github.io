@@ -5,11 +5,7 @@ description: "로컬은 되는데 배포 환경에서만 안 된 이유"
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
-  - Next.js
-  - 브라우저 API
+  - 예외 처리
 
 date: 2026-04-20
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

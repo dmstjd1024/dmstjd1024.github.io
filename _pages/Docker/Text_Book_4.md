@@ -5,7 +5,7 @@ description: "Docker Hub 푸시와 사설 레지스트리 운영을 실습하고
 categories:
  - Docker
 tags:
-  - Docker
+  - 컨테이너 이미지
 
 date: 2026-08-19
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

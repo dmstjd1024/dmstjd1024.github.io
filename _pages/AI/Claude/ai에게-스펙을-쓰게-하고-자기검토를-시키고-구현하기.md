@@ -5,10 +5,8 @@ description: "조직 재배정 엑셀 업로드 기능의 명세를 커밋하고
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Cursor
-  - 개발방법론
+  - 에이전틱 워크플로우
+  - 교차 리뷰
 
 date: 2026-04-15
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

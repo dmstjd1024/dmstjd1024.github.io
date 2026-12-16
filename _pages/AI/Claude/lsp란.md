@@ -4,11 +4,6 @@ subtitle: "언어 서버로 코드 심볼의 정의와 참조를 찾고 이름�
 description: "언어 서버로 코드 심볼의 정의와 참조를 찾고 이름을 바꿀 수 있다. 주로 쓰는 언어의 서버를 설치한 뒤 인식된 서버는 3개에서 7개로 늘었다"
 categories:
   - AI
-tags:
-  - AI
-  - Claude Code
-  - LSP
-  - 개발환경
 
 date: 2026-08-31
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

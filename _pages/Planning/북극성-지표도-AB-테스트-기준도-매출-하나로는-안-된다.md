@@ -5,9 +5,8 @@ description: "북극성 지표는 고객이 제품에서 얻는 가치를 측정
 categories:
   - Planning
 tags:
-  - 서비스기획
-  - 지표
-  - A/B테스트
+  - 지표 설계
+  - A/B 테스트
 
 date: 2026-11-03 09:07
 thumbnail: "/assets/img/thumbnail/ect_thumbnail.jpg"

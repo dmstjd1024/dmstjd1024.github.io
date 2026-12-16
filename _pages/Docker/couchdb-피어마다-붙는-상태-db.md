@@ -5,10 +5,7 @@ description: "Fabric 상태 DB 를 LevelDB 대신 CouchDB 로"
 categories:
   - Docker
 tags:
-  - Docker
-  - CouchDB
   - Hyperledger Fabric
-  - Kubernetes
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

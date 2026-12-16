@@ -6,11 +6,8 @@ description: "reveal의 성공 반환 뒤 창 좌표를 확인하고 재시도�
 categories:
   - Develop
 tags:
-  - CDP
-  - 자동화
-  - 데몬
-  - 예외처리
-  - 폴백
+  - 브라우저 자동화
+  - 예외 처리
 
 date: 2026-09-06
 ---

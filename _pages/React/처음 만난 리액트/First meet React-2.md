@@ -5,8 +5,8 @@ description: "State 와 Hooks — useState 부터 useRef 까지"
 categories:
   - React
 tags:
-  - Frontend
-  - React
+  - React Hooks
+  - 상태 관리
 
 date: 2025-07-12
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

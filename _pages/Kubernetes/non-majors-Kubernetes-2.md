@@ -5,7 +5,7 @@ description: "쿠버네티스 기본 오브젝트"
 categories:
  - Kubernetes
 tags:
-  - Kubernetes
+  - 쿠버네티스 오브젝트
 
 date: 2026-08-19
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"

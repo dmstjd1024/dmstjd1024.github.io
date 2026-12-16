@@ -6,11 +6,7 @@ description: "인라인 북마클릿과 DOM에 삽입한 script의 차이, 합�
 categories:
   - Develop
 tags:
-  - 북마클릿
   - CSP
-  - 클립보드
-  - 브라우저
-  - 자바스크립트
 
 date: 2026-09-16
 ---

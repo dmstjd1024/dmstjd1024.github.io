@@ -5,11 +5,6 @@ description: "0.17.4 는 문서와 달리 주소 여러 개를 받지 못한다.
 
 categories:
   - Infra
-tags:
-  - Paseo
-  - Tailscale
-  - 데몬 설정
-  - 트러블슈팅
 
 date: 2026-11-26
 ---

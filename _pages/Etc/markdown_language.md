@@ -4,8 +4,6 @@ subtitle: "자주 쓰는 문법 한 장 정리"
 description: "자주 쓰는 문법 한 장 정리"
 categories:
   - Etc
-tags:
-  - markdown
 
 date: 2025-05-30
 thumbnail: "/assets/img/thumbnail/markdown_thumbnail.webp"

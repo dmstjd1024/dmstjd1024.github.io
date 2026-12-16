@@ -5,11 +5,8 @@ description: "MCP 서버 3종의 전역 등록을 해제하고 터미널 세션�
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
   - MCP
-  - 개발환경
-  - 메모리
+  - Claude Code
 
 date: 2026-10-07
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"

@@ -5,10 +5,7 @@ description: "ML을 활성화한 백테스트에서 평균 수익률과 승률�
 categories:
   - Etc
 tags:
-  - AI
-  - Claude Code
-  - 자동매매
-  - 머신러닝
+  - 백테스트
 
 date: 2026-07-29
 thumbnail: "/assets/img/thumbnail/ect_thumbnail.jpg"

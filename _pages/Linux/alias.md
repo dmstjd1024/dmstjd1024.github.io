@@ -5,8 +5,7 @@ description: "자주 쓰는 명령을 줄여 쓰기"
 categories:
   - Linux
 tags:
-  - linux
-  - ubuntu
+  - 셸 환경 설정
 
 date: 2025-07-06
 thumbnail: "/assets/img/thumbnail/linux_thumbnail.jpg"

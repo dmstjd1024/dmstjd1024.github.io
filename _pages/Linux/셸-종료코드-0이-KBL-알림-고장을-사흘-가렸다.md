@@ -6,11 +6,9 @@ description: "12/12~14 kbl-notify 가 exit=1 로 실패하는 동안 매일 오�
 categories:
   - Linux
 tags:
-  - launchd
-  - 종료코드
   - 셸 스크립트
-  - 크론잡
-  - 토큰 만료
+  - 로깅·모니터링
+  - 세션 관리
 
 date: 2026-12-14
 ---

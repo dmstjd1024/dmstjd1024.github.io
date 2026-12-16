@@ -5,10 +5,9 @@ description: "busybox 를 초기화 작업에 쓰는 법"
 categories:
   - Docker
 tags:
-  - Docker
-  - Kubernetes
-  - busybox
-  - Hyperledger Besu
+  - 컨테이너 볼륨
+  - 쿠버네티스 오브젝트
+  - 컨테이너 이미지
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

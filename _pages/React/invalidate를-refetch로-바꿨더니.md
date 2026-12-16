@@ -5,11 +5,8 @@ description: "비활성 쿼리의 기본 갱신 시점과 공통 핸들러의 �
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
   - TanStack Query
-  - React
-  - Next.js
+  - 캐시 전략
 
 date: 2026-05-07
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

@@ -5,8 +5,7 @@ description: "1장부터 끝까지 읽고 남은 것"
 categories:
   - Develop
 tags:
-  - Develop
-  - Clean Code
+  - 클린 코드
 
 date: 2025-05-27
 thumbnail: "/assets/img/thumbnail/clean_code_cover.jpg"

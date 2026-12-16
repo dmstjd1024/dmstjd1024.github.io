@@ -5,8 +5,7 @@ description: "배달앱 예시의 RICE 1위 후보는 이번 개발 범위에서
 categories:
   - Planning
 tags:
-  - 서비스기획
-  - 우선순위
+  - 우선순위화
 
 date: 2026-11-03 09:05
 thumbnail: "/assets/img/thumbnail/ect_thumbnail.jpg"

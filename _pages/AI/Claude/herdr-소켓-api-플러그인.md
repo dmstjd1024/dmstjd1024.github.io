@@ -5,12 +5,7 @@ description: "Herdr 소켓 API 로 플러그인 만들기"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Herdr
-  - api
-  - 플러그인
-  - 개발환경
+  - 외부 API 연동
 
 date: 2026-09-14
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"

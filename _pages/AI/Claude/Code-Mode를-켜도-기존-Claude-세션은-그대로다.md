@@ -7,10 +7,7 @@ categories:
   - AI
 tags:
   - Claude Code
-  - Code Mode
-  - Paseo
-  - 세션 관리
-  - 환경변수
+  - 에이전트 세션 관리
 
 date: 2026-12-09
 ---

@@ -4,11 +4,6 @@ subtitle: "프로젝트 시작 — 기술 선택과 파트 나누기"
 description: "프로젝트 시작 — 기술 선택과 파트 나누기"
 categories:
   - Spring
-tags:
-  - Spring
-  - JPA
-  - entity
-  - TICKET-EXPEDITIONARY-FORCE
 
 date: 2023-01-06
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

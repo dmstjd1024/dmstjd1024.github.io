@@ -5,11 +5,11 @@ description: "운영 DB의 파일 경로와 사유를 별도 컬럼으로 나누
 categories:
   - Database
 tags:
-  - Aurora
-  - MySQL
-  - 무중단 배포
   - 스키마 마이그레이션
-  - DDL
+  - 점진적 마이그레이션
+  - 무중단 배포
+  - 헬스체크·롤백
+  - MySQL
 
 date: 2026-09-28
 ---

@@ -5,11 +5,9 @@ description: "되돌렸더니 엉뚱한 값이 살아났다"
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
-  - ag-Grid
-  - 성능최적화
+  - React Hooks
+  - AG Grid
+  - 상태 관리
 
 date: 2026-08-22
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

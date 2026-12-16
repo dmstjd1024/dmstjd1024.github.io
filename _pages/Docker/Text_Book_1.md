@@ -4,8 +4,6 @@ subtitle: "컨테이너 로그와 상태를 확인하고 포트를 공개해 웹
 description: "컨테이너 로그와 상태를 확인하고 포트를 공개해 웹사이트를 실행한다"
 categories:
  - Docker
-tags:
-  - Docker
 
 date: 2025-05-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

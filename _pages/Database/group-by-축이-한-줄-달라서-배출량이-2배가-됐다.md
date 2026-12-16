@@ -5,11 +5,7 @@ description: "두 CTE 의 집계 축이 어긋나 있었다"
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
-  - SQL
-  - 데이터베이스
-  - 테스트
+  - 회귀 테스트
 
 date: 2026-08-18
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

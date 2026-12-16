@@ -5,10 +5,7 @@ description: "호스트와 클러스터 노드에서 접근하는 레지스트�
 categories:
   - Docker
 tags:
-  - Docker
-  - Registry
-  - Kubernetes
-  - 폐쇄망
+  - 컨테이너 이미지
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

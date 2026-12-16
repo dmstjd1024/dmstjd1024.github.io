@@ -5,8 +5,7 @@ description: "백기선 Live Study 1주차"
 categories:
   - Java
 tags:
-  - Java
-  - 백기선 Live Study
+  - JVM
 
 date: 2023-01-06
 thumbnail: "/assets/img/thumbnail/java_thumbnail.png"

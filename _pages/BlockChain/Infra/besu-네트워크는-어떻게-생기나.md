@@ -5,11 +5,9 @@ description: "Helm 설치 묶음은 5개였다. 검증자 4개를 요청하면 �
 categories:
   - BlockChain
 tags:
-  - BlockChain
   - Hyperledger Besu
-  - Kubernetes
   - Helm
-  - 폐쇄망
+  - 컨테이너 이미지
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/besu_thumbnail.png"

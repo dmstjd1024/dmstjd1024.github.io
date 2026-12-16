@@ -6,10 +6,7 @@ description: "07:01 근거 검증에서 {'ok': false}, 위반 2건이 나왔다.
 categories:
   - AI
 tags:
-  - LLM
   - 근거 검증
-  - 블로그 자동화
-  - 예약 작업
 
 date: 2026-12-13
 ---

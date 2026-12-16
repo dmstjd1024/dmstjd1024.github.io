@@ -5,11 +5,8 @@ description: "토큰이 만료된 뒤에도 persist로 저장한 isAuthenticated
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - Zustand
-  - React
-  - Next.js
+  - 상태 관리
+  - 세션 관리
 
 date: 2026-05-09
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

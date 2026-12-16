@@ -5,9 +5,7 @@ description: "원본 로드맵 132개 항목을 합치지 않고 전부 그렸�
 categories:
   - Develop
 tags:
-  - Develop
-  - 로드맵
-  - Backend
+  - 학습 로드맵
 
 date: 2026-08-22
 last_modified_at: 2026-11-04

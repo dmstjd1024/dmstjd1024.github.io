@@ -5,10 +5,7 @@ description: "fix 접두사가 대부분이었던 한 달치 커밋"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Git
-  - 개발문화
+  - 근거 검증
 
 date: 2026-05-15
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

@@ -6,10 +6,8 @@ description: "엔진 밖에서도 실전 키는 3/26, 모의 키는 26/26이었�
 categories:
   - Develop
 tags:
-  - KIS
-  - 웹소켓
-  - 자동매매
-  - 원인분석
+  - WebSocket
+  - 외부 API 연동
 
 date: 2026-10-13
 ---

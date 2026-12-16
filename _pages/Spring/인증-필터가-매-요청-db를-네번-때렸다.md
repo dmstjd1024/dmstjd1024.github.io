@@ -5,10 +5,8 @@ description: "병목은 비즈니스 코드가 아니라 공통 경로였다"
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - Spring
-  - 성능
+  - 쿼리 최적화
+  - 캐시 전략
 
 date: 2026-05-07
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

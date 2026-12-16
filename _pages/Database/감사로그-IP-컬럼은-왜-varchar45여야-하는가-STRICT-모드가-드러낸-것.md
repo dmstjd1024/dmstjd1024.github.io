@@ -6,10 +6,8 @@ categories:
   - Database
 tags:
   - MySQL
-  - STRICT_TRANS_TABLES
-  - IPv6
-  - Spring
-  - 감사로그
+  - 스키마 마이그레이션
+  - 입력 검증
 
 date: 2026-09-15
 ---

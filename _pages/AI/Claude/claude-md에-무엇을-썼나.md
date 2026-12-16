@@ -5,10 +5,8 @@ description: "4개월간 쌓인 규칙 14개"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - 개발문화
-  - 개발환경
+  - CLAUDE.md
+  - 프롬프트 설계
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

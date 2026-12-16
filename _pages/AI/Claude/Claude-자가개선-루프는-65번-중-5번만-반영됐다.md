@@ -6,12 +6,7 @@ description: "65회 실행 중 코드 반영은 5회였고 모두 전략 수치 
 categories:
   - AI
 tags:
-  - Claude
-  - 자동매매
-  - 자가개선 루프
-  - Human-in-the-loop
-  - Pull Request
-  - loop
+  - 무인 코딩 루프
 
 date: 2026-10-08
 ---

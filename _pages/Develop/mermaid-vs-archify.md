@@ -5,10 +5,7 @@ description: "둘을 나란히 비교하기"
 categories:
   - Develop
 tags:
-  - AI
-  - Claude Code
-  - 다이어그램
-  - jekyll
+  - 기술 문서화
 
 date: 2026-09-17
 mermaid: true

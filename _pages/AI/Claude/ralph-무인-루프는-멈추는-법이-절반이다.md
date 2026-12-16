@@ -5,11 +5,10 @@ description: "Ralph 패턴과 무인 루프의 멈춤 조건"
 categories:
  - AI
 tags:
-  - AI
-  - Claude Code
-  - 자동화
-  - 에이전트
-  - loop
+  - 무인 코딩 루프
+  - 타임아웃·재시도
+  - 프롬프트 설계
+  - 셸 스크립트
 
 date: 2026-10-01
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

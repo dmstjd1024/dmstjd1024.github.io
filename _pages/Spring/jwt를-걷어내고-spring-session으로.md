@@ -5,11 +5,8 @@ description: "전환 자체는 하루였다"
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - Spring Security
+  - 세션 관리
   - Redis
-  - 세션
 
 date: 2026-05-13
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

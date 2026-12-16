@@ -7,9 +7,6 @@ categories:
   - AI
 tags:
   - MCP
-  - Claude
-  - 자동화
-  - 브라우저
 
 date: 2026-09-20
 ---

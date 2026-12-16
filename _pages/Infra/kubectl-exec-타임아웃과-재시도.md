@@ -5,10 +5,8 @@ description: "셸 스크립트에 타임아웃과 재시도 넣기"
 categories:
   - Infra
 tags:
-  - AI
-  - Claude Code
-  - Kubernetes
-  - 셸스크립트
+  - 타임아웃·재시도
+  - 셸 스크립트
 
 date: 2026-05-11
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"

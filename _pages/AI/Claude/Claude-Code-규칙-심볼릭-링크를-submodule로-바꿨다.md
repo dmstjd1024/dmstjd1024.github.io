@@ -6,10 +6,9 @@ description: "@ import는 안쪽 폴더에서 NONE이었고, .claude/rules는 �
 categories:
   - AI
 tags:
+  - 설정 동기화
   - Claude Code
-  - git submodule
   - CLAUDE.md
-  - .claude/rules
 
 date: 2026-11-06
 ---

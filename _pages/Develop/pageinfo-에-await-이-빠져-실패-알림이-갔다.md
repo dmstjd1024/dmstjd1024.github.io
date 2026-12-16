@@ -6,11 +6,8 @@ description: "무신사 쿠폰 자동 클릭이 '쿠폰이 발급되었습니다
 categories:
   - Develop
 tags:
-  - Node.js
   - 브라우저 자동화
-  - async/await
-  - 정규식
-  - launchd
+  - 비동기 처리
 
 date: 2026-11-21
 ---

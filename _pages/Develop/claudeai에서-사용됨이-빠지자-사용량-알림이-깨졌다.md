@@ -6,10 +6,7 @@ description: "36% 사용됨 → 37% 표기 변경을 모니터가 '렌더 안 �
 categories:
   - Develop
 tags:
-  - Claude
-  - Python
-  - 스크래핑
-  - 모니터링
+  - 로깅·모니터링
 
 date: 2026-12-10
 ---

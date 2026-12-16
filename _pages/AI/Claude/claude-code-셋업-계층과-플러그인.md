@@ -5,10 +5,11 @@ description: "계층, 플러그인, 그리고 상시 로드 비용"
 categories:
   - AI
 tags:
-  - AI
+  - CLAUDE.md
+  - 설정 동기화
+  - 훅
+  - 스킬
   - Claude Code
-  - dotfiles
-  - 개발환경
 
 date: 2026-08-26 10:01:00 +0900
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

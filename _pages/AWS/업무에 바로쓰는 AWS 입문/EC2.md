@@ -4,9 +4,6 @@ subtitle: "가상 서버의 구매 옵션과 블록 스토리지를 정리하고
 description: "가상 서버의 구매 옵션과 블록 스토리지를 정리하고, 로드 밸런서 유형과 요청 처리 방식을 설명한다"
 categories:
   - AWS
-tags:
-  - AWS
-  - EC2
 
 date: 2025-06-03
 thumbnail: "/assets/img/thumbnail/aws_thumbnail.jpeg"

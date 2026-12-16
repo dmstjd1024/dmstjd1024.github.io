@@ -6,11 +6,8 @@ description: "장중 점수를 장 시작 시점에 이미 안 것처럼 계산�
 categories:
   - AI
 tags:
-  - Codex
   - 백테스트
-  - 자동매매
-  - look-ahead bias
-  - 교차 검토
+  - 교차 리뷰
 
 date: 2026-10-07
 ---

@@ -5,10 +5,8 @@ description: "소비자는 event_id의 UNIQUE 제약으로 중복 저장을 막�
 categories:
   - Messaging
 tags:
-  - Kafka
   - 멱등성
-  - 아웃박스 패턴
-  - 이벤트 설계
+  - Kafka
 
 date: 2026-10-01
 ---

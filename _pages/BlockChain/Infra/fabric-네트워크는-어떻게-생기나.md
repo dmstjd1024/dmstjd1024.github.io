@@ -5,11 +5,8 @@ description: "kubectl hlf 20단계로 Hyperledger Fabric 을 올린 기록"
 categories:
   - BlockChain
 tags:
-  - BlockChain
   - Hyperledger Fabric
-  - Kubernetes
-  - 셸스크립트
-  - 폐쇄망
+  - 셸 스크립트
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/fabric_thumbnail.png"

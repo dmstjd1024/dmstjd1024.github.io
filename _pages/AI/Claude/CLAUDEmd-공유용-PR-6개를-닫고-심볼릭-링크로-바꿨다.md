@@ -7,9 +7,7 @@ categories:
   - AI
 tags:
   - CLAUDE.md
-  - Claude Code
-  - 심볼릭 링크
-  - 멀티 레포
+  - 설정 동기화
 
 date: 2026-11-05
 ---

@@ -6,10 +6,10 @@ description: "로컬에서 응답 중앙값 1.03초인 제품 표 호출을 따�
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
+  - N+1
+  - 계측
   - PostgreSQL
-  - 성능최적화
+  - 로깅·모니터링
 
 date: 2026-12-14
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

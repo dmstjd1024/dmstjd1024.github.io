@@ -5,9 +5,7 @@ description: "MCP는 LLM 에이전트가 외부 도구와 데이터에 연결하
 categories:
   - AI
 tags:
-  - AI
   - MCP
-  - LLM
 
 date: 2025-06-04
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"

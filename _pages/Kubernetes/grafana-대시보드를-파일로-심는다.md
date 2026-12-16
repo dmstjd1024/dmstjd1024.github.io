@@ -5,10 +5,8 @@ description: "Grafana 를 코드로 관리하기"
 categories:
   - Kubernetes
 tags:
-  - Kubernetes
-  - Grafana
-  - ConfigMap
-  - 모니터링
+  - 로깅·모니터링
+  - 쿠버네티스 오브젝트
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/grafana_thumbnail.png"

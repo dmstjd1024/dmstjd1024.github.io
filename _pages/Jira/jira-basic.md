@@ -4,11 +4,6 @@ subtitle: "JIRA 입문"
 description: "JIRA 입문"
 categories:
  - Jira
-tags:
-  - Jira
-  - atlassian
-  - 협업
-  - 이슈트래커
 
 date: 2026-08-19
 thumbnail: "/assets/img/thumbnail/jira_thumbnail.png"

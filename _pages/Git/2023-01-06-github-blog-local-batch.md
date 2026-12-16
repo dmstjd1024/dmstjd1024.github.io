@@ -5,9 +5,7 @@ description: "실행 스크립트 만들어 두기"
 categories:
   - Git
 tags:
-  - Git
-  - github
-  - jekyll
+  - 셸 스크립트
 
 date: 2023-01-06
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"

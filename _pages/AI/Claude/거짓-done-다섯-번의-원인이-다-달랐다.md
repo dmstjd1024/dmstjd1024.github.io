@@ -6,11 +6,10 @@ description: "같은 증상이 다섯 번 났고 원인은 셸·프롬프트·CL
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - 에이전트
-  - Git
-  - loop
+  - 무인 코딩 루프
+  - 근거 검증
+  - 교차 리뷰
+  - 회귀 테스트
 
 date: 2026-10-23 10:03:00 +0900
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

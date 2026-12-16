@@ -6,11 +6,9 @@ description: "자동매매 봇을 두 에이전트에게 라운드 3~9까지 번
 categories:
   - AI
 tags:
-  - Codex
-  - opencode
-  - 코드리뷰
-  - 자동매매
-  - 보안
+  - 교차 리뷰
+  - 근거 검증
+  - 보안 취약점
 
 date: 2026-10-06
 ---

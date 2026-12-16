@@ -6,12 +6,11 @@ description: "화면 1장 생성이 77~122초 걸려 MCP 도구 대기 시간을
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
+  - 타임아웃·재시도
   - MCP
-  - Codex
-  - dotfiles
-  - 셸스크립트
+  - 설정 동기화
+  - 비밀 관리
+  - 셸 스크립트
 
 date: 2026-12-14
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

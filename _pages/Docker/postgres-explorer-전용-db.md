@@ -5,10 +5,10 @@ description: "PostgreSQL 을 클러스터 안에 두기"
 categories:
   - Docker
 tags:
-  - Docker
-  - PostgreSQL
   - Hyperledger Fabric
-  - Kubernetes
+  - 스키마 마이그레이션
+  - 비밀 관리
+  - PostgreSQL
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

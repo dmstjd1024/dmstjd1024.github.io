@@ -5,11 +5,11 @@ description: "모델 초기 로딩과 문서 처리 지연으로 기존 동기 �
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - Spring
-  - 비동기
-  - API설계
+  - 비동기 처리
+  - 타임아웃·재시도
+  - 멱등성
+  - 트랜잭션
+  - 점진적 마이그레이션
 
 date: 2026-07-02
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

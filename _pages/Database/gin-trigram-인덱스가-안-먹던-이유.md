@@ -5,10 +5,9 @@ description: "인덱스가 쿼리 플랜에 오르기까지 13일"
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
   - PostgreSQL
-  - 성능최적화
+  - 인덱스
+  - 쿼리 최적화
 
 date: 2026-03-25
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

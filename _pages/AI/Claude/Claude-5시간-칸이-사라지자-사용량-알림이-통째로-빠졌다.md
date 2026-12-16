@@ -5,10 +5,7 @@ description: "5시간 세션 값이 없으면 주간 사용량이 5% 단위를 �
 categories:
   - AI
 tags:
-  - Claude
-  - Codex
-  - 사용량 모니터링
-  - Python
+  - 로깅·모니터링
 
 date: 2026-11-02
 ---

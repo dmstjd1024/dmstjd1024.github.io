@@ -5,10 +5,7 @@ description: "봇 2종을 파이프라인에 넣고 배운 것"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - 코드리뷰
-  - 개발문화
+  - 교차 리뷰
 
 date: 2026-07-13
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

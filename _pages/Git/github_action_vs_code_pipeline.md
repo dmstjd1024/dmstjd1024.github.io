@@ -5,10 +5,8 @@ description: "워크플로와 파이프라인의 구성 요소, 서비스별 요
 categories:
   - Git
 tags:
-  - Git
-  - github
   - GitHub Actions
-  - code Pipeline
+  - CI/CD
 
 date: 2025-05-27
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"

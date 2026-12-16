@@ -5,11 +5,8 @@ description: "JIRA 활용"
 categories:
  - Jira
 tags:
-  - Jira
-  - atlassian
-  - rovo
-  - AI
   - MCP
+  - 외부 API 연동
 
 date: 2026-08-20
 thumbnail: "/assets/img/thumbnail/jira_thumbnail.png"

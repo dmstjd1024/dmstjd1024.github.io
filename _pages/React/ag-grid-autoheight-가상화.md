@@ -5,10 +5,9 @@ description: "columnDefs 재생성·전체 remap·autoHeight 세 가지 원인"
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
-  - 성능최적화
+  - AG Grid
+  - 렌더링 최적화
+  - React Hooks
 
 date: 2026-06-02
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

@@ -5,7 +5,7 @@ description: "컨테이너 삭제 후 데이터 보존, 호스트 파일 공유,
 categories:
  - Docker
 tags:
-  - Docker
+  - 컨테이너 볼륨
 
 date: 2026-08-19
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

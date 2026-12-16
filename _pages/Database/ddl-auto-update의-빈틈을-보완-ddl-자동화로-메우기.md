@@ -5,11 +5,9 @@ description: "애플리케이션 시작 시 보완 SQL 파일을 자동으로 �
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
+  - 스키마 마이그레이션
   - JPA
-  - Spring
-  - 데이터베이스
+  - 멱등성
 
 date: 2026-07-30
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

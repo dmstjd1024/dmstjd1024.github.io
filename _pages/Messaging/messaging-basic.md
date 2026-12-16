@@ -5,10 +5,9 @@ description: "비동기 메시징 입문"
 categories:
  - Messaging
 tags:
-  - messaging
+  - 비동기 처리
   - Kafka
-  - Spring
-  - Backend
+  - 멱등성
 
 date: 2026-08-22
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"

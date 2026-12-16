@@ -5,10 +5,10 @@ description: "캐시 보관 시간을 120초로 늘리고, 화면을 다시 열 
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
-  - RTK Query
+  - 캐시 전략
+  - 상태 관리
+  - 렌더링 최적화
+  - React Hooks
 
 date: 2026-06-12
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

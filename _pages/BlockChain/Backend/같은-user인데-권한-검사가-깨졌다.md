@@ -5,12 +5,9 @@ description: "인증 필터에서 사용자 역할을 함께 조회하도록 바
 categories:
   - BlockChain
 tags:
-  - BlockChain
-  - AI
-  - Claude Code
-  - Spring
   - JPA
-  - 성능
+  - 권한 관리
+  - 쿼리 최적화
 
 date: 2026-05-07
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

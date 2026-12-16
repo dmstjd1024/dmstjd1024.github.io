@@ -5,11 +5,10 @@ description: "오케스트레이터가 외부 diff 프로그램과 텍스트 변
 categories:
   - AI
 tags:
+  - 보안 취약점
   - Codex
-  - Git
-  - 코드리뷰
-  - Docker
-  - 보안
+  - 무인 코딩 루프
+  - 교차 리뷰
 
 date: 2026-10-09
 ---

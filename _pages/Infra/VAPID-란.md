@@ -6,11 +6,8 @@ description: "collie의 VAPID 키와 subject를 설정하고 서비스를 재시
 categories:
   - Infra
 tags:
-  - VAPID
-  - 웹푸시
-  - PWA
-  - iOS
-  - Tailscale
+  - 웹 푸시
+  - 비밀 관리
 
 date: 2026-09-11
 ---

@@ -5,10 +5,9 @@ description: "당시 로컬 설정·플러그인·계정 커넥터를 통한 MCP
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
   - MCP
-  - 개발환경
+  - Claude Code
+  - 보안 취약점
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"

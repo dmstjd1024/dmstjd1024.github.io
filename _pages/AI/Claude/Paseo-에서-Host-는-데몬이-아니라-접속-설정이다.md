@@ -6,10 +6,7 @@ description: "데몬 → 프로젝트 → 워크스페이스 → 에이전트 �
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Paseo
-  - 개발환경
+  - 에이전트 세션 관리
 
 date: 2026-11-30
 ---

@@ -4,12 +4,6 @@ subtitle: "JIRA 활용"
 description: "JIRA 활용"
 categories:
  - Jira
-tags:
-  - Jira
-  - atlassian
-  - jql
-  - 자동화
-  - 협업
 
 date: 2026-08-20
 thumbnail: "/assets/img/thumbnail/jira_thumbnail.png"

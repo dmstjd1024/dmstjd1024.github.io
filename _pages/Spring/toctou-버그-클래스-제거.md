@@ -5,10 +5,8 @@ description: "네트워크 생성 경로에서는 중복 진입과 진행 상태
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - 동시성
-  - Spring
+  - 동시성 제어
+  - 예외 처리
 
 date: 2026-05-10
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

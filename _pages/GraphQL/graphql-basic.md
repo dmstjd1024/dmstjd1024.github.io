@@ -5,10 +5,7 @@ description: "스키마와 리졸버를 설명하고 Spring for GraphQL 예제�
 categories:
  - GraphQL
 tags:
-  - graphql
-  - api
-  - Spring
-  - Backend
+  - API 설계
 
 date: 2026-08-22
 thumbnail: "/assets/img/thumbnail/graphql_thumbnail.png"

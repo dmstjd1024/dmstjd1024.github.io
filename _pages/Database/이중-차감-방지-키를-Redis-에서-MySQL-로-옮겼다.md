@@ -6,11 +6,10 @@ description: "setIfAbsent 키는 트랜잭션 밖에 있어서, 커밋 직후 �
 categories:
   - Database
 tags:
-  - Redis
-  - MySQL
   - 멱등성
   - 트랜잭션
-  - Spring
+  - Redis
+  - MySQL
 
 date: 2026-12-08
 ---

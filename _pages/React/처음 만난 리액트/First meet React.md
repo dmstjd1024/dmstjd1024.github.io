@@ -4,9 +4,6 @@ subtitle: "JSX 문법과 렌더링 원리"
 description: "JSX 문법과 렌더링 원리"
 categories:
   - React
-tags:
-  - Frontend
-  - React
 
 date: 2025-06-03
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

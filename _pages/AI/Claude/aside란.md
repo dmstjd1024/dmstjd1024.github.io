@@ -5,11 +5,9 @@ description: "CLI·MCP 서버·Claude Code 스킬의 설치 경로와 exec·repl
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Aside
+  - 브라우저 자동화
   - MCP
-  - 개발환경
+  - 설정 동기화
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

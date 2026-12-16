@@ -6,11 +6,7 @@ description: "키 회전 티켓의 전제를 실제 SSH 접속과 공개키 본�
 categories:
   - Infra
 tags:
-  - AWS
-  - EC2
-  - SSH
-  - 보안
-  - 키관리
+  - 비밀 관리
 
 date: 2026-09-14
 ---

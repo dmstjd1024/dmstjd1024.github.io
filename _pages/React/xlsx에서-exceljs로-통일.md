@@ -5,10 +5,7 @@ description: "하나로 통일하기"
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - 리팩터링
-  - TypeScript
+  - 엑셀 처리
 
 date: 2026-07-16
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

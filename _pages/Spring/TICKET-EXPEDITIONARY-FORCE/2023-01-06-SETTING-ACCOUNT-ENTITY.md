@@ -5,10 +5,7 @@ description: "Account 엔티티를 두고 한 고민"
 categories:
   - Spring
 tags:
-  - Spring
   - JPA
-  - entity
-  - TICKET-EXPEDITIONARY-FORCE
 
 date: 2023-01-06
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

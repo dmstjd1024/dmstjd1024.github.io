@@ -5,9 +5,7 @@ description: "거래 처리용 OLTP와 분석용 OLAP를 비교하고, 다중 �
 categories:
   - AWS
 tags:
-  - AWS
-  - RDS
-  - Database
+  - 고가용성
 
 date: 2025-06-05
 thumbnail: "/assets/img/thumbnail/aws_thumbnail.jpeg"

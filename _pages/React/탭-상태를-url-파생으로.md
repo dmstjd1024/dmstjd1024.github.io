@@ -5,11 +5,9 @@ description: "URL 파생 상태로 바꾸기"
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
+  - 상태 관리
+  - React Hooks
   - Next.js
-  - TypeScript
 
 date: 2026-04-19
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

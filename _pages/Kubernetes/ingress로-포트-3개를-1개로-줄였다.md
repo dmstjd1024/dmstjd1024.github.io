@@ -5,10 +5,9 @@ description: "Grafana·Prometheus·Kubernetes Dashboard를 한 포트로 노출�
 categories:
   - Kubernetes
 tags:
-  - Kubernetes
-  - Ingress
-  - nginx
-  - 멀티테넌시
+  - 쿠버네티스 오브젝트
+  - Prometheus
+  - 타임아웃·재시도
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/nginx_thumbnail.png"

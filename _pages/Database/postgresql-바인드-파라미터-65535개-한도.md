@@ -5,10 +5,8 @@ description: "PostgreSQL 바인드 파라미터의 65,535개 한도에 맞춰 �
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
+  - 배치 처리
   - PostgreSQL
-  - MyBatis
 
 date: 2026-03-21
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

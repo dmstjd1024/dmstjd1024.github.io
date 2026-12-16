@@ -5,7 +5,8 @@ description: "이미지 레이어 구조와 빌드 캐시를 재사용하는 Doc
 categories:
  - Docker
 tags:
-  - Docker
+  - 컨테이너 이미지
+  - 캐시 전략
 
 date: 2025-05-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

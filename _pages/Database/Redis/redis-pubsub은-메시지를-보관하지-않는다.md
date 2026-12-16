@@ -6,9 +6,6 @@ categories:
  - Database
 tags:
   - Redis
-  - messaging
-  - Backend
-  - 자료구조
 
 date: 2026-09-22
 thumbnail: "/assets/img/thumbnail/redis_thumbnail.png"

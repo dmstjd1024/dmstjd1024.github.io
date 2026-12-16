@@ -5,12 +5,9 @@ description: "3일간 모바일에서 전송한 키 입력 10건 중 8건이 승
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Herdr
-  - Collie
-  - Tailscale
-  - 개발환경
+  - 에이전틱 워크플로우
+  - 권한 관리
+  - 보안 취약점
 
 date: 2026-09-14
 thumbnail: "/assets/img/thumbnail/collie_thumbnail.png"

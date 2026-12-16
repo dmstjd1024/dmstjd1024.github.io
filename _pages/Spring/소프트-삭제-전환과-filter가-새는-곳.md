@@ -5,11 +5,10 @@ description: "엔티티 14개를 하드 삭제에서 바꾸며"
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - Hibernate
+  - 소프트 삭제
+  - MySQL
   - JPA
-  - 데이터베이스
+  - 인덱스
 
 date: 2026-07-07
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

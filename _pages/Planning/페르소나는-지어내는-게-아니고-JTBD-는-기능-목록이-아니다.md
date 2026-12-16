@@ -5,7 +5,6 @@ description: "조사 기반 페르소나와 밀크셰이크 구매 사례를 통
 categories:
   - Planning
 tags:
-  - 서비스기획
   - 페르소나
   - JTBD
 

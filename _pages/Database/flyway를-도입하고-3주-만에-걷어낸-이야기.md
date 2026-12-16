@@ -5,11 +5,8 @@ description: "Flyway 도입 22일 만에 사용을 중단하고 기준 환경의
 categories:
   - Database
 tags:
-  - AI
-  - Claude Code
   - Flyway
-  - 데이터베이스
-  - 멀티모듈
+  - 스키마 마이그레이션
 
 date: 2026-05-13
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"

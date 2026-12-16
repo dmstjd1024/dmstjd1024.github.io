@@ -5,11 +5,9 @@ description: "배치 조회, IN 조건 집계, SQL SUM, EntityGraph를 적용한
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
+  - N+1
   - JPA
-  - 성능최적화
-  - QueryDSL
+  - 쿼리 최적화
 
 date: 2026-06-12
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

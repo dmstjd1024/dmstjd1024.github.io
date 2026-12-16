@@ -5,10 +5,8 @@ description: "리포트 PDF 생성 시간이 6.4초에서 약 0.7초로 줄었�
 categories:
   - React
 tags:
-  - AI
-  - Claude Code
-  - React
-  - 성능최적화
+  - 렌더링 최적화
+  - 계측
 
 date: 2026-06-21
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"

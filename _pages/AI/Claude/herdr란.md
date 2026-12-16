@@ -5,10 +5,8 @@ description: "코딩 에이전트를 위한 터미널 멀티플렉서"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - Herdr
-  - 개발환경
+  - 에이전틱 워크플로우
+  - 훅
 
 date: 2026-09-10
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"

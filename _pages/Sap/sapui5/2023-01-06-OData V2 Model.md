@@ -5,9 +5,7 @@ description: "모델 인스턴스 생성과 URL 파라미터"
 categories:
   - Sap
 tags:
-  - SAP
-  - SAP-ui5
-  - V2-Model
+  - SAPUI5
 
 date: 2023-01-06
 thumbnail: "/assets/img/thumbnail/sap_thumbnail.png"

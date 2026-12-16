@@ -5,10 +5,7 @@ description: "Fabric 트래픽은 kind의 호스트 포트 매핑으로 전달�
 categories:
   - Kubernetes
 tags:
-  - Kubernetes
-  - Istio
   - Hyperledger Fabric
-  - 폐쇄망
 
 date: 2026-08-28
 thumbnail: "/assets/img/thumbnail/istio_thumbnail.png"

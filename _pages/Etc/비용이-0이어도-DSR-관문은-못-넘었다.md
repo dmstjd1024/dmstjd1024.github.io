@@ -6,11 +6,7 @@ description: "daily-bb-reversion 의 연 샤프는 0.27이었다. DSR 0.95를 �
 categories:
   - Etc
 tags:
-  - DSR
   - 백테스트
-  - 거래비용
-  - 슬리피지
-  - 자동매매
 
 date: 2026-12-07
 ---

@@ -5,10 +5,10 @@ description: "oh-my-claudecode 오케스트레이션 층"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - OMC
-  - 개발환경
+  - 에이전틱 워크플로우
+  - 스킬
+  - 교차 리뷰
+  - 무인 코딩 루프
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

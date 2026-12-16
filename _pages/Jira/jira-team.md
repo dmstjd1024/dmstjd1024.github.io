@@ -5,11 +5,8 @@ description: "JIRA 활용"
 categories:
  - Jira
 tags:
-  - Jira
-  - atlassian
-  - 애자일
   - 스크럼
-  - 협업
+  - 애자일
 
 date: 2026-08-20
 thumbnail: "/assets/img/thumbnail/jira_thumbnail.png"

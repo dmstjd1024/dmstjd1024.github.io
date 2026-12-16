@@ -5,10 +5,7 @@ description: "OMC 자동 실행 규칙"
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - OMC
-  - 개발문화
+  - 에이전틱 워크플로우
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"

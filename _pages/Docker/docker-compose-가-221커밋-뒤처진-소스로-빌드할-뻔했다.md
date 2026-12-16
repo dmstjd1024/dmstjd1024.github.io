@@ -5,11 +5,9 @@ description: "배포 전 점검에서 빌드 경로가 221커밋 뒤처진 체�
 categories:
   - Docker
 tags:
-  - Docker Compose
-  - 배포 스크립트
-  - project-directory
-  - 롤백
-  - 자동매매
+  - 배포 자동화
+  - 컨테이너 이미지
+  - 헬스체크·롤백
 
 date: 2026-11-11
 ---

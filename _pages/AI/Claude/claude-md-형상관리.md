@@ -5,10 +5,7 @@ description: "공유 설정 파일을 계속 추적하면서 작업 디렉터리
 categories:
   - AI
 tags:
-  - AI
-  - Claude Code
-  - dotfiles
-  - 개발환경
+  - 설정 동기화
 
 date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"

@@ -6,11 +6,9 @@ description: "DB를 함께 쓰는 두 서비스 중 한쪽만 PESSIMISTIC_WRITE�
 categories:
   - Database
 tags:
+  - 동시성 제어
   - JPA
-  - 비관적 잠금
-  - 동시성
-  - MySQL
-  - Spring
+  - 트랜잭션
 
 date: 2026-12-15
 ---

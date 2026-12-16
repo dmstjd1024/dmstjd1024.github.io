@@ -5,7 +5,6 @@ description: "구조와 기능, 그리고 내 생각"
 categories:
   - Database
 tags:
-  - Database
   - PostgreSQL
 
 date: 2023-01-06

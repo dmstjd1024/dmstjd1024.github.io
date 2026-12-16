@@ -5,10 +5,7 @@ description: "오픈소스를 포크하지 않고 고치기"
 categories:
   - Infra
 tags:
-  - AI
-  - Claude Code
-  - Kubernetes
-  - Hyperledger Fabric
+  - 쿠버네티스 오브젝트
 
 date: 2026-05-08
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"

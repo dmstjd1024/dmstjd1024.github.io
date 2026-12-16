@@ -5,11 +5,8 @@ description: "읽기 전용 트랜잭션에서 INSERT·UPDATE·DELETE·MERGE를 
 categories:
   - Spring
 tags:
-  - AI
-  - Claude Code
-  - Spring
   - 트랜잭션
-  - 테스트
+  - 회귀 테스트
 
 date: 2026-06-01
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"

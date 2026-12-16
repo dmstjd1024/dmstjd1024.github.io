@@ -5,7 +5,7 @@ description: "Maven으로 만든 JAR를 런타임 이미지에 복사하는 Dock
 categories:
  - Docker
 tags:
-  - Docker
+  - 컨테이너 이미지
 
 date: 2025-07-06
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"

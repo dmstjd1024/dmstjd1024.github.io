@@ -6,11 +6,8 @@ description: "앱키로 토큰은 받았지만 계좌 조회는 'ID와 사용자
 categories:
   - Develop
 tags:
-  - KIS Developers
-  - 한국투자증권 API
-  - 모의투자
-  - 1Password CLI
-  - 자동매매
+  - 외부 API 연동
+  - 비밀 관리
 
 date: 2026-10-10
 ---

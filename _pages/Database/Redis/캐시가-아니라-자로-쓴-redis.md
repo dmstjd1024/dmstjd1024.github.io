@@ -5,10 +5,9 @@ description: "서블릿 필터에서 응답시간을 측정하고, Redis List에
 categories:
  - Database
 tags:
+  - 계측
   - Redis
-  - Spring
-  - Backend
-  - 모니터링
+  - 동시성 제어
 
 date: 2026-08-26
 thumbnail: "/assets/img/thumbnail/redis_thumbnail.png"

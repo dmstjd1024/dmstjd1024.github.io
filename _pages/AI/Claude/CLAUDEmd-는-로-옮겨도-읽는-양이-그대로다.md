@@ -6,10 +6,9 @@ description: "dotfiles 지시문을 약 18,900자에서 13,318자로 줄였다. 
 categories:
   - AI
 tags:
-  - Claude Code
   - CLAUDE.md
-  - dotfiles
-  - 1Password
+  - Claude Code
+  - 스킬
 
 date: 2026-11-30
 ---

@@ -5,11 +5,7 @@ description: "세션 32개 중 29개를 이관했고, 실패한 3개는 모두 C
 categories:
   - AI
 tags:
-  - Paseo
-  - herdr
-  - Tailscale
-  - Codex
-  - Claude Code
+  - 에이전트 세션 관리
 
 date: 2026-11-25
 ---

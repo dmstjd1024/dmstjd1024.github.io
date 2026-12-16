@@ -6,11 +6,7 @@ description: "맥미니 페어링 뒤 푸시 구독은 별도로 켰다. iOS에�
 categories:
   - Etc
 tags:
-  - iOS
-  - WebPush
-  - PWA
-  - 알림
-  - 원격제어
+  - 웹 푸시
 
 date: 2026-09-13
 ---

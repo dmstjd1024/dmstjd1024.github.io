@@ -6,11 +6,7 @@ description: "install.sh가 실행될 때마다 심링크를 통해 공유 setti
 categories:
   - Git
 tags:
-  - Git
-  - skip-worktree
-  - dotfiles
-  - Claude Code
-  - stash
+  - 설정 동기화
 
 date: 2026-11-03
 ---
