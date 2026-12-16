@@ -92,8 +92,6 @@
   <script defer src="{{ '/assets/js/prefetch.js' | prepend: site.baseurl }}"></script>
   {%- if page_type == "post" %}
     <script defer src="{{ '/assets/js/post.js' | prepend: site.baseurl }}"></script>
-  {%- elsif page_type == "category" or page_type == "tag" %}
-    <script defer src="{{ '/assets/js/list.js' | prepend: site.baseurl }}"></script>
   {%- endif %}
   {%- comment -%}
     프론트매터에 archify: true 가 있는 글에서만 불러온다.

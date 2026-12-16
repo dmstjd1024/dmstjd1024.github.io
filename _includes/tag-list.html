@@ -26,7 +26,7 @@
   {%- comment -%} ── 특정 태그의 글 목록 ── {%- endcomment -%}
   {%- assign want = include.inc_tag -%}
   {%- comment -%}
-    post-list.html 과 같은 기준으로 실무 글과 학습 노트를 가른다.
+    post-list.html 과 같은 기준으로 실무 글과 학습 노트를 가른다. 태그 페이지에는 대표 카드가 없고 격자만 있다.
     태그 페이지도 섞이면 똑같이 희석된다 — #java 는 실무 2편이 노트 11편에
     묻혀 있었다 (실측 2026-10-02).
   {%- endcomment -%}
@@ -67,11 +67,11 @@
       {%- if n_main > 0 and n_note > 0 -%}{%- assign split_head = true -%}{%- endif -%}
 
       {%- if n_main > 0 -%}
-        <section class="list-group" data-group="main">
+        <section class="list-group">
           {%- if split_head -%}
             <h2 class="list-group__title">실무 글 <span class="list-group__n">{{ n_main }}</span></h2>
           {%- endif -%}
-          <ul class="post-list" role="list">
+          <ul class="cards" role="list">
             {%- for p in posts -%}
               {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
               {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}
@@ -84,12 +84,12 @@
       {%- endif -%}
 
       {%- if n_note > 0 -%}
-        <section class="list-group list-group--note" data-group="note">
+        <section class="list-group list-group--note">
           {%- if split_head -%}
             <h2 class="list-group__title">학습 노트 <span class="list-group__n">{{ n_note }}</span></h2>
             <p class="list-group__desc">책·강의를 따라 적은 정리. 2026 이전에 쓴 것이다.</p>
           {%- endif -%}
-          <ul class="post-list" role="list">
+          <ul class="cards" role="list">
             {%- for p in posts -%}
               {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
               {%- unless p.tags contains want -%}{%- continue -%}{%- endunless -%}

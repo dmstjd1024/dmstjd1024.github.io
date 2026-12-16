@@ -5,9 +5,8 @@
     inc_level  - _pages 기준 깊이. 1 이면 전체 목록.
     inc_title  - 카테고리 이름
 
-  항목(post-card.html)은 제목 중심 한 줄 목록이다. 요약문은 부제가 없는 글에만 대신 쓰는데,
-  거기에 truncate 를 반드시 건다. 이게 없으면 글 본문 전체가 HTML 로 들어간 뒤 CSS 로
-  한 줄만 보이게 잘리는데, 안 보일 뿐 다운로드는 다 된다. (이전 테마가 이래서 목록 페이지가 무거웠다.)
+  항목(post-card.html)은 썸네일 카드다 — 실무 글 묶음의 첫 글은 대표 카드로 크게, 나머지는 2열 격자다.
+  요약문의 truncate 와 Liquid 걷어내기는 post-card.html 에 있다.
 {%- endcomment -%}
 {%- comment -%}
   이 아래(here)에 속한 글을 모은다.
@@ -87,159 +86,59 @@
       </p>
       <h1 class="list-head__title">{{ include.inc_title | replace: '-', '-<wbr aria-hidden="true">' }}</h1>
     {%- endif -%}
-    {%- comment -%} 칩으로 거르면 list.js 가 이 문장을 "Database 글 N편" 으로 바꾸므로 읽어 주도록 aria-live 를 단다 {%- endcomment -%}
-    <p class="list-head__count" aria-live="polite">
+    <p class="list-head__count">
       글 {{ total }}편
       {%- if n_note > 0 and n_main > 0 %} · 학습 노트 {{ n_note }}편 포함{% endif -%}
     </p>
   </header>
-
-  {%- if include.inc_level == 1 -%}
-    {%- comment -%}
-      최상위 카테고리 칩. 눌러 같은 페이지에서 거른다(list.js). JS 가 없으면 그냥 그 카테고리 페이지로 가는 링크다.
-      칩 이름은 글의 첫 폴더(_pages/<이름>/)와 같아야 한다 — 항목의 data-cat 이 그 값이다.
-      BlockChain/Infra 같은 하위 폴더 글은 BlockChain 에 센다. 하위 카테고리는 그 카테고리 페이지 안의 칩으로만 보인다.
-    {%- endcomment -%}
-    {%- assign tops = site.pages
-          | where_exp: "p", "p.path contains '_pages/' and p.path contains '/index.md'"
-          | sort: "path" -%}
-    <nav class="chips" aria-label="카테고리로 거르기" data-filter>
-      {%- for t in tops -%}
-        {%- assign t_name = t.path | remove_first: '_pages/' | remove: '/index.md' -%}
-        {%- if t_name == '글' or t_name contains '/' or t_name contains 'index.md' -%}{%- continue -%}{%- endif -%}
-        {%- assign t_path = '_pages/' | append: t_name | append: '/' -%}
-        {%- assign t_n = 0 -%}
-        {%- for p in cand -%}
-          {%- if p.path contains t_path -%}{%- unless p.url contains 'index.html' -%}{%- assign t_n = t_n | plus: 1 -%}{%- endunless -%}{%- endif -%}
-        {%- endfor -%}
-        <a class="chip" href="{{ '/' | append: t_name | append: '/' | uri_escape | prepend: site.baseurl }}" data-cat="{{ t_name }}">{{ t_name }} <span class="chip__n">{{ t_n }}</span></a>
-      {%- endfor -%}
-    </nav>
-  {%- else -%}
-    {%- comment -%}
-      같은 묶음의 하위 카테고리를 칩으로 띄운다.
-
-      기준은 "나" 가 아니라 "형제를 묶는 부모" 다. Database 에서는 Database 의 하위가,
-      Database/Redis 에서는 (부모인 Database 의 하위, 즉) 형제들이 나온다. 그래야
-      Redis 에서 Postgresql 로 갈 때 Database 로 한 번 올라갔다 내려오지 않아도 된다.
-
-      서브가 없는 카테고리(Docker 등)에는 칩 줄 자체를 그리지 않는다 —
-      "전체" 하나만 덩그러니 있으면 누를 것도 없이 자리만 차지한다.
-
-      목록을 미리 모아두지 않고, 먼저 개수만 세어 칩을 그릴지 정한 뒤 같은
-      조건으로 한 번 더 돌면서 출력한다.
-    {%- endcomment -%}
-    {%- assign my_seg2 = page.path | remove_first: '_pages/' | split: '/' -%}
-    {%- if my_seg2.size > 2 -%}
-      {%- comment -%}
-        서브에 있다 — 부모를 기준으로 삼는다.
-        here 는 "/Database/Redis/" 처럼 index.html 이 이미 빠진 값이고,
-        split 하면 ["","Database","Redis"] 라 마지막 한 칸을 떼면 부모가 된다.
-      {%- endcomment -%}
-      {%- assign u = here | split: '/' -%}
-      {%- assign u_cut = u.size | minus: 1 -%}
-      {%- assign base_url = u | slice: 0, u_cut | join: '/' | append: '/' -%}
-      {%- assign up_i = my_seg2.size | minus: 3 -%}
-      {%- assign base_name = my_seg2[up_i] -%}
-      {%- assign base_depth = my_seg2.size | minus: 1 -%}
-    {%- else -%}
-      {%- assign base_url = here -%}
-      {%- assign base_name = include.inc_title -%}
-      {%- assign base_depth = my_seg2.size -%}
-    {%- endif -%}
-    {%- assign want_depth = base_depth | plus: 1 -%}
-
-    {%- assign base_path = '_pages' | append: base_url | url_decode -%}
-    {%- assign subs = site.pages
-          | where_exp: "p", "p.path contains base_path"
-          | where_exp: "p", "p.path contains '/index.md'"
-          | sort: "path" -%}
-
-    {%- assign sub_n = 0 -%}
-    {%- for s in subs -%}
-      {%- assign s_depth = s.path | remove_first: '_pages/' | split: '/' | size -%}
-      {%- if s_depth == want_depth -%}{%- assign sub_n = sub_n | plus: 1 -%}{%- endif -%}
-    {%- endfor -%}
-
-    {%- if sub_n > 0 -%}
-      {%- comment -%}
-        부모 전체의 글 수. 위 머리 주석과 같이 URL 로 카테고리 페이지를 걸러 센다.
-      {%- endcomment -%}
-      {%- assign base_cand = site.pages | where_exp: "p", "p.path contains base_path" -%}
-      {%- assign base_n = 0 -%}
-      {%- for bp in base_cand -%}
-        {%- unless bp.url contains 'index.html' -%}
-          {%- assign base_n = base_n | plus: 1 -%}
-        {%- endunless -%}
-      {%- endfor -%}
-      <nav class="chips" aria-label="하위 카테고리">
-        <a class="chip"
-           href="{{ base_url | prepend: site.baseurl }}"
-           {% if base_url == here %}aria-current="page"{% endif %}>
-          {{ base_name }} 전체 <span class="chip__n">{{ base_n }}</span>
-        </a>
-        {%- for s in subs -%}
-          {%- assign s_depth = s.path | remove_first: '_pages/' | split: '/' | size -%}
-          {%- if s_depth == want_depth -%}
-            {%- assign s_here = s.url | remove: 'index.html' -%}
-            {%- assign s_seg = s.path | remove_first: '_pages/' | split: '/' -%}
-            {%- assign s_idx = s_seg.size | minus: 2 -%}
-            {%- comment -%} 그 서브에 속한 글 수 — index.md 는 글이 아니므로 뺀다 {%- endcomment -%}
-            {%- assign s_path = '_pages' | append: s_here | url_decode -%}
-            {%- assign s_all = site.pages | where_exp: "p", "p.path contains s_path" -%}
-            {%- assign s_count = 0 -%}
-            {%- for sp in s_all -%}
-              {%- unless sp.path contains '/index.md' -%}
-                {%- assign s_count = s_count | plus: 1 -%}
-              {%- endunless -%}
-            {%- endfor -%}
-            {%- comment -%} 이름은 <span> 으로 감싼다. inline-flex 안의 <wbr> 을 Firefox 가 플렉스 항목으로 떼어 gap 만큼 틈이 생기고 innerText 에 줄바꿈이 끼었다(433b134). {%- endcomment -%}
-            <a class="chip"
-               href="{{ s_here | prepend: site.baseurl }}"
-               {% if s_here == here %}aria-current="page"{% endif %}>
-              <span>{{ s_seg[s_idx] | replace: '-', '-<wbr aria-hidden="true">' }}</span> <span class="chip__n">{{ s_count }}</span>
-            </a>
-          {%- endif -%}
-        {%- endfor -%}
-      </nav>
-    {%- endif -%}
-  {%- endif -%}
 
   {%- if total == 0 -%}
     <p class="empty">아직 글이 없습니다.</p>
   {%- else -%}
     {%- comment -%}
       두 묶음이 다 있을 때만 제목을 붙인다 — 한쪽만 있는 카테고리(예: Java/Live-Study)에서
-      제목만 덩그러니 남지 않게 한다. 칩으로 거르면 한쪽이 비어도 제목은 남고, 그 아래에
-      "없음" 문구가 뜬다(list.js) — 제목 아래가 빈 칸으로 남지 않게.
+      제목만 덩그러니 남지 않게 한다.
+
+      대표 카드는 실무 글 묶음의 첫 글(가장 최근 글) 하나다. 학습 노트에는 없다.
+      묶음 안에서 대표 글을 먼저 한 번 그리고, 격자에서는 같은 주소를 건너뛴다.
     {%- endcomment -%}
     {%- assign split_head = false -%}
     {%- if n_main > 0 and n_note > 0 -%}{%- assign split_head = true -%}{%- endif -%}
 
     {%- if n_main > 0 -%}
-      <section class="list-group" data-group="main">
+      <section class="list-group">
         {%- if split_head -%}
           <h2 class="list-group__title">실무 글 <span class="list-group__n">{{ n_main }}</span></h2>
         {%- endif -%}
-        <ul class="post-list" role="list">
+        {%- assign feat_url = '' -%}
+        {%- for p in cand -%}
+          {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
+          {%- assign pd = p.date | date: '%Y-%m-%d' -%}
+          {%- if pd < split_date -%}{%- continue -%}{%- endif -%}
+          {%- assign feat_url = p.url -%}
+          {% include post-card.html inc_page=p inc_feature=true %}
+          {%- break -%}
+        {%- endfor -%}
+        {%- if n_main > 1 %}
+        <ul class="cards" role="list">
           {%- for p in cand -%}
-            {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
+            {%- if p.url contains 'index.html' or p.url == feat_url -%}{%- continue -%}{%- endif -%}
             {%- assign pd = p.date | date: '%Y-%m-%d' -%}
             {%- if pd < split_date -%}{%- continue -%}{%- endif -%}
             {% include post-card.html inc_page=p %}
           {%- endfor -%}
         </ul>
-        {%- if split_head -%}<p class="list-group__empty" hidden>고른 카테고리의 글이 없습니다.</p>{%- endif -%}
+        {%- endif %}
       </section>
     {%- endif -%}
 
     {%- if n_note > 0 -%}
-      <section class="list-group list-group--note" data-group="note">
+      <section class="list-group list-group--note">
         {%- if split_head -%}
           <h2 class="list-group__title">학습 노트 <span class="list-group__n">{{ n_note }}</span></h2>
           <p class="list-group__desc">책·강의를 따라 적은 정리. 2026 이전에 쓴 것이다.</p>
         {%- endif -%}
-        <ul class="post-list" role="list">
+        <ul class="cards" role="list">
           {%- for p in cand -%}
             {%- if p.url contains 'index.html' -%}{%- continue -%}{%- endif -%}
             {%- assign pd = p.date | date: '%Y-%m-%d' -%}
@@ -247,7 +146,6 @@
             {% include post-card.html inc_page=p %}
           {%- endfor -%}
         </ul>
-        {%- if split_head -%}<p class="list-group__empty" hidden>고른 카테고리의 글이 없습니다.</p>{%- endif -%}
       </section>
     {%- endif -%}
   {%- endif -%}

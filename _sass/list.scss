@@ -1,24 +1,22 @@
 // ---------------------------------------------------------------------------
-// 글 목록 — 제목 중심
+// 글 목록 — 대표 카드 하나 + 썸네일 카드 2열 격자
 //
-// 썸네일과 요약 두 줄이 들어 있던 카드는 한 항목이 8rem 쯤 먹어 1280×800 첫 화면에 4편(2026-12 실측)만
-// 보였다. 항목을 "카테고리·날짜 / 제목 / 부제" 로 줄이고, 넓은 화면에서는 카테고리·날짜를 왼쪽 열로 빼
-// 제목과 부제 두 줄만 높이를 정하게 했다.
+// /글/ 와 카테고리 페이지는 실무 글 묶음의 첫 글을 대표 카드로 크게(왼쪽 썸네일 약 60%, 오른쪽에 알약·제목·요약·날짜) 보이고,
+// 나머지를 2열 격자(위 썸네일 16:10 → 알약 → 제목 → 요약 두 줄 → 날짜)로 보인다. 태그 페이지는 격자만 있다.
+// 900px 미만은 1열이다. 제목 한 줄 목록(.post-item)은 홈의 최근 글과 /series/ 의 편 목록이 그대로 쓴다.
+//
+// 칩 필터는 없다 — 카테고리는 왼쪽 메뉴가 맡는다.
 // ---------------------------------------------------------------------------
 
-// 목록 열. 제목이 한 줄에 다 읽히면 되므로 본문 열(42rem)보다 넓다. 60rem 인 것은 /글/ 의 최상위 카테고리 칩이
-// 두 줄에 들어가는 최소 폭이어서다(52rem 에서는 세 줄이라 첫 화면에서 항목 한 줄을 잃었다, 2026-12 실측).
-.wrap--list { max-width:calc(60rem + 2.5rem); }
+// 목록 열은 틀의 본문 열(메뉴 오른쪽)이 폭을 정한다.
+.wrap--list { max-width:none; }
 
+// 맨 위: 페이지 제목(크게) + 한 줄 설명.
 .list-head {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  gap:.25rem 1rem;
-  margin-bottom:1rem;
+  margin-bottom:2rem;
 
   &__eyebrow {
-    flex-basis:100%;
+    margin-bottom:.5rem;
     font-size:var(--fs-small);
     color:var(--text-muted);
 
@@ -28,60 +26,175 @@
 
   &__title {
     min-width:0;
+    font-size:clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    line-height:1.15;
+    letter-spacing:-.035em;
     overflow-wrap:anywhere;   // 그래도 넘칠 때만. 하이픈 이름은 post-list·tag-list 가 '-'(tag-list 는 '_' 도) 뒤에 <wbr> 을 넣는다(keep-all 이라 WebKit·Firefox 는 하이픈에서 안 끊는다)
   }
 
   &__count {
-    font-family:var(--font-mono);
+    margin-top:.5rem;
+    color:var(--text-muted);
+    font-variant-numeric:tabular-nums;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 썸네일 — 대표 카드와 격자 카드가 같이 쓴다(thumb.html). 16:10 상자에 꽉 채우고 넘치는 쪽은 자른다.
+// ---------------------------------------------------------------------------
+.thumb {
+  aspect-ratio:16 / 10;
+  border:1px solid var(--line);          // 흰 바탕 로고형 이미지도 상자가 보이게
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--surface-2);
+
+  img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  // 이미지가 없는 글은 카테고리 이름을 얹은 그라디언트로 대신한다.
+  &__auto {
+    display:grid;
+    place-items:center;
+    width:100%;
+    height:100%;
+    padding:.5rem;
+    font-size:1.125rem;
+    font-weight:600;
+    letter-spacing:.01em;
+    line-height:1.2;
+    text-align:center;
+    color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.28);
+    word-break:break-word;
+  }
+}
+
+// 8종 팔레트 — 파랑을 축으로 한 차가운 계열.
+//
+// 채도를 낮춰 뒀다. 원색을 그대로 쓰면 목록에서 색 덩어리가 제목보다
+// 먼저 눈에 들어와 읽는 것을 방해한다. 글끼리 구분되기만 하면 충분하다.
+// 글자(흰색)와의 대비를 위해 두 끝 모두 어두운 쪽으로 골랐다. 밝은 판·어두운 판에서 같은 색이다.
+@mixin tone($from, $to) { background-image:linear-gradient(135deg, $from, $to); }
+.tone-0 { @include tone(#4a7ab5, #3d648f); }   // 파랑
+.tone-1 { @include tone(#4f8062, #3f6650); }   // 초록
+.tone-2 { @include tone(#7d6ba8, #64558a); }   // 보라
+.tone-3 { @include tone(#437a80, #345f64); }   // 청록
+.tone-4 { @include tone(#5c7290, #495b74); }   // 남색
+.tone-5 { @include tone(#7a6ea0, #5f5580); }   // 연보라
+.tone-6 { @include tone(#4f78ad, #3e5f89); }   // 하늘
+.tone-7 { @include tone(#6b7480, #565d66); }   // 회색
+
+// ---------------------------------------------------------------------------
+// 대표 카드
+// ---------------------------------------------------------------------------
+.feature {
+  position:relative;          // 제목 링크가 카드 전체를 누르게 하는 기준
+  display:grid;
+  grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);     // 썸네일 약 60%
+  gap:1.75rem;
+  align-items:center;
+  margin-bottom:2.5rem;
+
+  &__body { min-width:0; }
+
+  &__title {
+    margin-top:.75rem;
+    font-size:clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+    line-height:1.3;
+    overflow-wrap:anywhere;
+  }
+
+  &__sum {
+    margin-top:.75rem;
+    font-size:var(--fs-small);
+    line-height:1.65;
+    color:var(--text-muted);
+    display:-webkit-box;
+    -webkit-line-clamp:4;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+  }
+
+  &__date {
+    display:block;
+    margin-top:1rem;
     font-size:var(--fs-meta);
     color:var(--text-muted);
     font-variant-numeric:tabular-nums;
   }
 }
 
-// 카테고리 칩
-//
-// /글/ 에서는 최상위 카테고리(눌러 거른다 — list.js), 카테고리 페이지에서는 하위 카테고리(링크)다.
-// 글 수를 같이 보여줘서 어디에 글이 몰려 있는지 눌러보기 전에 알 수 있게 했다.
-.chips {
-  display:flex;
-  flex-wrap:wrap;
-  gap:.375rem;
-  margin-bottom:1.25rem;
-}
-
-.chip {
-  display:inline-flex;
-  align-items:center;
-  gap:.375rem;
-  padding:.2rem .7rem;
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  font-size:var(--fs-small);
-  line-height:1.5;
-  color:var(--text-muted);
-  transition:border-color .15s ease, color .15s ease, background-color .15s ease;
-
-  &:hover {
-    background:var(--surface);
-    border-color:var(--line-strong);
-    color:var(--text);
-  }
-
-  &__n {
-    font-variant-numeric:tabular-nums;
-  }
-
-  // 눌린 칩 · 지금 보고 있는 하위 카테고리. 굵기는 바꾸지 않는다 — 글자 폭이 달라져 옆 칩이 밀린다.
-  &[aria-pressed="true"], &[aria-current] {
-    background:var(--accent);
-    border-color:var(--accent);
-    color:var(--accent-ink);
-  }
+@media (max-width:$bp-mobile) {
+  .feature { grid-template-columns:minmax(0, 1fr); gap:1rem; }
 }
 
 // ---------------------------------------------------------------------------
-// 항목
+// 격자 카드 — 900px 이상 2열, 미만 1열
+// ---------------------------------------------------------------------------
+.cards {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:2.25rem 1.5rem;
+
+  @media (max-width:#{$bp-drawer - 1px}) { grid-template-columns:minmax(0, 1fr); }
+}
+
+.card {
+  position:relative;          // 제목 링크가 카드 전체를 누르게 하는 기준
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+
+  .thumb { width:100%; }
+  .pill { margin-top:.9rem; }
+
+  &__title {
+    margin-top:.5rem;
+    font-size:1.125rem;
+    line-height:1.4;
+    overflow-wrap:anywhere;   // 320px 에서 긴 영문 제목이 옆으로 넘치던 것
+  }
+
+  // 요약은 두 줄까지만 — 여기서 자르는 건 보기 위한 것이고, 실제 글자 수는 Liquid 의 truncate 가 이미 줄여 놓았다.
+  &__sum {
+    margin-top:.4rem;
+    font-size:var(--fs-small);
+    line-height:1.6;
+    color:var(--text-muted);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+  }
+
+  &__date {
+    margin-top:.6rem;
+    font-size:var(--fs-meta);
+    color:var(--text-muted);
+    font-variant-numeric:tabular-nums;
+  }
+}
+
+// 카드 어디를 눌러도 글로 간다. 요약을 링크 안에 넣지 않아 낭독기가 제목만 읽는다.
+.feature__title a, .card__title a {
+  transition:color .15s ease;
+
+  &::after { content:''; position:absolute; inset:0; }
+  &:focus-visible { outline:none; }
+  &:focus-visible::after { outline:2px solid var(--focus); outline-offset:4px; border-radius:var(--r-lg); }
+}
+.feature:hover .feature__title a, .card:hover .card__title a { color:var(--accent); }
+
+// ---------------------------------------------------------------------------
+// 제목 한 줄 항목 — 홈의 최근 글(post-card.html 의 inc_brief)과 /series/ 의 편 목록이 쓴다.
 // ---------------------------------------------------------------------------
 .post-list {
   list-style:none;
@@ -97,7 +210,6 @@
   border-bottom:1px solid var(--line);
   transition:background-color .15s ease;
 
-  &[hidden] { display:none; }    // display:grid 가 hidden 속성을 이기므로 따로 적는다(칩 거르기)
   &:hover { background:var(--surface); }
 
   // 카테고리·날짜는 등폭 글자로. 값이 세로로 정렬돼 목록이 표처럼 읽힌다.
@@ -129,7 +241,7 @@
     a {
       transition:color .15s ease;
 
-      // 항목 어디를 눌러도 글로 간다. 부제를 링크 안에 넣지 않아 낭독기가 제목만 읽는다.
+      // 항목 어디를 눌러도 글로 간다.
       &::after { content:''; position:absolute; inset:0; }
       &:focus-visible { outline:none; }
       &:focus-visible::after { outline:2px solid var(--focus); outline-offset:-2px; border-radius:var(--r); }
@@ -137,39 +249,15 @@
   }
 
   &:hover &__title a { color:var(--accent); }
-
-  // 부제는 내가 고른 한 줄이다. 부제가 없는 글은 본문 앞부분이 대신 들어간다. 한 줄만 — 넘치면 제목처럼 보인다.
-  &__sub {
-    grid-column:2;
-    font-size:var(--fs-small);
-    line-height:1.5;
-    color:var(--text-muted);
-    display:-webkit-box;
-    -webkit-line-clamp:1;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-    overflow-wrap:anywhere;
-  }
 }
 
-// 좁은 화면: 한 열로 쌓는다. 칩이 여러 줄이 되어 목록을 첫 화면 밖으로 미므로 /글/ 의 칩 줄은 옆으로 민다.
+// 좁은 화면: 한 열로 쌓는다.
 @media (max-width:$bp-mobile) {
-  .chips[data-filter] {
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    margin-inline:-1.25rem;
-    padding-inline:1.25rem;
-    scrollbar-width:none;
-
-    .chip { flex-shrink:0; }
-  }
-
   .post-item {
     display:block;
     padding:.75rem 0;
 
     &__meta { padding-top:0; margin-bottom:.125rem; }
-    &__sub { margin-top:.125rem; }
   }
 }
 
@@ -180,11 +268,11 @@
 // 다르다. 지우지 않고 아래로 내리면서, 경계를 제목으로 알려준다.
 // ---------------------------------------------------------------------------
 .list-group {
-  & + & { margin-top:2.5rem; }
+  & + & { margin-top:3.5rem; }
 
   &__title {
-    margin-bottom:.5rem;
-    font-size:var(--fs-h3);
+    margin-bottom:1.25rem;
+    font-size:var(--fs-h2);
     letter-spacing:-.02em;
   }
 
@@ -198,14 +286,7 @@
   }
 
   &__desc {
-    margin:-.25rem 0 .5rem;
-    font-size:var(--fs-small);
-    color:var(--text-muted);
-  }
-
-  // 칩으로 거르고 나서 이 묶음에 남은 글이 없을 때. 위 선은 .post-list 의 border-top 이 이미 긋는다(또 그으면 선이 두 줄이 된다).
-  &__empty {
-    padding:1rem .5rem;
+    margin:-.75rem 0 1.25rem;
     font-size:var(--fs-small);
     color:var(--text-muted);
   }
@@ -213,7 +294,7 @@
   // 학습 노트는 한 톤 가라앉힌다. 목록에서 눈이 위쪽 실무 글에
   // 먼저 가도록 하되, 읽을 수 없을 만큼 흐리게 하지는 않는다.
   &--note &__title { color:var(--text-muted); }
-  &--note .post-item__title a { color:var(--text-muted); }
+  &--note .card__title a { color:var(--text-muted); }
 }
 
 .empty {

@@ -1,29 +1,31 @@
 {%- comment -%}
-  목록 항목 한 줄. post-list.html 의 두 묶음(실무 글 / 학습 노트)과
-  tag-list.html 이 같은 모양을 써야 해서 따로 뺐다.
+  목록 항목 하나. post-list.html 의 두 묶음(실무 글 / 학습 노트)과 tag-list.html 이 같은 모양을 써야 해서 따로 뺐다.
 
-  받는 변수:
-    inc_page  - 그릴 글 (Jekyll 은 include 인자를 include. 접두사로 읽는다)
-    inc_brief - 참이면 부제·본문 요약을 그리지 않는다(홈의 최근 글: 제목·카테고리·날짜만 보인다)
+  받는 변수 (Jekyll 은 include 인자를 include. 접두사로 읽는다):
+    inc_page    - 그릴 글
+    inc_feature - 참이면 대표 카드(왼쪽 큰 썸네일, 오른쪽에 알약·제목·요약·날짜)로 그린다. 아니면 격자 카드(<li>)다
+    inc_brief   - 참이면 카드가 아니라 제목 한 줄 항목(.post-item)으로 그린다 — 홈의 최근 글: 제목·카테고리·날짜만 보인다
 
-  data-cat 은 글의 첫 폴더(_pages/<이름>/)다 — /글/ 의 칩이 이 값으로 거른다(list.js).
-  썸네일은 없다. 44편이 같은 sample.png 를 공유해 글이 서로 구분되지 않았고, 이미지가 줄을 키워
-  첫 화면에 4편밖에 안 보였다.
+  카드는 위 썸네일(thumb.html) → 카테고리 알약 → 제목 → 요약 → 날짜 순이다. 제목 링크가 카드 전체를 누르게 한다(list.scss).
+  요약은 부제가 있으면 부제, 없으면 본문 앞부분이다. 거기에 truncate 를 반드시 건다 — 이게 없으면 글 본문 전체가 HTML 로 들어간 뒤
+  CSS 로 몇 줄만 보이게 잘리는데, 안 보일 뿐 다운로드는 다 된다. (이전 테마가 이래서 목록 페이지가 무거웠다.)
 {%- endcomment -%}
 {%- assign p = include.inc_page -%}
 {%- assign seg = p.path | remove_first: '_pages/' | split: '/' -%}
-<li class="post-item" data-cat="{{ seg[0] }}">
+{%- assign d = p.date | date: "%Y-%m-%d" -%}
+{%- if include.inc_brief -%}
+<li class="post-item">
   <p class="post-item__meta">
     <span class="post-item__cat">{{ seg[0] }}</span>
-    {%- assign d = p.date | date: "%Y-%m-%d" -%}
     {%- if d != "1900-01-01" -%}
       <time datetime="{{ d }}">{{ p.date | date: "%Y.%m.%d" }}</time>
     {%- endif -%}
   </p>
   <h2 class="post-item__title"><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></h2>
-  {%- unless include.inc_brief -%}
+</li>
+{%- else -%}
   {%- if p.subtitle -%}
-    <p class="post-item__sub">{{ p.subtitle | escape }}</p>
+    {%- assign card_sum = p.subtitle | escape -%}
   {%- else -%}
     {%- comment -%}
       부제가 없는 글(12편, 2026-12 실측)만 본문 앞부분을 대신 보인다.
@@ -49,7 +51,29 @@
         {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
-    <p class="post-item__sub">{{ summary_src | markdownify | strip_html | normalize_whitespace | truncate: 160 }}</p>
+    {%- assign card_sum = summary_src | markdownify | strip_html | normalize_whitespace | truncate: 160 -%}
   {%- endif -%}
-  {%- endunless -%}
+  {%- if include.inc_feature -%}
+<article class="feature">
+  {% include thumb.html inc_page=p %}
+  <div class="feature__body">
+    <span class="pill">{{ seg[0] }}</span>
+    <h2 class="feature__title"><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></h2>
+    <p class="feature__sum">{{ card_sum }}</p>
+    {%- if d != "1900-01-01" %}
+    <time class="feature__date" datetime="{{ d }}">{{ p.date | date: "%Y.%m.%d" }}</time>
+    {%- endif %}
+  </div>
+</article>
+  {%- else -%}
+<li class="card">
+  {% include thumb.html inc_page=p %}
+  <span class="pill">{{ seg[0] }}</span>
+  <h2 class="card__title"><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></h2>
+  <p class="card__sum">{{ card_sum }}</p>
+  {%- if d != "1900-01-01" %}
+  <time class="card__date" datetime="{{ d }}">{{ p.date | date: "%Y.%m.%d" }}</time>
+  {%- endif %}
 </li>
+  {%- endif -%}
+{%- endif -%}
