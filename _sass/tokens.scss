@@ -107,8 +107,7 @@ body.dark-theme {
 }
 
 // ---------------------------------------------------------------------------
-// 임시: 아직 새로 쓰지 않은 부분 파일(nav·list·home·roadmap·post·tag·syntax·diagram·archify·search·
-// transitions)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
+// 임시: 아직 새로 쓰지 않은 부분 파일(list·home·roadmap·post·tag·syntax·diagram·archify)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
 // var() 가 :root 에서 먼저 풀려(밝은 값) body.dark-theme 로 상속되지 않는다.
 // 각 파일을 새로 쓰는 Task 가 새 이름으로 옮기고, 마지막 사용처가 사라지면 이 블록을 지운다.
 // ---------------------------------------------------------------------------
@@ -122,10 +121,9 @@ body.dark-theme {
   --bg-raised:var(--bg);
   --bg-sunken:var(--surface);
   --accent-hover:color-mix(in srgb, var(--accent), var(--text) 30%);
-  --link:var(--text);
   --category:var(--accent);
   --content-w:52rem;
-  --font-body:var(--font-sans);
+  --rail-w:0px;                // 왼쪽 메뉴 레일은 없어졌다. post.scss 의 목차 위치 계산이 아직 이 이름을 읽는다(Task 5 에서 지운다)
   --font-display:'Poppins','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
   --shadow-sm:0 1px 2px rgba(15,42,68,.05);
 }

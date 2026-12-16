@@ -11,7 +11,7 @@
   &__backdrop {
     position:absolute;
     inset:0;
-    background:rgba(20,20,19,.4);
+    background:rgba(7,19,34,.5);
     backdrop-filter:blur(2px);
   }
 
@@ -19,8 +19,8 @@
     position:relative;
     max-width:34rem;
     margin:10vh auto 0;
-    background:var(--bg-raised);
-    border:1px solid var(--border);
+    background:var(--bg);
+    border:1px solid var(--line);
     border-radius:var(--r-lg);
     box-shadow:var(--shadow-lg);
     overflow:hidden;
@@ -31,9 +31,9 @@
     align-items:center;
     gap:.75rem;
     padding:.9rem 1rem;
-    border-bottom:1px solid var(--border);
+    border-bottom:1px solid var(--line);
 
-    svg { flex-shrink:0; color:var(--fg-subtle); }
+    svg { flex-shrink:0; color:var(--text-muted); }
 
     input {
       flex:1;
@@ -43,16 +43,16 @@
       background:none;
       font-family:inherit;
       font-size:1rem;
-      color:var(--fg);
+      color:var(--text);
 
-      &::placeholder { color:var(--fg-subtle); }
+      &::placeholder { color:var(--text-muted); }
     }
 
     button {
       flex-shrink:0;
       font-size:.75rem;
-      color:var(--fg-subtle);
-      border:1px solid var(--border);
+      color:var(--text-muted);
+      border:1px solid var(--line);
       border-radius:var(--r-sm);
       padding:.15rem .4rem;
     }
@@ -69,7 +69,7 @@
       gap:.15rem;
       padding:.7rem 1rem;
 
-      &:hover { background:var(--bg-sunken); }
+      &:hover { background:var(--surface); }
       // 목록이 스크롤 상자라 바깥으로 그린 포커스 테두리 좌우가 잘린다 — 안쪽으로 그린다
       &:focus-visible { outline-offset:-2px; }
     }
@@ -77,37 +77,37 @@
 
   &__cat {
     font-size:.75rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 
   &__title {
     font-size:.9375rem;
-    color:var(--fg);
+    color:var(--text);
   }
 
   &__snip {
     font-size:.8125rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
     line-height:1.5;
 
     mark {
-      background:none;
-      color:var(--fg);
+      background:var(--accent-soft);   // 맞은 말은 굵기만으로는 약해서 바탕을 깐다(글자는 text/accent-soft 로 대비 계산됨)
+      color:var(--text);
       font-weight:600;
     }
   }
 
   &__hint {
     padding:.6rem 1rem;
-    border-top:1px solid var(--border);
+    border-top:1px solid var(--line);
     font-size:.75rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 }
 
 // 폰에서는 화면을 꽉 채우고, 결과 목록만 남은 높이 안에서 스크롤한다.
 // 목록 높이를 풀기만 하면 패널(overflow:hidden)이 뒤쪽 결과와 안내를 잘라 버린다
-@media (max-width:$bp-mobile) {
+@media (max-width:640px) {
   .search__panel {
     margin:0; max-width:none; height:100%; border-radius:0; border:none;
     display:flex;

@@ -17,40 +17,18 @@
   navigation: auto;
 }
 
-// 상단바는 모든 페이지에서 같다. 이름을 붙여 전환 대상에서 분리하면
-// 페이드되지 않고 제자리에 남는다 — 본문만 바뀌는 것처럼 보인다.
-//
-// 이름은 상단바 안쪽(.nav__inner)에 붙인다. .nav 에 붙이면 그 안의
-// .nav__menu 까지 한 덩어리로 스냅샷되는데, 넓은 화면에서 메뉴는
-// position:fixed 로 빠져나와 왼쪽 열에 따로 서 있다. 그래서 스냅샷 상자가
-// 상단바+메뉴를 아우르는 큰 사각형이 되고, 전환 중 그 덩어리가 잠깐
-// 겹쳐 보인다(글자가 오른쪽 위에 중복돼 뜨는 현상).
-.nav__inner { view-transition-name: site-nav; }
+// 상단바는 모든 페이지에서 같다. 이름을 붙여 전환 대상에서 분리하면 페이드되지 않고 제자리에 남는다 —
+// 본문만 바뀌는 것처럼 보인다.
+.header { view-transition-name: site-header; }
 
-// 좁은 화면에서는 로고·도구 버튼에 따로 이름을 붙인다. 이름이 붙은 요소는
-// 쌓임 맥락이 되므로, .nav__inner 에 붙여 두면 그 안의 서랍까지 한 층에 묶여
-// 서랍 막(.nav__scrim)이 서랍 위를 덮는다 — 메뉴를 눌러도 닫히기만 했다.
-@media (max-width:$bp-tablet) {
-  .nav__inner { view-transition-name: none; }
-  .nav__brand { view-transition-name: site-brand; }
-  .nav__tools { view-transition-name: site-tools; }
+// 좁은 화면에서는 로고·도구 버튼에 따로 이름을 붙인다. 이름이 붙은 요소는 쌓임 맥락이자
+// position:fixed 자손의 기준 상자가 되므로, .header 에 붙여 두면 서랍이 상단바 높이에 갇히고
+// 서랍 막(.header__scrim)이 서랍 위를 덮는다 — 메뉴를 눌러도 닫히기만 했다(4aaa4f0).
+@media (max-width:#{$bp-drawer - 1px}) {
+  .header { view-transition-name: none; }
+  .header__brand { view-transition-name: site-brand; }
+  .header__tools { view-transition-name: site-tools; }
 }
-
-// 왼쪽 카테고리 열도 상단바와 같이 전환에서 뺀다.
-//
-// 한동안은 반대로 했다 — 이름을 주지 않아 루트 스냅샷에 섞이게 뒀다.
-// 페이지마다 펼침 높이가 달라서(당시 /AI/ 는 하위 5줄, /Docker/ 는 0줄) 이름을
-// 주면 옛/새 스냅샷이 어긋난 채 교차돼 항목이 밀렸기 때문이다.
-//
-// 그 전제가 사라졌다. 펼침 상태를 sessionStorage 로 이어받으므로
-// (_includes/nav_state.html) 이제 페이지가 바뀌어도 메뉴 높이가 같다.
-//
-// 반면 이름을 안 주는 쪽의 대가가 남아 있었다. 메뉴가 루트 스냅샷 안에
-// 있으면 옛/새 두 벌이 vt-out/vt-in 의 translateY 만큼 어긋나 겹쳐 그려진다.
-// 글자가 두 겹으로 번져 전부 굵어 보이던 것이 이것이다.
-//
-// 이름을 주고 애니메이션을 끄면 한 벌만 제자리에 남는다.
-.nav__menu { view-transition-name: site-menu; }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -64,26 +42,23 @@
 @keyframes vt-out { to   { opacity:0; transform:translateY(-4px); } }
 @keyframes vt-in  { from { opacity:0; transform:translateY(6px); } }
 
-// 고정 영역은 움직이지 않는다. 위치가 같으므로 애니메이션이 필요 없고,
-// 굳이 넣으면 오히려 미세하게 떨린다.
+// 고정 영역은 움직이지 않는다. 위치가 같으므로 애니메이션이 필요 없고, 굳이 넣으면 오히려 미세하게 떨린다.
 //
-// mix-blend-mode:normal 이 특히 중요하다. 기본값은 두 벌을 섞어 그리는데,
-// 같은 글자가 겹치면 획이 진해져 굵어 보인다.
-::view-transition-old(site-nav),
-::view-transition-new(site-nav),
+// mix-blend-mode:normal 이 특히 중요하다. 기본값은 두 벌을 섞어 그리는데, 같은 글자가 겹치면 획이
+// 진해져 굵어 보인다(ba798b4).
+::view-transition-old(site-header),
+::view-transition-new(site-header),
 ::view-transition-old(site-brand),
 ::view-transition-new(site-brand),
 ::view-transition-old(site-tools),
-::view-transition-new(site-tools),
-::view-transition-old(site-menu),
-::view-transition-new(site-menu) {
+::view-transition-new(site-tools) {
   animation:none;
   mix-blend-mode:normal;
 }
 
-// 옛 메뉴는 아예 그리지 않는다. 애니메이션을 꺼도 두 벌이 같은 자리에
-// 겹쳐 있으면 안티에일리어싱이 더해져 여전히 살짝 두꺼워진다.
-::view-transition-old(site-menu) { display:none; }
+// 옛 상단바는 아예 그리지 않는다. 애니메이션을 꺼도 두 벌이 같은 자리에 겹쳐 있으면 안티에일리어싱이
+// 더해져 여전히 살짝 두꺼워지고, 열려 있던 카테고리 패널이 있으면 그 그림자가 새 화면 위에 남는다.
+::view-transition-old(site-header) { display:none; }
 
 @media (prefers-reduced-motion:reduce) {
   ::view-transition-old(*),

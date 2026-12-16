@@ -58,8 +58,7 @@
     if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
   </script>
 
-  {% include nav.html %}
-  {% include nav_state.html %}
+  {% include header.html %}
 
   <main id="content">
     {%- if page_type == "tag" -%}
