@@ -17,6 +17,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_pages"
+TAGS_YML = ROOT / "_data" / "tags.yml"
+MIN_TAGS, MAX_TAGS = 1, 5
 
 # description 이 이 값이면 본문 H2 가 새어 들어온 것으로 본다.
 # 실제로 스니펫에 나갔던 값들이다.
@@ -34,7 +36,55 @@ def field(fm, key):
     return m.group(1).strip().strip("\"'") if m else None
 
 
+def load_vocab(path):
+    """_data/tags.yml 의 `tags: [a, b]` 줄에서 태그 이름을 모은다. (yaml 모듈 없이 읽는다)
+
+    shortcut: 태그 이름에 쉼표가 없다고 본다 — 쉼표가 든 이름이 생기면 yaml 파서로 바꾼다.
+    """
+    vocab = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\s*tags:\s*\[(.*)\]\s*$", line)
+        if m:
+            vocab.update(t.strip().strip("\"'") for t in m.group(1).split(",") if t.strip())
+    return vocab
+
+
+def tags_of(fm):
+    """프론트매터의 tags 를 블록(- A)·인라인([A, B]) 두 형식 모두 읽는다."""
+    m = re.search(r"^tags:[ \t]*\[(.*)\][ \t]*$", fm, re.M)
+    if m:
+        items = m.group(1).split(",")
+    else:
+        m = re.search(r"^tags:[ \t]*\n((?:[ \t]*-[ \t]*.+(?:\n|$))+)", fm, re.M)
+        if not m:
+            return []
+        items = [re.sub(r"^[ \t]*-[ \t]*", "", ln) for ln in m.group(1).splitlines()]
+    return [t.strip().strip("\"'") for t in items if t.strip()]
+
+
+def selfcheck():
+    assert tags_of("tags:\n  - A\n  - B\ndate: x") == ["A", "B"]
+    assert tags_of("tags:\n- A\n- B") == ["A", "B"]
+    assert tags_of("tags: [A, B]") == ["A", "B"]
+    assert tags_of("title: t") == []
+    import tempfile
+
+    with tempfile.NamedTemporaryFile("w", suffix=".yml", encoding="utf-8", delete=False) as t:
+        t.write(
+            "tags:\n- group: 데이터\n  tags: [Java, Python, TypeScript]\n"
+            "- group: 핵심 기술\n  tags: [PostgreSQL, MySQL, Redis, CI/CD, N+1, 타임아웃·재시도]\n"
+        )
+    got = load_vocab(pathlib.Path(t.name))
+    assert got == {"Java", "Python", "TypeScript", "PostgreSQL", "MySQL", "Redis", "CI/CD", "N+1", "타임아웃·재시도"}, got
+    assert "CI/CD" in load_vocab(TAGS_YML), "실제 어휘 파일을 못 읽었다"
+    print("selfcheck ok")
+    return 0
+
+
 def main():
+    if sys.argv[1:] == ["--selfcheck"]:
+        return selfcheck()
+    vocab = load_vocab(TAGS_YML)
     problems = []
     checked = 0
 
@@ -58,6 +108,13 @@ def main():
 
         if not field(fm, "title"):
             problems.append((rel, "title 이 없다"))
+
+        tags = tags_of(fm)
+        if not MIN_TAGS <= len(tags) <= MAX_TAGS:
+            problems.append((rel, f"태그가 {len(tags)}개다 — {MIN_TAGS}~{MAX_TAGS}개"))
+        for tag in tags:
+            if tag not in vocab:
+                problems.append((rel, f'태그 "{tag}" 가 어휘에 없다'))
 
     if problems:
         print(f"프론트매터 검사: {len(problems)}건 걸림 (글 {checked}편 검사)\n", file=sys.stderr)
