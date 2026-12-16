@@ -109,7 +109,7 @@ body.dark-theme {
 }
 
 // ---------------------------------------------------------------------------
-// 임시: 아직 새로 쓰지 않은 부분 파일(list·home·roadmap)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
+// 임시: 아직 새로 쓰지 않은 부분 파일(roadmap)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
 // var() 가 :root 에서 먼저 풀려(밝은 값) body.dark-theme 로 상속되지 않는다.
 // 각 파일을 새로 쓰는 Task 가 새 이름으로 옮기고, 마지막 사용처가 사라지면 이 블록을 지운다.
 // ---------------------------------------------------------------------------
@@ -121,13 +121,9 @@ body.dark-theme {
   --border:var(--line);
   --border-strong:color-mix(in srgb, var(--line), var(--text) 25%);
   --bg-raised:var(--bg);
-  --bg-sunken:var(--surface);
-  --shadow-sm:0 1px 2px rgba(15,42,68,.05);
-}
+  --bg-sunken:var(--surface);}
 
 // 임시: Task 2~7 에서 지운다 (옛 부분 파일의 @import 변수)
-$contentwd:52rem;
-$listwd:70rem;
-$widewd:76rem;
+$contentwd:52rem;$widewd:76rem;
 $bp-mobile:640px;
 $bp-tablet:900px;
