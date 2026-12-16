@@ -17,6 +17,8 @@
 // 폭 경계: 이 아래는 서랍 메뉴, 이 위는 상단 메뉴를 펼친다 / 이 위에서 목차가 본문 오른쪽에 붙는다.
 $bp-drawer:900px;
 $bp-toc:1200px;
+// 목록·홈이 쓰는 좁은 폭 경계(home.scss·list.scss)
+$bp-mobile:640px;
 
 :root {
   color-scheme:light;
@@ -107,25 +109,3 @@ body.dark-theme {
   --c-tag-pink:#f778ba;
   --c-tag-slate:#a3b4c8;
 }
-
-// ---------------------------------------------------------------------------
-// 임시: 아직 새로 쓰지 않은 부분 파일(roadmap)이 쓰는 옛 이름. 선언을 두 테마 선택자에 같이 두는 이유 — :root 한 곳에만 두면
-// var() 가 :root 에서 먼저 풀려(밝은 값) body.dark-theme 로 상속되지 않는다.
-// 각 파일을 새로 쓰는 Task 가 새 이름으로 옮기고, 마지막 사용처가 사라지면 이 블록을 지운다.
-// ---------------------------------------------------------------------------
-:root, body.dark-theme {
-  // 임시: Task 2~7 에서 지운다
-  --fg:var(--text);
-  --fg-muted:var(--text-muted);
-  --fg-subtle:var(--text-muted);
-  --border:var(--line);
-  --border-strong:color-mix(in srgb, var(--line), var(--text) 25%);
-  --bg-raised:var(--bg);
-  --bg-sunken:var(--surface);
-}
-
-// 임시: Task 2~7 에서 지운다 (옛 부분 파일의 @import 변수)
-$contentwd:52rem;
-$widewd:76rem;
-$bp-mobile:640px;
-$bp-tablet:900px;

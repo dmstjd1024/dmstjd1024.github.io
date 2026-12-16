@@ -6,6 +6,7 @@
 # rank: 다음에 집중할 순서 — 국내 공고·발표가 강조하는데 내 노트에 비어 있는 것
 # group: 원본 그림의 소분류 라벨(NoSQL 의 문서·그래프 등). 한쪽 열 안에서 바뀔 때마다 라벨이 붙는다
 # split: 왼쪽 열에 놓을 항목 수(기본은 절반) — 소분류가 좌우로 갈라지지 않게 맞춘다
+# posts: 그 항목을 주제로 다룬 글의 _pages 경로(지나가며 언급한 글은 넣지 않는다). 하나라도 있으면 "글로 다룸" 칸이 되어 글 목록이 열린다
 # note·links: 원본 작성자의 안내 문장과 관련 링크(다른 로드맵·프로젝트 아이디어). 원본 그림에서 놓인 자리 옆 주제에 붙였다
 
 - stage: "1단계 · 기초"
@@ -52,6 +53,17 @@
           tag: "대안"
         - name: "Java"
           tag: "대안"
+          posts:
+            - "_pages/Java/Live-Study/2023-01-06-live-study.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study2.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study3.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study4.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study5.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study6.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study7.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study8.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study9.md"
+            - "_pages/Java/Live-Study/2023-01-06-live-study12.md"
         - name: "C#"
           tag: "대안"
         - name: "PHP"
@@ -62,6 +74,10 @@
       items:
         - name: "Git"
           tag: "추천"
+          posts:
+            - "_pages/Git/2023-01-06-git-flow.md"
+            - "_pages/Git/skip-worktree-는-merge-를-막아-주지-않는다.md"
+            - "_pages/Git/중복-clone-저장소-지우기전-확인.md"
     - name: "저장소 호스팅"
       items:
         - name: "GitHub"
@@ -75,10 +91,22 @@
       items:
         - name: "마이그레이션"
           tag: "추천"
+          posts:
+            - "_pages/Database/ExpandMigrateContract란.md"
+            - "_pages/Database/ddl-auto-update의-빈틈을-보완-ddl-자동화로-메우기.md"
+            - "_pages/Database/flyway를-도입하고-3주-만에-걷어낸-이야기.md"
         - name: "MySQL"
           tag: "대안"
+          posts:
+            - "_pages/Database/MySQL-정렬-규칙-2278쌍-비교-불일치는-0이었다.md"
+            - "_pages/Database/감사로그-IP-컬럼은-왜-varchar45여야-하는가-STRICT-모드가-드러낸-것.md"
         - name: "PostgreSQL"
           tag: "추천"
+          posts:
+            - "_pages/Database/Postgresql/2023-01-06-postgresql.md"
+            - "_pages/Database/gin-trigram-인덱스가-안-먹던-이유.md"
+            - "_pages/Database/postgresql-문장-로그로-제품-목록-api-n+1-쿼리를-셌다.md"
+            - "_pages/Database/postgresql-바인드-파라미터-65535개-한도.md"
         - name: "MariaDB"
           tag: "대안"
         - name: "SQLite"
@@ -89,6 +117,9 @@
           tag: "대안"
         - name: "N+1 문제"
           tag: "추천"
+          posts:
+            - "_pages/Database/postgresql-문장-로그로-제품-목록-api-n+1-쿼리를-셌다.md"
+            - "_pages/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.md"
     - name: "API"
       split: 5
       items:
@@ -107,6 +138,8 @@
         - name: "GraphQL"
           group: "API 스타일"
           tag: "순서 무관"
+          posts:
+            - "_pages/GraphQL/graphql-basic.md"
         - name: "OpenAPI 명세"
           tag: "순서 무관"
     # 원본에서는 주제가 아니라 'Learn about APIs' 아래에서 캐싱 옆까지 이어지는 제목 없는 묶음 상자다
@@ -117,8 +150,14 @@
           url: "https://roadmap.sh/backend/projects?difficulty=intermediate"
       items:
         - name: "인증"
+          posts:
+            - "_pages/Spring/jwt를-걷어내고-spring-session으로.md"
+            - "_pages/Spring/인증-필터가-매-요청-db를-네번-때렸다.md"
+            - "_pages/Spring/권한-체크를-세션에-캐싱하고-무효화-지점을-찾기.md"
         - name: "JWT"
           tag: "추천"
+          posts:
+            - "_pages/Spring/jwt를-걷어내고-spring-session으로.md"
         - name: "OAuth"
           tag: "추천"
         - name: "Basic 인증"
@@ -139,6 +178,10 @@
         - name: "Redis"
           group: "서버 측"
           tag: "추천"
+          posts:
+            - "_pages/Database/Redis/redis-pubsub은-메시지를-보관하지-않는다.md"
+            - "_pages/Database/Redis/장부만-지우고-세션은-살려뒀다.md"
+            - "_pages/Database/Redis/캐시가-아니라-자로-쓴-redis.md"
         - name: "Memcached"
           group: "서버 측"
           tag: "대안"
@@ -176,6 +219,8 @@
           tag: "추천"
         - name: "HTTPS"
           tag: "추천"
+          posts:
+            - "_pages/React/clipboard는-https에서만-동작한다.md"
         - name: "OWASP 위험"
           tag: "추천"
         - name: "CORS"
@@ -184,6 +229,8 @@
           tag: "추천"
         - name: "CSP"
           tag: "추천"
+          posts:
+            - "_pages/Develop/CSP-는-북마클릿을-막는가.md"
         - name: "서버 보안"
           tag: "추천"
 - stage: "5단계 · AI"
@@ -199,8 +246,17 @@
     - name: "적용 분야"
       items:
         - name: "코드 리뷰"
+          posts:
+            - "_pages/AI/Claude/ai-코드리뷰-봇-2종.md"
+            - "_pages/AI/Claude/Codex-교차-리뷰로-실주문-API-외부-노출을-막았다.md"
         - name: "리팩터링"
+          posts:
+            - "_pages/Develop/v1-v2-이중-스택-정리.md"
         - name: "문서 생성"
+          posts:
+            - "_pages/Develop/자동-발행-봇은-노트에-없는-순서와-이유를-만들었다.md"
+            - "_pages/Develop/프롬프트로-막은-줄-알았는데-새고-있었다-자동-발행-파이프라인에-게이트를-붙인-이야기.md"
+            - "_pages/AI/Claude/근거-없는-문장을-비판한-LLM-글이-같은-위반에-걸렸다.md"
     - name: "AI 코딩 도구"
       # 원본의 두 버튼은 href 가 비어 있다 — 같은 이름의 roadmap.sh 로드맵 주소를 걸었다
       links:
@@ -211,6 +267,14 @@
       items:
         - name: "Claude Code"
           tag: "추천"
+          posts:
+            - "_pages/AI/Claude/claude-code-셋업-계층과-플러그인.md"
+            - "_pages/AI/Claude/스킬-16개를-만들면서-배운-것.md"
+            - "_pages/AI/Claude/에이전틱-워크플로우-설계란.md"
+            - "_pages/AI/Claude/내가-돌리는-워크플로우-설계.md"
+            - "_pages/AI/Claude/내가-쓴-규칙을-검증했다.md"
+            - "_pages/AI/Claude/claude-md에-무엇을-썼나.md"
+            - "_pages/AI/Claude/훅은-언제-막고-언제-못-막나.md"
         - name: "Cursor"
           tag: "대안"
         - name: "Copilot"
@@ -218,9 +282,32 @@
         - name: "Antigravity"
           tag: "대안"
         - name: "프롬프팅 기법"
+          posts:
+            - "_pages/AI/Claude/질의를-어떻게-시작하나.md"
         - name: "Agents"
+          posts:
+            - "_pages/AI/Claude/ralph-무인-루프는-멈추는-법이-절반이다.md"
+            - "_pages/AI/Claude/거짓-done-다섯-번의-원인이-다-달랐다.md"
+            - "_pages/AI/Claude/기획도-루프로-돌렸다-물음을-먼저-쓰게-했다.md"
+            - "_pages/AI/Claude/매일-밤-돌리자-구현이-아니라-운영이-깨졌다.md"
+            - "_pages/AI/Claude/무인-루프는-빨간-시험만-다시-돌려도-됐다.md"
+            - "_pages/AI/Claude/무인-루프에서-완료-판정은-누가-하나.md"
+            - "_pages/AI/Claude/무인-루프의-게이트가-못-잡는-것들.md"
+            - "_pages/AI/Claude/무인-루프의-최소-뼈대는-세-조각이다.md"
+            - "_pages/AI/Claude/작업-큐-도구의-등록-검증과-착수-머지-차단.md"
+            - "_pages/AI/Claude/태스크-계약에는-금지가-아니라-값을-쓴다.md"
+            - "_pages/AI/Claude/omc란.md"
         - name: "MCP"
+          posts:
+            - "_pages/AI/MCP/MCP란.md"
+            - "_pages/AI/Claude/mcp-12개-무엇을-왜-붙였나.md"
+            - "_pages/AI/Claude/mcp-3종을-전역에서-뺐다.md"
+            - "_pages/AI/Claude/Stitch-MCP를-Claude·Codex에-등록하며-정한-타임아웃-두-개.md"
+            - "_pages/AI/Claude/MCP-연결이란-방향이-있는-연결은-다시-붙여도-같은-문제를-풀지-못한다.md"
         - name: "Skills"
+          posts:
+            - "_pages/AI/Claude/스킬-16개를-만들면서-배운-것.md"
+            - "_pages/AI/Claude/스킬-24개-전체-목록.md"
     - name: "AI 기능 개발"
       items:
         - name: "스트리밍"
@@ -241,16 +328,31 @@
       items:
         - name: "트랜잭션"
           tag: "추천"
+          posts:
+            - "_pages/Spring/예외를-잡았는데도-롤백됐다.md"
+            - "_pages/Spring/트랜잭션을-쪼갰더니-잠들어-있던-버그가-깨어났다.md"
+            - "_pages/Spring/readonly-트랜잭션에서-write를-잡아내는-테스트-가드레일.md"
         - name: "ORM"
           tag: "순서 무관"
+          posts:
+            - "_pages/Database/JPA-비관적-잠금-주문번호-순번에만-빠져-있었다.md"
+            - "_pages/Spring/소프트-삭제-전환과-filter가-새는-곳.md"
+            - "_pages/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.md"
+            - "_pages/BlockChain/Backend/같은-user인데-권한-검사가-깨졌다.md"
+            - "_pages/Spring/TICKET-EXPEDITIONARY-FORCE/2023-01-06-SETTING-ACCOUNT-ENTITY.md"
         - name: "ACID"
           tag: "추천"
         - name: "정규화"
           tag: "추천"
+          posts:
+            - "_pages/Database/정규화된-조인을-버리고-역정규화하기.md"
         - name: "장애 유형"
           tag: "추천"
         - name: "성능 프로파일링"
           tag: "추천"
+          posts:
+            - "_pages/Database/postgresql-문장-로그로-제품-목록-api-n+1-쿼리를-셌다.md"
+            - "_pages/Database/캐시를-고쳤는데-안-빨라졌다.md"
     - name: "테스트"
       items:
         - name: "통합 테스트"
@@ -269,21 +371,37 @@
           group: "컨테이너화"
           tag: "별도 로드맵"
           url: "https://roadmap.sh/docker"
+          posts:
+            - "_pages/Docker/Text_Book_1.md"
+            - "_pages/Docker/Text_Book_2.md"
+            - "_pages/Docker/Text_Book_3.md"
+            - "_pages/Docker/Text_Book_4.md"
+            - "_pages/Docker/Text_Book_5.md"
         - name: "LXC"
           group: "컨테이너화"
         - name: "Kubernetes"
           group: "오케스트레이션"
           tag: "별도 로드맵"
           url: "https://roadmap.sh/kubernetes"
+          posts:
+            - "_pages/Kubernetes/non-majors-Kubernetes-1.md"
+            - "_pages/Kubernetes/non-majors-Kubernetes-2.md"
+            - "_pages/Kubernetes/쿠버네티스-대시보드란.md"
+            - "_pages/Kubernetes/회사마다-클러스터-하나씩-띄운다.md"
     - name: "메시지 브로커"
       items:
         - name: "Kafka"
           tag: "추천"
+          posts:
+            - "_pages/Messaging/Kafka-멱등-소비자란.md"
+            - "_pages/Messaging/messaging-basic.md"
         - name: "RabbitMQ"
           tag: "대안"
         - name: "Outbox · 멱등 소비 · 보상 트랜잭션"
           tag: "국내 추가"
           rank: 1
+          posts:
+            - "_pages/Messaging/Kafka-멱등-소비자란.md"
     - name: "검색엔진"
       items:
         - name: "Elasticsearch"
@@ -318,13 +436,20 @@
           tag: "추천"
         - name: "WebSocket"
           tag: "추천"
+          posts:
+            - "_pages/Develop/KIS-웹소켓이-26종목-중-3종목만-받아줬다.md"
+            - "_pages/Develop/KIS-새-실전-앱키는-실시간-구독을-3건만-받았다.md"
         - name: "Long · Short Polling"
           tag: "추천"
+          posts:
+            - "_pages/Develop/KIS-웹소켓이-26종목-중-3종목만-받아줬다.md"
     - name: "DB 확장"
       items:
         - name: "인덱스"
           tag: "추천"
           rank: 3
+          posts:
+            - "_pages/Database/gin-trigram-인덱스가-안-먹던-이유.md"
         - name: "복제"
           tag: "순서 무관"
         - name: "샤딩"
@@ -353,6 +478,10 @@
         - name: "Redis"
           group: "키-값"
           tag: "추천"
+          posts:
+            - "_pages/Database/Redis/redis-pubsub은-메시지를-보관하지-않는다.md"
+            - "_pages/Database/Redis/장부만-지우고-세션은-살려뒀다.md"
+            - "_pages/Database/Redis/캐시가-아니라-자로-쓴-redis.md"
         - name: "DynamoDB"
           group: "키-값"
           tag: "대안"
@@ -392,6 +521,9 @@
         - name: "모니터링"
           group: "핵심 개념"
           tag: "추천"
+          posts:
+            - "_pages/Kubernetes/모니터링은-한-덩어리로-깔린다.md"
+            - "_pages/Kubernetes/grafana-대시보드를-파일로-심는다.md"
         - name: "텔레메트리"
           group: "핵심 개념"
           tag: "추천"
@@ -410,3 +542,5 @@
         - name: "서킷 브레이커"
           group: "대응 전략"
           tag: "추천"
+          posts:
+            - "_pages/React/브라우저-서킷-브레이커.md"

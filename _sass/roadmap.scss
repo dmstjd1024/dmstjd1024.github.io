@@ -5,20 +5,21 @@
 // 좌우로 점선을 달고 뻗는다. 단계 이름은 선 위에 알약 모양으로 얹는다.
 //
 // 좁은 화면에서는 선을 왼쪽으로 옮기고 노드·항목을 한 줄로 쌓는다.
-// 색은 vars.scss 의 의미 토큰과 태그 색(--c-tag-*)만 써서 다크모드가 그대로 따라온다.
+// 색은 tokens.scss 의 의미 토큰과 태그 색(--c-tag-*)만 써서 다크모드가 그대로 따라온다.
 // ---------------------------------------------------------------------------
 
 $roadmap-gap:2rem;       // 항목과 노드 사이 — 점선 연결선 길이가 된다
 $roadmap-spine:3px;
+$roadmap-wd:76rem;      // 지도는 본문 열(52rem)보다 넓게 — 가운데 노드 하나에 좌우 항목이 붙는다
 
 .roadmap {
-  max-width:$widewd;
+  max-width:$roadmap-wd;
   margin-inline:auto;
   padding:0 1.25rem 6rem;
 
   &__head {
     padding:4rem 0 1.5rem;
-    max-width:$contentwd;
+    max-width:var(--w-wide);
   }
 
   &__title {
@@ -30,14 +31,14 @@ $roadmap-spine:3px;
 
   &__lead {
     margin-top:1rem;
-    color:var(--fg-muted);
+    color:var(--text-muted);
     line-height:1.7;
 
     a { text-decoration:underline; text-underline-offset:2px; }
   }
 
   &__legend {
-    --hue:var(--fg);   // 지도의 추천 테두리는 단계마다 그 단계 색이라, 범례는 어느 단계 색도 아닌 중립색으로
+    --hue:var(--text);   // 지도의 추천 테두리는 단계마다 그 단계 색이라, 범례는 어느 단계 색도 아닌 중립색으로
     list-style:none;
     margin:1rem 0 0;
     padding:0;
@@ -45,7 +46,7 @@ $roadmap-spine:3px;
     flex-wrap:wrap;
     gap:.5rem 1.25rem;
     font-size:.8rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
 
     li { display:flex; align-items:center; gap:.45rem; }
     .rm-item { font-size:.75rem; padding:.15rem .5rem; }
@@ -54,9 +55,9 @@ $roadmap-spine:3px;
   &__src {
     margin-top:3rem;
     padding-top:1.25rem;
-    border-top:1px solid var(--border);
+    border-top:1px solid var(--line);
     font-size:.8rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
     line-height:1.7;
 
     a { text-decoration:underline; text-underline-offset:2px; }
@@ -82,13 +83,13 @@ $roadmap-spine:3px;
 
     li {
       padding:.75rem;
-      border:1px solid var(--border);
+      border:1px solid var(--line);
       border-radius:var(--r);
-      background:var(--bg-sunken);
+      background:var(--surface);
 
       // 지도의 단계 색과 겹치지 않게 본문 글자색을 쓴다 — --accent 는 4단계 파랑과 같은 값이다
-      &.is-here { border:2px solid var(--fg); }
-      &.is-here .rm-career__pin { background:var(--fg); }
+      &.is-here { border:2px solid var(--text); }
+      &.is-here .rm-career__pin { background:var(--text); }
       &.is-next { border:2px dashed var(--c-tag-red); }
       &.is-next .rm-career__pin { background:var(--c-tag-red); }
     }
@@ -108,9 +109,9 @@ $roadmap-spine:3px;
     vertical-align:middle;
   }
 
-  &__scope { color:var(--fg-subtle); }
-  &__next { color:var(--fg); }
-  &__ai { color:var(--fg-subtle); }
+  &__scope { color:var(--text-muted); }
+  &__next { color:var(--text); }
+  &__ai { color:var(--text-muted); }
 }
 
 // --- 세로선과 단계 ----------------------------------------------------------
@@ -125,7 +126,7 @@ $roadmap-spine:3px;
 // 단계마다 고유색(--hue)을 HTML 에서 태그 색 토큰으로 넘긴다. 태그 색은 다크모드 값이
 // 따로 있어 여기서 분기할 필요가 없다.
 .rm-stage {
-  --hue:var(--border-strong);
+  --hue:var(--line-strong);
   position:relative;
   padding-top:3rem;
 
@@ -178,7 +179,7 @@ $roadmap-spine:3px;
     letter-spacing:-.02em;
     border:2px solid var(--hue);
     border-radius:var(--r);
-    background:color-mix(in srgb, var(--hue) 14%, var(--bg-raised));
+    background:color-mix(in srgb, var(--hue) 14%, var(--bg));
   }
 
   // 항목은 노드 쪽 끝에 붙고, 남은 간격(=column-gap)을 점선이 메운다
@@ -197,6 +198,9 @@ $roadmap-spine:3px;
       width:$roadmap-gap;
       border-top:2px dotted color-mix(in srgb, var(--hue) 60%, transparent);
     }
+
+    // 펴서 높아진 칸에서도 점선이 첫 줄에 붙도록 글로 다룸 칸만 위에서부터 잰다(한 줄 칸의 50% 와 같은 자리)
+    .rm-item.is-covered::after { top:calc(.3rem + .82rem * .7); }
 
     &--l {
       grid-area:l;
@@ -227,7 +231,7 @@ $roadmap-spine:3px;
   padding-top:.35rem;
   font-size:.7rem;
   font-weight:600;
-  color:var(--fg-subtle);
+  color:var(--text-muted);
 }
 
 // 원본 작성자의 안내 문장과 관련 링크 — 세 칸 아래 줄을 통째로 쓴다
@@ -239,14 +243,14 @@ $roadmap-spine:3px;
   max-width:28rem;
   margin-top:.75rem;
   padding:.5rem .75rem;
-  border:1px dashed var(--border-strong);
+  border:1px dashed var(--line-strong);
   border-radius:var(--r);
   background:var(--bg);
   font-size:.8rem;
   text-align:center;
 
-  p { margin:0; color:var(--fg-muted); line-height:1.6; }
-  small { color:var(--fg-subtle); font-weight:600; margin-right:.25rem; }
+  p { margin:0; color:var(--text-muted); line-height:1.6; }
+  small { color:var(--text-muted); font-weight:600; margin-right:.25rem; }
   a {
     display:inline-block;
     margin:.35rem .3rem 0;
@@ -271,17 +275,17 @@ $roadmap-spine:3px;
   gap:.4rem;
   max-width:100%;
   padding:.3rem .6rem;
-  border:1px solid var(--border);
+  border:1px solid var(--line);
   border-radius:calc(var(--r) * .6);
-  background:var(--bg-raised);
+  background:var(--bg);
   font-size:.82rem;
   line-height:1.4;
-  color:var(--fg);
+  color:var(--text);
 
   small {
     font-family:var(--font-mono);
     font-size:.65rem;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 
   a { text-decoration:underline; text-underline-offset:2px; }
@@ -289,24 +293,90 @@ $roadmap-spine:3px;
   // 원본 작성자의 추천: 단계 색 테두리. 표시 없는 항목은 회색 테두리 그대로 둔다.
   // 두 테두리 색의 대비가 대부분의 단계에서 3:1 에 못 미쳐 색만으로는 못 가르므로 왼쪽을 굵게 한다
   &.is-rec {
-    border-color:color-mix(in srgb, var(--hue) 70%, var(--border));
+    border-color:color-mix(in srgb, var(--hue) 70%, var(--line));
     border-left-width:3px;
   }
 
   // 대안: 하나만 고르면 되는 항목이라 한 단계 흐리게
   &.is-alt {
     border-style:dashed;
-    border-color:var(--border-strong);
+    border-color:var(--line-strong);
     background:transparent;
-    color:var(--fg-subtle);
+    color:var(--text-muted);
   }
 
-  // 다음에 집중할 것: 단계 색과 겹치지 않는 빨강으로 고정
-  &.is-key {
-    border:2px solid var(--c-tag-red);
+  // 다음에 집중할 것: 단계 색과 겹치지 않는 빨강 점선으로 고정. 추천이어도 이 테두리가 이긴다.
+  // 글로 다룸(바탕색)과는 겹쳐도 되는 별개 신호라 테두리만 건드린다
+  &.is-next {
+    border:2px dashed var(--c-tag-red);
     font-weight:600;
   }
+
+  // 글로 다룸: 이 블로그에 그 항목을 주제로 쓴 글이 있다. 테두리(추천·대안·다음)는 그대로 두고
+  // 바탕만 강조색 옅은 면으로 칠해 그 신호들과 안 섞이게 한다. 대안의 흐린 글자는 이 바탕 위에서 대비를 못 지켜 본문색으로 올린다
+  &.is-covered {
+    background:var(--accent-soft);
+    color:var(--text);
+  }
 }
+
+// 칸 하나가 <details> 다 — 눌러서 글 목록을 펴므로 JS 가 필요 없다. 펴면 칸이 그 자리에서 커진다
+// (떠 있는 패널은 좁은 화면에서 화면 밖으로 나가고, 위아래 항목을 가린다).
+.rm-posts {
+  min-width:0;
+
+  summary {
+    display:flex;
+    align-items:baseline;
+    gap:.4rem;
+    cursor:pointer;
+    list-style:none;
+
+    &::-webkit-details-marker { display:none; }
+    &:focus-visible { outline:2px solid var(--focus); outline-offset:3px; border-radius:var(--r-sm); }
+  }
+
+  &__list {
+    list-style:none;
+    margin:.4rem 0 .1rem;
+    padding:.4rem 0 0;
+    border-top:1px dashed var(--line-strong);
+    display:flex;
+    flex-direction:column;
+    gap:.3rem;
+    max-width:22rem;
+    font-size:.78rem;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+}
+
+// 글 수 알약. 접힌 상태에서도 "글이 있다"를 글자로 알리고, 쉐브론은 펴졌는지를 알린다
+.rm-count {
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  gap:.3rem;
+  padding:0 .4rem;
+  border-radius:999px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  font-family:var(--font-mono);
+  font-size:.65rem;
+  line-height:1.4;
+
+  &::after {
+    content:"";
+    width:.3rem;
+    height:.3rem;
+    border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;
+    transform:translateY(-.1rem) rotate(45deg);
+  }
+}
+.rm-posts[open] .rm-count::after { transform:translateY(.05rem) rotate(225deg); }
+// 범례 견본은 펼침 표시가 없는 그림이다
+.roadmap__legend .rm-count::after { content:none; }
 
 .rm-rank {
   flex-shrink:0;
@@ -324,7 +394,7 @@ $roadmap-spine:3px;
 
 // --- 좁은 화면: 선을 왼쪽으로 -----------------------------------------------
 
-@media (max-width:$bp-tablet) {
+@media (max-width:$bp-drawer) {
   .rm-career__steps { grid-template-columns:minmax(0, 1fr); }
 
   .rm-stages { padding-left:1.25rem; }
@@ -356,36 +426,18 @@ $roadmap-spine:3px;
   }
 }
 
-// --- 탭 (기술 지도 / 역량) ---------------------------------------------------
+// --- 역량 → 기술 지도 돌아가기 ----------------------------------------------
+// 탭은 /roadmap/ 에서 없앴다(남는 탭이 하나뿐). 역량 페이지에는 돌아가는 링크 하나만 둔다.
 
-.rm-tabs {
-  display:flex;
-  gap:.25rem;
+.rm-back {
   padding-top:2rem;
-  border-bottom:1px solid var(--border);
+  font-size:var(--fs-small);
 
-  a {
-    padding:.5rem .9rem;
-    border:1px solid transparent;
-    border-bottom:none;
-    border-radius:var(--r) var(--r) 0 0;
-    color:var(--fg-muted);
-    font-size:.9rem;
-    text-decoration:none;
-  }
-
-  a:hover { color:var(--fg); }
-
-  a[aria-current="page"] {
-    margin-bottom:-1px;
-    border-color:var(--border);
-    background:var(--bg);
-    color:var(--fg);
-    font-weight:600;
-  }
+  a { color:var(--text-muted); text-decoration:underline; text-underline-offset:2px; }
+  a:hover { color:var(--text); }
 }
 
-.rm-tabs + .roadmap__head { padding-top:2rem; }
+.rm-back + .roadmap__head { padding-top:1rem; }
 
 // --- 역량 (/roadmap/competency/) ---------------------------------------------
 // 공고 한 건의 항목을 카드로 놓고, 카드마다 "이 블로그의 관련 기록"을 단다.
@@ -394,11 +446,11 @@ $roadmap-spine:3px;
 .cp-note {
   margin-top:1.25rem;
   padding:.85rem 1rem;
-  border-left:3px solid var(--fg-subtle);
-  background:var(--bg-sunken);
+  border-left:3px solid var(--text-muted);
+  background:var(--surface);
   font-size:.85rem;
   line-height:1.7;
-  color:var(--fg-muted);
+  color:var(--text-muted);
 
   p { margin:0; }
   p + p { margin-top:.5rem; }
@@ -409,7 +461,7 @@ $roadmap-spine:3px;
   margin-top:2.5rem;
 
   > h2 { font-size:1.15rem; letter-spacing:-.02em; margin:0; }
-  > p { margin:.4rem 0 0; font-size:.85rem; color:var(--fg-subtle); line-height:1.6; }
+  > p { margin:.4rem 0 0; font-size:.85rem; color:var(--text-muted); line-height:1.6; }
 }
 
 .cp-cards {
@@ -423,27 +475,27 @@ $roadmap-spine:3px;
 
 .cp-card {
   padding:1rem;
-  border:1px solid var(--border);
+  border:1px solid var(--line);
   border-radius:var(--r);
-  background:var(--bg-sunken);
+  background:var(--surface);
 
   h3 { margin:0; font-size:1rem; }
 
   ul { margin:.5rem 0 0; padding-left:1.1rem; font-size:.85rem; line-height:1.6; }
   li + li { margin-top:.15rem; }
 
-  &__ask { color:var(--fg-muted); }
+  &__ask { color:var(--text-muted); }
 
   &__rec {
     margin-top:.75rem;
     padding-top:.6rem;
-    border-top:1px dashed var(--border);
+    border-top:1px dashed var(--line);
     font-size:.82rem;
     line-height:1.6;
 
-    > small { display:block; color:var(--fg-subtle); font-weight:600; }
+    > small { display:block; color:var(--text-muted); font-weight:600; }
     a { text-decoration:underline; text-underline-offset:2px; }
   }
 
-  &__none { color:var(--fg-subtle); }
+  &__none { color:var(--text-muted); }
 }

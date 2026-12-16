@@ -6,23 +6,23 @@ permalink: /roadmap/competency/
 ---
 
 {%- comment -%}
-  /roadmap/ 의 두 번째 탭. 기술 지도와 달리 "어떤 일을 맡는 사람이 되는가"를 적는다.
+  /roadmap/ 에서 탭으로 오가던 페이지. 탭을 없앴고 주소는 그대로다 — /roadmap/ 에서는 링크하지 않고, 여기서는 /roadmap/ 으로 돌아가는 링크만 둔다. 기술 지도와 달리 "어떤 일을 맡는 사람이 되는가"를 적는다.
 
   형태는 독자용 지도다 — 공고 항목마다 이 블로그의 관련 글을 단다. "내 상태·증거·다음 행동"을
   적는 점검표로 만들지 않은 이유는, 그 칸을 채울 근거가 블로그 밖(경력 이력)에 있어서다.
   링크한 글은 그 항목을 "해냈다"는 증거가 아니라 그 주제를 다룬 기록이다.
 
   출처가 공고 한 건이라 일반화하지 않는다. 다른 공고가 쌓이면 항목을 합치거나 고친다.
-  스타일은 _sass/roadmap.scss 의 .rm-tabs · .cp-*.
+  스타일은 _sass/roadmap.scss 의 .rm-back · .cp-*.
 {%- endcomment -%}
 
 <div class="roadmap">
 
-  {% include roadmap-tabs.html %}
+  <p class="rm-back"><a href="{{ '/roadmap/' | prepend: site.baseurl }}">← 기술 지도</a></p>
 
   <header class="roadmap__head">
     <h1 class="roadmap__title">역량</h1>
-    <p class="roadmap__lead">기술 지도가 "무엇을 아는가"라면, 이 탭은 "어떤 일을 맡는가"다.
+    <p class="roadmap__lead">기술 지도가 "무엇을 아는가"라면, 이 페이지는 "어떤 일을 맡는가"다.
       채용공고 한 건(모두닥, 2026-11 열람)이 적은 주요업무 5영역과 자격요건 5개를 그대로 펼치고,
       항목마다 이 블로그에 남은 관련 기록을 붙였다.</p>
 
