@@ -36,8 +36,6 @@
     font-weight:700;
     font-size:1rem;
     letter-spacing:-.02em;
-
-    img { border-radius:50%; }
   }
 
   &__tools {
@@ -69,7 +67,3 @@
 
 // JS 가 없으면 도구 버튼(검색·테마)은 눌러도 아무 일이 없다
 body:not(.js) .header__tools { display:none; }
-
-@media (max-width:$bp-mobile) {
-  .header__brand span { display:none; }
-}

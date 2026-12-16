@@ -184,7 +184,7 @@
     rows.forEach(function (li) { set(li, !!open[keyOf(li)] || !!li.querySelector('[aria-current]')); });
 
     // 저장된 위치를 되살린 뒤에도 현재 항목이 메뉴 밖(위·아래)으로 잘려 있으면 위쪽 삼분의 일쯤에 오게 한다 — 자기 위치는 늘 보여야 한다.
-    // 보이는 항목이면 건드리지 않는다(맨 위의 전체 글이 밀려 올라가면 낯설다). 접힌 하위 카테고리 안의 항목은 그려지지 않아 건너뛴다.
+    // 보이는 항목이면 건드리지 않는다(맨 위의 프로필·전체 글이 밀려 올라가면 낯설다). 접힌 하위 카테고리 안의 항목은 그려지지 않아 건너뛴다.
     // offsetTop 은 .rail__row(position:relative)를 기준으로 하므로 쓰지 않고 상자 위치로 잰다.
     if (st.y != null) rail.scrollTop = st.y;
     var cur = [].slice.call(rail.querySelectorAll('[aria-current]')).filter(function (a) { return a.getClientRects().length; }).pop();

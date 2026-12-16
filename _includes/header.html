@@ -11,9 +11,8 @@
 
 <header class="header">
   <div class="header__inner">
-    {%- comment -%} 좁은 화면에서는 로고 옆 글자가 숨어 링크 이름이 비므로 aria-label 에 사이트 제목을 둔다(e8b2976). {%- endcomment %}
+    {%- comment -%} 로고 링크 이름을 사이트 제목으로 못 박는다 — 글자에 <wbr> 이 끼면 접근 이름에 공백이 생긴 적이 있다(e8b2976). {%- endcomment %}
     <a class="header__brand" href="{{ '/' | prepend: site.baseurl }}" aria-label="{{ site.title }}">
-      <img src="{{ site.profile_img | prepend: site.baseurl }}" alt="" width="28" height="28" loading="eager" decoding="async">
       <span>{{ site.title }}</span>
     </a>
 
