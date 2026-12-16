@@ -74,7 +74,7 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 
 ## 태그
 
-**`_data/tags.yml` 에 있는 이름만 쓴다.** 글마다 **1~5개**. 어휘에 없는 태그는
+**`_data/tags.yml` 에 있는 이름만 쓴다.** 글마다 **0~5개** — 맞는 용어가 없으면(기초·개요 글) 가까운 용어로 채우지 말고 `tags:` 를 비운다. 어휘에 없는 태그는
 `script/check-frontmatter.py` 가 빌드를 세운다. 표기는 어휘의 것 그대로다
 (대소문자·띄어쓰기 포함: `Claude Code`, `CI/CD`, `타임아웃·재시도`).
 

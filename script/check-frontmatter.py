@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_pages"
 TAGS_YML = ROOT / "_data" / "tags.yml"
-MIN_TAGS, MAX_TAGS = 1, 5
+MIN_TAGS, MAX_TAGS = 0, 5  # 맞는 어휘가 없는 기초·개요 글은 태그 없이 둔다(2026-12-16 결정)
 
 # description 이 이 값이면 본문 H2 가 새어 들어온 것으로 본다.
 # 실제로 스니펫에 나갔던 값들이다.
