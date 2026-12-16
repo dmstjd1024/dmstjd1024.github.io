@@ -1,78 +1,11 @@
 {%- comment -%}
-  상단바 — 로고 · 글 · 카테고리 ▾ · 연재 · 로드맵 · 검색 · 테마.
+  상단바 — 로고 · 검색 · 테마. 900px 미만에서는 메뉴 버튼(서랍)이 하나 더 붙는다.
 
-  카테고리 목록은 _pages 아래의 index.md 들에서 만든다. 디렉터리를 하나 추가하고 빈 index.md 를
-  넣으면 메뉴에 자동으로 나타난다 — 설정 파일에 따로 적을 필요가 없다.
-
-  "카테고리 ▾" 는 하위 카테고리까지 전부 펼친 트리를 한 번에 보여 준다. 접었다 펴는 단이 없으므로
-  펼침 상태를 페이지 사이로 이어받던 nav_state.html(sessionStorage)은 필요 없다 — 닫힌 마크업이
-  모든 페이지에서 똑같아서 페이지를 옮길 때 상단바 높이가 달라질 일이 없다(4a62677 의 흔들림).
-
-  현재 위치는 aria-current 로 적고, 보이는 표시는 굵기가 아니라 색·밑줄이다. 굵기가 바뀌면 글자
-  폭이 달라져 옆 항목이 밀리고, 페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677).
-
-  좁은 화면(900px 미만)에서는 이 메뉴가 왼쪽에서 밀려 나오는 서랍이 된다(common.js). JS 가 없으면
-  서랍을 열 수 없으므로 body.js 가 붙지 않은 동안은 상단바 아래에 목록을 그대로 펼쳐 둔다.
+  메뉴(전체 글·연재·로드맵·태그·카테고리)는 상단바가 아니라 왼쪽 레일에 있다(rail.html). 상단바는 모든 페이지에서
+  똑같고 높이가 변하지 않으므로 페이지를 옮길 때 흔들릴 일이 없다.
 {%- endcomment -%}
-{%- comment -%} 서랍·드롭다운 스타일은 JS 가 있을 때만 켠다(body.js). 첫 페인트 전에 붙여야 번쩍이지 않는다. {%- endcomment -%}
+{%- comment -%} 서랍 스타일은 JS 가 있을 때만 켠다(body.js). 첫 페인트 전에 붙여야 번쩍이지 않는다. {%- endcomment -%}
 <script>document.body.classList.add('js');</script>
-
-{%- comment -%}
-  Liquid 의 assign 은 전역이라 레이아웃·다른 include 의 변수를 덮는다. 여기서 만든 이름은 전부 nav_ 로 시작한다.
-{%- endcomment -%}
-{%- assign nav_cur = page.url | url_decode -%}
-{%- assign nav_here = nav_cur | remove_first: '/' | split: '/' | first -%}
-{%- assign nav_dir = nav_cur | remove: 'index.html' -%}
-
-{%- comment -%}
-  카테고리 키("BlockChain/Infra/") 목록. 키 문자열을 정렬하면 "BlockChain/" 이 "BlockChain/Infra/" 앞에 와서
-  부모가 항상 자식보다 먼저 나온다(경로 전체로 정렬하면 "Infra/index.md" 가 "index.md" 보다 앞서 거꾸로 된다).
-  "글" 은 카테고리가 아니라 전체 글 목록이라 맨 앞에 따로 둔다. _pages/index.md(홈)은 키가 비어 걸러진다.
-{%- endcomment -%}
-{%- assign nav_pages = site.pages | where_exp: "p", "p.path contains '_pages/' and p.path contains '/index.md'" -%}
-{%- assign nav_keys = "" | split: "" -%}
-{%- for p in nav_pages -%}
-  {%- assign nav_key = p.path | remove_first: '_pages/' | remove: 'index.md' -%}
-  {%- if nav_key != '' and nav_key != '글/' -%}{%- assign nav_keys = nav_keys | push: nav_key -%}{%- endif -%}
-{%- endfor -%}
-{%- assign nav_keys = nav_keys | sort -%}
-
-{%- assign nav_in_cat = false -%}
-{%- if nav_here == 'tags' -%}{%- assign nav_in_cat = true -%}{%- endif -%}
-
-{%- comment -%}
-  깊이가 달라질 때마다 ul 을 열고 닫아 중첩 목록으로 만든다. 부모가 자식보다 먼저 나오므로 깊이는 한 번에 한 단씩만 내려간다.
-  접두어를 슬래시까지 붙여 비교하므로 "Infra" 가 "BlockChain/Infra" 의 글을, "Java" 가 "JavaScript" 를 삼키지 않는다(d9c22ec).
-{%- endcomment -%}
-{%- capture nav_tree -%}
-<ul class="cat-tree">
-  {%- assign nav_prev = 0 -%}
-  {%- for key in nav_keys -%}
-    {%- assign nav_segs = key | split: '/' -%}
-    {%- assign nav_d = nav_segs.size -%}
-    {%- assign nav_nm = nav_segs | last -%}
-    {%- assign nav_pre = '/' | append: key -%}
-    {%- assign nav_head = nav_dir | slice: 0, nav_pre.size -%}
-    {%- assign nav_mark = '' -%}
-    {%- if nav_dir == nav_pre -%}{%- assign nav_mark = 'page' -%}{%- elsif nav_head == nav_pre -%}{%- assign nav_mark = 'true' -%}{%- endif -%}
-    {%- if nav_mark != '' -%}{%- assign nav_in_cat = true -%}{%- endif -%}
-    {%- if nav_prev > 0 -%}
-      {%- if nav_d > nav_prev -%}<ul>{%- else -%}
-        </li>
-        {%- assign nav_up = nav_prev | minus: 1 -%}
-        {%- for i in (nav_d..nav_up) -%}</ul></li>{%- endfor -%}
-      {%- endif -%}
-    {%- endif %}
-  <li><a href="{{ nav_pre | uri_escape | prepend: site.baseurl }}"{% if nav_mark != '' %} aria-current="{{ nav_mark }}"{% endif %}>{{ nav_nm | replace: '-', '-<wbr aria-hidden="true">' }}</a>
-    {%- assign nav_prev = nav_d -%}
-  {%- endfor -%}
-  {%- if nav_prev > 0 -%}
-  </li>
-    {%- assign nav_up = nav_prev | minus: 1 -%}
-    {%- for i in (1..nav_up) -%}</ul></li>{%- endfor -%}
-  {%- endif %}
-</ul>
-{%- endcapture -%}
 
 <a class="skip-link" href="#content">본문 바로가기</a>
 
@@ -83,31 +16,6 @@
       <img src="{{ site.profile_img | prepend: site.baseurl }}" alt="" width="28" height="28" loading="eager" decoding="async">
       <span>{{ site.title }}</span>
     </a>
-
-    <nav class="header__menu" id="site-menu" aria-label="주 메뉴">
-      <ul>
-        {%- comment -%} 표시 이름은 "글", 주소는 /글/ 그대로 — 이미 나가 있는 링크를 깨뜨리지 않는다(디렉터리 이름 = URL). {%- endcomment %}
-        <li>
-          <a class="header__link" href="{{ '/글/' | prepend: site.baseurl }}"{% if nav_here == '글' %} aria-current="{% if nav_cur == '/글/index.html' %}page{% else %}true{% endif %}"{% endif %}>글</a>
-        </li>
-        <li>
-          <button type="button" class="header__link header__cat" id="btn-cat" aria-expanded="false" aria-controls="cat-panel"{% if nav_in_cat %} aria-current="true"{% endif %}>
-            카테고리
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
-          </button>
-          <div class="cat-panel" id="cat-panel">
-            {{ nav_tree }}
-            <a class="cat-panel__all" href="{{ '/tags/' | prepend: site.baseurl }}"{% if nav_here == 'tags' %} aria-current="{% if nav_cur == '/tags/index.html' or nav_cur == '/tags/' %}page{% else %}true{% endif %}"{% endif %}>모든 태그</a>
-          </div>
-        </li>
-        <li>
-          <a class="header__link" href="{{ '/series/' | prepend: site.baseurl }}"{% if nav_here == 'series' %} aria-current="page"{% endif %}>연재</a>
-        </li>
-        <li>
-          <a class="header__link" href="{{ '/roadmap/' | prepend: site.baseurl }}"{% if nav_here == 'roadmap' %} aria-current="{% if nav_cur == '/roadmap/' or nav_cur == '/roadmap/index.html' %}page{% else %}true{% endif %}"{% endif %}>로드맵</a>
-        </li>
-      </ul>
-    </nav>
 
     <div class="header__tools">
       <button id="btn-search" type="button" aria-label="검색" title="검색">
@@ -121,11 +29,4 @@
       </button>
     </div>
   </div>
-
-  {%- comment -%}
-    서랍이 열렸을 때 본문과 상단바를 덮는 막. 여기를 누르면 닫힌다. 좁은 화면에서만 보인다.
-    상단바 안에 둬야 서랍과 같은 쌓임 맥락에 들어가 서랍(60) 아래, 상단바 글자 위에 깔린다.
-    바깥에 두면 서랍까지 덮거나(막이 위) 상단바를 못 덮는다(상단바가 위).
-  {%- endcomment %}
-  <div class="header__scrim" hidden></div>
 </header>

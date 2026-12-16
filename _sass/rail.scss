@@ -1,0 +1,203 @@
+// ---------------------------------------------------------------------------
+// 왼쪽 레일
+//
+// 900px 이상: 본문 왼쪽의 고정 열(.shell 격자의 첫 칸). 상단바 아래에 붙어(sticky) 화면 높이 안에서 자체 스크롤한다.
+// 900px 미만: 같은 마크업이 왼쪽에서 밀려 나오는 서랍이 된다. 서랍의 접근성 동작(포커스 가둠·Esc·inert)은 common.js 가 맡는다.
+//
+// 전체 글 · 연재 · 로드맵 · 태그가 맨 위, 그 아래가 카테고리 트리다. 하위 카테고리는 화살표 버튼으로 접고 편다.
+//
+// 현재 위치는 굵기가 아니라 색·밑줄로 그린다. 굵기가 바뀌면 글자 폭이 달라져 옆 항목이 밀리고,
+// 페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677). 각 항목의 굵기는 현재 위치와 무관하게 늘 같다.
+// ---------------------------------------------------------------------------
+.shell { min-height:calc(100vh - var(--nav-h)); }
+.shell__col { min-width:0; }
+
+.rail {
+  // 글꼴이 늦게 바뀌며 항목 높이가 달라질 때 브라우저가 스크롤을 보정하면(스크롤 앵커링) 복원한 위치가 페이지를 옮길 때마다
+  // 1px 씩 흘러간다(2026-12 실측: 60 → 61 → 62 → 63). 레일은 위치를 스스로 복원하므로 보정을 끈다.
+  overflow-anchor:none;
+  padding:1.25rem .75rem 2rem 1rem;
+  background:var(--bg);
+  font-size:var(--fs-small);
+
+  ul { margin:0; padding:0; }
+
+  // 모든 링크가 같은 모양이다. 아래에서 층마다 글자색·크기만 다르다.
+  a {
+    display:block;
+    padding:.35rem .6rem;
+    border-radius:var(--r-sm);
+    color:var(--text-muted);
+    // WebKit·Firefox 는 keep-all 이라 하이픈에서 안 끊어 긴 이름이 레일 밖으로 삐져나온다.
+    // 하이픈 뒤 <wbr> 에서 끊고, 그래도 넘칠 때만 anywhere 로 자른다(d9c22ec · 8a3c63e)
+    overflow-wrap:anywhere;
+    transition:background-color .15s ease, color .15s ease;
+
+    &:hover { background:var(--surface); color:var(--text); }
+
+    // page: 그 페이지, true: 그 갈래 안의 글. 색만으로는 옆 글자와 구별이 약해(WCAG 1.4.1) 밑줄을 더한다.
+    &[aria-current] {
+      color:var(--accent);
+      text-decoration:underline;
+      text-decoration-thickness:2px;
+      text-underline-offset:.3em;
+    }
+  }
+
+  // 맨 위 네 항목 — 카테고리보다 상위 개념이라 늘 또렷하다. 현재 위치만 색이 달라진다.
+  &__top {
+    padding-bottom:.75rem;
+    border-bottom:1px solid var(--line);
+
+    a { font-weight:600; color:var(--text); &[aria-current] { color:var(--accent); } }
+  }
+
+  &__label {
+    margin:.9rem 0 .35rem;
+    padding-inline:.6rem;
+    font-size:var(--fs-xs);
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--text-muted);
+  }
+
+  // 카테고리 트리. 최상위는 본문색, 하위는 한 단 흐리고 작다.
+  &__tree {
+    a { color:var(--text); &[aria-current] { color:var(--accent); } }
+
+    ul {
+      display:none;                 // 접힌 하위. 펼침은 .is-open(rail.html 의 인라인 스크립트)
+      margin:.1rem 0 .25rem .6rem;
+      padding-left:.45rem;
+      border-left:1px solid var(--line);
+
+      a {
+        padding:.25rem .5rem;
+        font-size:.8125rem;
+        color:var(--text-muted);
+        &[aria-current] { color:var(--accent); }
+      }
+    }
+  }
+
+  .has-sub.is-open > ul { display:block; }
+
+  // 이름은 링크, 화살표는 접고 펴는 버튼 — 한 줄에 둔다
+  &__row {
+    display:flex;
+    align-items:center;
+
+    a { flex:1; min-width:0; }
+  }
+
+  &__toggle {
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    width:1.75rem;
+    height:1.75rem;
+    border-radius:var(--r-sm);
+    color:var(--text-muted);
+    transition:background-color .15s ease, color .15s ease;
+
+    svg { width:14px; height:14px; transition:transform .15s ease; }
+    &:hover { background:var(--surface); color:var(--text); }
+    &[aria-expanded="true"] svg { transform:rotate(90deg); }
+  }
+}
+
+// JS 가 없으면 접고 펼 수 없다 — 하위를 전부 펼쳐 두고 버튼은 숨긴다.
+body:not(.js) .rail {
+  &__tree ul { display:block; }
+  &__toggle { display:none; }
+}
+
+// 서랍 바깥을 덮는 막. 넓은 화면에서는 아예 쓰지 않는다.
+.rail-scrim { display:none; }
+
+// ---------------------------------------------------------------------------
+// 넓은 화면: 본문 왼쪽 고정 열
+//
+// 레일은 격자 칸 안에서 sticky 로 상단바 바로 아래에 붙는다. 높이는 화면에서 상단바를 뺀 만큼으로 못 박아
+// 길면 레일 안에서 스크롤한다 — 페이지 높이가 얼마든 레일 상자는 같은 크기라 페이지를 옮겨도 변하지 않는다.
+// ---------------------------------------------------------------------------
+@media (min-width:$bp-drawer) {
+  .shell {
+    display:grid;
+    grid-template-columns:var(--rail-w) minmax(0, 1fr);
+  }
+
+  .rail {
+    position:sticky;
+    top:var(--nav-h);
+    align-self:start;
+    height:calc(100vh - var(--nav-h));
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    border-right:1px solid var(--line);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 좁은 화면(900px 미만): 왼쪽에서 밀려 들어오는 세로 서랍
+//
+// 화면 밖(translateX(-100%))에 두고 열릴 때 제자리로 민다. display 를 껐다 켜면 애니메이션이 걸리지 않기 때문이다.
+// JS 가 없으면(body.js 없음) 서랍을 열 수 없으므로 이 블록이 적용되지 않아 본문 위에 목록이 그대로 펼쳐진다.
+// ---------------------------------------------------------------------------
+@media (max-width:#{$bp-drawer - 1px}) {
+  body:not(.js) .rail { border-bottom:1px solid var(--line); }
+
+  body.js {
+    .rail {
+      position:fixed;
+      top:0;
+      left:0;
+      bottom:0;
+      width:min(17rem, 82vw);
+      z-index:60;
+
+      border-right:1px solid var(--line);
+      box-shadow:var(--shadow-lg);
+
+      padding-bottom:calc(1rem + env(safe-area-inset-bottom));
+      overflow-y:auto;
+      overscroll-behavior:contain;         // 서랍 끝에서 본문이 딸려 스크롤되지 않게
+
+      transform:translateX(-100%);
+      // 닫혔을 때 포커스가 들어가지 않도록 숨기되, 미끄러져 나간 뒤(.25s)에 숨긴다.
+      // 바로 숨기면 닫히는 연출이 보이지 않는다
+      transition:transform .25s ease, visibility 0s linear .25s;
+      visibility:hidden;
+
+      &.is-open {
+        transform:none;
+        visibility:visible;
+        transition-delay:0s;
+      }
+
+      a { padding-block:.5rem; }
+      &__tree ul a { padding-block:.4rem; }
+    }
+
+    .rail-scrim {
+      display:block;
+      position:fixed;
+      inset:0;
+      z-index:55;
+      background:rgba(7,19,34,.5);
+      opacity:0;
+      transition:opacity .25s ease;
+
+      &[hidden] { display:none; }
+    }
+    .rail.is-open ~ .rail-scrim { opacity:1; }
+    // 닫히며 사라지는 동안(.25s)에는 탭을 받지 않는다 — 받으면 그 아래 링크가 안 눌린다
+    .rail:not(.is-open) ~ .rail-scrim { pointer-events:none; }
+  }
+}
+
+// 움직임을 줄여달라고 설정한 사용자: 전환 시간은 base.scss 가 모든 요소에서 이미 줄인다.
+// 그 규칙이 못 건드리는 visibility 지연(닫힐 때 .25s 뒤에 숨기는 것)까지 없앤다.
+@media (prefers-reduced-motion:reduce) {
+  body.js .rail { transition:none; }
+}

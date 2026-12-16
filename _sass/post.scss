@@ -4,13 +4,18 @@
 // 읽기가 유일한 목적인 화면이다. 글줄은 42rem(한글 34~40자)에 묶고, 도식·표·코드처럼 넓어야 읽히는
 // 것만 52rem 까지 본문 열 가운데를 기준으로 양쪽에 걸친다(base.scss 의 is-wide).
 //
-// 1200px 이상은 article 이 [본문 42rem | 6.5rem | 목차 13rem] 격자가 된다. 6.5rem 은 넓은 요소가
-// 본문 열 밖으로 내미는 5rem((52-42)/2) 에 목차와 숨 쉴 간격 1.5rem 을 더한 값이다 — 그래서 어느
-// 스크롤 위치에서도 목차가 도식·코드·표와 겹치지 않는다(1b97495 에서 겹쳤던 자리).
-// 그 아래 폭에서는 격자 없이 한 열이고 목차가 본문 위에서 접힌다.
+// 1200px 이상은 article 이 [본문 42rem | 간격 | 목차 13rem] 격자가 된다(왼쪽에는 레일이 따로 있다). 간격은 넓은
+// 요소가 본문 열 밖으로 내미는 양(--ext, 한쪽)에 숨 쉴 간격 1.5rem 을 더한 값이다 — 그래서 어느 스크롤 위치에서도
+// 목차가 도식·코드·표와 겹치지 않는다(1b97495 에서 겹쳤던 자리).
+//
+// 레일이 13rem 을 차지하므로 1200px 에서는 본문·목차·양쪽 여유만으로 이미 빠듯하다. 52rem 으로 고정하면 도식이
+// 레일이나 목차를 덮는다. 그래서 내미는 양(e)을 화면 폭에 맞춰 줄인다. 본문 왼쪽 여유와 목차 간격이 각각 e+1.5rem 이어야
+// 하고 이 둘이 본문 열 양쪽에서 같은 폭이므로, 남는 폭(100vw - 레일) = 본문 + 목차 + 3(e+1.5rem) 에서 e 를 푼 값이다.
+// 5rem(= (52-42)/2)을 넘지 않는다 — 1200px 에서 43rem, 1440px 부터 52rem. 빼는 5.5rem 은 1.5rem × 3 에 스크롤바 여유
+// 1rem 을 더한 것이다(100vw 는 스크롤바를 포함한다).
+// 그 아래 폭에서는 격자 없이 한 열이고 목차가 본문 위에서 접힌다(이때는 레일 옆 한 열의 폭이 한계다).
 // ---------------------------------------------------------------------------
 $toc-w:13rem;
-$toc-gap:6.5rem;
 
 // 글 전체를 감싸는 article(.wrap--post). 넓은 요소(is-wide)가 본문 열 밖으로 나가므로 여기서는 아무것도 자르지 않는다.
 .wrap--post {
@@ -21,10 +26,17 @@ $toc-gap:6.5rem;
   overflow-wrap:break-word;
 
   @media (min-width:$bp-toc) {
-    max-width:calc(var(--w-text) + #{$toc-gap} + #{$toc-w} + 2.5rem);
+    // 목차가 없는 글은 오른쪽 칸이 없어 본문 열 양쪽이 넉넉하다 — 52rem 그대로 둔다(아래 notoc).
+    &:not(.wrap--notoc) {
+      --ext:clamp(0rem, calc((100vw - var(--rail-w) - var(--w-text) - #{$toc-w} - 5.5rem) / 3), 5rem);
+      --toc-gap:calc(var(--ext) + 1.5rem);
+      --w-wide:calc(var(--w-text) + 2 * var(--ext));
+    }
+
+    max-width:calc(var(--w-text) + var(--toc-gap, 0rem) + #{$toc-w} + 2.5rem);
     display:grid;
     grid-template-columns:minmax(0, var(--w-text)) $toc-w;
-    column-gap:$toc-gap;
+    column-gap:var(--toc-gap);
     justify-content:center;
 
     // 격자 항목은 마진이 안 합쳐진다 — 각 덩어리의 위쪽 간격은 아래에서 직접 준다.
@@ -39,7 +51,7 @@ $toc-gap:6.5rem;
   }
 }
 
-// 읽은 정도 막대 — 상단바 바로 아래 가장자리. 상단바(z-index:50) 밑에 깔아 서랍·카테고리 패널이
+// 읽은 정도 막대 — 상단바 바로 아래 가장자리. 상단바(z-index:50) 밑에 깔아 서랍이
 // 막대 위로 열리고, 상단바 안의 포커스 표시를 덮지 않는다. 너비를 바꾸지 않고 scaleX 로 늘려 레이아웃을 건드리지 않는다.
 .read-progress {
   position:fixed;
@@ -251,7 +263,7 @@ $toc-gap:6.5rem;
   // 가운데 기준으로 양쪽에 걸친다 — translate 의 % 는 표 자신의 폭 기준이라 "넘친 만큼의 절반"을 자기 폭을 몰라도 옮길 수 있다
   // (좁은 화면에서는 폭이 열 폭을 못 넘어 0 이다).
   > table {
-    max-width:min(var(--w-wide), 100vw - 2.5rem);
+    max-width:min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem);
     translate:min(0px, calc(var(--w-text) / 2 - 50%));
   }
 }

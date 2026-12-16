@@ -38,8 +38,9 @@ $baseurl: "{{ site.baseurl }}";
 }
 
 @import "base";
-// 순서: tokens, base, header, list, home, roadmap, series, post, tag, syntax, diagram, archify, search, transitions
+// 순서: tokens, base, header, rail, list, home, roadmap, series, post, tag, syntax, diagram, archify, search, transitions
 @import "header";
+@import "rail";
 @import "list";
 @import "home";
 @import "roadmap";

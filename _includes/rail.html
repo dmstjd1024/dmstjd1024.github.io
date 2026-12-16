@@ -1,0 +1,155 @@
+{%- comment -%}
+  왼쪽 레일 — 전체 글 · 연재 · 로드맵 · 태그, 그 아래 카테고리 트리. 모든 화면에 있다.
+
+  카테고리 목록은 _pages 아래의 index.md 들에서 만든다. 디렉터리를 하나 추가하고 빈 index.md 를
+  넣으면 메뉴에 자동으로 나타난다 — 설정 파일에 따로 적을 필요가 없다.
+
+  900px 이상에서는 본문 왼쪽에 붙은 고정 열이고, 그 미만에서는 같은 마크업이 왼쪽에서 밀려 나오는 서랍이 된다
+  (common.js · rail.scss). JS 가 없으면 서랍을 열 수 없으므로 body.js 가 붙지 않은 동안은 본문 위에 목록을 그대로 펼쳐 두고,
+  하위 카테고리도 전부 펼친다.
+
+  현재 위치는 aria-current 로 적고, 보이는 표시는 굵기가 아니라 색·밑줄이다. 굵기가 바뀌면 글자 폭이 달라져 옆 항목이 밀리고,
+  페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677).
+{%- endcomment -%}
+{%- comment -%}
+  Liquid 의 assign 은 전역이라 레이아웃·다른 include 의 변수를 덮는다. 여기서 만든 이름은 전부 nav_ 로 시작한다.
+{%- endcomment -%}
+{%- assign nav_cur = page.url | url_decode -%}
+{%- assign nav_here = nav_cur | remove_first: '/' | split: '/' | first -%}
+{%- assign nav_dir = nav_cur | remove: 'index.html' -%}
+
+{%- comment -%}
+  카테고리 키("BlockChain/Infra/") 목록. 키 문자열을 정렬하면 "BlockChain/" 이 "BlockChain/Infra/" 앞에 와서
+  부모가 항상 자식보다 먼저 나온다(경로 전체로 정렬하면 "Infra/index.md" 가 "index.md" 보다 앞서 거꾸로 된다).
+  "글" 은 카테고리가 아니라 전체 글 목록이라 맨 앞에 따로 둔다. _pages/index.md(홈)은 키가 비어 걸러진다.
+{%- endcomment -%}
+{%- assign nav_pages = site.pages | where_exp: "p", "p.path contains '_pages/' and p.path contains '/index.md'" -%}
+{%- assign nav_keys = "" | split: "" -%}
+{%- for p in nav_pages -%}
+  {%- assign nav_key = p.path | remove_first: '_pages/' | remove: 'index.md' -%}
+  {%- if nav_key != '' and nav_key != '글/' -%}{%- assign nav_keys = nav_keys | push: nav_key -%}{%- endif -%}
+{%- endfor -%}
+{%- assign nav_keys = nav_keys | sort -%}
+
+{%- comment -%}
+  깊이가 달라질 때마다 ul 을 열고 닫아 중첩 목록으로 만든다. 부모가 자식보다 먼저 나오므로 깊이는 한 번에 한 단씩만 내려간다.
+  접두어를 슬래시까지 붙여 비교하므로 "Infra" 가 "BlockChain/Infra" 의 글을, "Java" 가 "JavaScript" 를 삼키지 않는다(d9c22ec).
+  바로 다음 키가 이 키로 시작하면 하위가 있는 항목이다 — 이름은 여전히 링크라 누르면 그 카테고리로 가고,
+  접고 펴는 것은 옆의 화살표 버튼만 한다(이름을 토글로 만들면 카테고리 페이지에 갈 방법이 없어진다).
+{%- endcomment -%}
+{%- capture nav_tree -%}
+<ul class="rail__tree" aria-label="카테고리">
+  {%- assign nav_prev = 0 -%}
+  {%- for key in nav_keys -%}
+    {%- assign nav_next = nav_keys[forloop.index] | default: '' -%}
+    {%- assign nav_nhead = nav_next | slice: 0, key.size -%}
+    {%- assign nav_segs = key | split: '/' -%}
+    {%- assign nav_d = nav_segs.size -%}
+    {%- assign nav_nm = nav_segs | last -%}
+    {%- assign nav_pre = '/' | append: key -%}
+    {%- assign nav_head = nav_dir | slice: 0, nav_pre.size -%}
+    {%- assign nav_mark = '' -%}
+    {%- if nav_dir == nav_pre -%}{%- assign nav_mark = 'page' -%}{%- elsif nav_head == nav_pre -%}{%- assign nav_mark = 'true' -%}{%- endif -%}
+    {%- if nav_prev > 0 -%}
+      {%- if nav_d > nav_prev -%}<ul>{%- else -%}
+        </li>
+        {%- assign nav_up = nav_prev | minus: 1 -%}
+        {%- for i in (nav_d..nav_up) -%}</ul></li>{%- endfor -%}
+      {%- endif -%}
+    {%- endif %}
+  <li{% if nav_nhead == key %} class="has-sub"{% endif %}>
+    {%- capture nav_link -%}<a href="{{ nav_pre | uri_escape | prepend: site.baseurl }}"{% if nav_mark != '' %} aria-current="{{ nav_mark }}"{% endif %}>{{ nav_nm | replace: '-', '-<wbr aria-hidden="true">' }}</a>{%- endcapture -%}
+    {%- if nav_nhead == key %}
+    <div class="rail__row">
+      {{ nav_link }}
+      <button type="button" class="rail__toggle" aria-expanded="false" aria-label="{{ nav_nm }} 하위 카테고리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    {%- else %}
+    {{ nav_link }}
+    {%- endif -%}
+    {%- assign nav_prev = nav_d -%}
+  {%- endfor -%}
+  {%- if nav_prev > 0 -%}
+  </li>
+    {%- assign nav_up = nav_prev | minus: 1 -%}
+    {%- for i in (1..nav_up) -%}</ul></li>{%- endfor -%}
+  {%- endif %}
+</ul>
+{%- endcapture -%}
+
+<nav class="rail" id="site-menu" aria-label="주 메뉴">
+  <ul class="rail__top">
+    {%- comment -%} 표시 이름은 "전체 글", 주소는 /글/ 그대로 — 이미 나가 있는 링크를 깨뜨리지 않는다(디렉터리 이름 = URL). {%- endcomment %}
+    <li><a href="{{ '/글/' | prepend: site.baseurl }}"{% if nav_here == '글' %} aria-current="{% if nav_cur == '/글/index.html' %}page{% else %}true{% endif %}"{% endif %}>전체 글</a></li>
+    <li><a href="{{ '/series/' | prepend: site.baseurl }}"{% if nav_here == 'series' %} aria-current="page"{% endif %}>연재</a></li>
+    <li><a href="{{ '/roadmap/' | prepend: site.baseurl }}"{% if nav_here == 'roadmap' %} aria-current="{% if nav_cur == '/roadmap/' or nav_cur == '/roadmap/index.html' %}page{% else %}true{% endif %}"{% endif %}>로드맵</a></li>
+    <li><a href="{{ '/tags/' | prepend: site.baseurl }}"{% if nav_here == 'tags' %} aria-current="{% if nav_cur == '/tags/index.html' or nav_cur == '/tags/' %}page{% else %}true{% endif %}"{% endif %}>태그</a></li>
+  </ul>
+  <p class="rail__label" aria-hidden="true">카테고리</p>
+  {{ nav_tree }}
+</nav>
+
+{%- comment -%}
+  서랍이 열렸을 때 본문과 상단바를 덮는 막. 여기를 누르면 닫힌다. 좁은 화면에서만 보인다.
+  상단바(z-index 50)와 서랍(60) 사이(55)에 깔려 상단바 글자는 덮고 서랍은 덮지 않는다.
+{%- endcomment %}
+<div class="rail-scrim" hidden></div>
+
+{%- comment -%}
+  펼침 상태와 스크롤 위치 복원 — 첫 페인트 "전에" 동기로 실행한다(common.js 는 defer 라 너무 늦다).
+
+  === 왜 필요한가 (개편 전 nav_state.html 의 실측을 옮겼다) ===
+
+  마크업은 모든 페이지에서 같다. 그런데 펼친 뒤의 높이는 페이지마다 다르다(2026-08 실측: /Database/Postgresql/ 은
+  하위가 열려 596px, /Docker/ 는 558px). 둘 다 정상인데 높이가 다르니, 페이지를 옮길 때 View Transitions 가
+  596px 스냅샷과 558px 화면을 겹쳐 맞추면서 아래 항목이 통째로 밀렸다 — 실측 -38.1px, 하위가 많은 AI 에서는 -158.5px.
+  defer 스크립트로 펼치는 방식도 해 봤지만 높이가 "그려진 뒤에" 바뀌어 -38.1px 이 그대로 남았다.
+  그래서 접고 편 결과를 sessionStorage(탭을 닫으면 지워진다 — localStorage 는 몇 달 전 상태가 되살아나 낯설다)에 담아
+  다음 페이지에서 페인트 전에 되살린다. 레일 스크롤 위치도 같이 — 새 문서는 항상 맨 위에서 시작하므로,
+  아래쪽 카테고리를 눌러 이동하면 목록이 맨 위로 튄다.
+
+  위 방법만으로는 펼침 상태가 '지금 보는 곳' 때문에 달라지는 경우(처음 연 주소)는 못 막는다. 그래서 transitions.scss 가
+  레일에 이름을 붙여 페이지 전환 스냅샷에서 따로 뺀다 — 옛 레일은 그리지 않고 새 레일이 제자리에 바로 나온다.
+
+  키는 링크 주소다. 마크업에 새 속성을 넣지 않아도 되고, 카테고리가 옮겨지면 키가 자연히 무효가 된다.
+  접고 펴는 처리도 여기서 한다 — 상태를 읽고 쓰는 자리를 한 곳에 둬야 순서 문제가 없다.
+{%- endcomment -%}
+<script>
+  (function () {
+    var rail = document.getElementById('site-menu');
+    if (!rail) return;
+    var KEY = 'rail', st = {};
+    try { st = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) {}
+    var open = st.open || {};
+    var rows = [].slice.call(rail.querySelectorAll('.has-sub'));
+    var keyOf = function (li) { return li.querySelector(':scope > .rail__row > a').getAttribute('href'); };
+    var set = function (li, on) {
+      li.classList.toggle('is-open', on);
+      li.querySelector(':scope > .rail__row > button').setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    var save = function () {
+      var o = {};
+      rows.forEach(function (li) { if (li.classList.contains('is-open')) o[keyOf(li)] = 1; });
+      try { sessionStorage.setItem(KEY, JSON.stringify({ open: o, y: rail.scrollTop })); } catch (e) {}
+    };
+
+    // 지금 보고 있는 갈래는 저장된 상태보다 우선해 항상 펼친다 — 자기 위치를 알 수 있어야 한다.
+    rows.forEach(function (li) { set(li, !!open[keyOf(li)] || !!li.querySelector('[aria-current]')); });
+
+    // 처음 열었는데(저장된 위치가 없는데) 현재 항목이 레일 아래로 잘려 있으면 위쪽 삼분의 일쯤에 오게 한다.
+    // 보이는 항목이면 건드리지 않는다 — 맨 위의 전체 글·연재·로드맵·태그가 밀려 올라가면 낯설다.
+    var curs = rail.querySelectorAll('[aria-current]'), cur = curs[curs.length - 1];
+    if (st.y != null) rail.scrollTop = st.y;
+    else if (cur && cur.offsetTop + cur.offsetHeight > rail.clientHeight) rail.scrollTop = cur.offsetTop - rail.clientHeight / 3;
+    save();
+
+    rail.addEventListener('click', function (e) {
+      var b = e.target.closest('.rail__toggle');
+      if (!b) return;
+      var li = b.closest('.has-sub');
+      set(li, !li.classList.contains('is-open'));
+      save();
+    });
+    addEventListener('pagehide', save);
+  })();
+</script>

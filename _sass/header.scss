@@ -1,15 +1,10 @@
 // ---------------------------------------------------------------------------
-// 상단바 · 카테고리 드롭다운 · 서랍
+// 상단바 — 로고 · 검색 · 테마(900px 미만에서는 메뉴 버튼도)
 //
-// 넓은 화면(900px 이상)은 로고 · 글 · 카테고리 ▾ · 연재 · 로드맵이 한 줄로 서고, "카테고리" 를 누르면
-// 하위 카테고리까지 전부 담긴 패널이 상단바 아래로 열린다. 좁은 화면(900px 미만)은 같은 메뉴가
-// 왼쪽에서 밀려 나오는 서랍이 되고, 패널은 서랍 안에서 위아래로 펼쳐진다 — 마크업은 하나다.
+// 메뉴는 상단바에 없다. 왼쪽 레일(rail.scss)이 맡고, 좁은 화면에서는 그 레일이 서랍이 된다.
 //
-// 배경은 불투명이다. 상단바에 backdrop-filter 를 걸면 상단바가 position:fixed 자식(서랍)의 기준 상자가
-// 되어 서랍이 상단바 높이에 갇힌다(053e553). 반투명 + blur 를 포기하고 그 문제를 아예 없앴다.
-//
-// 현재 위치는 굵기가 아니라 색·밑줄로 그린다. 굵기가 바뀌면 글자 폭이 달라져 옆 항목이 밀리고,
-// 페이지를 옮길 때 그 밀림이 흔들림으로 보였다(4a62677).
+// 배경은 불투명이다. 상단바에 backdrop-filter 를 걸면 상단바가 position:fixed 자손의 기준 상자가 된다(053e553).
+// 지금은 서랍이 상단바 밖에 있어 그 문제는 없지만, 불투명이 스크롤하는 본문 위에서 글자가 비치지 않아 읽기 쉽다.
 // ---------------------------------------------------------------------------
 .header {
   position:sticky;
@@ -20,10 +15,7 @@
   border-bottom:1px solid var(--line);
 
   &__inner {
-    position:relative;            // 드롭다운 패널의 기준
-    max-width:70rem;
     height:100%;
-    margin-inline:auto;
     padding-inline:1.25rem;
     display:flex;
     align-items:center;
@@ -42,23 +34,11 @@
     img { border-radius:50%; }
   }
 
-  &__menu {
-    flex:1;
-    min-width:0;
-
-    > ul {
-      display:flex;
-      align-items:center;
-      gap:.25rem;
-    }
-  }
-
   &__tools {
     display:flex;
     align-items:center;
     gap:.25rem;
     flex-shrink:0;
-    // 메뉴가 서랍으로 빠져 흐름에서 사라져도 도구는 오른쪽에 남는다
     margin-left:auto;
 
     button {
@@ -75,212 +55,14 @@
   }
 }
 
-// 상단 메뉴의 링크와 "카테고리" 버튼은 같은 모양이다
-.header__link {
-  display:flex;
-  align-items:center;
-  gap:.25rem;
-  padding:.4rem .7rem;
-  border-radius:var(--r);
-  font-size:.9375rem;
-  color:var(--text-muted);
-  white-space:nowrap;
-  transition:background-color .15s ease, color .15s ease;
-
-  &:hover { background:var(--surface); color:var(--text); }
-
-  // 현재 위치(page: 그 페이지, true: 그 갈래 안의 글). 색만으로는 옆 글자와 구별이 약해(WCAG 1.4.1) 밑줄을 더한다.
-  &[aria-current] {
-    color:var(--accent);
-    text-decoration:underline;
-    text-decoration-thickness:2px;
-    text-underline-offset:.35em;
-  }
-}
-
-.header__cat {
-  svg { width:16px; height:16px; transition:transform .15s ease; }
-
-  // 펼친 동안은 바탕으로 표시한다(색은 text/accent-soft 로 대비가 계산돼 있다)
-  &[aria-expanded="true"] {
-    background:var(--accent-soft);
-    color:var(--text);
-    svg { transform:rotate(180deg); }
-  }
-}
-
 // 메뉴 버튼은 좁은 화면 + JS 일 때만 쓴다
 #btn-menu { display:none; }
-
-// ---------------------------------------------------------------------------
-// 카테고리 패널
-//
-// 기본값(JS 없음)은 메뉴 아래에 그대로 펼쳐진 목록이다 — 열고 닫을 수단이 없으니 숨기지 않는다.
-// JS 가 있으면(body.js) 넓은 화면에서는 상단바 아래로 열리는 드롭다운, 좁은 화면에서는 서랍 안의 접이식이다.
-// ---------------------------------------------------------------------------
-.cat-tree {
-  columns:3 12rem;
-  column-gap:1.5rem;
-
-  // 최상위 카테고리 한 묶음(하위 포함)이 열 사이에서 쪼개지지 않게
-  > li { break-inside:avoid; margin-bottom:.75rem; }
-
-  ul {
-    margin:.1rem 0 0 .5rem;
-    padding-left:.6rem;
-    border-left:1px solid var(--line);
-  }
-
-  a {
-    display:block;
-    padding:.25rem .5rem;
-    border-radius:var(--r-sm);
-    font-size:var(--fs-small);
-    color:var(--text-muted);
-    // WebKit·Firefox 는 keep-all 이라 하이픈에서 안 끊어 긴 이름이 패널 밖으로 삐져나온다.
-    // 하이픈 뒤 <wbr> 에서 끊고, 그래도 넘칠 때만 anywhere 로 자른다(d9c22ec · 8a3c63e)
-    overflow-wrap:anywhere;
-
-    &:hover { background:var(--surface); color:var(--text); }
-    &[aria-current] {
-      color:var(--accent);
-      text-decoration:underline;
-      text-decoration-thickness:2px;
-      text-underline-offset:.3em;
-    }
-  }
-
-  // 최상위만 또렷하게(하위와 같은 굵기면 계층이 안 보인다). 굵기는 항상 600 이라 현재 위치로 달라지지 않는다.
-  > li > a { font-weight:600; color:var(--text); &[aria-current] { color:var(--accent); } }
-}
-
-.cat-panel__all {
-  display:inline-block;
-  margin-top:.25rem;
-  padding:.25rem .5rem;
-  border-radius:var(--r-sm);
-  font-size:var(--fs-small);
-  font-weight:600;
-  color:var(--text);
-
-  &:hover { background:var(--surface); }
-  &[aria-current] { color:var(--accent); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
-}
-
-body.js .cat-panel {
-  display:none;
-  position:absolute;
-  top:calc(100% + 1px);           // 상단바 아랫선 바로 밑
-  left:1.25rem;
-  width:min(48rem, 100% - 2.5rem);
-  max-height:calc(100vh - var(--nav-h) - 1.5rem);
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  padding:1.25rem 1.25rem 1rem;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:0 0 var(--r-lg) var(--r-lg);
-  box-shadow:var(--shadow-lg);
-}
-body.js .header__cat[aria-expanded="true"] + .cat-panel { display:block; }
-
-// 서랍 바깥을 덮는 막. 넓은 화면에서는 아예 쓰지 않는다.
-.header__scrim { display:none; }
-
-// JS 가 없으면 서랍을 열 수 없다. 상단바가 높이를 풀고 메뉴를 로고 아래로 내려 모든 링크를 그대로 노출한다.
-body:not(.js) {
-  .header { position:static; height:auto; }
-  .header__inner { flex-wrap:wrap; height:auto; padding-block:.5rem; row-gap:.25rem; }
-  .header__menu { order:3; flex-basis:100%; > ul { flex-wrap:wrap; align-items:flex-start; } }
-  .header__tools { display:none; }
-  .header__cat svg { display:none; }
-}
-
-// ---------------------------------------------------------------------------
-// 좁은 화면(900px 미만): 왼쪽에서 밀려 들어오는 세로 서랍
-//
-// 화면 밖(translateX(-100%))에 두고 열릴 때 제자리로 민다. display 를 껐다 켜면 애니메이션이 걸리지 않기 때문이다.
-// ---------------------------------------------------------------------------
 @media (max-width:#{$bp-drawer - 1px}) {
-  body.js {
-    .header__menu {
-      position:fixed;
-      top:0;
-      left:0;
-      bottom:0;
-      width:min(17rem, 82vw);
-      z-index:60;
-
-      background:var(--bg);
-      border-right:1px solid var(--line);
-      box-shadow:var(--shadow-lg);
-
-      padding:1rem .75rem calc(1rem + env(safe-area-inset-bottom));
-      overflow-y:auto;
-      overscroll-behavior:contain;         // 서랍 끝에서 본문이 딸려 스크롤되지 않게
-
-      transform:translateX(-100%);
-      // 닫혔을 때 포커스가 들어가지 않도록 숨기되, 미끄러져 나간 뒤(.25s)에 숨긴다.
-      // 바로 숨기면 닫히는 연출이 보이지 않는다
-      transition:transform .25s ease, visibility 0s linear .25s;
-      visibility:hidden;
-
-      > ul { display:block; }
-    }
-
-    .header.is-open .header__menu {
-      transform:none;
-      visibility:visible;
-      transition-delay:0s;
-    }
-
-    .header__link {
-      width:100%;
-      padding:.6rem .75rem;
-      font-size:.95rem;
-      white-space:normal;                  // 긴 이름이 서랍 폭에서 잘리지 않게
-      overflow-wrap:anywhere;
-    }
-    .header__cat { justify-content:space-between; }
-
-    // 패널은 서랍 안에서 아래로 펼쳐진다
-    .cat-panel {
-      position:static;
-      width:auto;
-      max-height:none;
-      overflow:visible;
-      padding:.25rem 0 .5rem .75rem;
-      background:none;
-      border:0;
-      border-radius:0;
-      box-shadow:none;
-    }
-    .cat-tree { columns:auto; > li { margin-bottom:.25rem; } }
-
-    #btn-menu { display:grid; }
-
-    .header__scrim {
-      display:block;
-      position:fixed;
-      inset:0;
-      z-index:55;
-      background:rgba(7,19,34,.5);
-      opacity:0;
-      transition:opacity .25s ease;
-
-      &[hidden] { display:none; }
-    }
-    .header.is-open .header__scrim { opacity:1; }
-    // 닫히며 사라지는 동안(.25s)에는 탭을 받지 않는다 — 받으면 그 아래 링크가 안 눌린다
-    .header:not(.is-open) .header__scrim { pointer-events:none; }
-  }
+  body.js #btn-menu { display:grid; }
 }
 
-// 움직임을 줄여달라고 설정한 사용자: 전환 시간은 base.scss 가 모든 요소에서 이미 줄인다.
-// 그 규칙이 못 건드리는 visibility 지연(닫힐 때 .25s 뒤에 숨기는 것)까지 없앤다.
-@media (prefers-reduced-motion:reduce) {
-  body.js .header__menu { transition:none; }
-}
+// JS 가 없으면 도구 버튼(검색·테마)은 눌러도 아무 일이 없다
+body:not(.js) .header__tools { display:none; }
 
 @media (max-width:$bp-mobile) {
   .header__brand span { display:none; }

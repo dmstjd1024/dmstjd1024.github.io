@@ -41,7 +41,7 @@ h3 { font-size:var(--fs-h3); }
 
 p { margin:0; }
 ul, ol { margin:0; padding:0; }
-.header ul, .foot ul, .search__results, .toc__list { list-style:none; }
+.rail ul, .foot ul, .search__results, .toc__list { list-style:none; }
 
 a { color:var(--text); text-decoration:none; }
 
@@ -106,6 +106,8 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
 // is-wide      — (믹스인) 열보다 넓어야 하는 요소(도식·코드)가 쓴다. 최대 52rem 까지 넓히되
 //                열의 가운데를 기준으로 양쪽에 걸친다. 좁은 화면에서는 열 폭 그대로다.
 //                100vw 는 스크롤바를 포함하지만 여백 2.5rem 을 빼서 가로 넘침은 생기지 않는다.
+//                900px 이상에서는 왼쪽 레일(--rail-w)이 화면 폭을 차지하므로 그만큼도 뺀다 — 그러지 않으면
+//                넓은 요소가 레일 밑으로 들어간다. 본문 열은 레일 오른쪽 칸의 가운데라 양쪽 여유가 같다.
 // ---------------------------------------------------------------------------
 .wrap {
   width:100%;
@@ -116,9 +118,9 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
 .wrap--text { max-width:calc(var(--w-text) + 2.5rem); }
 
 @mixin is-wide {
-  width:min(var(--w-wide), 100vw - 2.5rem);
+  width:min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem);
   max-width:none;
-  margin-inline:calc(50% - min(var(--w-wide), 100vw - 2.5rem) / 2);
+  margin-inline:calc(50% - min(var(--w-wide), 100vw - var(--rail-w) - 2.5rem) / 2);
 }
 
 #content {

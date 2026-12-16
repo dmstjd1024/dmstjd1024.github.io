@@ -19,15 +19,15 @@
 
 // 상단바는 모든 페이지에서 같다. 이름을 붙여 전환 대상에서 분리하면 페이드되지 않고 제자리에 남는다 —
 // 본문만 바뀌는 것처럼 보인다.
+// (예전에는 좁은 화면에서 서랍이 상단바 안에 있어, 이름이 붙은 상단바가 서랍의 기준 상자가 되어 서랍이 갇혔다(4aaa4f0).
+//  지금은 서랍(레일)이 상단바 밖이라 모든 폭에서 상단바에 이름을 붙여도 된다.)
 .header { view-transition-name: site-header; }
 
-// 좁은 화면에서는 로고·도구 버튼에 따로 이름을 붙인다. 이름이 붙은 요소는 쌓임 맥락이자
-// position:fixed 자손의 기준 상자가 되므로, .header 에 붙여 두면 서랍이 상단바 높이에 갇히고
-// 서랍 막(.header__scrim)이 서랍 위를 덮는다 — 메뉴를 눌러도 닫히기만 했다(4aaa4f0).
-@media (max-width:#{$bp-drawer - 1px}) {
-  .header { view-transition-name: none; }
-  .header__brand { view-transition-name: site-brand; }
-  .header__tools { view-transition-name: site-tools; }
+// 왼쪽 레일도 같다. 레일은 페이지마다 현재 위치 표시와 펼친 하위 카테고리가 달라, 본문과 같이 교차 전환하면
+// 옛 레일과 새 레일의 항목 위치가 어긋나 겹쳐 보이며 밀린다(개편 전 실측 -38.1px). 이름을 붙여 전환에서 빼고
+// 새 레일만 제자리에 그린다. 서랍(900px 미만)은 닫혀 있어 그릴 것이 없고, 이름이 붙은 요소는 쌓임 맥락이라 두지 않는다.
+@media (min-width:$bp-drawer) {
+  .rail { view-transition-name: site-rail; }
 }
 
 ::view-transition-old(root),
@@ -48,17 +48,16 @@
 // 진해져 굵어 보인다(ba798b4).
 ::view-transition-old(site-header),
 ::view-transition-new(site-header),
-::view-transition-old(site-brand),
-::view-transition-new(site-brand),
-::view-transition-old(site-tools),
-::view-transition-new(site-tools) {
+::view-transition-old(site-rail),
+::view-transition-new(site-rail) {
   animation:none;
   mix-blend-mode:normal;
 }
 
-// 옛 상단바는 아예 그리지 않는다. 애니메이션을 꺼도 두 벌이 같은 자리에 겹쳐 있으면 안티에일리어싱이
-// 더해져 여전히 살짝 두꺼워지고, 열려 있던 카테고리 패널이 있으면 그 그림자가 새 화면 위에 남는다.
-::view-transition-old(site-header) { display:none; }
+// 옛 상단바·레일은 아예 그리지 않는다. 애니메이션을 꺼도 두 벌이 같은 자리에 겹쳐 있으면 안티에일리어싱이
+// 더해져 여전히 살짝 두꺼워진다.
+::view-transition-old(site-header),
+::view-transition-old(site-rail) { display:none; }
 
 @media (prefers-reduced-motion:reduce) {
   ::view-transition-old(*),
