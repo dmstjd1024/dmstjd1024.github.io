@@ -3,7 +3,7 @@ layout: default
 ---
 
 {%- comment -%}
-  홈 = 이력서 한 장. 노트북 첫 화면(checks.mjs home 이 재는 크기)에 소개·링크·경력·대표 성과 셋이 다 들어와야 한다.
+  홈 = 이력서 한 장. 1280×800 첫 화면에 소개·링크·경력·대표 성과 셋이 다 들어와야 한다.
   그 아래: 기술 스택 → 프로젝트 상세(접힘) → AI 활용(접힘) → 최근 글 3편.
 
   글 화면(post-body)의 타이포그래피를 그대로 쓰면 워드 문서처럼 보인다.
@@ -60,7 +60,7 @@ layout: default
         </a>
       </li>
       <li>
-        <a href="#h-work">
+        <a href="#p-blockchain">
           <b>블록체인 DevOps 플랫폼 — 신규 기관 환경 구성 자동화</b>
           <code>운영자 수동 조작 157회 → 1회</code>
         </a>
@@ -266,13 +266,13 @@ layout: default
       </div>
     </details>
 
-    <details class="fold proj">
+    <details class="fold proj" id="p-blockchain">
       <summary><span class="proj__title">블록체인 DevOps 플랫폼 <em>공공</em></span><span class="proj__stack">Java 21 · Spring Boot · Kubernetes · Hyperledger Fabric/Besu · Next.js · 폐쇄망</span></summary>
       <div class="fold__body">
-          <p class="proj__meta">
-            공공 스마트시티 사업 · 약 6개월
-            <span>백엔드·인프라 담당 · 프론트엔드 개발자 1명과 협업</span>
-          </p>
+        <p class="proj__meta">
+          공공 스마트시티 사업 · 약 6개월
+          <span>백엔드·인프라 담당 · 프론트엔드 개발자 1명과 협업</span>
+        </p>
         <p class="proj__what">
           기관별 Kubernetes 클러스터와 블록체인 네트워크를 생성·관리하는 플랫폼입니다.
           백엔드 API와 인프라 자동화를 담당했습니다. 인터넷이 차단된 환경에서 설치할 수
@@ -412,13 +412,11 @@ layout: default
   </section>
 
   <section class="sec how" aria-labelledby="h-how">
-    <h2 class="sec__title" id="h-how">AI 활용</h2>
+    <h2 class="sec__title" id="h-how">AI를 활용하는 방식</h2>
     <details class="fold">
-      <summary><span class="proj__title">AI를 활용하는 방식</span></summary>
+      <summary><span class="proj__title">AI를 설계와 코드 검토에 활용합니다.</span></summary>
       <div class="fold__body">
-        <p class="sec__note">
-          AI를 설계와 코드 검토에 활용합니다. 생성한 결과는 별도 검토와 실제 변경 내용 대조를 거쳐 반영합니다.
-        </p>
+        <p class="sec__note">생성한 결과는 별도 검토와 실제 변경 내용 대조를 거쳐 반영합니다.</p>
         <ul class="how__list">
           <li>
             AI가 작성한 명세는 <b>이전 대화 없이 새 세션에서 검토</b>하게 합니다.
@@ -443,14 +441,15 @@ layout: default
   </section>
 
 {%- comment -%}
-  최근 글 3편. 항목 한 줄은 /글/ 목록과 같은 post-card.html 을 쓴다.
+  최근 글 3편. 항목 한 줄은 /글/ 목록과 같은 post-card.html 을 쓰되 부제·요약은 뺀다(inc_brief) —
+  옛 홈에 없던 문장을 새로 들이지 않는다는 규칙 때문이다.
 {%- endcomment -%}
   <section class="sec recent" aria-labelledby="h-recent">
     <h2 class="sec__title" id="h-recent">최근 글</h2>
     <ul class="post-list" role="list">
       {%- assign latest = site.documents | where_exp: "p", "p.description" | sort: "date" | reverse -%}
       {%- for p in latest limit: 3 -%}
-        {% include post-card.html inc_page=p %}
+        {% include post-card.html inc_page=p inc_brief=true %}
       {%- endfor -%}
     </ul>
     <p class="recent__more"><a href="/글/">모든 글 보기 →</a></p>

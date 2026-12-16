@@ -121,9 +121,11 @@ body.dark-theme {
   --border:var(--line);
   --border-strong:color-mix(in srgb, var(--line), var(--text) 25%);
   --bg-raised:var(--bg);
-  --bg-sunken:var(--surface);}
+  --bg-sunken:var(--surface);
+}
 
 // 임시: Task 2~7 에서 지운다 (옛 부분 파일의 @import 변수)
-$contentwd:52rem;$widewd:76rem;
+$contentwd:52rem;
+$widewd:76rem;
 $bp-mobile:640px;
 $bp-tablet:900px;

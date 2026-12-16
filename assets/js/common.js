@@ -17,6 +17,20 @@
     });
   }
 
+  // 주소의 #id 가 접힌 <details> 를 가리키면 펼친다 — 브라우저는 닫힌 details 안으로 열어 주지 않는다(홈의 프로젝트 접힘).
+  // 링크를 누를 때도 따로 본다: 이미 그 주소에 있으면 hashchange 가 안 오는데 접은 뒤 다시 누를 수 있어서다.
+  var openTarget = function (hash) {
+    var el;
+    try { el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+    if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget(location.hash);
+  window.addEventListener('hashchange', function () { openTarget(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTarget(a.hash);
+  });
+
   var header = document.querySelector('.header');
   var menuBtn = document.getElementById('btn-menu');
   var menu = document.getElementById('site-menu');
