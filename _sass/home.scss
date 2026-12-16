@@ -48,20 +48,15 @@
     margin-top:1.25rem;
     display:flex;
     flex-wrap:wrap;
-    gap:.75rem;
+    gap:1.25rem;
 
+    // 버튼이 아니라 글자 링크 — 왼쪽 프로필의 GitHub·소개와 같은 모양
     a {
-      padding:.5rem 1.1rem;
-      border:1px solid var(--line);
-      border-radius:var(--r-sm);
       font-size:var(--fs-small);
-      color:var(--text);
-      transition:border-color .15s ease, background-color .15s ease;
+      color:var(--text-muted);
+      transition:color .15s ease;
 
-      &:hover {
-        border-color:var(--line-strong);
-        background:var(--surface);
-      }
+      &:hover { color:var(--accent); }
     }
   }
 }
