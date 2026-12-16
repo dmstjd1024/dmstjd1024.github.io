@@ -9,7 +9,7 @@ $baseurl: "{{ site.baseurl }}";
 //
 // Pretendard 는 원본이 굵기 한 벌에 748KB(가변 2.1MB)라 그대로 쓸 수 없어 서브셋했다. 담은 글자는
 // 블로그 글·템플릿에 등장하는 한글과 받침 없는 음절 399자(초성19x중성21)를
-// 합친 한글 1,235자 + 라틴/자모/기호로, 192KB 다. 블로그에 없던 한국어
+// 합친 한글 1,236자 + 라틴/자모/기호로, 192KB 다. 블로그에 없던 한국어
 // 문장으로 확인했을 때 커버리지는 100% 였다.
 //
 // 굵기 축(wght)을 400~700 으로 남긴 가변 폰트다. 아래 font-weight:400 700 은
@@ -38,8 +38,7 @@ $baseurl: "{{ site.baseurl }}";
 }
 
 @import "base";
-// 임시: header·search·transitions 는 새 토큰으로 다시 썼다. 아래 파일들은 각 Task 가 새 토큰으로 다시 쓸 때까지 그대로 둔다.
-// 최종 순서: tokens, base, header, list, home, roadmap, series, post, tag, syntax, diagram, archify, search, transitions
+// 순서: tokens, base, header, list, home, roadmap, series, post, tag, syntax, diagram, archify, search, transitions
 @import "header";
 @import "list";
 @import "home";

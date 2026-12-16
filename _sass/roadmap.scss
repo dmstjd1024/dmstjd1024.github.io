@@ -10,7 +10,7 @@
 
 $roadmap-gap:2rem;       // 항목과 노드 사이 — 점선 연결선 길이가 된다
 $roadmap-spine:3px;
-$roadmap-wd:76rem;      // 지도는 본문 열(52rem)보다 넓게 — 가운데 노드 하나에 좌우 항목이 붙는다
+$roadmap-wd:76rem;      // 지도는 본문 열(42rem)보다 넓게 — 가운데 노드 하나에 좌우 항목이 붙는다
 
 .roadmap {
   max-width:$roadmap-wd;
@@ -49,7 +49,7 @@ $roadmap-wd:76rem;      // 지도는 본문 열(52rem)보다 넓게 — 가운�
     color:var(--text-muted);
 
     li { display:flex; align-items:center; gap:.45rem; }
-    .rm-item { font-size:.75rem; padding:.15rem .5rem; }
+    .rm-item { font-size:var(--fs-xs); padding:.15rem .5rem; }
   }
 
   &__src {
@@ -87,7 +87,7 @@ $roadmap-wd:76rem;      // 지도는 본문 열(52rem)보다 넓게 — 가운�
       border-radius:var(--r);
       background:var(--surface);
 
-      // 지도의 단계 색과 겹치지 않게 본문 글자색을 쓴다 — --accent 는 4단계 파랑과 같은 값이다
+      // 지도의 단계 색(--c-tag-*)과 겹치지 않게 본문 글자색을 쓴다 — 단계 색 중에 보라(--c-tag-purple)가 있어 --accent 와 헷갈린다
       &.is-here { border:2px solid var(--text); }
       &.is-here .rm-career__pin { background:var(--text); }
       &.is-next { border:2px dashed var(--c-tag-red); }
@@ -394,7 +394,7 @@ $roadmap-wd:76rem;      // 지도는 본문 열(52rem)보다 넓게 — 가운�
 
 // --- 좁은 화면: 선을 왼쪽으로 -----------------------------------------------
 
-@media (max-width:$bp-drawer) {
+@media (max-width:#{$bp-drawer - 1px}) {
   .rm-career__steps { grid-template-columns:minmax(0, 1fr); }
 
   .rm-stages { padding-left:1.25rem; }

@@ -40,6 +40,8 @@ $bp-mobile:640px;
   // 글자 단계. 본문 17px · 줄 간격 1.75 는 한글 한 줄 34~40자(42rem)에서 읽히는 값이다.
   --fs-body:1.0625rem;
   --fs-small:.875rem;
+  --fs-meta:.8125rem;         // 날짜·개수·보조 표기
+  --fs-xs:.75rem;             // 칩 안 숫자·배지
   --fs-h1:clamp(1.75rem, 1.35rem + 1.7vw, 2.25rem);
   --fs-h2:1.5rem;
   --fs-h3:1.1875rem;

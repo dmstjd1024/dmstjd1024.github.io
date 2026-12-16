@@ -29,6 +29,13 @@ $toc-gap:6.5rem;
 
     // 격자 항목은 마진이 안 합쳐진다 — 각 덩어리의 위쪽 간격은 아래에서 직접 준다.
     > * { grid-column:1; min-width:0; }
+
+    // 목차가 없는 글(제목 2개 미만)은 오른쪽 칸을 두지 않는다. 비워 두면 본문이 칸 폭의 절반쯤(1280px 에서 약 10rem)
+    // 왼쪽으로 밀려 화면 가운데에서 벗어난다. 클래스는 post.html 이 제목 수로 붙인다(JS 를 기다리면 목차가 나타나며 본문이 움직인다).
+    &.wrap--notoc {
+      grid-template-columns:minmax(0, var(--w-text));
+      column-gap:0;
+    }
   }
 }
 
@@ -102,7 +109,7 @@ $toc-gap:6.5rem;
     a {
       display:inline-block;
       font-family:var(--font-mono);
-      font-size:.75rem;
+      font-size:var(--fs-xs);
       color:var(--text-muted);
       background:var(--surface);
       border:1px solid var(--line);
@@ -197,14 +204,15 @@ $toc-gap:6.5rem;
     color:var(--code-text);
     border-radius:var(--r);
     overflow-x:auto;
-    font-size:.875rem;
+    font-size:var(--fs-small);
     line-height:1.6;
 
     code { background:none; padding:0; font-size:inherit; }
   }
   .highlight { margin:0; }
 
-  // 표도 마찬가지로 자기 영역 안에서 스크롤한다.
+  // 표도 마찬가지로 자기 영역 안에서 스크롤한다. 폭은 내용만큼이다(max-content) — 2열짜리 표가 52rem 상자 안에서
+  // 240px 만 쓰고 머리 배경이 거기서 끊기던 것을 없앤다. 상한(열 폭·넓은 요소 폭)을 넘으면 그때 스크롤한다.
   //
   // 칸마다 테두리를 두르지 않고 가로줄만 남긴다. 세로선이 없으면 눈이
   // 행을 따라 흐르고, 바깥 테두리 하나가 표의 범위를 알려준다.
@@ -212,7 +220,8 @@ $toc-gap:6.5rem;
   // overflow-x:auto 가 이미 넘침을 잘라 두므로 둥근 모서리 안으로 함께 잘린다.
   table {
     display:block;
-    width:100%;
+    width:max-content;
+    max-width:100%;
     overflow-x:auto;
     border-collapse:collapse;
     font-size:.9375rem;
@@ -231,13 +240,20 @@ $toc-gap:6.5rem;
     tr:last-child td { border-bottom:0; }
   }
 
-  // 도식·코드·표는 본문 열보다 넓게 — 목록 안에 들어간 것은 열 폭을 지킨다(그래서 직계 자식만).
+  // 도식·코드는 본문 열보다 넓게 — 목록 안에 들어간 것은 열 폭을 지킨다(그래서 직계 자식만).
   // 둘레 여백은 목차 격자가 비워 둔다(위 .wrap--post 의 6.5rem).
   > .diagram,
   > .archify,
   > .highlighter-rouge,
-  > pre,
-  > table { @include is-wide; }
+  > pre { @include is-wide; }
+
+  // 표는 내용 폭 그대로 두되 상한만 넓은 요소와 같다. 열보다 좁으면 본문 왼쪽 가장자리에 붙고, 열보다 넓어지면
+  // 가운데 기준으로 양쪽에 걸친다 — translate 의 % 는 표 자신의 폭 기준이라 "넘친 만큼의 절반"을 자기 폭을 몰라도 옮길 수 있다
+  // (좁은 화면에서는 폭이 열 폭을 못 넘어 0 이다).
+  > table {
+    max-width:min(var(--w-wide), 100vw - 2.5rem);
+    translate:min(0px, calc(var(--w-text) / 2 - 50%));
+  }
 }
 
 // 어두운 판은 코드 블록이 바탕과 비슷해져 테두리로 경계를 준다
@@ -270,14 +286,14 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
   }
 
   &__label {
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     font-weight:700;
     letter-spacing:.04em;
     color:var(--text-muted);
   }
 
   &__ctx {
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text-muted);
   }
 
@@ -397,7 +413,7 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
     &__label {
       display:block;
       margin:0 0 .6rem;
-      font-size:.75rem;
+      font-size:var(--fs-xs);
       font-weight:700;
       letter-spacing:.06em;
       color:var(--text-muted);
@@ -428,7 +444,7 @@ body.dark-theme .post-body pre { box-shadow:inset 0 0 0 1px var(--line); }
 
   &__dir {
     display:block;
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text-muted);
   }
 

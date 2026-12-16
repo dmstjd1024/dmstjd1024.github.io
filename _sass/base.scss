@@ -103,7 +103,7 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
 //
 // .wrap        — 좌우 여백이 있는 가운데 정렬 컨테이너(목록·홈 등 넓은 화면용 최대 70rem)
 // .wrap--text  — 본문 열. 글줄은 42rem(한글 34~40자)을 넘지 않는다
-// .is-wide     — .wrap 안에서 열보다 넓어야 하는 요소(도식·넓은 표·코드). 최대 52rem 까지 넓히되
+// is-wide      — (믹스인) 열보다 넓어야 하는 요소(도식·코드)가 쓴다. 최대 52rem 까지 넓히되
 //                열의 가운데를 기준으로 양쪽에 걸친다. 좁은 화면에서는 열 폭 그대로다.
 //                100vw 는 스크롤바를 포함하지만 여백 2.5rem 을 빼서 가로 넘침은 생기지 않는다.
 // ---------------------------------------------------------------------------
@@ -120,7 +120,6 @@ code, pre, kbd, samp { font-family:var(--font-mono); }
   max-width:none;
   margin-inline:calc(50% - min(var(--w-wide), 100vw - 2.5rem) / 2);
 }
-.wrap .is-wide { @include is-wide; }
 
 #content {
   min-height:60vh;

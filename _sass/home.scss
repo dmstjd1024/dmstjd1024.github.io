@@ -26,7 +26,7 @@
 
   &__eyebrow {
     font-family:var(--font-mono);
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text-muted);
   }
 
@@ -84,7 +84,7 @@
 }
 
 .sec__title {
-  font-size:.8125rem;
+  font-size:var(--fs-meta);
   font-family:var(--font-mono);
   font-weight:600;
   letter-spacing:.1em;
@@ -138,7 +138,7 @@
 
 .career__when {
   font-family:var(--font-mono);
-  font-size:.8125rem;
+  font-size:var(--fs-meta);
   color:var(--text-muted);
   padding-top:.15rem;
   font-variant-numeric:tabular-nums;
@@ -190,7 +190,7 @@
 
   code {
     font-family:var(--font-mono);
-    font-size:.875rem;
+    font-size:var(--fs-small);
     color:var(--accent);
     font-variant-numeric:tabular-nums;
   }
@@ -223,7 +223,7 @@
   }
 
   dt {
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text-muted);
   }
 
@@ -282,7 +282,7 @@
     background:var(--bg);
     box-shadow:var(--shadow);
     font-family:var(--font-mono);
-    font-size:.75rem;
+    font-size:var(--fs-xs);
     line-height:1.4;
     color:var(--text);
     white-space:nowrap;
@@ -409,7 +409,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
 .proj {
   &__stack {
     font-family:var(--font-mono);
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text-muted);
   }
 
@@ -423,7 +423,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
 
   // 기간 · 발주처 · 역할. 본문보다 작고 옅게 둬서 설명과 경쟁하지 않게 한다.
   &__meta {
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     line-height:1.6;
     color:var(--text-muted);
 
@@ -439,7 +439,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
     padding-top:1rem;
     border-top:1px dashed var(--line);
     font-family:var(--font-mono);
-    font-size:.75rem;
+    font-size:var(--fs-xs);
     line-height:1.8;
     color:var(--text-muted);
     font-variant-numeric:tabular-nums;
@@ -502,7 +502,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
     border-left:3px solid var(--accent);
     border-radius:0 var(--r-sm) var(--r-sm) 0;
     background:var(--surface);
-    font-size:.8125rem;
+    font-size:var(--fs-meta);
     color:var(--text);
     font-variant-numeric:tabular-nums;
   }
@@ -515,7 +515,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
 .case__note {
   margin-top:.5rem;
   max-width:44rem;
-  font-size:.8125rem;
+  font-size:var(--fs-meta);
   line-height:1.7;
   color:var(--text-muted);
 }
@@ -526,7 +526,7 @@ body.dark-theme .stack__sub img { filter:saturate(.9); }
   display:flex;
   flex-wrap:wrap;
   gap:.4rem 1rem;
-  font-size:.8125rem;
+  font-size:var(--fs-meta);
 
   a {
     color:var(--accent);

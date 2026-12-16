@@ -282,6 +282,6 @@ body:not(.js) {
   body.js .header__menu { transition:none; }
 }
 
-@media (max-width:640px) {
+@media (max-width:$bp-mobile) {
   .header__brand span { display:none; }
 }
