@@ -1,0 +1,18 @@
+- group: 아키텍처·설계
+  tags: [아웃박스 패턴, 멱등성, 비동기 처리, 멀티테넌시, 소프트 삭제, 서킷 브레이커, 점진적 마이그레이션, API 설계, 외부 API 연동, 객체지향, 예외 처리, DTO]
+- group: 데이터
+  tags: [역정규화, 물질화 뷰, 인덱스, N+1, 쿼리 최적화, 스키마 마이그레이션, 트랜잭션, 동시성 제어, 배치 처리, 문자 인코딩, 캐시 전략]
+- group: 성능·안정성
+  tags: [병렬 처리, 타임아웃·재시도, 메모리 누수, 로깅·모니터링, 계측, 회귀 테스트]
+- group: 운영·배포
+  tags: [무중단 배포, 헬스체크·롤백, 배포 자동화, CI/CD, 셸 스크립트, 설정 동기화]
+- group: 보안·인증
+  tags: [세션 관리, 권한 관리, 비밀 관리, CSP, 보안 취약점]
+- group: 프론트엔드
+  tags: [상태 관리, 렌더링 최적화, SSR·SSG, React Hooks, 브라우저 자동화]
+- group: 방법론
+  tags: [PRD, JTBD, 페르소나, 유저 스토리, 유저 플로우, 정책서, 역기획, 우선순위화, A/B 테스트, 스크럼, 애자일, 브랜치 전략, 클린 코드]
+- group: AI 활용
+  tags: [무인 코딩 루프, 교차 리뷰, 에이전틱 워크플로우, 훅, 스킬, 프롬프트 설계, 근거 검증, CLAUDE.md]
+- group: 핵심 기술
+  tags: [PostgreSQL, MySQL, Redis, Kafka, Flyway, JPA, Spring Security, Next.js, TanStack Query, AG Grid, SAPUI5, Helm, Prometheus, GitHub Actions, Hyperledger Fabric, Hyperledger Besu, Claude Code, Codex, MCP]
