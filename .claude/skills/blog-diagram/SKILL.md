@@ -6,7 +6,7 @@ description: 이 블로그 글에 다이어그램(도식)을 넣을 때. 구조�
 # 블로그 도식
 
 이 블로그의 도식은 **인라인 SVG + `dg-*` 클래스**다. 색을 파일에 박지 않고
-`_sass/diagram.scss` 가 테마 토큰(`--fg`, `--accent`, `--border`)으로 칠한다.
+`_sass/diagram.scss` 가 테마 토큰(`--text`, `--accent`, `--line`)으로 칠한다.
 그래서 다크모드 토글에 본문과 같이 반응한다.
 
 ## 두 가지 필수 조건
@@ -45,7 +45,7 @@ description: 이 블로그 글에 다이어그램(도식)을 넣을 때. 구조�
 | `dg-mask` | 선 위에 얹는 라벨의 배경 |
 
 화살촉은 `<marker>` 안 `<path>` 에 클래스를 주지 않으면
-`marker path { fill: var(--border-strong) }` 가 적용된다.
+`marker path { fill: var(--line-strong) }` 가 적용된다.
 
 ## 구조 — 존과 연결선
 

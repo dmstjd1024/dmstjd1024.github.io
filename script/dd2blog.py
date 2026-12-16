@@ -14,38 +14,38 @@ from pathlib import Path
 # 쓰이는 색을 세어 만들었다 — 라이트와 다크 값이 같은 토큰으로 모인다.
 COLOR = {
     # 면
-    "#f5f5f5": "var(--bg)",            # paper (light)
-    "#ffffff": "var(--bg)",            # 흰 면
-    "#fff\\b": "var(--bg)",            # 3자리 축약형
-    "#2d3142": "var(--fg)",            # ink (light) = paper (dark)
-    "#393e53": "var(--bg-sunken)",     # paper-2 (dark)
-    "#ececec": "var(--bg-sunken)",     # paper-2 (light)
+    "#f5f5f5": "var(--bg)",              # paper (light)
+    "#ffffff": "var(--bg)",              # 흰 면
+    "#fff\\b": "var(--bg)",              # 3자리 축약형
+    "#2d3142": "var(--text)",            # ink (light) = paper (dark)
+    "#393e53": "var(--surface)",         # paper-2 (dark)
+    "#ececec": "var(--surface)",         # paper-2 (light)
     # 잉크 계열 보조 면이다. 배경 토큰으로 보내면 그 위에 파낸 흰 글자가
     # 다크에서 같이 어두워져 사라진다 — high-level 의 단계 띠가 그랬다.
-    "#3d4460": "var(--fg-subtle)",
-    "#4a5270": "var(--fg-subtle)",
+    "#3d4460": "var(--text-muted)",
+    "#4a5270": "var(--text-muted)",
     "#141414": "var(--bg)",
     "#221f1c": "var(--bg)",
     # 글자·선
-    "#4f5d75": "var(--fg-subtle)",     # muted
-    "#5a6580": "var(--fg-subtle)",     # soft
-    "#949eb2": "var(--fg-subtle)",     # soft (dark)
-    "#bfc0c0": "var(--border)",        # rule-solid
-    "#9a9a9a": "var(--fg-subtle)",
-    "#5c5c5c": "var(--fg-subtle)",
-    "#111111": "var(--fg)",            # ink-strong
+    "#4f5d75": "var(--text-muted)",      # muted
+    "#5a6580": "var(--text-muted)",      # soft
+    "#949eb2": "var(--text-muted)",      # soft (dark)
+    "#bfc0c0": "var(--line)",            # rule-solid
+    "#9a9a9a": "var(--text-muted)",
+    "#5c5c5c": "var(--text-muted)",
+    "#111111": "var(--text)",            # ink-strong
     # 강조
-    "#bf4520": "var(--accent)",        # accent (light)
-    "#f08a59": "var(--accent)",        # accent (dark)
-    "#2e5aa8": "var(--accent)",        # link (light)
-    "#739fdf": "var(--accent)",        # link (dark)
+    "#bf4520": "var(--accent)",          # accent (light)
+    "#f08a59": "var(--accent)",          # accent (dark)
+    "#2e5aa8": "var(--accent)",          # link (light)
+    "#739fdf": "var(--accent)",          # link (dark)
     "#82a0c0": "var(--accent)",
-    "#b88670": "var(--accent)",       # dp-integration 다크의 --custom-red
+    "#b88670": "var(--accent)",          # dp-integration 다크의 --custom-red
     "#5e7a9b": "var(--accent)",
-    "#ff5a36": "var(--accent)",       # 터미널 변형의 강조
-    "#6e6479": "var(--fg-subtle)",    # process 의 보조 글자
-    "#8e8c83": "var(--fg-subtle)",    # 따뜻한 회색 변형의 선·보조 글자
-    "#96928a": "var(--fg-subtle)",
+    "#ff5a36": "var(--accent)",          # 터미널 변형의 강조
+    "#6e6479": "var(--text-muted)",      # process 의 보조 글자
+    "#8e8c83": "var(--text-muted)",      # 따뜻한 회색 변형의 선·보조 글자
+    "#96928a": "var(--text-muted)",
 }
 
 # 상태색(좋음·주의·위험)은 의미가 색 자체에 있으므로 테마 토큰으로 뭉개지
@@ -66,7 +66,7 @@ SANS = "system-ui, -apple-system, sans-serif"
 RGBA = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)")
 # 색을 hex 로만 찾으면 CSS 키워드를 놓친다. 노드 상자 11개가 fill="white"
 # 였고, 그래서 다크모드에서 흰 상자 위에 흰 글자가 됐다 — 실측 2026-10-29.
-KEYWORD = {"white": "var(--bg)", "black": "var(--fg)"}
+KEYWORD = {"white": "var(--bg)", "black": "var(--text)"}
 
 
 def extract_svg(html: str) -> str:
@@ -85,7 +85,7 @@ def extract_svg(html: str) -> str:
         raise SystemExit("</svg> 짝이 맞지 않는다")
     svg = html[start.start():pos]
 
-    # XML 주석 안에서는 '--' 가 금지다. 본문에 var(--fg) 를 적어둔 주석이 있다.
+    # XML 주석 안에서는 '--' 가 금지다. 본문에 var(--text) 를 적어둔 주석이 있다.
     svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
 
     # 글자 크기는 페이지 <style> 의 클래스에 있다. SVG 만 떼면 그게 빠져
@@ -141,10 +141,10 @@ def retheme(svg: str, page_css: str = "") -> tuple[str, list[str]]:
 
     # 가져온 CSS 가 쓰는 diagram-design 변수명을 블로그 토큰으로 잇는다.
     VAR = {
-        "--paper-2": "--bg-sunken", "--paper": "--bg",
-        "--ink-strong": "--fg", "--ink": "--fg",
-        "--muted": "--fg-subtle", "--soft": "--fg-subtle",
-        "--rule-solid": "--border", "--rule": "--border",
+        "--paper-2": "--surface", "--paper": "--bg",
+        "--ink-strong": "--text", "--ink": "--text",
+        "--muted": "--text-muted", "--soft": "--text-muted",
+        "--rule-solid": "--line", "--rule": "--line",
         "--accent-tint": "--accent", "--accent": "--accent",
         "--link": "--accent",
     }
