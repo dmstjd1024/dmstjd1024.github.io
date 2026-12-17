@@ -6,11 +6,9 @@ description: "dev 와 운영이 같은 ConfigSet·발신 주소를 써서 Lambda
 categories:
   - AWS
 tags:
-  - AWS SES
-  - Lambda
-  - SNS
-  - IAM
-  - Slack
+  - 비밀 관리
+  - 로깅·모니터링
+  - 권한 관리
 
 date: 2026-12-16
 ---
