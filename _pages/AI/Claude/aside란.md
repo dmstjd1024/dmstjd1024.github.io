@@ -6,6 +6,8 @@ categories:
   - AI
 tags:
   - 브라우저 자동화
+  - MCP
+  - 스킬
   - 설정 동기화
 
 date: 2026-08-27
