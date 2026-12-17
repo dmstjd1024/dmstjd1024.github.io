@@ -1,5 +1,5 @@
 ---
-title:  "Jira 이슈 관리와 프로젝트 설정"
+title:  "Jira 1편 · 이슈 관리와 프로젝트 설정"
 subtitle: "JIRA 입문"
 description: "JIRA 입문"
 categories:
@@ -311,3 +311,10 @@ project = SHOP AND assignee is EMPTY AND status = "To Do"
 | 스토리 포인트(Story Point) | 작업 크기를 나타내는 상대적 숫자 |
 | JQL | 이슈를 조건으로 검색하는 문법 |
 | 자동화(Automation) | 트리거-조건-액션으로 반복 작업을 처리하는 규칙 |
+
+### 연재 목록
+
+1. Jira 1편 · 이슈 관리와 프로젝트 설정 (이 글)
+2. [Jira 2편 · 스프린트 운영과 차트 읽기](/Jira/jira-team.html)
+3. [Jira 3편 · JQL 필터·이슈 자동화와 Git·Slack 연동](/Jira/jira-automation.html)
+4. [Jira 4편 · Rovo와 MCP로 AI 활용하기](/Jira/jira-ai.html)

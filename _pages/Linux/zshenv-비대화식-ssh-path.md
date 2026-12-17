@@ -1,5 +1,5 @@
 ---
-title:  "Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정"
+title:  "에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정"
 subtitle: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
 description: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
 categories:
@@ -194,3 +194,15 @@ ID 도 서로 겹친다. 양쪽 다 `w2` 가 있는데 서로 다른 워크스�
 - 비대화식 원격 실행에도 필요한 PATH 는 `.zshrc` 만으로는 부족하니 `.zshenv` 에 둔다. `.zshrc` 는 사람이 앞에 있을 때만 읽힌다.
 - 절대경로를 기억하는 도구는 이 문제가 있어도 일단 동작한다. 경고를 무시하기 쉬운 구조다.
 - 다중 머신은 서버를 합치는 게 아니라 **각 서버의 세션에 창을 더 붙이는 것**이다. ID 는 서버마다 따로 논다.
+
+### 연재 목록
+
+1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
+2. 에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정 (이 글)
+3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
+4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
+5. [에이전트 원격 운영 5편 · Collie에서 VAPID 키를 설정하고 웹 푸시 확인](/Infra/VAPID-란.html)
+6. [에이전트 원격 운영 6편 · Collie의 미등록 기기 요청 거부 조사와 설정 반영 점검 규칙 정리](/Etc/설정은-고쳤는데-왜-안-먹지-프로세스-버전과-파일-버전은-다른-값이다.html)
+7. [에이전트 원격 운영 7편 · Herdr 세션의 Paseo 이관과 데몬의 Tailscale 접속 설정](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)
+8. [에이전트 원격 운영 8편 · Paseo daemon.listen 다중 주소 설정 오류](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)
+9. [에이전트 원격 운영 9편 · Paseo의 Host 접속 설정과 작업 공간 구조](/AI/Claude/Paseo-에서-Host-는-데몬이-아니라-접속-설정이다.html)

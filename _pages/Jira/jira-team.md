@@ -1,5 +1,5 @@
 ---
-title:  "Jira로 스프린트 운영하고 차트 읽기"
+title:  "Jira 2편 · 스프린트 운영과 차트 읽기"
 subtitle: "JIRA 활용"
 description: "JIRA 활용"
 categories:
@@ -386,3 +386,10 @@ JIRA 설정보다 중요한 것이 팀 합의다. 아래는 정해두면 좋은 
 1. Definition of Done을 팀과 합의해 문서로 남긴다
 2. 상태를 그때그때 옮기는 습관을 2주간 지킨다
 3. 그다음에 번다운 차트를 본다 — 이제야 데이터가 믿을 만해진다
+
+### 연재 목록
+
+1. [Jira 1편 · 이슈 관리와 프로젝트 설정](/Jira/jira-basic.html)
+2. Jira 2편 · 스프린트 운영과 차트 읽기 (이 글)
+3. [Jira 3편 · JQL 필터·이슈 자동화와 Git·Slack 연동](/Jira/jira-automation.html)
+4. [Jira 4편 · Rovo와 MCP로 AI 활용하기](/Jira/jira-ai.html)

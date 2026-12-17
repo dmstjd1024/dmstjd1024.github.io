@@ -1,5 +1,5 @@
 ---
-title:  "Collie로 모바일에서 코딩 에이전트 실행 승인"
+title:  "에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인"
 subtitle: "3일간 모바일에서 전송한 키 입력 10건 중 8건이 승인 대화상자 응답이었다"
 description: "3일간 모바일에서 전송한 키 입력 10건 중 8건이 승인 대화상자 응답이었다"
 categories:
@@ -646,3 +646,15 @@ ADR 은 그 간극을 메우려고 있는 문서다. 코드는 결과만 보여�
 [문서에 없는 API 를 바이너리에서 꺼냈다](/AI/Claude/herdr-소켓-api-플러그인.html) ·
 [SSH 로는 되는데 Herdr 만 못 찾는다](/Linux/zshenv-비대화식-ssh-path.html) ·
 [내가 돌리는 워크플로우 설계](/AI/Claude/내가-돌리는-워크플로우-설계.html)
+
+### 연재 목록
+
+1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
+2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
+4. 에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인 (이 글)
+5. [에이전트 원격 운영 5편 · Collie에서 VAPID 키를 설정하고 웹 푸시 확인](/Infra/VAPID-란.html)
+6. [에이전트 원격 운영 6편 · Collie의 미등록 기기 요청 거부 조사와 설정 반영 점검 규칙 정리](/Etc/설정은-고쳤는데-왜-안-먹지-프로세스-버전과-파일-버전은-다른-값이다.html)
+7. [에이전트 원격 운영 7편 · Herdr 세션의 Paseo 이관과 데몬의 Tailscale 접속 설정](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)
+8. [에이전트 원격 운영 8편 · Paseo daemon.listen 다중 주소 설정 오류](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)
+9. [에이전트 원격 운영 9편 · Paseo의 Host 접속 설정과 작업 공간 구조](/AI/Claude/Paseo-에서-Host-는-데몬이-아니라-접속-설정이다.html)

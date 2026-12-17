@@ -1,5 +1,5 @@
 ---
-title:  "Paseo의 Host 접속 설정과 작업 공간 구조"
+title:  "에이전트 원격 운영 9편 · Paseo의 Host 접속 설정과 작업 공간 구조"
 subtitle: "데몬 → 프로젝트 → 워크스페이스 → 에이전트 순서로 처음 쓰는 사람이 헷갈리는 용어를 묶었다"
 description: "데몬 → 프로젝트 → 워크스페이스 → 에이전트 순서로 처음 쓰는 사람이 헷갈리는 용어를 묶었다"
 
@@ -200,3 +200,15 @@ Host 단위 스위치 **Check usage** 는 기본으로 켜져 있다. 끄면 그
 Session 은 짝이 아니라 한 단어에 뜻이 둘이다. 하나는 클라이언트와 데몬 사이의 접속으로, 내부에서만 쓰는 말이다. 다른 하나는 사용자가 보는 에이전트 세션이다. 화면이나 문서에서 그냥 "세션" 이라고 하면 대개 후자다. Claude Code 나 Codex 가 자기 쪽에 남기는 세션 기록은 이 둘과 또 다른 것이다.
 
 다른 도구에서 Paseo 로 세션을 옮긴 경위는 [herdr 세션 32개 중 29개만 Paseo로 넘어왔다](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)에 적었다.
+
+### 연재 목록
+
+1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
+2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
+4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
+5. [에이전트 원격 운영 5편 · Collie에서 VAPID 키를 설정하고 웹 푸시 확인](/Infra/VAPID-란.html)
+6. [에이전트 원격 운영 6편 · Collie의 미등록 기기 요청 거부 조사와 설정 반영 점검 규칙 정리](/Etc/설정은-고쳤는데-왜-안-먹지-프로세스-버전과-파일-버전은-다른-값이다.html)
+7. [에이전트 원격 운영 7편 · Herdr 세션의 Paseo 이관과 데몬의 Tailscale 접속 설정](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)
+8. [에이전트 원격 운영 8편 · Paseo daemon.listen 다중 주소 설정 오류](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)
+9. 에이전트 원격 운영 9편 · Paseo의 Host 접속 설정과 작업 공간 구조 (이 글)

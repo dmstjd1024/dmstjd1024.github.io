@@ -1,5 +1,5 @@
 ---
-title:  "Jira JQL 필터·이슈 자동화와 Git·Slack 연동"
+title:  "Jira 3편 · JQL 필터·이슈 자동화와 Git·Slack 연동"
 subtitle: "JIRA 활용"
 description: "JIRA 활용"
 categories:
@@ -471,3 +471,10 @@ Slack에서 Incoming Webhook URL을 발급받고, 자동화 액션에 아래처�
 4. **상태 변경 규칙** — 익숙해진 뒤에 손댄다
 
 자동화는 한 번에 다 만들 필요 없다. **손으로 두 번 이상 반복한 일이 생기면 그때 규칙으로 만든다.**
+
+### 연재 목록
+
+1. [Jira 1편 · 이슈 관리와 프로젝트 설정](/Jira/jira-basic.html)
+2. [Jira 2편 · 스프린트 운영과 차트 읽기](/Jira/jira-team.html)
+3. Jira 3편 · JQL 필터·이슈 자동화와 Git·Slack 연동 (이 글)
+4. [Jira 4편 · Rovo와 MCP로 AI 활용하기](/Jira/jira-ai.html)

@@ -1,5 +1,5 @@
 ---
-title:  "Jira에서 Rovo와 MCP로 AI 활용하기"
+title:  "Jira 4편 · Rovo와 MCP로 AI 활용하기"
 subtitle: "JIRA 활용"
 description: "JIRA 활용"
 categories:
@@ -393,3 +393,10 @@ curl --request GET \
 - [Rovo MCP Server 시작하기](https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/)
 - [Jira Cloud REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/)
 - [REST API Basic 인증](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/)
+
+### 연재 목록
+
+1. [Jira 1편 · 이슈 관리와 프로젝트 설정](/Jira/jira-basic.html)
+2. [Jira 2편 · 스프린트 운영과 차트 읽기](/Jira/jira-team.html)
+3. [Jira 3편 · JQL 필터·이슈 자동화와 Git·Slack 연동](/Jira/jira-automation.html)
+4. Jira 4편 · Rovo와 MCP로 AI 활용하기 (이 글)

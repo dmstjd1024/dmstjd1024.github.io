@@ -1,5 +1,5 @@
 ---
-title:  "JVM, 자바 코드 실행 과정"
+title:  "자바 라이브 스터디 1편 · JVM, 자바 코드 실행 과정"
 subtitle: "백기선 Live Study 1주차"
 description: "백기선 Live Study 1주차"
 categories:
@@ -134,3 +134,16 @@ Excution Engine에게 해석된 프로그램은 Runtime Data Area에 배치되�
 <div class="diagram" role="img" aria-label="JDK, JRE, JVM 의 포함 관계">
 {% include diagrams/live-study--jdk-jre.svg %}
 </div>
+
+### 연재 목록
+
+1. 자바 라이브 스터디 1편 · JVM, 자바 코드 실행 과정 (이 글)
+2. [자바 라이브 스터디 2편 · primitive 타입, 변수, 배열](/Java/Live-Study/2023-01-06-live-study2.html)
+3. [자바 라이브 스터디 3편 · 자바 연산자 사용법과 우선순위](/Java/Live-Study/2023-01-06-live-study3.html)
+4. [자바 라이브 스터디 4편 · 자바 switch문과 반복문 사용법](/Java/Live-Study/2023-01-06-live-study4.html)
+5. [자바 라이브 스터디 5편 · 자바의 Class](/Java/Live-Study/2023-01-06-live-study5.html)
+6. [자바 라이브 스터디 6편 · 자바의 상속](/Java/Live-Study/2023-01-06-live-study6.html)
+7. [자바 라이브 스터디 7편 · 자바의 패키지](/Java/Live-Study/2023-01-06-live-study7.html)
+8. [자바 라이브 스터디 8편 · 자바의 인터페이스](/Java/Live-Study/2023-01-06-live-study8.html)
+9. [자바 라이브 스터디 9편 · 자바의 예외 처리](/Java/Live-Study/2023-01-06-live-study9.html)
+10. [자바 라이브 스터디 10편 · 자바의 애노테이션](/Java/Live-Study/2023-01-06-live-study12.html)
