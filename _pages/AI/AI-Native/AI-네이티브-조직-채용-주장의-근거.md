@@ -178,3 +178,5 @@ Stanford 대시보드는 매달 갱신된다고 적혀 있다. 수치는 이 글
 3. [AI 네이티브 3편 · 생산성 실측 연구](/AI/AI-Native/AI-코딩-생산성-실측-연구-비교.html)
 4. [AI 네이티브 4편 · 제품 설계 패턴과 실패 사례](/AI/AI-Native/제품-설계-패턴과-실패-사례.html)
 5. AI 네이티브 5편 · 조직·채용 주장의 근거 (이 글)
+6. [AI 네이티브 6편 · Copilot 실험과 DORA 설문의 수치](/AI/AI-Native/Copilot-현장-실험과-DORA-설문의-수치.html)
+7. [AI 네이티브 7편 · AI 가 쓴 코드의 보안·품질 연구](/AI/AI-Native/AI-가-쓴-코드의-보안-품질-연구.html)
