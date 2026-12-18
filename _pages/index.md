@@ -18,7 +18,7 @@ layout: default
 
   <header class="hero">
     <p class="hero__eyebrow">Java · Spring 백엔드 6년 차</p>
-    <h1 class="hero__title">AI 에이전트로 개발하는 전은성입니다<span class="dot">.</span></h1>
+    <h1 class="hero__title">AI Native 개발자 전은성.<br>코드는 AI가, 판단은 제가<span class="dot">.</span></h1>
     <p class="hero__line">AI 에이전트로 설계·구현·검토를 하고, Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다.</p>
     <p class="hero__links">
       <a href="https://github.com/dmstjd1024">GitHub</a>
@@ -101,6 +101,7 @@ layout: default
   슬러그가 없어 빈 SVG 를 돌려주므로, simple-icons 의 로고를 같은 타일
   규격(256x256, rx=60)에 얹었다. 배경은 브랜드색이라 두 벌이 같은 내용이다.
   위 주소로 다시 받으면 빈 파일로 덮인다 — 받지 말 것.
+  i-chatgpt(-dark).svg 도 같은 방식이다(simple-icons 의 openai 로고, 배경 #10A37F).
 {%- endcomment -%}
     <dl class="stack__grid">
       <div>
@@ -197,6 +198,11 @@ layout: default
             <img class="ic__img ic__img--light" src="/assets/img/badge/i-claude.svg" alt="Claude Code" height="44">
             <img class="ic__img ic__img--dark" src="/assets/img/badge/i-claude-dark.svg" alt="" aria-hidden="true" height="44">
             <span class="ic__name">Claude Code</span>
+          </span>
+          <span class="ic" tabindex="0">
+            <img class="ic__img ic__img--light" src="/assets/img/badge/i-chatgpt.svg" alt="ChatGPT" height="44">
+            <img class="ic__img ic__img--dark" src="/assets/img/badge/i-chatgpt-dark.svg" alt="" aria-hidden="true" height="44">
+            <span class="ic__name">ChatGPT</span>
           </span>
           </div>
         </dd>
