@@ -18,8 +18,8 @@ layout: default
 
   <header class="hero">
     <p class="hero__eyebrow">Java · Spring 백엔드 6년 차</p>
-    <h1 class="hero__title">AI Native 개발자 전은성.<br>코드는 AI가, 판단은 제가<span class="dot">.</span></h1>
-    <p class="hero__line">AI 에이전트로 설계·구현·검토를 하고, Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다.</p>
+    <h1 class="hero__title">AI Native 방식으로 서비스의 문제를 해결하는<br>백엔드 개발자 전은성입니다<span class="dot">.</span></h1>
+    <p class="hero__line">Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다. AI가 만든 결과는 따로 검토한 뒤 반영합니다.</p>
     <p class="hero__links">
       <a href="https://github.com/dmstjd1024">GitHub</a>
       <a href="/글/">블로그 글</a>
@@ -419,13 +419,13 @@ layout: default
   <section class="sec how" aria-labelledby="h-how">
     <h2 class="sec__title" id="h-how">AI를 활용하는 방식</h2>
     <details class="fold">
-      <summary><span class="proj__title">AI를 설계와 코드 검토에 활용합니다.</span></summary>
+      <summary><span class="proj__title">명세 작성부터 구현, 검토까지 AI 에이전트를 씁니다.</span></summary>
       <div class="fold__body">
-        <p class="sec__note">생성한 결과는 별도 검토와 실제 변경 내용 대조를 거쳐 반영합니다.</p>
+        <p class="sec__note">AI가 만든 결과는 따로 검토한 뒤 반영합니다.</p>
         <ul class="how__list">
           <li>
-            AI가 작성한 명세는 <b>이전 대화 없이 새 세션에서 검토</b>하게 합니다.
-            작성할 때의 가정을 그대로 반복하지 않도록 검토 단계를 분리했습니다.
+            조직 재배정 엑셀 업로드 기능을 만들 때 AI가 쓴 명세를 <b>새 세션에서 다시 검토</b>하게 해,
+            빠진 조건을 코드 작성 전에 찾아 고쳤습니다.
           </li>
           <li>
             여러 에이전트로 메모리 누수 후보 51건을 찾고, 별도로 코드 경로를 확인해
