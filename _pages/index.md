@@ -18,8 +18,8 @@ layout: default
 
   <header class="hero">
     <p class="hero__eyebrow">Java · Spring 백엔드 6년 차</p>
-    <h1 class="hero__title">AI 에이전트로 서비스의 문제를 해결하는<br>백엔드 개발자 전은성입니다<span class="dot">.</span></h1>
-    <p class="hero__line">Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다. AI가 만든 결과는 따로 검토한 뒤 반영합니다.</p>
+    <h1 class="hero__title">AI 에이전트의 결과를 검증하며 서비스의 문제를 해결하는<br>백엔드 개발자 전은성입니다<span class="dot">.</span></h1>
+    <p class="hero__line">Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다. 업무 프로젝트에서 AI가 끝냈다고 한 작업도 테스트와 Git으로 다시 확인하는 무인 코딩 루프를 만들어 운영했습니다.</p>
     <p class="hero__links">
       <a href="https://github.com/dmstjd1024">GitHub</a>
       <a href="/글/">블로그 글</a>
