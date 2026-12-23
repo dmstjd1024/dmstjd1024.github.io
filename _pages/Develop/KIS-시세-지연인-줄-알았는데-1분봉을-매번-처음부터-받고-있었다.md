@@ -6,11 +6,8 @@ description: "최대 174초 멈칫한 자동매매 엔진, 그리고 그걸 「�
 categories:
   - Develop
 tags:
-  - 자동매매
-  - KIS API
-  - 증분 조회
-  - 헬스체크
-  - 모니터링
+  - 외부 API 연동
+  - 로깅·모니터링
 
 date: 2026-12-22
 ---

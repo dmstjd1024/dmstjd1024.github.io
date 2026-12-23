@@ -19,7 +19,7 @@ layout: default
   <header class="hero">
     <p class="hero__eyebrow">Java · Spring 백엔드 6년 차</p>
     <h1 class="hero__title">AI 에이전트의 결과를 검증하며 서비스의 문제를 해결하는<br>백엔드 개발자 전은성입니다<span class="dot">.</span></h1>
-    <p class="hero__line">Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다. 업무 프로젝트에서 AI가 끝냈다고 한 작업도 테스트와 Git으로 다시 확인하는 무인 코딩 루프를 만들어 운영했습니다.</p>
+    <p class="hero__line">Java와 Spring으로 서비스를 개발합니다. 데이터 모델 변경, 조회 성능 개선, 배포 자동화를 맡아 왔습니다. 팀의 무인 코딩 루프로 기능을 개발하고, 결과를 테스트와 Git으로 확인해 반영합니다.</p>
     <p class="hero__links">
       <a href="https://github.com/dmstjd1024">GitHub</a>
       <a href="/글/">블로그 글</a>
@@ -62,7 +62,7 @@ layout: default
       <li>
         <a href="#p-blockchain">
           <b>블록체인 DevOps 플랫폼 — 신규 기관 환경 구성 자동화</b>
-          <code>운영자 수동 조작 157회 → 1회</code>
+          <code>운영자 수동 조작 약 157회 → 1회</code>
         </a>
       </li>
       <li>
@@ -76,7 +76,7 @@ layout: default
 
   <section class="sec stack" aria-labelledby="h-stack">
     <h2 class="sec__title" id="h-stack">기술 스택</h2>
-    <p class="sec__note">실무와 개인 프로젝트에서 사용한 기술입니다. 사용한 환경과 선택 이유는 아래 프로젝트에 정리했습니다.</p>
+    <p class="sec__note">실무와 개인 프로젝트에서 사용한 기술입니다.</p>
 {%- comment -%}
   기술 스택.
 
@@ -233,9 +233,9 @@ layout: default
             <p>
               Flyway 적용 후 새 DB에서 스키마를 재현하지 못하고, 모듈별 실행 순서와
               기존 스키마의 차이를 처리하는 설정이 221줄까지 늘었습니다. 이 구성을
-              유지하는 대신 Flyway를 제거하고, JPA 스키마 관리와 보완 SQL 자동 실행으로 바꿨습니다.
+              유지하는 대신 Flyway를 제거하고, JPA 스키마 관리와 보완 SQL 자동 실행(운영 환경 제외)으로 바꿨습니다.
             </p>
-            <p class="case__out"><code>도입 22일 후 제거 · 보완 SQL 자동 적용</code></p>
+            <p class="case__out"><code>도입 22일 후 제거 · 운영 외 환경에 보완 SQL 자동 적용</code></p>
             <p class="case__src">
               <a href="/Database/flyway를-도입하고-3주-만에-걷어낸-이야기.html">Flyway를 제거한 이유</a>
               <a href="/Database/ddl-auto-update의-빈틈을-보완-ddl-자동화로-메우기.html">스키마 변경 SQL 자동 적용</a>
@@ -251,7 +251,7 @@ layout: default
             <p class="case__out"><code>PDF 생성 6.4초 → 0.7초 · 이미지 방식이라 텍스트 검색 불가</code></p>
             <p class="case__src">
               <a href="/Database/뷰를-물질화-테이블로-읽기-비용을-쓰기-시점으로-옮기기.html">집계 뷰를 테이블로 전환한 과정</a>
-              <a href="/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.html">N+1 문제를 해결한 네 가지 사례</a>
+              <a href="/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.html">N+1 조회와 집계 처리를 개선한 네 가지 사례</a>
               <a href="/React/한글-폰트-pdf-성능.html">PDF 생성 방식 변경과 성능 비교</a>
             </p>
           </li>
@@ -276,13 +276,13 @@ layout: default
       <summary><span class="proj__title">블록체인 DevOps 플랫폼 <em>공공</em></span><span class="proj__stack">Java 21 · Spring Boot · Kubernetes · Hyperledger Fabric/Besu · Next.js · 폐쇄망</span></summary>
       <div class="fold__body">
         <p class="proj__meta">
-          공공 스마트시티 사업 · 약 6개월
+          공공 스마트시티 사업 · 약 11개월 (2025.07~2026.05)
           <span>백엔드·인프라 담당 · 프론트엔드 개발자 1명과 협업</span>
         </p>
         <p class="proj__what">
           기관별 Kubernetes 클러스터와 블록체인 네트워크를 생성·관리하는 플랫폼입니다.
           백엔드 API와 인프라 자동화를 담당했습니다. 인터넷이 차단된 환경에서 설치할 수
-          있도록 필요한 이미지를 로컬 레지스트리에 미리 적재하고, 외부 다운로드를 막았습니다.
+          있도록 필요한 이미지를 로컬 레지스트리에 미리 적재하고, 거기서 받도록 설치 스크립트를 바꿨습니다.
         </p>
         <ul class="cases" role="list">
           <li>
@@ -291,13 +291,16 @@ layout: default
               신규 기관을 추가할 때 약 157회의 명령 실행과 설정 파일 5종 작성이 필요했습니다.
               각 단계가 끝날 때마다 운영자가 다음 명령을 실행하던 과정을 스크립트로 묶고,
               애플리케이션 서버에서 SSH로 실행하게 했습니다. 20~43분이 걸리는 환경 구성은
-              <b>트랜잭션 커밋 후 비동기로 처리</b>해 HTTP 응답을 기다리지 않게 했습니다.
-              진행 상태를 DB에 기록해 실패한 작업을 확인할 수 있게 했습니다.
+              <b>트랜잭션 커밋 후 비동기로 처리</b>해, HTTP 요청이 환경 구성이 끝나기를 기다리지 않게 했습니다.
+              시작과 완료 상태는 DB에 기록해 화면에 생성 중과 완료로 표시했습니다.
             </p>
-            <p class="case__out"><code>운영자 수동 조작 157회 → 1회 · 실행 후 추가 조작 불필요</code></p>
+            <p class="case__out"><code>운영자 수동 조작 약 157회 → 1회 · 정상 완료 시 추가 조작 불필요</code></p>
             <p class="case__note">
               환경 구성에는 자동화 후에도 20~43분이 걸립니다. 운영자는 시작 요청 후
               각 단계를 지켜보며 다음 명령을 실행할 필요가 없어졌습니다.
+            </p>
+            <p class="case__src">
+              <a href="/Kubernetes/회사마다-클러스터-하나씩-띄운다.html">기관별 클러스터 생성 과정과 실패 처리의 한계</a>
             </p>
           </li>
           <li>
@@ -310,30 +313,34 @@ layout: default
             </p>
             <p class="case__out"><code>기관별 독립 클러스터 · 포트 10개씩 배정</code></p>
             <p class="case__note">
-              기관당 약 0.9코어·메모리 2.4GiB·저장 공간 28Gi가 필요합니다.
+              기관당 자원 요청량은 약 0.9코어·메모리 2.4GiB, 저장 공간은 최소 약 28Gi로 산정했습니다.
               기관별 설정을 분리할 수 있지만, 공유 클러스터보다 자원을 많이 사용해 서버 한 대에 수용할 수 있는 기관 수는 줄어듭니다.
+            </p>
+            <p class="case__src">
+              <a href="/BlockChain/Backend/포트-할당-함수를-네-번-고쳤다.html">기관별 포트 대역 할당과 충돌 점검</a>
             </p>
           </li>
           <li>
-            <h3>Fabric과 Besu의 배포·운영을 공통 API로 제공</h3>
+            <h3>Fabric과 Besu의 배포·운영을 REST API로 제공</h3>
             <p>
               Fabric과 Besu는 네트워크 구성과 인증 방식이 달라 각각의 명령이 필요했습니다.
-              원격 실행의 공통 절차와 체인별 구현을 분리해, 사용자가 같은 REST API로
-              배포·운영할 수 있게 했습니다. 파드 시작이 늦어져 실패하던 작업에는
-              공통 대기·재시도 처리를 적용했습니다.
+              원격 실행의 공통 절차와 체인별 구현을 분리해, 두 체인 모두 REST API로
+              배포·운영할 수 있게 했습니다. Fabric 설치에서 연결이 끊기거나 파드 생성이 늦어
+              실패하던 단계에는 재시도와 대기 처리를 넣었습니다.
             </p>
             <p class="case__out"><code>Fabric 네트워크 생성 20단계 자동화 · 배포 스크립트 1,178줄</code></p>
             <p class="case__src">
+              <a href="/BlockChain/Infra/fabric-네트워크는-어떻게-생기나.html">Fabric 네트워크 생성 20단계</a>
               <a href="/Spring/toctou-버그-클래스-제거.html">SFTP 디렉터리 생성의 동시성 오류 해결</a>
               <a href="/Spring/비동기-api가-무조건-200을-반환했다.html">비동기 작업의 요청 검증과 응답 처리</a>
-              <a href="/Infra/오퍼레이터-버그를-crd-스키마-패치로-우회하기.html">CRD 스키마 패치로 배포 오류 우회</a>
+              <a href="/Infra/오퍼레이터-버그를-crd-스키마-패치로-우회하기.html">CRD 스키마 패치로 상태 갱신 오류 우회</a>
               <a href="/Infra/kubectl-exec-타임아웃과-재시도.html">kubectl exec 타임아웃과 재시도 적용</a>
             </p>
           </li>
         </ul>
         <p class="proj__scale">
-          프로젝트 규모: 백엔드 655파일·63,828줄 &nbsp;/&nbsp; REST 컨트롤러 123개
-          &nbsp;/&nbsp; 프론트엔드 536파일 &nbsp;/&nbsp; 커밋 1,083개
+          프로젝트 규모: 백엔드 655파일·63,828줄 &nbsp;/&nbsp; REST 컨트롤러 62개
+          &nbsp;/&nbsp; 프론트엔드 536파일 &nbsp;/&nbsp; 팀 전체 커밋 1,083개
           &nbsp;/&nbsp; 직접 작성한 인프라 셸 스크립트 49개·8,831줄
         </p>
       </div>
@@ -344,7 +351,7 @@ layout: default
       <div class="fold__body">
         <p class="proj__what">
           JSP와 JavaScript로 구현한 업무 화면 수십 개를 운영하는 시스템입니다.
-          그중 단말·계량기를 다루는 장비관리 화면에서 장비의 조직 소속 모델, 권한 관리, 검색 쿼리를 개선했습니다.
+          그중 단말·계량기를 다루는 장비관리 화면의 조직 소속 모델을 바꾸고, 시스템의 권한 관리와 검색 쿼리를 개선했습니다.
         </p>
         <ul class="cases" role="list">
           <li>
@@ -370,7 +377,7 @@ layout: default
             <p class="case__out"><code>약 130곳 ILIKE 전환 · 실행 계획에서 인덱스 사용 확인</code></p>
             <p class="case__src">
               <a href="/Database/gin-trigram-인덱스가-안-먹던-이유.html">검색 쿼리와 인덱스가 일치하지 않았던 원인</a>
-              <a href="/Java/depth-10-방어-코드가-버그를-감추고-있었다.html">깊이 제한으로 누락된 조상 조직 조회 수정</a>
+              <a href="/Java/depth-10-방어-코드가-버그를-감추고-있었다.html">조직 트리 조회의 순환 감지와 깊이 제한 분리</a>
             </p>
           </li>
         </ul>
@@ -389,10 +396,10 @@ layout: default
             <h3>실제 체결 47건과 대조해 수수료·세금 계산 수정</h3>
             <p>
               증권사가 청구한 금액과 시스템의 계산값을 대조해 수수료율 오류, 거래세율
-              변경 누락, ETF 분류 오류를 확인했습니다. 요율과 분류 기준을 수정하고,
+              변경 누락, ETF 거래세 면제 누락을 확인했습니다. 요율을 고치고 ETF 판별을 추가했으며,
               ETF 여부를 확인하지 못하면 세금을 포함해 손익을 계산하도록 했습니다.
             </p>
-            <p class="case__out"><code>실제 청구 세금 대비 상대오차 1.250% → 0.068%</code></p>
+            <p class="case__out"><code>수정 후 체결 29건 대조 · 세금 상대오차 0.068%</code></p>
             <p class="case__src">
               <a href="/Etc/수수료율-4배-오차.html">체결 내역으로 수수료와 세금 검증</a>
             </p>
@@ -437,6 +444,7 @@ layout: default
           </li>
         </ul>
         <p class="case__src">
+          <a href="/AI/Claude/무인-루프에서-완료-판정은-누가-하나.html">팀에서 쓰는 무인 코딩 루프의 완료 판정 구조</a>
           <a href="/AI/Claude/ai에게-스펙을-쓰게-하고-자기검토를-시키고-구현하기.html">명세 작성과 검토를 분리한 과정</a>
           <a href="/AI/Claude/에이전트-72개-메모리-누수-감사.html">메모리 누수 후보의 독립 검증</a>
           <a href="/AI/Claude/ai가-쓴-커밋-메시지가-거짓말을-했다.html">커밋 메시지와 실제 변경 내용의 불일치</a>
