@@ -1,4 +1,5 @@
 ---
+published: false
 title:  "OMC 자동 실행 조건을 조정하고 단독 실행 요청을 우선하기"
 subtitle: "OMC 자동 실행 규칙"
 description: "OMC 자동 실행 규칙"

@@ -7,6 +7,7 @@ categories:
 
 date: 2025-05-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
+published: false
 ---
 ## 도커의 기본적인 사용법
 ### 컨테이너 실행

@@ -111,7 +111,7 @@ const instIOList = useMemo<any[]>(() => ioRes?.data?.gwpIoTypeList ?? [], [ioRes
 
 그런데 이걸 켜자마자 새로운 문제가 생겼다. **저장 후 재진입하면 옛날 데이터가 보인다.**
 
-- 원인 — 이 API 그룹은 `GHGEcoView` 태그를 정의만 해놓고, **이 태그를 invalidate하는 mutation이 하나도 없음**
+- 원인 — 이 API 그룹은 조회용 캐시 태그를 정의만 해놓고, **이 태그를 invalidate하는 mutation이 하나도 없음**
 - 배경 — 데이터를 바꾸는 저장 로직이 다른 API 슬라이스에 존재해 태그 미연결
 
 - 구독 종료 후 캐시 즉시 제거 시 미발현 — 재진입마다 재요청했기 때문
@@ -119,7 +119,7 @@ const instIOList = useMemo<any[]>(() => ioRes?.data?.gwpIoTypeList ?? [], [ioRes
 
 선택지:
 
-1. 저장 mutation들이 `GHGEcoView` 태그를 invalidate하도록 배선
+1. 저장 mutation들이 그 태그를 invalidate하도록 배선
 2. 마운트 시 재요청에 의존
 
 - 1번이 정석. 다만 저장 경로가 여러 슬라이스에 분산돼 배선 누락 위험이 큼

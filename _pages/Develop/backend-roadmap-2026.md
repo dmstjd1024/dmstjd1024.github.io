@@ -10,6 +10,7 @@ tags:
 date: 2026-08-22
 last_modified_at: 2026-11-04
 thumbnail: "/assets/img/thumbnail/ect_thumbnail.jpg"
+published: false
 ---
 
 원본 로드맵의 세부 항목 132개를 하나도 합치지 않고 전부 그렸다.

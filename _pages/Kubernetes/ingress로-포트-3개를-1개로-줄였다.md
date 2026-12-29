@@ -1,5 +1,5 @@
 ---
-title:  "블록체인 인프라 11편 · 관측 도구의 Ingress 포트 통합과 경로 재작성"
+title:  "Ingress 하위 경로로 Grafana·Prometheus 노출하고 리다이렉트 반복 해결하기"
 subtitle: "Grafana·Prometheus·Kubernetes Dashboard를 한 포트로 노출하고, Prometheus의 routePrefix를 제거해 리다이렉트 루프를 해결했다"
 description: "Grafana·Prometheus·Kubernetes Dashboard를 한 포트로 노출하고, Prometheus의 routePrefix를 제거해 리다이렉트 루프를 해결했다"
 categories:
@@ -10,6 +10,9 @@ tags:
   - 타임아웃·재시도
 
 date: 2026-08-28
+last_modified_at: 2026-12-29
+redirect_from:
+  - /Kubernetes/쿠버네티스-대시보드란.html
 thumbnail: "/assets/img/thumbnail/nginx_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/nginx_card.png"
 ---
@@ -17,11 +20,11 @@ card_thumbnail: "/assets/img/thumbnail/nginx_card.png"
 
 **회사 하나가 쓸 수 있는 포트가 10개뿐이라, 관측 도구 3종을 포트 하나에 몰아넣었다.**
 
-그 대가로 **경로 재작성**(rewrite)이 필요해졌다. 이 글은 왜 그게 필요한지에 대한 이야기다.
+하위 경로로 앱을 노출할 때는 **접두어를 프록시가 뗄지 앱이 알지 하나만 고른다.** 둘 다 다루면 리다이렉트가 끝없이 반복되거나 404 가 난다. Ingress 가 떼면 Prometheus 의 `routePrefix` 는 지우고, Grafana 에는 외부 주소를 `root_url` 로 알려준다.
 
 ## 포트가 왜 모자라나
 
-[앞 글](/Kubernetes/회사마다-클러스터-하나씩-띄운다.html)에서 봤듯, 이 시스템은 회사마다
+[클러스터 구성 글](/Kubernetes/회사마다-클러스터-하나씩-띄운다.html)에서 봤듯, 이 시스템은 회사마다
 쿠버네티스 클러스터를 통째로 하나씩 띄운다. 서버는 한 대다.
 
 그래서 회사마다 **포트를 10개씩** 떼어준다. 그런데 노출해야 할 게 그보다 많다.
@@ -72,8 +75,9 @@ Grafana 는 자기가 `/` 아래 있다고 생각한다. `/grafana` 라는 접�
 그래서 넘기기 전에 떼어줘야 한다.
 
 ```yaml
-annotations:
-  nginx.ingress.kubernetes.io/rewrite-target: /$2
+metadata:
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   rules:
   - http:
@@ -100,15 +104,7 @@ spec:
 
 ## 겪은 이슈 ① — 양쪽이 경로를 다루면 무한 루프가 난다
 
-경로 재작성에서 실제로 사고가 났다.
-
-```
-fix(monitoring): Prometheus 무한 리다이렉트 및 Grafana 로그인 루프 수정   (2026-04-19)
-
-Prometheus: routePrefix=/prometheus 제거 → Ingress rewrite(/$2)와의 충돌 해결
-  routePrefix 설정 시 /prometheus/graph → Ingress가 /graph로 rewrite →
-  Prometheus 미인식 → /prometheus/graph 재리다이렉트 무한 반복 발생
-```
+Prometheus 화면이 열리지 않고 리다이렉트만 반복됐다. `routePrefix=/prometheus` 설정과 Ingress 의 `rewrite-target: /$2` 가 충돌했다.
 
 원인이 명확하다. **Ingress 와 Prometheus 가 둘 다 경로를 손대고 있었다.**
 
@@ -120,14 +116,15 @@ Prometheus 에는 `routePrefix` 라는 설정이 있다. "나는 `/prometheus` �
 믿으면 이렇게 된다.
 
 ```
-브라우저 → /prometheus/graph
-Ingress  → 접두어 떼고 /graph 로 전달
-Prometheus → "이건 내 경로가 아닌데?" → /prometheus/graph 로 리다이렉트
-브라우저 → /prometheus/graph        ← 처음으로 돌아옴
+브라우저 → /prometheus
+Ingress  → 접두어 떼고 / 로 전달
+Prometheus → "접두어가 빠졌네" → /prometheus 로 리다이렉트
+브라우저 → /prometheus        ← 처음으로 돌아옴
 ```
 
 **끝나지 않는다.** 브라우저는 리다이렉트를 계속 따라가다 결국 에러를 낸다.
-위 흐름은 커밋 설명을 바탕으로 그린 것이고, 실제 응답 코드와 `Location` 헤더로 확인하지는 않았다.
+당시 수정 기록에는 `/prometheus/graph` 가 반복된다고 적었지만, 실제 응답 코드와 `Location` 헤더로 확인하지는 않았다.
+Prometheus 가 접두어를 붙여 돌려보내는 것은 [루트 경로 `/` 뿐이다](https://github.com/prometheus/prometheus/blob/main/web/web.go). `/graph` 처럼 접두어가 빠진 다른 경로는 404 가 난다. 그래서 위 흐름은 루트 경로로 그렸다.
 
 해법은 둘 중 하나를 포기하는 것이다. Ingress 가 떼어내든지, 앱이 접두어를 알든지.
 여기서는 **`routePrefix` 를 없애고 Ingress 쪽에 맡겼다.**
@@ -135,9 +132,9 @@ Prometheus → "이건 내 경로가 아닌데?" → /prometheus/graph 로 리�
 배운 것은 이거다. **프록시가 넘기는 경로와 앱이 아는 경로가 맞아야 한다.** 프록시와 앱이 각자 옳은 일을
 해도, 서로 어긋나면 순환이 된다. 여기서는 Ingress 가 접두어를 떼고 앱은 모르게 했다.
 
-같은 커밋에 Grafana **로그인 루프**도 함께 고쳤는데 원인은 조금 다르다. Grafana 의
-`root_url` 이 `localhost` 를 가리키고 있어서, 로그인 후 돌아갈 주소를 잘못 만들고 있었다.
-외부에서 접근하는 실제 주소를 설정 체인으로 넘겨 해결했다.
+이때 Grafana **로그인 루프**도 함께 고쳤는데 고친 곳은 다르다. Grafana 의
+`root_url` 이 `localhost` 를 가리키고 있었다. 외부에서 접근하는 실제 주소를 설정 체인으로 넘기자
+로그인 반복이 사라졌다. 쿠키와 리다이렉트 중 어느 쪽이 직접 원인이었는지는 나눠 확인하지 않았다.
 
 **하위 경로에 앱을 붙일 때는 그 앱이 "자기 주소" 를 어떻게 아는지 확인해야 한다.**
 Prometheus 는 `routePrefix`, Grafana 는 `root_url` 이었다.
@@ -151,20 +148,12 @@ nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
 nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
 ```
 
-이 값은 처음부터 이랬던 게 아니다. **실제로 겪고 나서 올린 값**이다.
-
-```
-fix(proxy): Grafana WebSocket 장시간 연결 끊김 방지   (2026-04-19)
-
-nginx proxy_read/send_timeout과 Ingress proxy-read/send-timeout을
-120s → 3600s로 변경하여 Grafana 라이브 대시보드(/api/live/ws)
-WebSocket 연결이 유휴 시 끊기는 문제 수정.
-```
+이 값은 처음부터 이랬던 게 아니다. **실제로 겪고 나서 120초에서 올린 값**이다. Grafana 라이브 대시보드의 WebSocket 연결이 유휴 상태에서 끊겼다.
 
 증상이 까다로운 종류였다. Grafana 라이브 대시보드는 **WebSocket**(연결을 열어둔 채 서버가
 값을 밀어주는 방식)으로 갱신된다. 그런데 값이 안 바뀌는 동안에는 **오가는 데이터가 거의 없다.**
 
-커밋은 nginx 가 이를 "놀고 있는 연결" 로 보고 120초 뒤 끊은 것을 원인으로 적었다.
+nginx 는 이를 "놀고 있는 연결" 로 보고 120초 뒤 끊었다. [기본 동작](https://nginx.org/en/docs/http/websocket.html)은 60초이고 `proxy_read_timeout` 으로 바꾼다.
 
 ```
 사용자: 화면을 열어둠
@@ -184,6 +173,25 @@ WebSocket 을 유휴로 판정하지 않게 하거나 주기적으로 신호를 
 안 됐다. 그 앞에 nginx 가 한 겹 더 있어서, **경로 위의 모든 프록시가 목표 유휴 시간을 허용해야**
 연결이 유지된다. 값이 서로 같아야 하는 것은 아니며, 가장 짧은 제한이 먼저 연결을 끊는다.
 
+## HTTPS 로 뜨는 백엔드는 프로토콜을 따로 알려준다
+
+Kubernetes Dashboard(v2 계열)는 앞의 둘과 달리 **자기 자신이 HTTPS 로 뜬다.** ingress-nginx 는 백엔드에 기본으로 HTTP 를 쓰므로 그대로 붙이면 통신이 되지 않는다. [`backend-protocol`](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#backend-protocol) 을 지정한다.
+
+```yaml
+nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+nginx.ingress.kubernetes.io/rewrite-target: /$2
+```
+
+자체 서명 인증서를 쓰는 백엔드여도 `proxy-ssl-verify` 의 기본값이 off 라서 연결은 된다. 검증까지 하려면 CA 를 함께 지정해야 한다.
+
+대시보드 로그인에는 ServiceAccount 의 토큰을 쓴다. 예제에 흔한 `cluster-admin` 은 시크릿 읽기와 삭제까지 되는 전권이다. 보기만 할 용도면 기본 역할 `view` 를 연결한다.
+
+```bash
+kubectl -n kubernetes-dashboard create token <서비스 계정>
+```
+
+Kubernetes Dashboard 는 이제 [보관(archived) 상태로 더 이상 유지보수되지 않는다](https://github.com/kubernetes/dashboard). 저장소는 대안으로 Headlamp 를 권한다.
+
 ## Ingress 컨트롤러 자체는 어떻게 깔리나
 
 Ingress 는 규칙일 뿐이고, 그 규칙을 실행할 **컨트롤러**가 따로 필요하다. 여기서는 nginx 를 쓴다.
@@ -197,8 +205,9 @@ Ingress 는 규칙일 뿐이고, 그 규칙을 실행할 **컨트롤러**가 따
 폐쇄망이라 이미지 출처를 로컬 레지스트리로 바꿔 지정한다. 이 패턴은 부가 컴포넌트 전부에
 공통이다.
 
-설치 스크립트는 96줄로, 부가 컴포넌트 중 가장 짧다. 표준 Helm 차트를 이미지 경로만 바꿔
-그대로 쓰기 때문이다.
+표준 Helm 차트를 이미지 경로만 바꿔 그대로 쓴다.
+
+ingress-nginx 는 [2026년 3월까지만 유지보수하고 그 뒤로는 새 버전을 내지 않는다](https://www.kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)고 밝혔다. 새로 고른다면 다른 컨트롤러나 Gateway API 구현을 본다. 애노테이션 이름은 컨트롤러마다 다르지만, 접두어를 한쪽만 다뤄야 한다는 점은 같다.
 
 ## 여기서 걸린 것 — 실패해도 넘어간다
 
@@ -232,25 +241,6 @@ bash "$SCRIPT_DIR/12-install-ingress-controller.sh" ... || {
 - ⚠️ 실패해도 `ACTIVE` 다. 그런데 Ingress 는 **혼자 죽으면 셋이 같이 죽는다**
 
 같이 읽을 글:
-[모니터링은 한 덩어리로 깔린다](/Kubernetes/모니터링은-한-덩어리로-깔린다.html) ·
-[Grafana 대시보드를 파일로 심는다](/Kubernetes/grafana-대시보드를-파일로-심는다.html) ·
-[회사마다 클러스터 하나씩 띄운다](/Kubernetes/회사마다-클러스터-하나씩-띄운다.html)
-
-### 연재 목록
-
-1. [블록체인 인프라 1편 · kind로 회사별 Kubernetes 클러스터 생성](/Kubernetes/회사마다-클러스터-하나씩-띄운다.html)
-2. [블록체인 인프라 2편 · 폐쇄망 kind 클러스터의 레지스트리 주소 매핑 수정](/Docker/registry-2-자기-자신을-담고-있는-레지스트리.html)
-3. [블록체인 인프라 3편 · Fabric용 Istio 설치와 kind 포트 매핑](/Kubernetes/istio를-깔지만-쓰지-않는다.html)
-4. [블록체인 인프라 4편 · Hyperledger Fabric 설치에 채널 가입 검증 추가](/BlockChain/Infra/fabric-네트워크는-어떻게-생기나.html)
-5. [블록체인 인프라 5편 · Fabric 상태 DB로 CouchDB를 선택하면 피어마다 DB가 필요하다](/Docker/couchdb-피어마다-붙는-상태-db.html)
-6. [블록체인 인프라 6편 · Fabric Explorer 조회용 PostgreSQL 구성](/Docker/postgres-explorer-전용-db.html)
-7. [블록체인 인프라 7편 · Besu의 Helm 배포 절차와 QBFT 검증자 설정 점검](/BlockChain/Infra/besu-네트워크는-어떻게-생기나.html)
-8. [블록체인 인프라 8편 · BusyBox 초기화 컨테이너로 Besu 볼륨의 소유권 바꾸기](/Docker/busybox-1초-살고-사라지는-컨테이너.html)
-9. [블록체인 인프라 9편 · kube-prometheus-stack으로 모니터링 도구를 함께 설치하고 자원 배분하기](/Kubernetes/모니터링은-한-덩어리로-깔린다.html)
-10. [블록체인 인프라 10편 · Grafana 대시보드 파일 등록과 하위 경로의 로그인 반복 문제 해결](/Kubernetes/grafana-대시보드를-파일로-심는다.html)
-11. 블록체인 인프라 11편 · 관측 도구의 Ingress 포트 통합과 경로 재작성 (이 글)
-12. [블록체인 인프라 12편 · Kubernetes Dashboard로 클러스터 상태 확인하고 리소스 관리하기](/Kubernetes/쿠버네티스-대시보드란.html)
-13. [블록체인 인프라 13편 · kind 클러스터의 포트 범위 할당과 서비스 포트 충돌 점검](/BlockChain/Backend/포트-할당-함수를-네-번-고쳤다.html)
-14. [블록체인 인프라 14편 · hlf-operator 상태 갱신 오류를 CRD 패치로 우회](/Infra/오퍼레이터-버그를-crd-스키마-패치로-우회하기.html)
-15. [블록체인 인프라 15편 · kind 클러스터 삭제 시 Docker 익명 볼륨 정리](/BlockChain/Infra/클러스터를-지웠는데-디스크가-안-줄어든다.html)
-16. [블록체인 인프라 16편 · kubectl exec 무한 대기에 타임아웃과 재시도 적용하기](/Infra/kubectl-exec-타임아웃과-재시도.html)
+[kube-prometheus-stack 을 폐쇄망에 설치하기](/Kubernetes/모니터링은-한-덩어리로-깔린다.html) ·
+[Grafana 대시보드를 ConfigMap 으로 등록하기](/Kubernetes/grafana-대시보드를-파일로-심는다.html) ·
+[회사별로 kind 클러스터를 분리하는 구성](/Kubernetes/회사마다-클러스터-하나씩-띄운다.html)

@@ -1,7 +1,7 @@
 ---
-title:  "Docker Compose 배포 이미지의 빌드 경로 수정"
-subtitle: "배포 전 점검에서 빌드 경로가 221커밋 뒤처진 체크아웃을 가리키는 것을 발견했다. 배포 디렉터리를 다시 만들고 롤백용 이미지 태그 검사도 수정했다"
-description: "배포 전 점검에서 빌드 경로가 221커밋 뒤처진 체크아웃을 가리키는 것을 발견했다. 배포 디렉터리를 다시 만들고 롤백용 이미지 태그 검사도 수정했다"
+title:  "Docker Compose가 다른 폴더의 소스로 이미지를 빌드할 때 확인할 것"
+subtitle: "--project-directory는 build.context의 기준 경로를 바꾼다. docker compose config로 경로를 확인하고, 빌드한 이미지 안의 파일을 배포할 소스와 대조한다"
+description: "--project-directory는 build.context의 기준 경로를 바꾼다. docker compose config로 경로를 확인하고, 빌드한 이미지 안의 파일을 배포할 소스와 대조한다"
 categories:
   - Docker
 tags:
@@ -10,69 +10,89 @@ tags:
   - 헬스체크·롤백
 
 date: 2026-11-11
+last_modified_at: 2026-12-29
 ---
 ## 한 줄로
 
-자동매매 v2를 실전으로 넘기기 전에 배포 스크립트 `deploy-p8.sh`를 점검했다. `docker compose`의 `--project-directory` 설정 때문에 운영 이미지가 배포할 소스가 아니라 main 체크아웃에서 빌드될 상태였다. 이 체크아웃은 221커밋 뒤처진 다른 브랜치였다. 빌드 소스를 배포 전용 폴더로 바꾸고, 빌드가 끝나면 이미지 안의 파일을 배포 SHA와 대조하는 검사를 넣었다. 같은 점검에서 스크립트를 멈추게 했을 결함 두 개를 고쳤고, 안전장치 두 개를 더 넣었다.
+`docker compose build` 가 성공해도 **배포하려던 소스로 빌드됐다는 뜻은 아니다.** `--project-directory` 가 다른 체크아웃을 가리키면 `build.context: .` 도 그 폴더가 된다. 빌드 전에는 `docker compose config` 로 경로를 보고, 빌드 뒤에는 이미지 안의 파일을 배포할 소스와 비교한다.
 
-## `--project-directory`가 정하는 것
+## 문제: 운영 이미지가 뒤처진 체크아웃에서 빌드될 상태였다
 
-`docker compose`는 compose 파일 안의 상대 경로를 「프로젝트 디렉터리」 기준으로 해석한다. `build.context: .` 같은 빌드 컨텍스트(이미지를 만들 때 Docker 에 넘기는 소스 폴더)도 여기에 포함된다. 기본값은 처음 지정한 compose 파일이 있는 폴더이고, `--project-directory`를 주면 기준이 그 폴더로 바뀐다.
+운영 배포 스크립트를 실행하기 전에 점검하다가 발견했다.
 
-그래서 이 옵션이 다른 체크아웃을 가리키면 빌드 컨텍스트도 그쪽 소스가 된다. 소스가 달라도 빌드 자체는 실패하지 않을 수 있으므로, 빌드 성공만으로는 소스가 맞는지 알 수 없다.
+- 배포 전용 폴더와 main 체크아웃이 같은 머신에 따로 있었다
+- 스크립트의 `--project-directory` 가 main 체크아웃을 가리켰다
+- 그 체크아웃은 배포할 커밋보다 **221커밋 뒤처진 다른 브랜치**였다
 
-## 이 프로젝트의 배포 구조
+실행했다면 오래된 소스로 운영 이미지를 만들었을 것이다. 소스가 달라도 Dockerfile 이 있으면 빌드는 성공할 수 있어서, 종료 코드만으로는 알 수 없다.
 
-운영 배포는 배포 전용 폴더 `wt-deploy`에서 한다. 전환 절차서에 적힌 compose 명령은 `dc.sh`가 실제 운영 방식(wt-deploy + `op run`)으로 감싸서 실행한다. `op run`은 1Password 참조를 환경변수로 풀어 넣은 뒤 명령을 실행하는 1Password CLI 명령이다.
+## `--project-directory` 가 바꾸는 것
 
-같은 머신에는 main 체크아웃이 따로 있다. 문제는 `deploy-p8.sh`가 이 두 폴더 중 어느 쪽에서 빌드하느냐였다.
+[Compose 문서](https://docs.docker.com/reference/cli/docker/compose/)에 따르면 compose 파일 안의 상대 경로는 첫 번째 `-f` 파일이 있는 폴더를 기준으로 하고, `--project-directory` 가 이 기준을 바꾼다. `build.context` 의 상대 경로도 프로젝트 디렉터리를 기준으로 해석된다.
 
-## 점검에서 나온 것
+아래는 설명용 예시다. `deploy/compose.yaml` 하나를 두고 기준만 바꿨다.
 
-### 1. 배포 폴더가 git 폴더가 아니었다
+```yaml
+services:
+  app:
+    image: my-app
+    build:
+      context: .
+```
 
-`wt-deploy`가 git 폴더가 아니어서, 스크립트가 첫 git 명령에서 멈추는 상태였다. origin/main `d7a1ed8`로 다시 만들었다.
+```bash
+docker compose -f deploy/compose.yaml config
+# build:
+#   context: /work/deploy
 
-### 2. 되돌림 태그 검사가 fix16에 고정돼 있었다
+docker compose --project-directory old -f deploy/compose.yaml config
+# build:
+#   context: /work/old
+```
 
-되돌림용 이미지 태그를 확인하는 검사가 `fix16`이라는 특정 태그를 기준으로 하고 있었다. 그대로 두었다면 다음 배포부터 스크립트가 멈췄을 것이다. 이제는 배포할 때마다 `atv2-app:roll-<월일시분>-<서비스>` 형식의 태그를 새로 찍는다.
+**compose 파일은 `deploy` 의 것인데 소스는 `old` 에서 온다.** 명령줄에 `-f deploy/compose.yaml` 이 보여서 맞는 폴더로 착각하기 쉽다.
 
-### 3. 운영 이미지가 엉뚱한 소스에서 빌드될 뻔했다
+## 빌드 전: 해석된 경로를 본다
 
-가장 위험한 결함이었다. `--project-directory` 때문에 운영 이미지가 main 체크아웃에서 빌드될 상태였다. 그 체크아웃은 221커밋 뒤처진 다른 브랜치였다.
+[`docker compose config`](https://docs.docker.com/reference/cli/docker/compose/config/) 는 실제로 적용될 설정을 출력한다. 배포 스크립트와 **같은 옵션을 모두 붙여서** 실행해야 의미가 있다. 이 출력에는 환경변수 값이 풀려 나올 수 있으므로 로그에 통째로 남기지 말고 경로만 뽑는다.
 
-두 가지를 고쳤다.
+```bash
+docker compose --project-directory "$DEPLOY_DIR" -f "$DEPLOY_DIR/compose.yaml" config \
+  | grep 'context:'
+git -C "$DEPLOY_DIR" rev-parse HEAD   # 배포하려는 커밋인지 확인
+```
 
-- 빌드 소스를 `wt-deploy`로 바꿨다.
-- 빌드 뒤에 이미지 안의 파일을 배포 SHA와 대조하는 검사를 넣었다. 나중에 경로 설정이 다시 어긋나더라도 이미지 내용이 배포하려던 커밋과 다르면 이 단계에서 걸린다.
+## 빌드 뒤: 이미지 안의 파일을 비교한다
 
-### 4. 새 이미지가 전략을 불러오는지 확인한다 (S05)
+경로 설정은 나중에 다시 어긋날 수 있다. 그래서 빌드 결과도 확인한다. 아래도 예시이며, `/app/main.py` 자리에는 이미지에 들어가는 실제 파일을 적는다.
 
-활성 전략 묶음을 새 이미지에서 불러올 수 있는지 확인하는 S05 검사를 넣었다. 실패하면 이미지를 배포 전 것으로 되돌린다.
+```bash
+set -euo pipefail
+expected=$(git -C "$DEPLOY_DIR" show "$DEPLOY_SHA:main.py" | shasum -a 256 | cut -d' ' -f1)
+actual=$(docker run --rm --entrypoint cat my-app /app/main.py | shasum -a 256 | cut -d' ' -f1)
 
-### 5. 실전 송신이 켜져 있으면 실행하지 않는다
+if [ "$expected" != "$actual" ]; then
+  echo "이미지의 파일이 배포할 커밋과 다르다" >&2
+  exit 1
+fi
+```
 
-실전 엔진이 `ATV2_LIVE_SEND`를 켠 채 돌고 있으면 `deploy-p8.sh`는 실행을 거부한다.
+커밋 해시를 이미지 라벨로 넣는 방법만으로는 부족하다. 라벨은 빌드할 때 넘긴 문자열일 뿐이라, 소스가 다른 폴더에서 와도 원하는 해시가 그대로 찍힌다.
 
-## 전환 뒤에 쓸 `deploy-live.sh`
+## 어떻게 고쳤나
 
-실전 전환 뒤의 배포는 새로 만든 `deploy-live.sh`가 맡는다. 아래 조건이 맞지 않으면 진행하지 않는다.
+- 빌드 소스를 배포 전용 폴더로 바꿨다
+- 배포 전용 폴더가 git 체크아웃이 아니어서 첫 git 명령에서 멈출 상태였다. 다시 체크아웃했다
+- 빌드가 끝나면 이미지 안의 파일을 배포할 커밋과 대조한다. 다르면 배포를 멈춘다
 
-- **손절 설정이 바뀌면 멈춘다.** 의도한 변경이면 `STOP_CHANGE_OK=1`을 준다.
-- **평일 16:50 전에는 거부한다.** 수능일처럼 장이 늦게 끝나는 날에 대비한 기준이다.
-- **오늘 입출금이 없다는 확인으로** `NO_CASHFLOW_TODAY=1`을 줘야 실행된다. 입출금이 있는 날 재기동하면 오염 검사가 멈추기 때문이다.
-- **실계좌 ID는** 최근 5분 동안의 하트비트로 DB와 대조한다. 이 대조는 아직 시험하지 않았다.
+같은 점검에서 되돌림용 이미지 태그 검사도 고쳤다. 특정 태그 이름이 스크립트에 고정돼 있어 다음 배포부터 멈출 상태였다. 지금은 배포할 때마다 날짜와 서비스 이름이 들어간 태그를 새로 만들고 그 태그를 검사한다.
 
-## 리허설 스크립트도 같은 방식으로 막는다
+이 결함은 실행 전에 발견했으므로 잘못된 이미지가 운영에 나가지는 않았다.
 
-실전 전환 전 리허설(R1~R3) 가운데 R1·R3 단계용 `run-r1.sh`, `run-r3.sh`(init/up/down)를 만들었다.
+## 남는 교훈
 
-- 장중이거나, v1이 돌고 있거나, `ATV2_LIVE_SEND`가 켜져 있으면 거부한다.
-- R3 실계좌 ID는 `op-refs.env`에 기록한다.
-- `down`은 계좌를 정지한 뒤 하트비트 행을 지운다. 이 행을 남겨 두면 R3 이후 매일 헛경보가 온다.
+**빌드 성공은 "소스가 있었다" 까지만 말해준다.**
 
-## 남은 것
-
-- `deploy-live.sh`의 실계좌 ID 대조는 아직 시험하지 않았다.
-- 재부팅하면 `/private/tmp`가 지워진다. 그래서 작업 메모 폴더(scratchpad)의 사본을 홈 폴더에 두었고, 배포가 끝날 때 `sync-mirror.sh`가 자동으로 갱신한다.
-- 절차는 RUNBOOK §6c~§6i에 정리했다.
+- 상대 경로가 무엇을 기준으로 풀리는지는 명령을 읽지 말고 `config` 출력으로 본다
+- 배포할 커밋과 비교할 대상은 폴더가 아니라 **완성된 이미지**다
+- 되돌림용 태그처럼 배포마다 바뀌는 값은 스크립트에 고정하지 않는다

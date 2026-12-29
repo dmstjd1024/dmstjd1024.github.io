@@ -13,6 +13,9 @@ date: 2026-08-27
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 ---
+> 이 글은 2026년 8월의 구성이다. `aside` 는 2026-09-08 에, `github` 와 전역 `chrome-devtools` 는 그 뒤에 등록을 뺐다.
+> 뒤의 둘을 뺀 이유는 [전역 MCP 등록 해제 글](/AI/Claude/mcp-3종을-전역에서-뺐다.html)에, Aside 사용법은 [Aside 글](/AI/Claude/aside란.html)에 있다.
+
 ## MCP 가 뭔가
 
 Model Context Protocol. AI 가 외부 서비스를 도구로 쓰게 해주는 규약이다. 붙이면 Claude 가

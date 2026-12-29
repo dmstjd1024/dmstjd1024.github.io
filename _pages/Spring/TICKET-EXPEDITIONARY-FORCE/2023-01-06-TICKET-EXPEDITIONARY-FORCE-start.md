@@ -10,6 +10,7 @@ thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 redirect_from:
   - /spring/TICKET-EXPEDITIONARY-FORCE-start/
+published: false
 ---
 ## 프로젝트 시작
  TDD 책을 정독하고 읽었던 내용들을 사용해보는 프로젝트를 진행해보려고 한다.  

@@ -10,6 +10,7 @@ tags:
   - 설정 동기화
 
 date: 2026-11-05
+published: false
 ---
 ## 한 줄로
 

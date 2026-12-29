@@ -1,25 +1,38 @@
 ---
-title:  "도커 교과서 4편 · 5장 레지스트리와 이미지 태그를 이용한 이미지 공유"
-subtitle: "Docker Hub 푸시와 사설 레지스트리 운영을 실습하고 버전 태그와 골든 이미지를 정리한다"
-description: "Docker Hub 푸시와 사설 레지스트리 운영을 실습하고 버전 태그와 골든 이미지를 정리한다"
+title:  "Docker 이미지 태그·푸시와 사설 레지스트리 실행하기"
+subtitle: "도커 허브와 사설 레지스트리에 이미지를 올리는 명령, 5000번 포트 충돌과 HTTPS 오류 해결, 태그 고르는 기준"
+description: "도커 허브와 사설 레지스트리에 이미지를 올리는 명령, 5000번 포트 충돌과 HTTPS 오류 해결, 태그 고르는 기준"
 categories:
- - Docker
+  - Docker
 tags:
   - 컨테이너 이미지
 
 date: 2026-08-19
+last_modified_at: 2026-12-29
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
 ---
-도커 허브 등 레지스트리에 이미지 공유하기
-=====
------
+## 결론부터
 
-4장까지는 내 컴퓨터 안에서만 이미지를 만들었다.
-빌드한 이미지를 다른 사람도 쓰게 하려면 **레지스트리**에 올려야 한다.
+로컬 이미지를 레지스트리에 올리려면 **올릴 곳이 들어간 이름**을 붙이고 푸시한다. 도커 허브는 계정 이름, 사설 레지스트리는 레지스트리 주소가 들어간다.
 
-## 레지스트리, 리포지터리, 이미지 태그 다루기
+```bash
+docker image tag image-gallery myaccount/image-gallery:v1            # 도커 허브
+docker image push myaccount/image-gallery:v1
 
-세 가지 용어가 헷갈리는데, 이미지 이름 하나를 뜯어보면 정리된다.
+docker image tag image-gallery localhost:5001/gallery/ui:v1          # 사설 레지스트리
+docker image push localhost:5001/gallery/ui:v1
+```
+
+막히는 지점은 대개 둘이다.
+
+| 오류 | 원인 | 해결 |
+|---|---|---|
+| `bind: address already in use` (5000번) | macOS 의 AirPlay 수신 기능이 포트를 쓴다 | `-p 5001:5000` 으로 다른 포트를 쓴다 |
+| `Get "https://registry.local:5001/v2/": ...` | 인증서가 없는 레지스트리에 HTTPS 로 접속한다 | 인증서를 붙이거나, 실습에서만 `insecure-registries` 에 등록한다 |
+
+예제 이미지 `diamol/*` 는 『Learn Docker in a Month of Lunches』의 [공개 실습 이미지](https://github.com/sixeyed/diamol)다.
+
+## 이미지 이름은 네 조각으로 나뉜다
 
 ```docker
 docker.io/diamol/node:latest
@@ -36,10 +49,11 @@ docker.io/diamol/node:latest
 - **리포지터리(repository)**: 레지스트리 안에서 한 애플리케이션의 이미지들을 모아둔 단위
 - **태그(tag)**: 리포지터리 안의 개별 버전 이름표
 
-즉 `이미지 참조 = 레지스트리/계정/리포지터리:태그` 구조다.
+즉 `이미지 참조 = [레지스트리/][계정/]리포지터리[:태그]` 구조다. 대괄호 부분은 생략할 수 있다.
+사설 레지스트리에서는 `registry.local:5001/golden-node:1.0.0` 처럼 계정 자리가 없어도 된다.
 평소에 `docker pull nginx` 라고 쳐도 되는 건, 앞뒤가 생략된 것뿐이다.
 
-## 도커 허브에 직접 빌드한 이미지 푸시하기
+## 도커 허브에 푸시한다
 
 ### 1. 로그인
 
@@ -50,7 +64,7 @@ docker login --username [도커 허브 계정명]
 ### 2. 이미지에 새 이름(태그) 붙이기
 
 내가 빌드한 로컬 이미지 이름에는 계정 정보가 없다.
-푸시하려면 **내 계정 이름이 포함된 참조**를 하나 더 붙여야 한다.
+푸시하려면 **쓰기 권한이 있는 계정(내 계정이나 조직)의 이름이 포함된 참조**를 하나 더 붙여야 한다.
 
 ```docker
 docker image tag image-gallery [계정명]/image-gallery:v1
@@ -78,7 +92,6 @@ diamol/node             latest    8e0eeb0a11b3   75.5MB
 
 **IMAGE ID가 똑같다.** 목록에는 2개로 보이고 SIZE도 각각 75.5MB로 찍히지만,
 실체는 하나다. `docker system df` 로 보면 디스크 사용량이 늘지 않은 걸 알 수 있다.
-(3장에서 본 이미지 레이어 이야기와 같은 맥락이다.)
 
 ### 3. 푸시
 
@@ -93,7 +106,7 @@ docker image push [계정명]/image-gallery:v1
 > 푸시하려면 **해당 리포지터리의 쓰기 권한**이 있어야 한다.
 > 본인 계정뿐 아니라 권한을 받은 조직이나 협업 리포지터리에도 푸시할 수 있다.
 
-## 나만의 도커 레지스트리 운영하기
+## 사설 레지스트리를 컨테이너로 띄운다
 
 회사 내부망처럼 도커 허브를 쓸 수 없는 환경에서는 레지스트리를 직접 띄운다.
 레지스트리조차 컨테이너로 실행한다.
@@ -102,7 +115,7 @@ docker image push [계정명]/image-gallery:v1
 docker container run -d -p 5000:5000 --restart always diamol/registry
 ```
 
-### ※ macOS 에서 5000번 포트가 안 열릴 때
+### macOS 에서 5000번 포트가 안 열릴 때
 
 ```
 docker: Error response from daemon: ports are not available:
@@ -145,11 +158,12 @@ docker image pull localhost:5001/gallery/ui:v1
 
 도커는 레지스트리에 **HTTPS로 접속하려고 한다.**
 그런데 위 예제는 인증서가 없는데도 푸시가 됐다.
-**`localhost` 는 도커가 예외적으로 신뢰하기 때문이다.**
+**도커가 `127.0.0.0/8`(IPv6 는 `::1/128`) 대역의 레지스트리를 자동으로 HTTPS 예외로 취급하기 때문이다.** 다만 [공식 문서](https://docs.docker.com/reference/cli/dockerd/#insecure-registries)는 이 동작이 바뀔 수 있으니 의존하지 말라고 한다.
 
-도메인 이름을 쓰면 이야기가 달라진다.
+도메인 이름은 도커 엔진이 해석한 주소가 모두 이 대역일 때만 자동 예외가 된다. 그 밖에는 HTTPS 로 접속하므로 인증서가 없으면 아래처럼 오류가 난다.
 
 ```docker
+docker image tag diamol/node registry.local:5001/gallery/ui:v1
 docker image push registry.local:5001/gallery/ui:v1
 ```
 
@@ -158,7 +172,7 @@ Get "https://registry.local:5001/v2/": ...
 ```
 
 에러 메시지에서 보이듯 **`https://` 로 접속을 시도**한다.
-그래서 도메인으로 접근하려면 두 가지가 필요하다.
+운영에서는 레지스트리에 인증서를 붙인다. 실습에서 인증서 없이 도메인으로 접근할 때는 두 가지를 설정한다. 1번만으로 자동 예외가 적용될 수도 있지만, 엔진이 도메인을 어떻게 해석하는지에 달려 있으므로 2번으로 예외를 명시한다.
 
 1. `hosts` 파일에 도메인 등록 (`registry.local` → `127.0.0.1`)
 2. 도커 엔진에 예외 등록
@@ -172,7 +186,7 @@ Get "https://registry.local:5001/v2/": ...
 도커 데스크톱은 `Settings > Docker Engine`, 리눅스는 `/etc/docker/daemon.json` 에
 넣고 엔진을 재시작한다.
 
-## 이미지 태그를 효율적으로 사용하기
+## 운영 배포에는 구체적인 태그나 다이제스트를 쓴다
 
 태그는 영문자·숫자·밑줄·마침표·하이픈을 쓰는 등 이름 규칙과 길이 제한이 있다. 그래서 **규칙을 정하는 것이 중요**하다.
 보통 `[주.부.패치]` 형태의 버전 번호를 쓴다.
@@ -195,10 +209,9 @@ docker image tag image-gallery [계정명]/image-gallery:2.1.106
 - 이미지를 **사용하는 쪽**은 안정성이 중요하니 구체적인 태그나 다이제스트를 쓴다
 - **운영 배포에서 `latest` 는 쓰지 않는다** — 언제 무엇으로 바뀔지 통제할 수 없다
 
-> 2장에서 본 쿠버네티스 이미지 풀 정책도 같은 맥락이다.
-> `latest` 를 쓰면 풀 정책 기본값이 `Always` 가 된다.
+> 쿠버네티스에서는 태그가 `latest` 이면 이미지 풀 정책 기본값이 `Always` 가 된다.
 
-## 공식 이미지에서 골든 이미지로 전환하기
+## 조직 표준은 골든 이미지로 모은다
 
 ### 공식 이미지를 그대로 믿어도 될까
 
@@ -224,19 +237,28 @@ LABEL version="1.0.0"
 # 조직 표준: 인증서, 공통 설정, 보안 패치 등을 여기서 한 번에 적용
 ```
 
-이제 각 애플리케이션은 공식 이미지가 아니라 골든 이미지를 기반으로 빌드한다.
+`diamol/node` 는 공식 이미지가 아니라 교재 실습 이미지다. 실제로 만들 때는 `node:22-alpine` 같은 공식 이미지를 `FROM` 에 쓴다.
+
+이 Dockerfile 을 버전 태그를 붙여 빌드한다.
+
+```docker
+docker image build -t golden-node:1.0.0 .
+```
+
+`[계정명]/golden-node:1.0.0` 으로 태그해 푸시해 두면, 각 애플리케이션은 공식 이미지가 아니라 골든 이미지를 기반으로 빌드한다.
 (`[계정명]` 자리에는 조직의 도커 허브 계정이나 사내 레지스트리 주소가 들어간다.)
 
 ```docker
-FROM [계정명]/golden-node
+FROM [계정명]/golden-node:1.0.0
 
+COPY index.js /app/index.js
 CMD ["node", "/app/index.js"]
 ```
 
 **장점**
 
 - 기반 이미지의 보안 패치를 한 곳에서 관리한다. 각 애플리케이션도 갱신된 기반 이미지로 다시 빌드하고 배포해야 반영된다
-- 조직 표준(라벨, 인증서, 설정)이 강제된다
+- 조직 표준(라벨, 인증서, 설정)이 기본으로 적용된다. 하위 이미지에서 덮어쓸 수 있어 강제되지는 않는다
 - 어떤 이미지가 무엇을 기반으로 하는지 추적할 수 있다
 
 `LABEL` 로 넣은 메타데이터는 아래 명령으로 확인한다.
@@ -255,17 +277,14 @@ map[maintainer:jeon-eunseong version:1.0.0]
 
 ## 정리
 
-- 이미지 참조는 `레지스트리/계정/리포지터리:태그` 구조다
+- 이미지 참조는 `[레지스트리/][계정/]리포지터리[:태그]` 구조다
 - `docker image tag` 는 복사가 아니라 **이름표를 더 다는 것** (IMAGE ID가 같다)
 - 푸시는 레이어 단위라, 이미 있는 레이어는 다시 올리지 않는다
-- 사설 레지스트리는 `localhost` 면 그냥 되지만, **도메인을 쓰면 HTTPS 설정이 필요**하다
+- 사설 레지스트리는 `localhost` 에서는 HTTP 로도 되지만, **도메인을 쓰면 인증서를 붙이거나 예외를 명시**한다
 - 태그가 구체적일수록 안정적이고, `latest` 는 운영에서 쓰지 않는다
 - 공식 이미지를 그대로 쓰기보다 **골든 이미지**로 조직 표준을 한 번에 관리한다
 
-### 연재 목록
+## 참고 문서
 
-1. [도커 교과서 1편 · 2장 컨테이너 실행과 웹사이트 호스팅](/Docker/Text_Book_1.html)
-2. [도커 교과서 2편 · 3장 Dockerfile 작성과 이미지 빌드](/Docker/Text_Book_2.html)
-3. [도커 교과서 3편 · 4장 멀티 스테이지 이미지 빌드](/Docker/Text_Book_3.html)
-4. 도커 교과서 4편 · 5장 레지스트리와 이미지 태그를 이용한 이미지 공유 (이 글)
-5. [도커 교과서 5편 · 6장 볼륨과 바인드 마운트 비교](/Docker/Text_Book_5.html)
+- [docker image tag](https://docs.docker.com/reference/cli/docker/image/tag/)
+- [dockerd insecure registries](https://docs.docker.com/reference/cli/dockerd/#insecure-registries)

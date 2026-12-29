@@ -1,124 +1,172 @@
 ---
-title:  "MCP의 Host·Client·Server 구조와 호출 흐름"
-subtitle: "MCP는 LLM 에이전트가 외부 도구와 데이터에 연결하는 인터페이스를 표준화한다"
-description: "MCP는 LLM 에이전트가 외부 도구와 데이터에 연결하는 인터페이스를 표준화한다"
+title:  "MCP의 Host·Client·Server 구조와 JSON-RPC 호출 예제"
+subtitle: "MCP 는 AI 앱이 외부 도구를 찾고 부르는 JSON-RPC 규약이다. 현재 규격 2026-07-28 에서는 initialize 절차가 없어지고 요청마다 버전을 적는다"
+description: "MCP 는 AI 앱이 외부 도구를 찾고 부르는 JSON-RPC 규약이다. 현재 규격 2026-07-28 에서는 initialize 절차가 없어지고 요청마다 버전을 적는다"
 categories:
   - AI
 tags:
   - MCP
 
 date: 2025-06-04
+last_modified_at: 2026-12-29
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 redirect_from:
   - /AI/MCP란.html
 ---
+## 결론부터
 
-## MCP 란
+MCP(Model Context Protocol)는 AI 애플리케이션이 외부 도구와 데이터를 **찾고(`tools/list`) 부르는(`tools/call`) 형식**을 정한 규약이다. 메시지는 JSON-RPC 2.0 이다.
 
-Model Context Protocol (MCP)는 LLM(대형 언어 모델)과의 상호작용을 위한 프로토콜입니다. MCP는 LLM이 특정 작업을 수행하기 위해 필요한 컨텍스트를 제공하는 데 중점을 둡니다. 이 프로토콜은 LLM이 더 나은 응답을 생성할 수 있도록 돕기 위해 설계되었습니다.
+- 모델은 도구를 직접 실행하지 않는다. 어떤 도구를 어떤 인자로 부를지 고르고, 요청은 애플리케이션 안의 Client 가 보낸다
+- 도구를 실행하는 쪽은 Server 다
+- 현재 규격은 `2026-07-28` 이다. `2025-11-25` 까지 있던 `initialize` 절차가 없어졌으니, 예전 예제를 따라 할 때는 규격 날짜부터 본다
 
-MCP는 LLM이 작업을 수행하는 데 필요한 정보를 명확하게 전달하고, LLM이 해당 정보를 기반으로 최적의 응답을 생성할 수 있도록 지원합니다. 이를 통해 LLM의 성능을 향상시키고, 사용자와의 상호작용을 보다 효율적으로 만들 수 있습니다.
+아래 구조와 규칙은 [공식 아키텍처 문서](https://modelcontextprotocol.io/docs/learn/architecture)와 [2026-07-28 규격](https://modelcontextprotocol.io/specification/2026-07-28)을 2026-12-29 에 확인한 것이다.
 
-## LLM vs LLM Agent
+## 도구마다 다르던 연동 형식을 하나로 맞춘다
 
-| **정의**	     | LLM	 | LLM Agent   |
-|-------------|-----------------------------|----------------------------------------|
-| **주요 역할**	  | 대형 언어 모델 (예: GPT-3, GPT-4)	 | LLM을 활용한 에이전트 (예: AutoGPT, BabyAGI)    |
-| **주요 작업** | 자연어 처리, 텍스트 생성 등 | 목표에 따라 여러 단계를 계획하고 실행 |
-| **Memory** | 입력 컨텍스트 안의 정보 참조 | 애플리케이션이 대화 기록·작업 상태를 저장해 재사용 가능 |
-| **Tool 사용** | 도구 호출 요청을 생성할 수 있으나 실행은 애플리케이션이 담당 | 애플리케이션이 호출을 실행하고 결과를 모델에 다시 전달 |
-| **Planner** | 프롬프트에 따라 계획을 생성 가능 | 모델의 판단이나 정해진 워크플로우로 다음 행동 선택 |
-| **실행 방식**	  |정적인 응답 → 입력 1개 → 출력 1개|  동적인 행동 → 입력 → 툴 호출 → 결과 해석 → 반복|
-| **유연성**	  | 낮음 (학습된 지식과 주어진 입력까지만)	      |  높음 (실시간 검색, 계산, API 활용 가능)|
-| **지속적 작업**	 | 	 어려움   | 가능 (여러 단계를 거치는 장기 과제 처리) |
-
-즉 LLM은 단순히 입력에 대한 응답을 생성하는 반면, LLM Agent는 LLM을 활용하여 복잡한 작업을 계획하고 실행하는 에이전트입니다.
-LLM Agent는 도구를 사용하고, 기억을 유지하며, 동적인 행동을 통해 지속적인 작업을 수행할 수 있는 능력을 갖추고 있습니다. 이러한 차이로 인해 LLM Agent는 더 유연하고 강력한 기능을 제공합니다.
-
-## LLM Agent 개발의 파편화와 표준화 필요성
-
-  LLM Agent 구축하는 방식은 프레임워크마다 제각각이었습니다.
-- 툴 연동방식이 서로 다름
-- 재사용과 확장성 부족
-- 시스템간 연동이 어려움
-
-따라서 **표준 프로토콜**의 필요성이 커졌고 해결책으로 MCP 등장
+규약이 없으면 에이전트 프레임워크마다 DB·API·파일 연동 코드를 따로 만든다. MCP 를 쓰면 Server 하나를 여러 애플리케이션이 같은 형식으로 부른다.
 
 <div class="diagram" role="img" aria-label="MCP 이전의 제각각 연동과 이후의 표준 규약 비교">
 {% include diagrams/mcp--standardization.svg %}
 </div>
 
-## MCP의 기본구조
+MCP 가 정하는 것은 주고받는 형식까지다. 애플리케이션이 LLM 을 어떻게 쓰고 받은 문맥을 어떻게 관리할지는 정하지 않는다.
 
-Host, Client, Server
+## Host 가 Server 마다 Client 를 하나씩 만든다
 
 <div class="diagram" role="img" aria-label="MCP 의 Host, Client, Server 구조">
 {% include diagrams/mcp--host-client-server.svg %}
 </div>
 
-## Host
-LLM Application 자체로 통신의 중심이며 여러 개의 Client 포함하고 이들을 관리
+| 구성 요소 | 하는 일 | 예 |
+|---|---|---|
+| Host | Client 를 만들고 관리하는 AI 애플리케이션 | Claude Code, Claude Desktop, VS Code |
+| Client | Server 하나와의 연결을 맡는 Host 안의 부품 | Host 가 Server 마다 하나씩 만든다 |
+| Server | 도구와 데이터를 제공하는 프로그램 | 파일 시스템 서버, Sentry 서버 |
 
-### 특징
-- LLM 기반의 인터페이스
-- 내부에 MCP Client 포함
-- user interface 상호작용
-- Client와 연결된 Server들의 실행 결과와 context를 통합해 LLM에 전달
+Server 라는 이름은 실행 위치와 무관하다. 같은 컴퓨터에서 자식 프로세스로 뜨는 것도 Server 다. 연결 방식은 둘이다.
 
-### 역할 요약
-- MCP Client들의 초기화 및 라이프사이클 관리
-- 인증 및 권한 제어
-- 여러 Client로부터 받은 정보를 Context로 통합
-- 사용자와 LLM 사이의 브릿지
+- stdio — Host 가 Server 를 자식 프로세스로 띄우고 표준 입출력으로 주고받는다. 로컬 도구에 쓴다
+- Streamable HTTP — HTTP POST 로 보낸다. 원격 서버에 쓴다
 
-ex) Claude 사이트, Cursor AI Code Editor
+## Server 가 내놓는 것은 Tool·Resource·Prompt 셋이다
 
-## Client
-MCP 서버들과 연결되어있으며, 양방향 메시지 교환 기능 목록 관리, 초기 협상등을 수행
+| 종류 | 무엇인가 | 부르는 메서드 |
+|---|---|---|
+| Tool | 실행할 수 있는 함수. API 호출, DB 조회 | `tools/list`, `tools/call` |
+| Resource | 읽을 데이터. 파일 내용, DB 스키마 | `resources/list`, `resources/read` |
+| Prompt | 다시 쓸 수 있는 지시문 틀 | `prompts/list`, `prompts/get` |
 
-### 특징
-- MCP 서버와 연결 (1:1)
-- 내부적 메시지 교환 기능, 서버 상태, 기능 목록
-- 각 Client는 특정 목적에 맞춰 설계
+DB 서버라면 조회 함수는 Tool, 스키마는 Resource, 조회 예시를 담은 지시문은 Prompt 로 나눈다.
 
-### 역할 요약
-- stateful connection
-- 메시지 라우팅 처리
+## 도구 호출은 다섯 단계로 돈다
 
-## Server
-LLM이 외부 세계와 상호작용 할 수 있도록 도와주는 역할
+1. Client 가 `tools/list` 로 도구 이름, 설명, 입력 형식을 받는다
+2. Host 가 그 목록을 사용자의 요청과 함께 모델에 넘긴다
+3. 모델이 도구와 인자를 고른다
+4. Client 가 `tools/call` 을 보내고 Server 가 실행해 결과를 돌려준다
+5. Host 가 결과를 모델에 다시 넘기고, 모델이 답을 만들거나 다음 도구를 고른다
 
-### 특징
-- Tool
-  - 외부 API 또는 기능 실행 명령 단위, LLM이 호출 가능
-- Resource
-  - 텍스트, 로그, DB 스키마 등 외부 Context 제공
-- Prompt Template
-  - LLM이 따라야 할 지시문, 형식
+## 최소 stdio 서버로 메시지를 직접 본다
 
-### 역할 요약
-- Host/Client를 통해 호출할 수 있는 도구(Tool) 제공
-- Host/Client가 요청하는 리소스 정보 제공
-- LLM의 행동을 안내할 프롬프트 템플릿 제공
-- 초기화 과정에서 프로토콜 협상 수행
-- Client로부터 받은 요청을 처리하고 응답 반환
+동작을 보려고 만든 예시다. SDK 없이 Python 표준 라이브러리만 쓴다. 입력 검증과 오류 처리를 거의 뺐으므로 실제 서버는 [공식 SDK](https://modelcontextprotocol.io/docs/2026-07-28/sdk)로 만든다.
+
+```python
+# server.py
+import json
+import sys
+
+VERSION = "2026-07-28"
+VERSION_FIELD = "io.modelcontextprotocol/protocolVersion"
+CACHE = {"ttlMs": 0, "cacheScope": "private"}
+TOOL = {
+    "name": "add",
+    "description": "두 정수를 더한다",
+    "inputSchema": {
+        "type": "object",
+        "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}},
+        "required": ["a", "b"],
+    },
+}
 
 
-## 기반 LLM Agent의 동작 흐름
+def handle(method, params):
+    requested = params.get("_meta", {}).get(VERSION_FIELD)
+    if requested != VERSION:
+        return {"error": {"code": -32022, "message": "Unsupported protocol version",
+                          "data": {"supported": [VERSION], "requested": requested}}}
+    if method == "server/discover":
+        return {"result": {"resultType": "complete", "supportedVersions": [VERSION],
+                           "capabilities": {"tools": {}}, **CACHE}}
+    if method == "tools/list":
+        return {"result": {"resultType": "complete", "tools": [TOOL], **CACHE}}
+    if method == "tools/call" and params.get("name") == "add":
+        args = params["arguments"]
+        return {"result": {"resultType": "complete", "isError": False,
+                           "content": [{"type": "text", "text": str(args["a"] + args["b"])}]}}
+    return {"error": {"code": -32601, "message": "Method not found"}}
 
-LLM : 일반적인 대화, 단순 질의
-LLM Agent : 복잡한 작업 수행, 외부 정보 필요
 
-## LLM 
-1. **사용자 입력**: 사용자가 LLM에 질문 또는 요청을 입력합니다.
-2. **LLM 처리**: LLM은 메시지 해석하여 Tool 호출 여부 결정하고, 필요한 경우 내부 지식 기반에서 응답을 생성합니다.
-3. **응답 반환**: LLM을 호출한 애플리케이션이 사용자에게 응답을 반환합니다.
+for line in sys.stdin:
+    request = json.loads(line)
+    print("받은 요청:", request["method"], file=sys.stderr)  # 로그는 stderr 로
+    if "id" in request:
+        reply = {"jsonrpc": "2.0", "id": request["id"], **handle(request["method"], request.get("params", {}))}
+        print(json.dumps(reply, ensure_ascii=False), flush=True)
+```
 
-## LLM Agent
-1. **사용자 입력**: 사용자가 LLM Agent에 질문 또는 요청을 입력합니다.
-2. **LLM Agent 처리**: LLM Agent는 입력을 분석하고, 필요한 경우 Tool 호출 여부를 결정합니다.
-3. **Tool 호출**: LLM Agent는 필요한 Tool을 찾은 후, 적절한 파라미터 추출합니다.
-4. **Tool 요청 전송**: Host가 선택한 도구와 인자를 Client가 JSON-RPC 요청으로 MCP Server에 보냅니다.
-5. **Tool 실행**: MCP Server가 해당 도구를 실행하고 결과를 Client에 반환합니다.
-6. **응답 반환**: Tool의 실행 결과(JSON-RPC)를 LLM Agent로 반환하고, LLM Agent는 이를 해석하여 최종 사용자에게 응답을 전달합니다.
+두 정수를 더하는 도구 하나를 가진 서버다. 요청 세 개를 한 줄씩 넣어 본다.
+
+```bash
+META='"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}'
+
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{'"$META"'}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"add","arguments":{"a":2,"b":3},'"$META"'}}' \
+  '{"jsonrpc":"2.0","id":3,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"demo","version":"1.0"}}}' \
+  | python3 server.py 2>/dev/null
+```
+
+세 번째는 예전 규격의 `initialize` 요청이다. macOS 의 Python 3 로 실행한 출력은 이렇다.
+
+```text
+{"jsonrpc": "2.0", "id": 1, "result": {"resultType": "complete", "tools": [{"name": "add", "description": "두 정수를 더한다", "inputSchema": {"type": "object", "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}}, "required": ["a", "b"]}}], "ttlMs": 0, "cacheScope": "private"}}
+{"jsonrpc": "2.0", "id": 2, "result": {"resultType": "complete", "isError": false, "content": [{"type": "text", "text": "5"}]}}
+{"jsonrpc": "2.0", "id": 3, "error": {"code": -32022, "message": "Unsupported protocol version", "data": {"supported": ["2026-07-28"], "requested": null}}}
+```
+
+앞의 두 줄이 도구 목록과 실행 결과 `5` 다. 마지막 줄은 이 서버가 `2026-07-28` 만 지원한다는 거절이다.
+
+이 예시는 새 규격만 안다. `initialize` 로 시작하는 예전 Client 에 등록하면 연결되지 않는다.
+
+## 예전 예제가 연결되지 않으면 규격 날짜를 본다
+
+[버전 문서](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)가 정한 차이는 이렇다.
+
+| | `2025-11-25` 까지 | `2026-07-28` |
+|---|---|---|
+| 시작 | `initialize` 로 버전과 기능을 합의한다 | 시작 절차가 없다 |
+| 버전 표시 | 시작할 때 합의한다. HTTP 는 이후 요청마다 `MCP-Protocol-Version` 헤더에도 적는다 | 요청마다 `_meta` 에 적는다 |
+| 서버 정보 확인 | `initialize` 응답 | `server/discover` (호출은 선택, 서버 구현은 필수) |
+| 상태 | 연결 단위 세션 | 요청 하나하나가 독립적이다 |
+
+- 버전이 안 맞으면 서버는 `-32022` 와 지원 버전 목록을 돌려준다. Client 는 목록에 있는 버전으로 다시 보낸다
+- 한쪽이 새 규격만, 다른 쪽이 예전 규격만 알면 연결은 실패한다. 둘 중 하나는 양쪽을 다 지원해야 한다
+
+## stdio 서버의 로그는 stderr 로 보낸다
+
+[stdio 규격](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio)은 서버가 stdout 에 MCP 메시지가 아닌 것을 쓰면 안 된다고 정한다. 디버깅용 `print("시작")` 한 줄도 메시지 흐름에 섞인다. 위 예시가 로그를 `sys.stderr` 로 보내는 이유다.
+
+메시지 하나는 한 줄이어야 한다. JSON 을 보기 좋게 여러 줄로 출력해도 규격 위반이다.
+
+## 그럼 함수 호출 기능만으로는 안 되나
+
+애플리케이션 하나에서만 쓸 도구라면 모델 API 의 함수 호출에 코드를 직접 연결해도 된다. MCP 는 같은 도구를 여러 애플리케이션에서 쓰거나, 남이 만든 도구를 코드 수정 없이 붙일 때 값이 있다. 이 기준은 규격이 아니라 내 정리다.
+
+## 정리
+
+- Host 는 애플리케이션, Client 는 그 안의 연결 담당, Server 는 도구를 실행하는 프로그램이다
+- 모델은 도구를 고르고 Server 가 실행한다
+- 연결이 안 되면 양쪽이 지원하는 규격 날짜와, stdout 에 섞인 로그를 먼저 본다

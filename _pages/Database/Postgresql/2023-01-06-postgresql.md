@@ -8,6 +8,7 @@ tags:
   - PostgreSQL
 
 date: 2023-01-06
+published: false
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 redirect_from:

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 280" role="img" aria-labelledby="port-alloc--four-bugs-title" aria-describedby="port-alloc--four-bugs-desc">
-  <title id="port-alloc--four-bugs-title">같은 포트 할당 함수에서 성격이 다른 버그가 네 번 연속 발생한 과정과, 마지막에 드러난 다른 층위의 누락</title>
-  <desc id="port-alloc--four-bugs-desc">같은 포트 할당 함수에서 성격이 다른 버그가 네 번 연속 발생한 과정과, 마지막에 드러난 다른 층위의 누락</desc>
+  <title id="port-alloc--four-bugs-title">포트 할당 경로를 네 번 연속 고친 과정과, 마지막에 드러난 다른 층위의 누락</title>
+  <desc id="port-alloc--four-bugs-desc">포트 할당 경로를 네 번 연속 고친 과정과, 마지막에 드러난 다른 층위의 누락</desc>
 
   <defs>
     <marker id="port-alloc--four-bugs-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -23,7 +23,7 @@
   <text class="dg-s" x="236" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">findAll()이 다른 화면의 삭제 필터와 · 얽혀…</text>
   <rect class="dg-item" x="368" y="122" width="232" height="52" rx="6"/>
   <text class="dg-t" x="484" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 다음날 — 층위가 달랐다</text>
-  <text class="dg-s" x="484" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 충돌 · 이건 한 기업 안에…</text>
+  <text class="dg-s" x="484" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 문제 · 이건 한 기업 안에…</text>
   <rect class="dg-item" x="244" y="188" width="232" height="52" rx="6"/>
   <text class="dg-t" x="360" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결국 고른 것 — 포트 재사용을 아예…</text>
   <text class="dg-s" x="360" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">항상 max(마지막 포트) + 1 부터 할당한다. 충…</text>
@@ -51,7 +51,7 @@
   <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">findAll()이 다른 화면의 삭제 필터와 · 얽혀…</text>
   <rect class="dg-item" x="64" y="254" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 다음날 — 층위가 달랐다</text>
-  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 충돌 · 이건 한 기업 안에…</text>
+  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 문제 · 이건 한 기업 안에…</text>
   <rect class="dg-item" x="64" y="320" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="342" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결국 고른 것 — 포트 재사용을 아예…</text>
   <text class="dg-s" x="180" y="359" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">항상 max(마지막 포트) + 1 부터 할당한다. 충…</text>

@@ -12,6 +12,7 @@ thumbnail: "/assets/img/thumbnail/sap_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/sap_card.png"
 redirect_from:
   - "/sap/OData V2 Model/"
+published: false
 ---
 ## oData V2 model
 

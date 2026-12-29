@@ -7,6 +7,7 @@ categories:
 
 date: 2025-06-03
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
+published: false
 ---
 ## 리액트 설치 방법
 

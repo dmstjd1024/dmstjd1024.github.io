@@ -1,4 +1,5 @@
 ---
+published: false
 title:  "Aside 루틴 실행과 Claude의 MCP 도구 호출 경로 비교"
 subtitle: "Aside 루틴의 402 오류는 자체 크레딧 문제였고, Claude가 브라우저를 조작하던 MCP 연결과는 별개였다"
 description: "Aside 루틴의 402 오류는 자체 크레딧 문제였고, Claude가 브라우저를 조작하던 MCP 연결과는 별개였다"

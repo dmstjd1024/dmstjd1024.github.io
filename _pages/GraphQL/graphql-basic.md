@@ -407,3 +407,10 @@ HTTP 상태 코드와 응답 본문의 errors를 함께 확인한다.
 | 언더페칭(Under-fetching) | 한 번으로 부족해 추가 호출이 필요한 것 |
 | DataLoader | 같은 요청 안의 조회를 모아 N+1 을 막는 장치 |
 | GraphiQL | 브라우저에서 쿼리를 짜보는 개발용 화면 |
+
+## 참고 문서
+
+- [GraphQL 공식 학습 문서](https://graphql.org/learn/)
+- [GraphQL over HTTP](https://graphql.org/learn/serving-over-http/)
+- [Spring for GraphQL 컨트롤러](https://docs.spring.io/spring-graphql/reference/controllers.html)
+- [Spring Boot GraphQL 설정](https://docs.spring.io/spring-boot/reference/web/spring-graphql.html)

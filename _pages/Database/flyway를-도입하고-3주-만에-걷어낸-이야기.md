@@ -12,6 +12,15 @@ date: 2026-05-13
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 ---
+## 한 줄로
+
+이미 테이블이 있는 DB 에 Flyway 를 붙일 때는 두 가지를 먼저 정한다.
+
+- **기준점** — 기존 스키마가 어느 버전인지 [baseline](https://documentation.red-gate.com/fd/baselines-273973441.html) 으로 표시한다
+- **실행 순서** — 모듈이 여럿이어도 Flyway 인스턴스는 하나로 두고, `spring.flyway.locations` 에 [경로를 쉼표로 나열한다](https://docs.spring.io/spring-boot/how-to/data-initialization.html)
+
+우리는 모듈마다 인스턴스를 나눴다가 실행 순서가 깨졌다. 순서를 맞추는 코드를 직접 만들며 버티다가 22일 만에 걷어냈다.
+
 ## 도입과 철수 사이 22일
 
 - 도입 — 2026년 5월 13일

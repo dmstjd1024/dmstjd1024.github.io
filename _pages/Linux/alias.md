@@ -9,6 +9,7 @@ tags:
 
 date: 2025-07-06
 thumbnail: "/assets/img/thumbnail/linux_thumbnail.jpg"
+published: false
 ---
 ## Alias 명령어 처리
 bash 접근

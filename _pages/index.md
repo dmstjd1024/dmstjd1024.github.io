@@ -330,7 +330,7 @@ layout: default
             </p>
             <p class="case__out"><code>Fabric 네트워크 생성 20단계 자동화 · 배포 스크립트 1,178줄</code></p>
             <p class="case__src">
-              <a href="/BlockChain/Infra/fabric-네트워크는-어떻게-생기나.html">Fabric 네트워크 생성 20단계</a>
+              <a href="/BlockChain/Infra/fabric-네트워크는-어떻게-생기나.html">Fabric 피어의 채널 가입 확인과 설치 순서</a>
               <a href="/Spring/toctou-버그-클래스-제거.html">SFTP 디렉터리 생성의 동시성 오류 해결</a>
               <a href="/Spring/비동기-api가-무조건-200을-반환했다.html">비동기 작업의 요청 검증과 응답 처리</a>
               <a href="/Infra/오퍼레이터-버그를-crd-스키마-패치로-우회하기.html">CRD 스키마 패치로 상태 갱신 오류 우회</a>

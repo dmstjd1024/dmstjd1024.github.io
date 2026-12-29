@@ -10,6 +10,7 @@ tags:
 
 date: 2025-07-12
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
+published: false
 ---
 ## State
 - 리액트 Component가 렌더 사이에 기억하는 값. 클래스의 `this.state`는 객체이며 `useState`는 숫자·문자열 등도 저장할 수 있다.

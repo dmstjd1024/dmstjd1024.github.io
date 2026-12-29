@@ -1,5 +1,5 @@
 title: 전은성 Dev
-description: "개발 블로그"
+description: "Java·Spring, 데이터베이스, 쿠버네티스, AI 코딩 도구를 쓰면서 겪은 문제의 원인과 해결 과정을 기록하는 백엔드 개발 블로그"
 logo_img: "/assets/img/favicon.svg"
 profile_img: "/assets/img/profile.webp"
 
@@ -78,6 +78,12 @@ feed:
       path: "/posts.xml"
 
 defaults:
+  -
+    scope:
+      # 글 안에 끼워 넣는 도식 파일. 단독으로 열어 볼 페이지가 아니다
+      path: "assets/diagrams"
+    values:
+      sitemap: false
   -
     scope:
       # 글(_pages 컬렉션)에만 준다. 기본 날짜는 두지 않는다 — 글은 모두 front matter 에

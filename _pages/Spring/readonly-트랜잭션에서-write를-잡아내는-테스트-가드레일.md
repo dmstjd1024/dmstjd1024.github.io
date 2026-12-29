@@ -15,7 +15,7 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 ## 조회 API가 매번 write 트랜잭션을 만들고 있었다
 
 - 발단 — 대시보드 조회 API 응답 지연
-- 확인 결과 — eco-view의 배출원 조회 경로가 `lcaStepService.updateStepOnly(write)`를 부수효과로 호출
+- 확인 결과 — 대시보드의 배출원 조회 경로가 `lcaStepService.updateStepOnly(write)`를 부수효과로 호출
 - 즉 대시보드를 열 때마다 write 트랜잭션 생성
 
 조치:

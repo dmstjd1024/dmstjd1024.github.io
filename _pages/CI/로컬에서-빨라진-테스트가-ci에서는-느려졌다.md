@@ -119,6 +119,7 @@ CPU는 한가한데 모듈이 줄을 서 있었다.
 - 포크마다 드는 비용 — JVM 기동 + Spring 컨텍스트 로딩
 - 로컬 — 10코어. 병렬 이득이 그 비용을 크게 넘는다
 - 당시 이 실행의 GitHub 러너 — **2코어**. 이득이 비용을 못 넘는다
+- [Gradle 문서](https://docs.gradle.org/current/userguide/performance.html)도 포크 수를 CPU 코어 수에 맞춰 정하고, 예시로 코어 수의 절반을 든다
 
 <div class="diagram" role="img" aria-label="10 코어 로컬에서는 포크 병렬이 이득이지만 2 코어 러너에서는 포크 기동 비용이 이득을 넘는다">
 {% include diagrams/parallel-test--core-tradeoff.svg %}
@@ -141,7 +142,7 @@ CPU는 한가한데 모듈이 줄을 서 있었다.
 
 ```groovy
 // ⚠️ maxParallelForks 는 넣지 말 것 — CI 에서 실측상 역효과다.
-// 시도 결과(run 31473990652, GitHub 무료 러너 2코어):
+// 시도 결과(run <실행 번호>, GitHub 무료 러너 2코어):
 //   feature_ghg  66.2s → 81.4s   feature_lca  28.9s → 31.9s
 //   테스트 합계   179s  → 195.8s  (17초 악화)
 //

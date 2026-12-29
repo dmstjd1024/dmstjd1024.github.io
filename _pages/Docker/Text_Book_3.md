@@ -9,6 +9,7 @@ tags:
 
 date: 2025-07-06
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
+published: false
 ---
 ## 애플리케이션 소스 코드에서 도커 이미지까지
 

@@ -50,6 +50,11 @@
   <meta name="description" content="{{ page_desc }}">
 {%- endif -%}
 
+{%- comment -%} 태그 페이지는 글 목록을 다시 묶은 것뿐이라 검색에 싣지 않는다(링크는 따라가게 둔다) {%- endcomment -%}
+{%- if page.tag != nil %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+
 {%- comment -%}
   폰트는 CSS 보다 먼저 요청을 걸어 둔다. CSS 를 다 받은 뒤에야 @font-face 를
   발견하면 글자가 늦게 자리를 잡는다.
@@ -114,8 +119,12 @@
 
 {%- comment -%}
   AdSense 자동 광고. 광고 위치는 AdSense 화면에서 정한다.
+  글과 홈(사이트 확인 코드 겸용)에만 넣는다 — 목록·태그·404 같은 이동용 화면의 광고는 게시자 정책이 금지한다.
   로컬(jekyll serve)에서는 넣지 않는다 — 내 노출·클릭이 무효 트래픽으로 잡히지 않게.
 {%- endcomment -%}
-{%- if site.google_adsense and jekyll.environment == 'production' %}
+{%- assign ad_ok = false -%}
+{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign ad_ok = true -%}{%- endif -%}
+{%- if page.path contains '_pages/' and seg.last != 'index.md' -%}{%- assign ad_ok = true -%}{%- endif -%}
+{%- if site.google_adsense and ad_ok and jekyll.environment == 'production' %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.google_adsense }}" crossorigin="anonymous"></script>
 {%- endif %}

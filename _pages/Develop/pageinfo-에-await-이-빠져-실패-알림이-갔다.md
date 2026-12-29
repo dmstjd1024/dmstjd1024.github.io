@@ -10,6 +10,7 @@ tags:
   - 비동기 처리
 
 date: 2026-11-21
+published: false
 ---
 ## 한 줄로
 

@@ -1,7 +1,7 @@
 ---
-title:  "JPA 비관적 잠금, 주문번호 순번에만 빠져 있었다"
-subtitle: "DB를 함께 쓰는 두 서비스 중 한쪽만 PESSIMISTIC_WRITE를 걸고 있어서, 동시에 실행되면 같은 주문번호가 나올 수 있었다"
-description: "DB를 함께 쓰는 두 서비스 중 한쪽만 PESSIMISTIC_WRITE를 걸고 있어서, 동시에 실행되면 같은 주문번호가 나올 수 있었다"
+title:  "JPA 순번 조회에 비관적 잠금을 걸어 번호 중복 발급 막기"
+subtitle: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받는다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
+description: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받는다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
 
 categories:
   - Database
@@ -9,73 +9,104 @@ tags:
   - 동시성 제어
   - JPA
   - 트랜잭션
+  - MySQL
 
 date: 2026-12-15
+last_modified_at: 2026-12-29
 ---
 ## 한 줄로
 
-두 서비스가 같은 DB를 쓰고 있었다. 크레딧 수량 차감은 양쪽 모두 같은 행을 먼저 잠가서 안전했다. 그런데 주문번호 순번(`sequence_number`)은 한쪽 서비스만 잠그고 있었다. 다른 쪽에도 같은 잠금과 `REQUIRES_NEW`를 넣었고, 이 수정이 없는 코드에서는 새 테스트 4개 중 3개가 실패했다.
+순번 테이블에서 값을 읽고 1을 더해 저장하는 코드는 **읽을 때 행을 잠가야 한다.** JPA 라면 조회 메서드에 `@Lock(LockModeType.PESSIMISTIC_WRITE)` 를 붙인다. DB 를 여러 서비스가 함께 쓴다면 한쪽만 잠가서는 소용이 없다. 같은 행을 읽고 고치는 모든 경로가 같은 잠금을 써야 한다.
 
-## 배경: 한 DB를 두 서비스가 나눠 쓴다
+내 경우는 두 서비스 중 한쪽만 잠그고 있었다.
 
-회사 프로젝트에는 마켓 서비스와 크레딧 서비스가 있고, 둘이 DB 하나를 같이 쓴다. 두 서비스가 함께 매핑하는 표가 36개이고, 양쪽 모두 `ddl-auto: validate`(애플리케이션이 시작할 때 엔티티와 실제 스키마가 맞는지만 검사하는 설정)로 돌아간다.
+## 문제: 두 요청이 같은 주문번호를 받을 수 있었다
 
-그래서 한쪽 코드만 보면 동시성이 안전한지 알 수 없다. 같은 행을 다른 서비스가 다른 방식으로 건드리고 있을 수 있기 때문이다. 이번 작업은 두 서비스가 같은 데이터를 동시에 바꾸는 경로를 하나씩 대조하는 일이었다.
+- 서비스 두 개가 DB 하나를 같이 쓴다
+- 주문번호는 순번 테이블의 현재 값을 읽어 만들고, 값을 1 늘려 저장한다
+- 한 서비스는 순번 행을 `PESSIMISTIC_WRITE` 로 잠그고 읽었다
+- 다른 서비스는 같은 행을 잠금 없이 읽었다
 
-## 개념 두 가지
+잠그는 서비스의 요청끼리만 동시에 실행되면 안전하다. 잠그지 않는 쪽이 끼면 그쪽은 기다리지 않고 옛 값을 읽는다. 그래서 같은 번호가 두 번 나올 수 있다. 한쪽 코드만 봐서는 이 구멍이 보이지 않는다.
 
-- **`PESSIMISTIC_WRITE`**: JPA의 비관적 쓰기 잠금이다. 행을 읽을 때 쓰기 잠금을 함께 잡는다(MySQL에서는 `SELECT ... FOR UPDATE`). 같은 행을 잠그려는 다른 트랜잭션은 앞 트랜잭션이 끝날 때까지 기다린다.
-- **`REQUIRES_NEW`**: Spring 트랜잭션 전파 옵션이다. 호출한 쪽에 트랜잭션이 있어도 그것을 잠시 멈추고, 새 트랜잭션을 따로 열어 따로 커밋한다.
+## 잠그지 않으면 어떻게 겹치나
 
-순번 표 같은 카운터를 잠그지 않고 읽으면, 두 트랜잭션이 같은 값을 읽고 둘 다 거기에 1을 더할 수 있다. 그러면 같은 번호가 두 번 나간다.
+아래는 이 글을 위해 만든 예시다. MySQL 8.4 컨테이너에서 세션 두 개를 겹쳐 실행했다.
 
-## 수량 차감은 안전했다
+```sql
+CREATE TABLE sequence_number (type VARCHAR(20) PRIMARY KEY, value INT NOT NULL);
+INSERT INTO sequence_number VALUES ('ORDER', 1);
 
-먼저 확인한 것은 크레딧 수량이다. 두 서비스가 같은 수량을 동시에 빼면 가장 큰 사고가 나기 때문이다.
+-- 두 세션이 각각 실행한다
+START TRANSACTION;
+SELECT value INTO @v FROM sequence_number WHERE type = 'ORDER';            -- 잠금 없음
+SELECT SLEEP(1);
+UPDATE sequence_number SET value = @v + 1 WHERE type = 'ORDER';
+COMMIT;
+SELECT @v AS issued;
+```
 
-- 마켓 서비스는 `PaymentService.java:580`과 `:883`에서 `project` 행을 먼저 잠근다.
-- 크레딧 서비스는 `MarketLockService.assertDeductible`에서 같은 `project` 행을 잠근다. 판매 중인 사업이면 409 `MARKET_ON_SALE_PROJECT`로 거절한다.
+`SELECT` 끝에 `FOR UPDATE` 를 붙였을 때만 결과가 갈린다.
 
-양쪽이 같은 행을 먼저 잠그므로 둘 중 하나는 기다리게 된다. 수량 쪽에는 구멍이 없었다.
+| 조회 방식 | 세션 1이 받은 번호 | 세션 2가 받은 번호 |
+|---|---|---|
+| `SELECT value ...` | 1 | **1** |
+| `SELECT value ... FOR UPDATE` | 1 | 2 |
 
-### 일부러 켜지 않은 잠금 표
+[MySQL 매뉴얼](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)도 카운터를 예로 들어, 일반 조회나 공유 잠금으로 현재 값을 읽지 말라고 적는다. 두 사용자가 같은 값을 볼 수 있기 때문이다. 공유 잠금(`FOR SHARE`)은 둘 다 값을 고치려 할 때 교착 상태가 된다.
 
-`market_credit_lock`이라는 표도 있는데, 마켓 DB를 분리하기 전까지는 켜지 않기로 했다. 기존 마켓 코드는 이 표를 읽지 않는다. 그래서 지금 켜면 크레딧 쪽에서 잠근 수량을 마켓이 그대로 팔아 버린다. 잠금 장치는 양쪽이 모두 지켜야 의미가 있다.
+## 어떻게 고쳤나
 
-## 주문번호 순번만 열려 있었다
+잠그지 않던 서비스의 순번 조회에도 같은 잠금을 걸고, 번호 발급을 `REQUIRES_NEW` 트랜잭션으로 분리했다. 형태는 다음과 같다. 클래스 이름은 예시로 바꿨다.
 
-구멍은 수량이 아니라 주문번호 순번에 있었다.
+```java
+public interface SequenceNumberRepository extends JpaRepository<SequenceNumber, Long> {
 
-- 마켓 서비스는 `sequence_number`를 `PESSIMISTIC_WRITE`로 잠그고 읽는다.
-- 크레딧 서비스의 `SequenceNumberRepository.findByType`은 잠그지 않는다. 이 메서드를 부르는 곳은 `TradingContractAdminService.createOrderNumber`다.
+    // MySQL 에서는 SELECT ... FOR UPDATE 로 나간다
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<SequenceNumber> findByType(String type);
+}
 
-같은 순번 행을 한쪽은 잠그고 한쪽은 잠그지 않았다. 마켓끼리 동시에 실행될 때는 안전하다. 하지만 크레딧 쪽 호출이 끼면 잠금을 기다리지 않고 값을 읽기 때문에, 동시에 실행되면 같은 주문번호가 나올 수 있다.
+@Service
+@RequiredArgsConstructor
+public class OrderNumberService {
 
-## 고친 것
+    private final SequenceNumberRepository repository;
 
-크레딧 서비스의 순번 조회에도 마켓과 같은 잠금을 걸고, `REQUIRES_NEW`를 넣었다. PR #577(head `33a22460`)로 올렸고, 아직 병합하지 않았다.
+    // 번호 발급만 따로 커밋해 잠금을 짧게 잡는다
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public long next(String type) {
+        SequenceNumber sequence = repository.findByType(type).orElseThrow();
+        return sequence.issueNext();   // 현재 값을 돌려주고 1 늘린다
+    }
+}
+```
 
-## 검증
+`@Lock` 을 조회 메서드에 붙이는 방법은 [Spring Data JPA 문서](https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html)에 있다.
 
-동시성 수정은 내가 돌린 테스트만으로는 믿기 어렵다. 그래서 별도 검증 에이전트에게 새 worktree(같은 저장소를 다른 폴더에 따로 꺼낸 작업 사본)와 새 스키마에서 처음부터 다시 돌리게 했다. 결과는 같았다.
+### REQUIRES_NEW 를 쓸 때 따라오는 것
+
+`REQUIRES_NEW` 는 바깥 트랜잭션과 별개로 커밋한다. 안쪽 트랜잭션이 끝나면 잠금도 바로 풀린다. 대신 두 가지를 감수한다.
+
+- **번호가 빌 수 있다** — 바깥 주문이 롤백돼도 발급한 번호는 이미 커밋됐다. 빈 번호가 있으면 안 되는 업무라면 쓰지 않는다
+- **커넥션을 하나 더 쓴다** — [Spring 문서](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html)는 풀이 부족하면 교착 상태까지 갈 수 있다고 경고한다. 풀 크기가 동시 스레드 수보다 최소 1은 커야 한다
+
+## 테스트는 수정 전 코드에서 먼저 실패해야 한다
+
+동시성 테스트는 우연히 통과하기 쉽다. 그래서 새 테스트를 수정 전 코드에도 돌렸다.
 
 | 대상 | 결과 |
 |---|---|
-| 새 동시성 테스트 (수정 전 코드) | 4개 중 3개 실패 |
-| 새 동시성 테스트 (수정 후) | 4/4 통과 |
-| 전체 테스트, MySQL 테스트 켬 | 2254개, 실패 0건 |
-| 전체 테스트, MySQL 테스트 끔 | 2228개, 실패 0건 |
+| 새 동시성 테스트, 수정 전 코드 | 4개 중 3개 실패 |
+| 새 동시성 테스트, 수정 후 코드 | 4개 모두 통과 |
+| 실제 MySQL 테스트를 포함한 전체 | 2254개, 실패 0건 |
 
-수정 전 코드에서 테스트가 실패해야 그 테스트가 버그를 실제로 잡는다고 말할 수 있다. 4개 중 3개가 실패했으니 테스트가 구멍을 재현한 것이다.
+수정 전에 실패했으므로 테스트가 구멍을 재현한다고 볼 수 있다. 여기까지가 확인한 범위다. 운영에서 중복 번호가 실제로 나왔다는 기록은 없다.
 
-### CI가 없어서 생긴 함정
+## 남는 교훈
 
-이 저장소에는 CI가 없다. 그래서 MySQL 테스트까지 켜고 전체를 돌리는 일은 로컬에서 해야 한다. 그런데 그러려면 로컬 MySQL의 `max_connections`(기본값 151)를 올려야 한다. 내 수정 때문이 아니다. `origin/dev`에서 돌려도 똑같다.
+**공유 DB 의 동시성은 서비스 하나만 보고 판단할 수 없다.**
 
-## 공유 DB에서 남은 주의점
-
-- 두 서비스가 같은 표 36개를 `ddl-auto: validate`로 매핑한다. 그래서 새 열은 nullable이거나 기본값이 있어야 하고, 양쪽 배포 순서를 맞춰야 한다.
-- `market_credit_lock`은 마켓 DB를 분리한 뒤에 켠다.
-- PR #577은 병합 대기 중이다.
-
-이번 대조에서 얻은 결론은 하나다. 공유 DB의 동시성은 서비스 하나만 보고 판단할 수 없다. 같은 행을 건드리는 모든 경로가 같은 잠금을 지켜야 하고, 이번에는 그 경로 가운데 하나가 빠져 있었다.
+- 잠금은 모두가 지킬 때만 동작한다. 잠그지 않고 읽는 경로 하나가 나머지의 잠금을 무력하게 만든다
+- 테이블 이름으로 모든 서비스의 코드를 검색해, 읽고 고치는 경로를 나란히 놓고 비교한다
+- 같은 작업에서 수량 차감도 대조했다. 그쪽은 두 서비스가 같은 부모 행을 먼저 잠그고 있어 안전했다

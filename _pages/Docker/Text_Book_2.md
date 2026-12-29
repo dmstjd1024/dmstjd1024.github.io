@@ -10,6 +10,7 @@ tags:
 
 date: 2025-05-28
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
+published: false
 ---
 ## 도커 이미지 만들기
 

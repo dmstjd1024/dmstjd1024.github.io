@@ -1,5 +1,4 @@
 # /roadmap/ 의 내용. 원본은 roadmap.sh/backend(2026-02-07 갱신본)의 세부 항목이고,
-# 같은 항목을 _pages/Develop/backend-roadmap-2026.md 가 단계별 도식으로 그린다.
 # tag: 추천 = 원본 작성자의 추천 / 대안 = 추천 항목 대신 골라도 된다 / 순서 무관 = 아무 때나
 #      — 여기까지 원본 범례 그대로이고, tag 가 없으면 원본에도 표시가 없다
 #      국내 추가 = 원본에 없고 국내 조사에서 더한 것 / 별도 로드맵 = 원본에서 링크로만 빠지는 것(url)
@@ -54,16 +53,7 @@
         - name: "Java"
           tag: "대안"
           posts:
-            - "_pages/Java/Live-Study/2023-01-06-live-study.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study2.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study3.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study4.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study5.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study6.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study7.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study8.md"
             - "_pages/Java/Live-Study/2023-01-06-live-study9.md"
-            - "_pages/Java/Live-Study/2023-01-06-live-study12.md"
         - name: "C#"
           tag: "대안"
         - name: "PHP"
@@ -103,7 +93,6 @@
         - name: "PostgreSQL"
           tag: "추천"
           posts:
-            - "_pages/Database/Postgresql/2023-01-06-postgresql.md"
             - "_pages/Database/gin-trigram-인덱스가-안-먹던-이유.md"
             - "_pages/Database/postgresql-문장-로그로-제품-목록-api-n+1-쿼리를-셌다.md"
             - "_pages/Database/postgresql-바인드-파라미터-65535개-한도.md"
@@ -227,7 +216,7 @@
         - name: "CSP"
           tag: "추천"
           posts:
-            - "_pages/Develop/CSP-는-북마클릿을-막는가.md"
+            - "_pages/Etc/북마클릿.md"
         - name: "서버 보안"
           tag: "추천"
 - stage: "5단계 · AI"
@@ -251,9 +240,7 @@
             - "_pages/Develop/v1-v2-이중-스택-정리.md"
         - name: "문서 생성"
           posts:
-            - "_pages/Develop/자동-발행-봇은-노트에-없는-순서와-이유를-만들었다.md"
             - "_pages/Develop/프롬프트로-막은-줄-알았는데-새고-있었다-자동-발행-파이프라인에-게이트를-붙인-이야기.md"
-            - "_pages/AI/Claude/근거-없는-문장을-비판한-LLM-글이-같은-위반에-걸렸다.md"
     - name: "AI 코딩 도구"
       # 원본의 두 버튼은 href 가 비어 있다 — 같은 이름의 roadmap.sh 로드맵 주소를 걸었다
       links:
@@ -279,8 +266,6 @@
         - name: "Antigravity"
           tag: "대안"
         - name: "프롬프팅 기법"
-          posts:
-            - "_pages/AI/Claude/질의를-어떻게-시작하나.md"
         - name: "Agents"
           posts:
             - "_pages/AI/Claude/ralph-무인-루프는-멈추는-법이-절반이다.md"
@@ -300,11 +285,9 @@
             - "_pages/AI/Claude/mcp-12개-무엇을-왜-붙였나.md"
             - "_pages/AI/Claude/mcp-3종을-전역에서-뺐다.md"
             - "_pages/AI/Claude/Stitch-MCP를-Claude·Codex에-등록하며-정한-타임아웃-두-개.md"
-            - "_pages/AI/Claude/MCP-연결이란-방향이-있는-연결은-다시-붙여도-같은-문제를-풀지-못한다.md"
         - name: "Skills"
           posts:
             - "_pages/AI/Claude/스킬-16개를-만들면서-배운-것.md"
-            - "_pages/AI/Claude/스킬-24개-전체-목록.md"
     - name: "AI 기능 개발"
       items:
         - name: "스트리밍"
@@ -368,9 +351,6 @@
           tag: "별도 로드맵"
           url: "https://roadmap.sh/docker"
           posts:
-            - "_pages/Docker/Text_Book_1.md"
-            - "_pages/Docker/Text_Book_2.md"
-            - "_pages/Docker/Text_Book_3.md"
             - "_pages/Docker/Text_Book_4.md"
             - "_pages/Docker/Text_Book_5.md"
         - name: "LXC"
@@ -381,8 +361,6 @@
           url: "https://roadmap.sh/kubernetes"
           posts:
             - "_pages/Kubernetes/non-majors-Kubernetes-1.md"
-            - "_pages/Kubernetes/non-majors-Kubernetes-2.md"
-            - "_pages/Kubernetes/쿠버네티스-대시보드란.md"
             - "_pages/Kubernetes/회사마다-클러스터-하나씩-띄운다.md"
     - name: "메시지 브로커"
       items:
