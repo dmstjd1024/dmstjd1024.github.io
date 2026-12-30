@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 502" role="img" aria-labelledby="herdr--api-surface-title" aria-describedby="herdr--api-surface-desc">
-  <title id="herdr--api-surface-title">Herdr 의 두 가지 API 표면 비교: 공식 문서는 명령 세 개만 적어두었지만, 바이너리에 번들된 스키마를 꺼내면 메서드 102개와 타입 정의 121개가 나온다. 그 스키마를 보고 유닉스 소켓에 JSON Lines 로 직접 요청을 넣을 수 있다</title>
-  <desc id="herdr--api-surface-desc">Herdr 의 두 가지 API 표면 비교: 공식 문서는 명령 세 개만 적어두었지만, 바이너리에 번들된 스키마를 꺼내면 메서드 102개와 타입 정의 121개가 나온다. 그 스키마를 보고 유닉스 소켓에 JSON Lines 로 직접 요청을 넣을 수 있다</desc>
+  <title id="herdr--api-surface-title">Herdr 플러그인을 만들 때 보는 순서: 공식 문서의 Raw methods 표에서 메서드 이름 89개를 보고, 바이너리에 들어 있는 스키마에서 메서드 102개와 요청 타입 121개의 구조를 확인한 뒤, 유닉스 소켓에 JSON Lines 로 요청을 보낸다</title>
+  <desc id="herdr--api-surface-desc">Herdr 플러그인을 만들 때 보는 순서: 공식 문서의 Raw methods 표에서 메서드 이름 89개를 보고, 바이너리에 들어 있는 스키마에서 메서드 102개와 요청 타입 121개의 구조를 확인한 뒤, 유닉스 소켓에 JSON Lines 로 요청을 보낸다</desc>
 
   <defs>
     <marker id="herdr--api-surface-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -8,34 +8,34 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="90" y="56" width="230" height="52" rx="6"/>
-  <text class="dg-t" x="205" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바이너리에 번들된 스키마</text>
-  <text class="dg-s" x="205" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">나머지 13계열 22개 — 메서드 102개 · 타입…</text>
-  <rect class="dg-item" x="336" y="56" width="146" height="52" rx="6"/>
-  <text class="dg-t" x="409" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">pane · 36</text>
-  <text class="dg-s" x="409" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">split · send_keys · read</text>
-  <rect class="dg-item" x="498" y="56" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="564" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">agent · 12</text>
-  <text class="dg-s" x="564" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">start · prompt · wait</text>
-  <rect class="dg-item" x="296" y="122" width="128" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">plugin · 11</text>
-  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">link · action.invoke</text>
-  <path class="dg-arw" d="M360,198 V236" marker-end="url(#herdr--api-surface-arw-w)"/>
-
   <!-- 공식 문서가 적어둔 것 -->
-  <rect class="dg-zone" x="24" y="242" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 문서가 적어둔 것</text>
-  <rect class="dg-item" x="166" y="266" width="169" height="52" rx="6"/>
-  <text class="dg-t" x="250" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">server · client · update</text>
-  <text class="dg-s" x="250" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">명령 3개</text>
-  <rect class="dg-item" x="351" y="266" width="202" height="52" rx="6"/>
-  <text class="dg-t" x="452" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"CLI 와 소켓 API 는 같은 표면"</text>
-  <text class="dg-s" x="452" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">엔드포인트 기재 0개 — 여기서 막힌다</text>
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="104" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 문서가 적어둔 것</text>
+  <rect class="dg-item" x="166" y="56" width="169" height="52" rx="6"/>
+  <text class="dg-t" x="250" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Raw methods 표</text>
+  <text class="dg-s" x="250" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">메서드 이름 89개</text>
+  <rect class="dg-item" x="351" y="56" width="202" height="52" rx="6"/>
+  <text class="dg-t" x="452" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매니페스트 · 환경변수</text>
+  <text class="dg-s" x="452" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">플러그인 문서</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#herdr--api-surface-arw-w)"/>
+
+  <!-- 바이너리에 들어 있는 것 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="114" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">바이너리에 들어 있는 것</text>
+  <rect class="dg-item" x="90" y="200" width="230" height="52" rx="6"/>
+  <text class="dg-t" x="205" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">herdr api schema --json</text>
+  <text class="dg-s" x="205" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">메서드 102개 · 요청 타입 121개</text>
+  <rect class="dg-item" x="336" y="200" width="146" height="52" rx="6"/>
+  <text class="dg-t" x="409" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">pane · 36</text>
+  <text class="dg-s" x="409" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">split · send_keys · read</text>
+  <rect class="dg-item" x="498" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="564" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">agent · 12</text>
+  <text class="dg-s" x="564" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">start · prompt · wait</text>
+  <rect class="dg-item" x="296" y="266" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">plugin · 11</text>
+  <text class="dg-s" x="360" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">link · action.invoke</text>
   <path class="dg-arw" d="M360,342 V380" marker-end="url(#herdr--api-surface-arw-w)"/>
 
   <!-- 돌고 있는 서버 -->
@@ -54,34 +54,34 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="298" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="65" y="56" width="230" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바이너리에 번들된 스키마</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">나머지 13계열 22개 — 메서드 102개 · 타입…</text>
-  <rect class="dg-item" x="107" y="122" width="146" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">pane · 36</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">split · send_keys · read</text>
-  <rect class="dg-item" x="114" y="188" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">agent · 12</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">start · prompt · wait</text>
-  <rect class="dg-item" x="116" y="254" width="128" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">plugin · 11</text>
-  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">link · action.invoke</text>
-  <path class="dg-arw" d="M180,330 V368" marker-end="url(#herdr--api-surface-arw-n)"/>
-
   <!-- 공식 문서가 적어둔 것 -->
-  <rect class="dg-zone" x="24" y="374" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="368" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="377" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 문서가 적어둔 것</text>
-  <rect class="dg-item" x="95" y="398" width="169" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="420" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">server · client · update</text>
-  <text class="dg-s" x="179" y="437" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">명령 3개</text>
-  <rect class="dg-item" x="79" y="464" width="202" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="486" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"CLI 와 소켓 API 는 같은 표면"</text>
-  <text class="dg-s" x="180" y="503" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">엔드포인트 기재 0개 — 여기서 막힌다</text>
+  <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="104" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 문서가 적어둔 것</text>
+  <rect class="dg-item" x="95" y="56" width="169" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Raw methods 표</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">메서드 이름 89개</text>
+  <rect class="dg-item" x="79" y="122" width="202" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매니페스트 · 환경변수</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">플러그인 문서</text>
+  <path class="dg-arw" d="M180,198 V236" marker-end="url(#herdr--api-surface-arw-n)"/>
+
+  <!-- 바이너리에 들어 있는 것 -->
+  <rect class="dg-zone" x="24" y="242" width="312" height="298" rx="8"/>
+  <rect class="dg-mask" x="40" y="236" width="114" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">바이너리에 들어 있는 것</text>
+  <rect class="dg-item" x="65" y="266" width="230" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">herdr api schema --json</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">메서드 102개 · 요청 타입 121개</text>
+  <rect class="dg-item" x="107" y="332" width="146" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">pane · 36</text>
+  <text class="dg-s" x="180" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">split · send_keys · read</text>
+  <rect class="dg-item" x="114" y="398" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="420" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">agent · 12</text>
+  <text class="dg-s" x="180" y="437" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">start · prompt · wait</text>
+  <rect class="dg-item" x="116" y="464" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="486" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">plugin · 11</text>
+  <text class="dg-s" x="180" y="503" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">link · action.invoke</text>
   <path class="dg-arw" d="M180,540 V578" marker-end="url(#herdr--api-surface-arw-n)"/>
 
   <!-- 돌고 있는 서버 -->

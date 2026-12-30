@@ -8,7 +8,7 @@ tags:
   - 컨테이너 이미지
 
 date: 2026-08-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
 ---
 ## 결론부터
@@ -80,6 +80,7 @@ docker image tag image-gallery [계정명]/image-gallery:v1
 </div>
 
 ```docker
+docker image pull diamol/node
 docker image tag diamol/node myaccount/verify-demo:v1
 docker image ls
 ```
@@ -112,8 +113,10 @@ docker image push [계정명]/image-gallery:v1
 레지스트리조차 컨테이너로 실행한다.
 
 ```docker
-docker container run -d -p 5000:5000 --restart always diamol/registry
+docker container run -d -p 5001:5000 --restart always diamol/registry
 ```
+
+레지스트리는 컨테이너 안에서 5000번을 듣는다. 앞쪽 숫자가 내 컴퓨터에서 쓸 포트이고, 이 글은 5001번을 쓴다. 흔한 예제처럼 `-p 5000:5000` 으로 띄우면 맥에서는 아래 오류로 실패할 수 있다.
 
 ### macOS 에서 5000번 포트가 안 열릴 때
 
@@ -130,8 +133,6 @@ bind: address already in use
 - `시스템 설정 > 일반 > AirDrop 및 Handoff > AirPlay 수신 모드` 끄기
 - 다른 포트를 쓰기 (`-p 5001:5000`)
 
-아래 예제는 5001번을 쓴 것이다.
-
 ### 푸시하고 다시 받아보기
 
 ```docker
@@ -147,7 +148,7 @@ docker image push localhost:5001/gallery/ui:v1
 v1: digest: sha256:6467efe6481aace... size: 1158
 ```
 
-로컬 이미지를 지우고 다시 받아오면, 레지스트리가 제대로 동작하는 걸 확인할 수 있다.
+사설 레지스트리용 태그를 지우고 다시 받아 본다. 태그가 돌아오면 레지스트리에 이미지가 올라가 있는 것이다. `rm` 은 이름표만 지우므로 `diamol/node` 가 가리키는 레이어는 로컬에 남아 있다. 내려받는 과정까지 보려면 이미지가 없는 다른 머신에서 받는다. 그때는 `localhost` 대신 레지스트리를 띄운 머신의 주소를 쓰고, 아래 HTTPS 설정도 그 주소로 한다.
 
 ```docker
 docker image rm localhost:5001/gallery/ui:v1
@@ -171,7 +172,14 @@ docker image push registry.local:5001/gallery/ui:v1
 Get "https://registry.local:5001/v2/": ...
 ```
 
-에러 메시지에서 보이듯 **`https://` 로 접속을 시도**한다.
+에러 메시지에서 보이듯 **`https://` 로 접속을 시도**한다. 위 출력은 당시 기록에서 뒷부분이 빠져 있다. 레지스트리가 HTTP 로만 응답할 때 뒤에 붙는 문구는 보통 이것이다.
+
+```
+http: server gave HTTP response to HTTPS client
+```
+
+이 문구라면 아래 설정으로 풀린다. `no such host` 면 도메인 해석, `connection refused` 면 주소와 포트, `x509:` 로 시작하면 인증서 문제이므로 따로 본다.
+
 운영에서는 레지스트리에 인증서를 붙인다. 실습에서 인증서 없이 도메인으로 접근할 때는 두 가지를 설정한다. 1번만으로 자동 예외가 적용될 수도 있지만, 엔진이 도메인을 어떻게 해석하는지에 달려 있으므로 2번으로 예외를 명시한다.
 
 1. `hosts` 파일에 도메인 등록 (`registry.local` → `127.0.0.1`)

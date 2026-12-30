@@ -52,8 +52,6 @@
           tag: "대안"
         - name: "Java"
           tag: "대안"
-          posts:
-            - "_pages/Java/Live-Study/2023-01-06-live-study9.md"
         - name: "C#"
           tag: "대안"
         - name: "PHP"
@@ -65,7 +63,6 @@
         - name: "Git"
           tag: "추천"
           posts:
-            - "_pages/Git/2023-01-06-git-flow.md"
             - "_pages/Git/skip-worktree-는-merge-를-막아-주지-않는다.md"
             - "_pages/Git/중복-clone-저장소-지우기전-확인.md"
     - name: "저장소 호스팅"
@@ -360,7 +357,6 @@
           tag: "별도 로드맵"
           url: "https://roadmap.sh/kubernetes"
           posts:
-            - "_pages/Kubernetes/non-majors-Kubernetes-1.md"
             - "_pages/Kubernetes/회사마다-클러스터-하나씩-띄운다.md"
     - name: "메시지 브로커"
       items:

@@ -9,7 +9,7 @@ tags:
   - 외부 API 연동
 
 date: 2026-08-20
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/jira_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/jira_card.png"
 ---
@@ -52,7 +52,7 @@ AI 가 **내 권한으로** 이슈를 만들고 고친다. Atlassian 도 최소 
 
 ## REST API 로 이슈 검색하기
 
-인증은 이메일과 API 토큰을 쓰는 Basic 방식이 가장 간단하다. [Atlassian 문서](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/)는 이 방식을 간단한 스크립트와 수동 호출에 권한다.
+인증은 이메일과 API 토큰을 쓰는 Basic 방식이 가장 간단하다. 사이트가 `example.atlassian.net` 이면 `JIRA_SITE=example` 로 둔다. [Atlassian 문서](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/)는 이 방식을 간단한 스크립트와 수동 호출에 권한다.
 
 ```bash
 curl -sS --get "https://$JIRA_SITE.atlassian.net/rest/api/3/search/jql" \
@@ -73,7 +73,15 @@ curl -sS --get "https://$JIRA_SITE.atlassian.net/rest/api/3/search/jql" \
 | 다음 페이지 | `startAt` | 응답의 `nextPageToken` 을 다음 요청에 넣는다 |
 | 전체 개수 | 응답의 `total` | `POST /rest/api/3/search/approximate-count` 로 추정치를 따로 조회 |
 
-예전 주소는 이 글을 처음 쓸 때 `410 Gone` 을 돌려주는 상태로 정리했다. [공식 API 문서](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/)도 제거 중인 주소로 표시한다.
+예전 주소는 지금 `410 Gone` 을 돌려준다. 2026-12-30 에 Atlassian 의 공개 Jira Cloud 사이트에 로그인 없이 호출해 받은 응답이다. 줄바꿈을 넣고 메시지 뒷부분(`...`)은 줄였다.
+
+```text
+HTTP/2 410
+{"errorMessages":["The requested API has been removed.
+  Please migrate to the /rest/api/3/search/jql API. ..."],"errors":{}}
+```
+
+같은 사이트의 `/rest/api/3/search/jql` 은 200 을 돌려줬다. [공식 API 문서](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/)도 예전 주소인 `/rest/api/3/search` 를 제거 중으로 표시한다.
 
 ## 이슈를 만들 때 description 이 거부되면
 

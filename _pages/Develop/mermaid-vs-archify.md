@@ -1,18 +1,21 @@
 ---
 title:  "같은 도식을 Mermaid 와 Archify 로 그려봤다"
-subtitle: "둘을 나란히 비교하기"
-description: "둘을 나란히 비교하기"
+subtitle: "노드 9개·화살표 8개짜리 같은 도식을 그렸다. 정보량은 같았고, Archify 는 선 겹침을 검사하는 대신 파일이 약 800KB 다"
+description: "노드 9개·화살표 8개짜리 같은 도식을 그렸다. 정보량은 같았고, Archify 는 선 겹침을 검사하는 대신 파일이 약 800KB 다"
 categories:
   - Develop
 tags:
   - 기술 문서화
 
 date: 2026-09-17
+last_modified_at: 2026-12-30
 mermaid: true
 archify: true
 thumbnail: "/assets/img/thumbnail/claude_card.png"
 card_thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 ---
+
+[Archify](https://github.com/tt-a1i/archify)는 JSON 을 검증해 HTML 도식을 만드는 에이전트 스킬이다. `npx skills add tt-a1i/archify` 로 설치한다. 이 글의 도식은 2.17.0 으로 만들었고, 타입 수와 단축키는 버전에 따라 다르다. 2026-12-30 기준 최신인 3.5.0 은 ERD·class·tree·timeline·waterfall 을 더해 타입이 10종이고, `architecture` 는 자동 배치도 고를 수 있다.
 
 ## 결론부터
 
@@ -67,7 +70,7 @@ flowchart LR
 
 ## 어떻게 그리나 — JSON을 쓰면 렌더러가 그린다
 
-좌표를 직접 찍지 않는다. 격자 번호와 관계만 쓰면 배치는 렌더러가 맡는다.
+`workflow` 타입에서는 좌표를 직접 찍지 않는다. 격자 번호와 관계만 쓰면 배치는 렌더러가 맡는다.
 아래에 나오는 「겹침 반려를 고쳐 통과하기까지」 도식의 실제 소스 일부다.
 
 ```json
@@ -94,17 +97,18 @@ flowchart LR
 - `variant` 로 강조·보안·점선을 준다
 - 선이 어디로 돌아갈지는 **쓰지 않는다** — 렌더러가 정하고, 겹치면 반려한다
 
-만든 뒤 두 명령을 거친다.
+만든 뒤 두 명령을 거친다. 위 JSON 은 일부라 그대로는 통과하지 않는다. 스킬에 든 완성된 예제로 먼저 돌려 본다. `SKILL.md` 가 있는 스킬 폴더에서 실행한다. 위치는 에이전트마다 다르고, 전역으로 설치한 Codex 라면 `~/.agents/skills/archify` 다.
 
 ```bash
-node bin/archify.mjs validate workflow foo.json --quality showcase --json
-node bin/archify.mjs deliver  workflow foo.json foo.html --quality showcase --json
+cd ~/.agents/skills/archify
+node bin/archify.mjs validate workflow examples/agent-tool-call.workflow.json --quality showcase --json
+node bin/archify.mjs deliver  workflow examples/agent-tool-call.workflow.json /tmp/foo.html --quality showcase --json
 ```
 
 `validate` 가 통과해야 `deliver` 가 HTML을 내놓는다.
 실패하면 이전 산출물이 그대로 남는다 — 깨진 그림으로 덮어쓰지 않는다.
 
-## 타입 5종 — 같은 블로그를 다섯 각도로
+## 이 글에서 쓴 타입 5종
 
 타입마다 필드가 다르다. 격자를 주는 방식이 다르기 때문이다.
 
@@ -126,7 +130,7 @@ node bin/archify.mjs deliver  workflow foo.json foo.html --quality showcase --js
      style="--archify-h: 620px">
 </div>
 
-절대좌표를 직접 준다. `boundaries` 로 "GitHub 인프라" 같은 영역을 감쌀 수 있다.
+2.17.0 에서 절대좌표를 직접 줘 그렸다. `boundaries` 로 "GitHub 인프라" 같은 영역을 감쌀 수 있다.
 
 ### sequence — 독자가 글을 열 때
 
@@ -232,41 +236,39 @@ edges[6] "present-skip" 과 55px 회랑을 공유함 (최소 8px)
 Mermaid였다면 이 겹침을 아무도 안 알려준다. 눈으로 보고 알아채야 한다.
 글은 한 번 올리면 남는데, 겹친 채로 남는다.
 
-## 블로그에 붙일 때 걸린 문제
+## 자기 글에 붙이는 코드
 
-Archify 산출물은 iframe이라 **다크모드가 어긋난다.**
+산출물은 외부 의존이 없는 HTML 한 장이라 iframe 으로 넣는다. 문제는 **다크모드**다. 페이지가 `body` 의 클래스로 테마를 바꿔도 iframe 안쪽은 그 클래스를 볼 수 없다. 그대로 두면 뷰어가 OS 설정을 따라가 어두운 페이지에 흰 도식이 뜬다.
 
-이 블로그의 테마 버튼은 `body.dark-theme` 클래스로 동작하는데,
-iframe 안쪽에서는 그 클래스를 볼 수 없다. 넘겨주지 않으면 뷰어가 OS 설정을 따라가
-어두운 페이지에 흰 도식이 뜬다.
+Archify 뷰어는 주소의 `?theme=` 를 저장된 값이나 OS 설정보다 먼저 본다. 그래서 테마가 바뀔 때 주소를 다시 준다.
 
-`_sass/diagram.scss` 첫머리에 이미 같은 내용이 적혀 있었다.
+```html
+<iframe class="archify" title="설치 흐름도" loading="lazy" sandbox="allow-scripts"
+        data-src="/foo.html" style="width:100%; height:640px; border:0"></iframe>
 
-> `<img>` 로 넣으면 SVG 안에서 페이지의 다크 여부를 알 수 없다.
-> 어두운 페이지에 흰 도식이 뜨는 문제가 실제로 있었다.
+<script>
+  function syncTheme() {
+    const theme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+    document.querySelectorAll('iframe.archify').forEach((frame) => {
+      frame.src = frame.dataset.src + '?theme=' + theme;
+    });
+  }
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');   // 이미 토글 코드가 있으면 이 줄은 뺀다
+    syncTheme();
+  });
+  syncTheme();
+</script>
+```
 
-**인라인 SVG로 옮기며 한 번 겪은 문제가 iframe에서 그대로 재발한 것이다.**
-해결은 블로그 안에 선례가 있었다. 댓글(giscus)이 같은 문제를 iframe에서 풀고 있다.
-
-- Archify 뷰어는 주소의 `?theme=` 를 localStorage·OS설정보다 **먼저** 본다
-- 테마 버튼을 누르면 `iframe.src` 를 갈아끼운다
-- 로드는 `IntersectionObserver` 로 미룬다 — 약 800KB를 글 첫 로딩에 받지 않는다
-
-색도 맞춰야 했다. 기본 팔레트가 Slate 계열(`#020617`, 강조 초록)이라
-이 블로그(`#0d1117`, 강조 파랑) 본문에 나란히 두면 도식만 따로 논다.
-
-산출물에 `<style>` 한 덩이를 덧대는 후처리 스크립트를 두고,
-`_sass/vars.scss` 와 같은 값으로 토큰을 덮어썼다.
-스킬 자체를 고치지 않으므로 업스트림 업데이트와 충돌하지 않는다.
-같은 스크립트로 저자용 컨트롤(프리셋·모션·프레젠테이션·내보내기)도 숨긴다 —
-글 안에 박히는 도식에는 쓸 일이 없고, 탐색용 버튼만 남기면 충분하다.
-
-실측으로 확인했다. 도식이 화면 밖(2824px 아래)일 때 iframe은 0개,
-스크롤하니 붙었다. 테마 전환 시 `?theme=light` → `?theme=dark` 로 바뀌었다.
+- `dark-theme` 과 `btn-theme` 은 자기 페이지의 클래스와 버튼 이름으로 바꾼다. 기존 토글이 있으면 클래스가 바뀐 **뒤에** `syncTheme()` 이 불려야 한다
+- 이 글의 도식 파일로 돌려 보니 버튼을 누를 때 `?theme=light` 가 `?theme=dark` 로 바뀌고 도식 배경도 함께 바뀌었다
+- 파일이 약 800KB 라 `loading="lazy"` 로 화면에 가까워질 때 받게 한다
+- 기본 색이 페이지와 안 맞으면 산출물에 `<style>` 을 덧대 색 변수를 덮어쓴다. 스킬을 직접 고치지 않으므로 업데이트와 부딪치지 않는다
 
 ## 그래서 언제 뭘 쓰나
 
-기존 인라인 SVG 189개는 그대로 둔다. 새로 까는 레인이지 대체가 아니다.
+이 블로그에 이미 있는 인라인 SVG 는 그대로 두고 용도를 나눴다.
 
 | 쓰는 곳 | 도구 |
 |---|---|
@@ -276,17 +278,6 @@ iframe 안쪽에서는 그 클래스를 볼 수 없다. 넘겨주지 않으면 �
 
 셋째 줄이 이번에 생겼다. 노드가 20개를 넘거나 경로를 따라가며 봐야 하는 도식,
 그리고 **겹침을 기계가 잡아줘야 할 만큼 복잡한 것**에만 쓴다.
-
-쓰는 법은 프론트매터 한 줄과 본문 한 줄이다.
-
-```markdown
----
-archify: true
----
-
-{% raw %}{% include archify.html src="foo" height="640"
-   title="도식 설명" %}{% endraw %}
-```
 
 ## 정리
 

@@ -1,7 +1,7 @@
 ---
 title:  "TanStack Query 에서 mutation 후 목록이 안 바뀐다"
-subtitle: "비활성 쿼리의 기본 갱신 시점과 공통 핸들러의 누락"
-description: "비활성 쿼리의 기본 갱신 시점과 공통 핸들러의 누락"
+subtitle: "invalidateQueries 를 불러도 refetchOnMount: false 인 비활성 쿼리는 다시 들어가도 갱신되지 않는다. 설정별로 돌려 본 결과와 공통 핸들러의 누락을 정리했다"
+description: "invalidateQueries 를 불러도 refetchOnMount: false 인 비활성 쿼리는 다시 들어가도 갱신되지 않는다. 설정별로 돌려 본 결과와 공통 핸들러의 누락을 정리했다"
 categories:
   - React
 tags:
@@ -9,68 +9,77 @@ tags:
   - 캐시 전략
 
 date: 2026-05-07
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
+## 먼저 볼 것: 그 쿼리의 staleTime 과 refetchOnMount
+
+mutation 이 성공했는데 화면이 그대로면, 무효화 코드보다 **그 쿼리의 옵션**을 먼저 본다. 같은 `invalidateQueries` 도 옵션에 따라 결과가 다르다.
+
+화면을 떠난(비활성) 쿼리의 서버 값을 바꾸고, 처리한 뒤 다시 들어갔을 때 보이는 값이다. `@tanstack/query-core` 5.109.0 으로 돌렸다.
+
+| 쿼리 옵션 | 아무것도 안 함 | `invalidateQueries` | `refetchQueries` |
+|---|---|---|---|
+| 기본값 (`staleTime` 0) | 새 값 | 새 값 | 새 값 |
+| `staleTime` 5분 | **옛 값** | 새 값 | 새 값 |
+| `refetchOnMount: false` | **옛 값** | **옛 값** | 새 값 |
+| 둘 다 | **옛 값** | **옛 값** | 새 값 |
+
+- 기본값이면 무효화를 빼먹어도 다시 들어갈 때 갱신된다. [기본 동작 문서](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)대로 캐시를 곧바로 stale(낡음)로 보고, 새로 마운트될 때 다시 받기 때문이다
+- `staleTime` 을 두면 무효화 누락이 드러난다. 시간이 지나기 전까지 옛 값이 나온다
+- `refetchOnMount: false` 면 무효화를 제대로 불러도 다시 들어갈 때 받지 않는다. stale 표시만 남고 재요청할 계기가 없다
+
+`invalidateQueries({ queryKey, refetchType: 'all' })` 도 비활성 쿼리까지 바로 받으므로 `refetchQueries` 열과 같은 결과가 나왔다.
+
+증상에서 거꾸로 찾을 때는 이렇게 본다.
+
+| 증상 | 의심할 것 | 고칠 곳 |
+|---|---|---|
+| 다시 들어가면 바뀐다 | 비활성 쿼리의 정상 동작 | 바로 바뀌어야 할 때만 `refetchType: 'all'` 이나 `refetchQueries` |
+| 다시 들어가도 그대로인데, 몇 분 뒤에는 바뀐다 | `staleTime` 이 남았고 무효화가 그 쿼리에 닿지 않았다 | 쿼리 키, 핸들러의 조건 분기 |
+| 새로고침해야만 바뀐다 | `refetchOnMount: false` | 그 옵션을 지우거나, 바로 다시 받게 한다 |
+
 ## 문제: mutation 후 목록이 즉시 안 바뀐다
 
-관리자 포털과 사용자 포털 양쪽에서 반복된 QA 피드백.
+관리자 포털과 사용자 포털 양쪽에서 반복된 QA 피드백이다.
 
-- 증상 — 항목을 삭제하거나 생성했는데 목록이 그대로
-- 반영 시점 — 탭을 옮겼다 오거나 새로고침한 뒤
-- 전제 — mutation 성공 후 `invalidateQueries` 호출 중이었음
+- 증상 — 항목을 삭제하거나 생성했는데 목록이 그대로다. 대개 탭을 옮겼다 오거나 새로고침한 뒤에야 바뀌었다
+- 전제 — mutation 성공 후 `invalidateQueries` 를 부르고 있었다
 
-## 원인 후보: 비활성 쿼리는 기본적으로 즉시 재요청하지 않는다
+관리자 포털의 설정은 위 표에서 가장 나쁜 줄이었다. 전역 `staleTime` 이 5분이었고, 목록·상세 쿼리 여러 개에 `refetchOnMount: false` 가 붙어 있었다.
 
-`invalidateQueries`의 동작 — 쿼리를 stale로 표시. 그 다음 동작은 쿼리 상태에 따라 분기.
+`invalidateQueries` 는 쿼리를 stale 로 표시한 뒤 상태에 따라 갈린다.
 
-- **활성(active)** 쿼리 — 활성화된 옵저버가 있으면 기본적으로 즉시 refetch
-- **비활성(inactive)** 쿼리 — 마운트된 옵저버가 없으면 표시만 하고 종료. 다음에 구독될 때 refetch
-
-문제 화면들의 구조:
-
-- 대부분 탭 구조
-- 기대 동작 — 탭 A에서 작업하고 탭 B의 목록이 갱신되는 것
-- 탭 B 컴포넌트가 언마운트 상태라면 해당 쿼리는 비활성
-- invalidate가 남기는 것 — "다음에 볼 때 새로 받아라"는 메모뿐
+- **활성(active)** 쿼리 — 화면에 떠 있으면 바로 다시 받는다
+- **비활성(inactive)** 쿼리 — 표시만 하고 끝난다. 다음에 마운트될 때 받는다. 단 `refetchOnMount: false` 면 그때도 받지 않는다
 
 <div class="diagram" role="img" aria-label="활성 쿼리와 비활성 쿼리에서 invalidate 동작이 갈리는 구조">
 {% include diagrams/invalidate--active-inactive.svg %}
 </div>
 
-다만 비활성 상태라는 사실만으로 재진입 후에도 목록이 그대로인 증상까지 설명되지는 않는다. 기본 설정에서는 무효화된 쿼리가 다시 마운트될 때 재요청된다. `staleTime`도 무효화로 인한 stale 판정을 보통 막지 않는다. 재마운트 설정, 쿼리 키 일치 여부와 아래의 핸들러 누락을 함께 봐야 한다.
+탭 화면에서는 작업하는 탭과 결과를 볼 탭이 다르다. 결과를 볼 탭이 언마운트돼 있으면 그 쿼리는 비활성이다.
 
-- 사용자 체감: "가끔 되고 가끔 안 되는" 동작
+## 1차 수정: 목록은 refetchQueries 로 바꿨다
 
-- `refetchQueries`의 동작 — 기본적으로 필터에 맞는 활성·비활성 캐시 쿼리를 지금 다시 요청. 비활성화(`enabled: false`)된 쿼리나 `staleTime: 'static'` 쿼리는 제외
-- 조치 — `invalidateQueries`를 `refetchQueries`로 일괄 치환
+공통 핸들러의 목록 갱신을 바꿨다. 커밋 메시지에 적은 이유는 "staleTime/refetchOnMount 설정과 무관하게" 목록을 다시 받게 하려는 것이었다.
 
 ```diff
-- queryClient.invalidateQueries({ queryKey: notificationKeys.lists() });
-+ queryClient.refetchQueries({ queryKey: notificationKeys.lists() });
+- queryClient.invalidateQueries({ queryKey: keys.lists() });
++ queryClient.refetchQueries({ queryKey: keys.lists() });
 ```
 
-정리:
+이건 트레이드오프다. 메서드 교체만이 해법도 아니다.
 
-| 구분 | invalidateQueries | refetchQueries |
+| 방법 | 얻는 것 | 치르는 것 |
 |---|---|---|
-| 활성 쿼리 | 즉시 refetch | 즉시 refetch |
-| 비활성 쿼리 | stale 표시만 (lazy) | 즉시 refetch |
-| 네트워크 비용 | 필요한 만큼 | 안 보는 화면도 요청 |
+| `refetchQueries` | 옵션과 관계없이 지금 갱신된다 | 안 보는 목록까지 요청한다 |
+| `refetchOnMount: false` 를 지운다 | `invalidateQueries` 만으로 충분해진다 | 쿼리마다 옵션을 붙인 이유를 확인해야 한다 |
 
-위 표는 기본 옵션과 재요청 가능한 캐시 쿼리를 기준으로 한다. `invalidateQueries({ queryKey, refetchType: 'all' })`로 비활성 쿼리까지 즉시 재요청할 수도 있다. 메서드 교체만이 해법은 아니다. [QueryClient 공식 문서](https://tanstack.com/query/latest/docs/framework/react/reference/QueryClient)
+목록 규모가 작았고 QA 중이라 첫 번째를 골랐다. 지금 새로 짠다면 두 번째부터 본다. 재요청을 줄이려는 목적이면 `staleTime` 으로 충분하고, `staleTime` 은 무효화를 막지 않는다(`'static'` 은 예외다). [QueryClient 문서](https://tanstack.com/query/latest/docs/framework/react/reference/QueryClient)에 따르면 `refetchQueries` 도 `enabled: false` 쿼리와 `staleTime: 'static'` 쿼리는 다시 받지 않는다.
 
-이건 트레이드오프지 정답이 아니다.
+## 2차 수정: 상세는 핸들러의 조건 분기 때문에 건너뛰고 있었다
 
-- 지불한 비용: 안 보이는 화면까지 지금 요청
-- 산 것: 확실한 갱신
-- 선택 근거: 목록 규모가 작음 + QA 국면에서 "안 바뀐다" 리포트 감소가 우선
-
-## 진짜 버그: 공통 팩토리 안의 조건부 분기
-
-일괄 치환 이후 발견한 더 고약한 것:
-
-- 구조 — mutation 훅들이 공통 팩토리 `createSuccessHandler`로 onSuccess 생성
-- 그 안의 코드:
+목록을 고친 뒤에도 상세 화면에는 수정 전 데이터가 남았다. mutation 훅들은 공통 팩토리 `createSuccessHandler` 로 `onSuccess` 를 만들었고, 그 안에 이런 분기가 있었다.
 
 ```ts
 if (keys.lists) {
@@ -81,15 +90,9 @@ if (keys.detail && data?.id) {
 }
 ```
 
-두 번째 조건이 문제:
+이 프로젝트의 mutation 응답에는 성공 여부와 메시지만 있고 리소스의 id 가 없었다. `data?.id` 가 `undefined` 라 상세 갱신이 **에러도 경고도 없이 건너뛰어졌다.** 전역 `staleTime` 이 5분이라 다시 들어가도 옛 값이 나온다. 위 표의 "아무것도 안 함" 열이다.
 
-- 조건 — `data?.id`가 있을 때만 상세 캐시 갱신
-- 이 프로젝트의 실제 mutation 응답 — 생성/수정된 리소스의 id를 미포함. 성공 여부와 메시지만 반환
-- 결과 — `data?.id`가 `undefined`라 조건이 거짓, 상세 캐시 갱신이 **조용히 스킵**
-- 에러/경고 — 없음
-- 사용자가 보는 것 — 상세 화면에 수정 전 데이터 그대로
-
-수정 방향 — 조건 제거:
+수정은 id 에 기대지 않고 상세 전체를 가리키는 상위 키를 쓰는 것이다.
 
 ```diff
 - if (keys.detail && data?.id) {
@@ -99,16 +102,9 @@ if (keys.detail && data?.id) {
   }
 ```
 
-- `keys.details()`의 의미 — 이 도메인의 상세 쿼리 전체를 가리키는 상위 키
-- 효과 — 어떤 id인지 몰라도 상세 캐시 전부를 무효화
-- 부수 효과 — 응답 페이로드에 대한 의존 제거
+상세에 `refetch` 대신 `invalidate` 를 쓴 이유는 요청 수다. 캐시에 남은 상세를 전부 다시 받을 필요는 없고, 떠 있는 상세만 바로 받고 나머지는 열어볼 때 받으면 된다.
 
-여기서 `refetch`가 아니라 `invalidate`를 쓴 이유:
-
-- 상세 캐시 전체를 지금 다시 받으면 — 캐시에 남은 모든 상세 항목을 한꺼번에 요청
-- 비활성 상세의 갱신 필요 시점 — 사용자가 열어볼 때. 활성 상세는 `invalidateQueries` 기본 동작으로 즉시 재요청
-
-목록은 refetch, 상세는 invalidate — 같은 핸들러 안에서 둘을 다르게 쓰는 것이 의도된 선택
+**다만 이 수정에는 빈틈이 남는다.** 수정할 때 떠 있던 상세는 바로 갱신된다. 하지만 `refetchOnMount: false` 가 붙은 상세가 비활성이었다면, 표의 셋째 줄처럼 다시 열어도 옛 값이 나온다. 글을 고치며 돌려 보고 알았다. 상세를 이 방식으로 무효화하려면 그 옵션도 같이 지워야 한다.
 
 ## 팩토리로 감싼 코드는 아무도 안 본다
 
@@ -135,7 +131,7 @@ if (keys.detail && data?.id) {
 
 ## 안티패턴 하나
 
-탭 전환 시 갱신 문제를 다르게 푼 커밋도 존재. 탭 값 변경 시 `useEffect`로 `refetch()`를 강제 호출하는 코드를 네 개 페이지에 복붙:
+1차 수정 다음 날에는 탭 전환 갱신을 화면 쪽에서도 풀었다. 탭 값이 바뀔 때 `useEffect` 로 `refetch()` 를 부르는 코드를 다섯 개 페이지에 복사했다.
 
 ```tsx
 useEffect(() => {
@@ -153,13 +149,6 @@ useEffect(() => {
 
 ## 남는 교훈
 
-이 사례에서 비교한 기본 동작의 차이는 **"안 보고 있는 캐시 데이터를 지금 받을 것이냐"** 였다. `invalidateQueries`는 stale 표시도 남기며, 재요청 범위는 옵션으로 바꿀 수 있다.
-
-- 답을 결정하는 변수: 화면 구조(탭 다수 여부) + 데이터 크기
-- 따라서 프로젝트마다 상이
-
-**공통 핸들러 팩토리의 조건부 분기는 재고 대상.**
-
-- 조건이 거짓일 때: 아무 일도 없고 아무도 인지 불가
-- 권장: 팩토리에는 무조건 실행되는 것만 배치
-- 분기 필요 시: 팩토리 자체를 둘로 분리
+- 갱신이 안 될 때는 무효화 호출보다 쿼리 옵션을 먼저 본다. `staleTime` 은 누락을 드러내고, `refetchOnMount: false` 는 제대로 부른 무효화도 막는다
+- 비활성 쿼리를 지금 받을지 열 때 받을지는 화면 구조와 데이터 크기로 정한다. 탭이 많고 목록이 작으면 지금 받는 쪽이 간단하다
+- **공통 핸들러 안의 조건 분기는 거짓일 때 아무 흔적도 남기지 않는다.** 팩토리에는 항상 실행되는 것만 두고, 분기가 필요하면 팩토리를 둘로 나눈다

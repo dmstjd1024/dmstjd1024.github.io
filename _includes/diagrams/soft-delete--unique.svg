@@ -8,33 +8,33 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 하드 삭제일 때 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MySQL 에는 부분 인덱스가 없어 VI…</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">살아 있으면 이름을, 삭제됐으면 NULL 을 갖는…</text>
+  <rect class="dg-mask" x="40" y="26" width="74" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">하드 삭제일 때</text>
+  <rect class="dg-item" x="220" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="275" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행이 사라진다</text>
+  <rect class="dg-item" x="346" y="56" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="422" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름 재사용 가능</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#soft-delete--unique-arw-w)"/>
 
-  <!-- 하드 삭제일 때 -->
+  <!-- 소프트 삭제로 바꾸면 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">하드 삭제일 때</text>
-  <rect class="dg-item" x="220" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="275" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행이 사라진다</text>
-  <rect class="dg-item" x="346" y="200" width="153" height="52" rx="6"/>
-  <text class="dg-t" x="422" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름 재사용 가능</text>
+  <rect class="dg-mask" x="40" y="170" width="100" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">소프트 삭제로 바꾸면</text>
+  <rect class="dg-item" x="174" y="200" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="264" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">is_delete = 1 로 남아 있다</text>
+  <rect class="dg-item" x="370" y="200" width="175" height="52" rx="6"/>
+  <text class="dg-t" x="457" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름으로 재생성 불가</text>
   <path class="dg-arw" d="M360,276 V314" marker-end="url(#soft-delete--unique-arw-w)"/>
 
-  <!-- 소프트 삭제로 바꾸면 -->
+  <!-- 해결 -->
   <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="100" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">소프트 삭제로 바꾸면</text>
-  <rect class="dg-item" x="174" y="344" width="180" height="52" rx="6"/>
-  <text class="dg-t" x="264" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">is_delete = 1 로 남아 있다</text>
-  <rect class="dg-item" x="370" y="344" width="175" height="52" rx="6"/>
-  <text class="dg-t" x="457" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름으로 재생성 불가</text>
+  <rect class="dg-mask" x="40" y="314" width="27" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">해결</text>
+  <rect class="dg-item" x="244" y="344" width="232" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VIRTUAL 생성 컬럼으로 해결</text>
+  <text class="dg-s" x="360" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">활성은 이름 · 삭제는 NULL</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="soft-delete--unique-title" aria-describedby="soft-delete--unique-desc">
 
@@ -44,31 +44,31 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MySQL 에는 부분 인덱스가 없어 VI…</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">살아 있으면 이름을, 삭제됐으면 NULL 을 갖는…</text>
-  <path class="dg-arw" d="M180,132 V170" marker-end="url(#soft-delete--unique-arw-n)"/>
-
   <!-- 하드 삭제일 때 -->
-  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">하드 삭제일 때</text>
-  <rect class="dg-item" x="125" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행이 사라진다</text>
-  <rect class="dg-item" x="103" y="266" width="153" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름 재사용 가능</text>
-  <path class="dg-arw" d="M180,342 V380" marker-end="url(#soft-delete--unique-arw-n)"/>
+  <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="74" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">하드 삭제일 때</text>
+  <rect class="dg-item" x="125" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행이 사라진다</text>
+  <rect class="dg-item" x="103" y="122" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름 재사용 가능</text>
+  <path class="dg-arw" d="M180,198 V236" marker-end="url(#soft-delete--unique-arw-n)"/>
 
   <!-- 소프트 삭제로 바꾸면 -->
-  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="380" width="100" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">소프트 삭제로 바꾸면</text>
-  <rect class="dg-item" x="90" y="410" width="180" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="441" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">is_delete = 1 로 남아 있다</text>
-  <rect class="dg-item" x="92" y="476" width="175" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름으로 재생성 불가</text>
+  <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="236" width="100" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">소프트 삭제로 바꾸면</text>
+  <rect class="dg-item" x="90" y="266" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">is_delete = 1 로 남아 있다</text>
+  <rect class="dg-item" x="92" y="332" width="175" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같은 이름으로 재생성 불가</text>
+  <path class="dg-arw" d="M180,408 V446" marker-end="url(#soft-delete--unique-arw-n)"/>
+
+  <!-- 해결 -->
+  <rect class="dg-zone" x="24" y="452" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="446" width="27" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="455" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">해결</text>
+  <rect class="dg-item" x="64" y="476" width="232" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VIRTUAL 생성 컬럼으로 해결</text>
+  <text class="dg-s" x="180" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">활성은 이름 · 삭제는 NULL</text>
 </svg>

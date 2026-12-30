@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="diagram-rules--layers-title" aria-describedby="diagram-rules--layers-desc">
   <title id="diagram-rules--layers-title">도식 규칙이 놓인 세 층</title>
-  <desc id="diagram-rules--layers-desc">색은 CSS 가, 좌표는 코드가 자동으로 강제한다. 가운데 규칙 문서 층만 강제력이 없고, 실제로 새어 나간 도식 3개가 전부 이 층의 항목이었다.</desc>
+  <desc id="diagram-rules--layers-desc">색은 CSS 가, 좌표는 코드가 자동으로 강제한다. 가운데 규칙 문서 층만 강제력이 없다. 새어 나간 도식 3개는 이 문서가 생기기 전에 들어간 것이다.</desc>
 
   <defs>
     <marker id="diagram-rules--layers-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">

@@ -9,6 +9,7 @@ tags:
   - 컨테이너 이미지
 
 date: 2025-05-28
+published: false
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"
 ---
 ## 쿠버네티스란,

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 214" role="img" aria-labelledby="volume-leak--capture-order-title" aria-describedby="volume-leak--capture-order-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 292" role="img" aria-labelledby="volume-leak--capture-order-title" aria-describedby="volume-leak--capture-order-desc">
   <title id="volume-leak--capture-order-title">컨테이너를 지우면 볼륨 목록을 조회할 방법이 사라지므로, 삭제 전에 목록을 먼저 확보해야 한다는 순서 문제</title>
   <desc id="volume-leak--capture-order-desc">컨테이너를 지우면 볼륨 목록을 조회할 방법이 사라지므로, 삭제 전에 목록을 먼저 확보해야 한다는 순서 문제</desc>
 
@@ -8,27 +8,36 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="92" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="208" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">이름에 클러스터명이 든 볼륨만 매칭</text>
-  <text class="dg-s" x="208" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">익명 볼륨은 이름이 sha256 해시라 안 걸린다…</text>
-  <rect class="dg-item" x="340" y="56" width="124" height="52" rx="6"/>
-  <text class="dg-t" x="402" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
-  <text class="dg-s" x="402" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">컨테이너가 사라진다</text>
-  <rect class="dg-item" x="480" y="56" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="554" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">inspect 로 먼저 캡처</text>
-  <text class="dg-s" x="554" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">마운트된 볼륨 ID 수집</text>
-  <rect class="dg-item" x="244" y="122" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="299" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
-  <text class="dg-s" x="299" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이제 조회 불가</text>
-  <rect class="dg-item" x="370" y="122" width="106" height="52" rx="6"/>
-  <text class="dg-t" x="423" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">캡처한 ID로</text>
-  <text class="dg-s" x="423" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">명시적으로 삭제</text>
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="101" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지운 뒤에 찾는 순서</text>
+  <rect class="dg-item" x="40" y="56" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="140" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨테이너 삭제</text>
+  <text class="dg-s" x="140" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">-v 없이 docker rm -f</text>
+  <path class="dg-arw" d="M240,82 H258" marker-end="url(#volume-leak--capture-order-arw-w)"/>
+  <rect class="dg-item" x="260" y="56" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">이름으로 볼륨 찾기</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클러스터 이름으로 필터</text>
+  <path class="dg-arw" d="M460,82 H478" marker-end="url(#volume-leak--capture-order-arw-w)"/>
+  <rect class="dg-item" x="480" y="56" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="580" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">익명 볼륨이 남는다</text>
+  <text class="dg-s" x="580" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이름이 16진수라 안 걸린다</text>
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="110" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지우기 전에 적는 순서</text>
+  <rect class="dg-item" x="40" y="200" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="140" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">라벨로 노드를 고른다</text>
+  <text class="dg-s" x="140" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">docker inspect 로 볼륨 수집</text>
+  <path class="dg-arw" d="M240,226 H258" marker-end="url(#volume-leak--capture-order-arw-w)"/>
+  <rect class="dg-item" x="260" y="200" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
+  <text class="dg-s" x="360" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이제 조회할 수 없다</text>
+  <path class="dg-arw" d="M460,226 H478" marker-end="url(#volume-leak--capture-order-arw-w)"/>
+  <rect class="dg-item" x="480" y="200" width="200" height="52" rx="6"/>
+  <text class="dg-t" x="580" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">적어 둔 ID 확인</text>
+  <text class="dg-s" x="580" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남은 것만 명시적으로 삭제</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 346" role="img" aria-labelledby="volume-leak--capture-order-title" aria-describedby="volume-leak--capture-order-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 596" role="img" aria-labelledby="volume-leak--capture-order-title" aria-describedby="volume-leak--capture-order-desc">
 
   <defs>
     <marker id="volume-leak--capture-order-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -36,23 +45,32 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="298" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">이름에 클러스터명이 든 볼륨만 매칭</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">익명 볼륨은 이름이 sha256 해시라 안 걸린다…</text>
-  <rect class="dg-item" x="118" y="122" width="124" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">컨테이너가 사라진다</text>
-  <rect class="dg-item" x="106" y="188" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">inspect 로 먼저 캡처</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">마운트된 볼륨 ID 수집</text>
-  <rect class="dg-item" x="64" y="254" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="119" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
-  <text class="dg-s" x="119" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이제 조회 불가</text>
-  <rect class="dg-item" x="190" y="254" width="106" height="52" rx="6"/>
-  <text class="dg-t" x="243" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">캡처한 ID로</text>
-  <text class="dg-s" x="243" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">명시적으로 삭제</text>
+  <rect class="dg-zone" x="24" y="32" width="312" height="252" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="101" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지운 뒤에 찾는 순서</text>
+  <rect class="dg-item" x="60" y="56" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨테이너 삭제</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">-v 없이 docker rm -f</text>
+  <path class="dg-arw" d="M180,108 V130" marker-end="url(#volume-leak--capture-order-arw-n)"/>
+  <rect class="dg-item" x="60" y="132" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="154" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">이름으로 볼륨 찾기</text>
+  <text class="dg-s" x="180" y="171" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클러스터 이름으로 필터</text>
+  <path class="dg-arw" d="M180,184 V206" marker-end="url(#volume-leak--capture-order-arw-n)"/>
+  <rect class="dg-item" x="60" y="208" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="230" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">익명 볼륨이 남는다</text>
+  <text class="dg-s" x="180" y="247" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이름이 16진수라 안 걸린다</text>
+  <rect class="dg-zone" x="24" y="328" width="312" height="252" rx="8"/>
+  <rect class="dg-mask" x="40" y="322" width="110" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="331" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지우기 전에 적는 순서</text>
+  <rect class="dg-item" x="60" y="352" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="374" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">라벨로 노드를 고른다</text>
+  <text class="dg-s" x="180" y="391" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">docker inspect 로 볼륨 수집</text>
+  <path class="dg-arw" d="M180,404 V426" marker-end="url(#volume-leak--capture-order-arw-n)"/>
+  <rect class="dg-item" x="60" y="428" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="450" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클러스터 삭제</text>
+  <text class="dg-s" x="180" y="467" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이제 조회할 수 없다</text>
+  <path class="dg-arw" d="M180,480 V502" marker-end="url(#volume-leak--capture-order-arw-n)"/>
+  <rect class="dg-item" x="60" y="504" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="526" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">적어 둔 ID 확인</text>
+  <text class="dg-s" x="180" y="543" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남은 것만 명시적으로 삭제</text>
 </svg>

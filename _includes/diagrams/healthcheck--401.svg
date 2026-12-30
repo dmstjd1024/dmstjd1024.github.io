@@ -14,10 +14,10 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="121" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="237" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그런데 curl -f 는</text>
-  <text class="dg-s" x="237" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4xx 를 전부 실패로 본다 · 정상 기동했는데 배…</text>
+  <text class="dg-s" x="237" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4xx 를 실패로 본다 · 배포도 실패로 끝난다</text>
   <rect class="dg-item" x="369" y="56" width="230" height="52" rx="6"/>
   <text class="dg-t" x="484" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">헬스체크가 알고 싶은 것</text>
-  <text class="dg-s" x="484" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">"앱이 떴는가" · 401 로 이미 충족된 질문이다</text>
+  <text class="dg-s" x="484" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">"앱이 떴는가" · 401 이면 답이 나왔다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#healthcheck--401-arw-w)"/>
 
   <!-- 응답이 401 로 돌아왔다는 뜻은 -->
@@ -45,10 +45,10 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그런데 curl -f 는</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4xx 를 전부 실패로 본다 · 정상 기동했는데 배…</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">4xx 를 실패로 본다 · 배포도 실패로 끝난다</text>
   <rect class="dg-item" x="65" y="122" width="230" height="52" rx="6"/>
   <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">헬스체크가 알고 싶은 것</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">"앱이 떴는가" · 401 로 이미 충족된 질문이다</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">"앱이 떴는가" · 401 이면 답이 나왔다</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#healthcheck--401-arw-n)"/>
 
   <!-- 응답이 401 로 돌아왔다는 뜻은 -->

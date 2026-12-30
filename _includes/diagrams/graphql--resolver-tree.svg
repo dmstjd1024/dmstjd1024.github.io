@@ -13,8 +13,8 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용자가 10명이면 3번 리졸버가 10…</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">리졸버는 부모 하나씩만 받으므로, 모아서 처리…</text>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용자 10명 → 3번이 10회 호출</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">부모마다 부르므로 모으려면 배치가 필요</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#graphql--resolver-tree-arw-w)"/>
 
   <!-- id 로 사용자 한 명을 찾는다 -->
@@ -44,8 +44,8 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용자가 10명이면 3번 리졸버가 10…</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">리졸버는 부모 하나씩만 받으므로, 모아서 처리…</text>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용자 10명 → 3번이 10회 호출</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">부모마다 부르므로 모으려면 배치가 필요</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#graphql--resolver-tree-arw-n)"/>
 
   <!-- id 로 사용자 한 명을 찾는다 -->

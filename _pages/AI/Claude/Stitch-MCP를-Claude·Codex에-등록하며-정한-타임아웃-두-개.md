@@ -13,6 +13,7 @@ tags:
   - 셸 스크립트
 
 date: 2026-12-14
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
@@ -26,7 +27,19 @@ Google Stitch MCP 를 dotfiles 의 `install.sh` 로 Claude Code 와 Codex 에 �
 - 목표 — 내 머신 전부에서 Claude Code 와 Codex 가 이 MCP 를 쓰게 한다
 - 제약 1 — MCP 설정은 `~/.claude.json` 과 `~/.codex/config.toml` 에만 산다. dotfiles 의 다른 설정처럼 심링크(원본을 가리키는 바로가기 파일)로 퍼뜨릴 수 없다. 그래서 `install.sh` 가 머신마다 CLI 로 등록한다
 - 제약 2 — 요청 헤더에 API 키가 들어간다. 키는 레포에 두지 않고 1Password 에서 읽는다
-- 증상 — 화면 1장 생성에 77~122초가 걸렸다. 코드 주석에는 두 도구의 기본 대기 시간을 약 60초로 적었고, 그 안에 끝나지 않는다
+- 증상 — 화면 1장 생성에 77~122초가 걸렸다. 두 도구 모두 기본값 60초에 걸린다. 다만 60초가 재는 구간은 도구마다 다르다
+
+### 60초는 도구마다 다른 구간을 잰다
+
+[Codex 문서](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)의 `tool_timeout_sec` 는 서버가 도구를 실행하는 시간의 제한이고 기본값이 60초다. Claude Code 는 [문서](https://code.claude.com/docs/en/mcp)에서 제한을 셋으로 나눈다. 아래는 HTTP 서버 기준이다.
+
+| Claude Code 의 제한 | 기본값 | 바꾸는 곳 |
+|---|---|---|
+| 요청에 응답을 **시작**할 때까지 | 60초 | 서버의 `timeout` 을 60000 보다 크게, 또는 `MCP_TIMEOUT` |
+| 응답도 진행 알림도 없는 채로 있는 시간 | 5분 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`. 서버의 `timeout` 이 더 길면 그만큼 늘어난다 |
+| 도구 호출 전체 | 약 28시간 | 서버의 `timeout`, 또는 `MCP_TOOL_TIMEOUT` |
+
+서버별 `timeout` 을 300000 으로 주면 첫 줄은 60초에서 300초로 **늘고**, 마지막 줄은 28시간에서 300초로 **줄어든다**. 이 글에서 필요했던 것은 첫 줄이다.
 
 ## 첫 번째 타임아웃: 도구 호출을 300초까지 기다린다
 
@@ -62,7 +75,7 @@ claude mcp get stitch 2>/dev/null | grep -q "Timeout: 300000ms" || need_claude=1
 
 ## 처음에는 무인 실행에서 키 읽기를 건너뛰었다
 
-키를 읽는 `op read` 가 걸림돌이었다. 전날 `install.sh` 의 `.env` 생성 단계에서, Claude Code 세션 안의 `op` 가 1Password 승인 창을 기다리며 멈출 수 있다는 걸 확인했다. 그 경위는 [CLAUDE.md 지시문을 줄인 글](/AI/Claude/CLAUDEmd-는-로-옮겨도-읽는-양이-그대로다.html)의 1Password 절에 있다.
+키를 읽는 `op read` 가 걸림돌이었다. 전날 `install.sh` 의 `.env` 생성 단계에서, Claude Code 세션 안의 `op` 가 1Password 승인 창을 기다리며 멈출 수 있다는 걸 확인했다. 그래서 그 단계는 Claude Code 세션 안에서 건너뛰게 해 두었다([CLAUDE.md 지시문을 줄인 글](/AI/Claude/CLAUDEmd-는-로-옮겨도-읽는-양이-그대로다.html)).
 
 `install.sh` 는 사람만 돌리지 않는다.
 
@@ -113,6 +126,7 @@ key="$(<"$tmp")"; rm -f "$tmp"
 
 ## 남겨둔 것
 
+- **키는 레포 밖에 있지만 머신에는 남는다.** `add-json` 에 JSON 을 인자로 넘기는 동안 키가 프로세스 인자에 보이고, 등록한 뒤에는 `~/.claude.json` 과 `~/.codex/config.toml` 에 저장된다. 다른 사람과 같이 쓰는 머신이라면 이 방식이 맞지 않는다
 - **Codex 쪽 멱등 검사는 섹션 이름만 본다.** `[mcp_servers.stitch]` 줄이 있으면 등록된 것으로 친다. Claude 쪽처럼 값을 보지 않으므로, 다른 `tool_timeout_sec` 로 들어간 설정이 있으면 고쳐지지 않는다
 - **키를 못 읽으면 이번 등록이나 갱신을 건너뛰고 다음 실행 때 다시 시도한다.** 그동안은 미등록이거나 옛 설정 그대로다. 알림은 `install.sh` 출력 한 줄뿐이다
 - **서비스 계정인데 `op` 가 왜 멈추는지는 아직 모른다.** 앞 글에서 남긴 질문이 그대로다. 이번 변경은 원인을 고친 것이 아니라 멈춰도 `install.sh` 전체가 막히지 않게 한 것이다. 다만 종료 신호를 보낸 뒤의 `wait` 에는 상한이 없어서, `op` 가 신호를 받고도 끝나지 않으면 여전히 멈춘다
@@ -121,7 +135,7 @@ key="$(<"$tmp")"; rm -f "$tmp"
 
 **같은 스크립트 안에서도 타임아웃의 방향은 대상마다 반대였다.**
 
-- MCP 도구 호출 — 일이 원래 오래 걸린다. 기본값을 실제 소요 시간(77~122초) 위로 **늘렸다**
+- MCP 도구 호출 — 일이 원래 오래 걸린다. 60초 제한을 실제 소요 시간(77~122초) 위로 **늘렸다**
 - `op read` — 평소 1초 안에 끝나는 명령이 가끔 멈춘다. 자동 동기화와 Claude Code 세션에서만 **짧게 끊었다**
 
 두 가지를 더 남긴다.

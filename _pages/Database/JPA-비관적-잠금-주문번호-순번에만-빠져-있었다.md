@@ -12,7 +12,7 @@ tags:
   - MySQL
 
 date: 2026-12-15
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -101,7 +101,39 @@ public class OrderNumberService {
 | 새 동시성 테스트, 수정 후 코드 | 4개 모두 통과 |
 | 실제 MySQL 테스트를 포함한 전체 | 2254개, 실패 0건 |
 
-수정 전에 실패했으므로 테스트가 구멍을 재현한다고 볼 수 있다. 여기까지가 확인한 범위다. 운영에서 중복 번호가 실제로 나왔다는 기록은 없다.
+4개 중 수정 전에도 통과한 1개가 무엇을 검사했는지는 기록에 남아 있지 않다.
+
+테스트의 골격은 이렇다. 실제 테스트가 아니라 설명용으로 새로 쓴 것이다.
+
+```java
+@Test
+void 동시에_발급해도_번호가_겹치지_않는다() throws Exception {
+    List<Long> issued = issueConcurrently(2, () -> service.next("ORDER"));
+    assertThat(issued).doesNotHaveDuplicates();
+}
+
+private List<Long> issueConcurrently(int threads, Callable<Long> issue) throws Exception {
+    ExecutorService pool = Executors.newFixedThreadPool(threads);
+    CyclicBarrier start = new CyclicBarrier(threads);   // 모두 모인 뒤 한꺼번에 출발한다
+    try {
+        List<Future<Long>> futures = new ArrayList<>();
+        for (int i = 0; i < threads; i++) {
+            futures.add(pool.submit(() -> { start.await(); return issue.call(); }));
+        }
+        List<Long> issued = new ArrayList<>();
+        for (Future<Long> future : futures) {
+            issued.add(future.get(10, TimeUnit.SECONDS));
+        }
+        return issued;
+    } finally {
+        pool.shutdownNow();
+    }
+}
+```
+
+테스트 메서드에는 `@Transactional` 을 붙이지 않는다. 준비한 순번 행이 커밋되지 않아 다른 스레드에서 보이지 않기 때문이다. H2 에서 5번씩 돌려 보니 잠금이 없는 조회는 5번 모두 두 스레드가 1을 받았고, 잠금을 건 조회는 5번 모두 1과 2를 받았다. MySQL 의 잠금 동작까지 확인하려면 실제 MySQL 에 붙여 돌린다.
+
+수정 전에 실패했으므로 원래 테스트가 구멍을 재현한다고 볼 수 있다. 여기까지가 확인한 범위다. 운영에서 중복 번호가 실제로 나왔다는 기록은 없다.
 
 ## 남는 교훈
 

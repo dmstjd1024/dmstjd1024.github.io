@@ -13,9 +13,9 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="128" y="56" width="218" height="52" rx="6"/>
-  <text class="dg-t" x="237" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본값 — ref_name 이 기본 브랜…</text>
+  <text class="dg-t" x="237" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본값 — 기본 브랜치에서만 저장</text>
   <rect class="dg-item" x="362" y="56" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="476" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">아무도 캐시를 채우지 못한다 — 계…</text>
+  <text class="dg-t" x="476" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">저장하는 실행이 없다 — 캐시 0개</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#ci-cache--nobody-seeds-arw-w)"/>
 
   <!-- main — 기본 브랜치 -->
@@ -46,9 +46,9 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="71" y="56" width="218" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본값 — ref_name 이 기본 브랜…</text>
+  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본값 — 기본 브랜치에서만 저장</text>
   <rect class="dg-item" x="65" y="122" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">아무도 캐시를 채우지 못한다 — 계…</text>
+  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">저장하는 실행이 없다 — 캐시 0개</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#ci-cache--nobody-seeds-arw-n)"/>
 
   <!-- main — 기본 브랜치 -->

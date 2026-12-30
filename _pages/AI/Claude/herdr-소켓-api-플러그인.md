@@ -1,41 +1,41 @@
 ---
 title:  "에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기"
-subtitle: "Herdr 소켓 API 로 플러그인 만들기"
-description: "Herdr 소켓 API 로 플러그인 만들기"
+subtitle: "herdr api schema 로 파라미터와 응답 구조를 확인하고, 막힌 에이전트를 찾는 플러그인을 소켓 API 로 만들었다"
+description: "herdr api schema 로 파라미터와 응답 구조를 확인하고, 막힌 에이전트를 찾는 플러그인을 소켓 API 로 만들었다"
 categories:
   - AI
 tags:
   - 외부 API 연동
 
 date: 2026-09-14
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/herdr_card.png"
 ---
 
 ## 한 줄로
 
-Herdr 공식 문서의 API 페이지는 **엔드포인트를 하나도 적어두지 않았다.**
-`server` · `client` · `update` 세 개와 "CLI 와 소켓 API 는 같은 표면"이라는 한 문장이 전부다.
+Herdr 의 [Socket API 문서](https://herdr.dev/tui/docs/socket-api/)에는 메서드 이름이 영역별로 적혀 있다.
+플러그인을 만들 때 필요한 **파라미터와 응답의 정확한 구조는 `herdr api schema --json` 이 출력하는 스키마에서 본다.**
 
-그런데 `herdr api schema --json` 을 치면 **275KB** 가 쏟아진다.
-그 안에 **메서드 102개, 타입 정의 121개**가 들어 있다.
+이 글은 그 스키마를 읽고, 소켓에 요청을 직접 보내 보고, 막힌 에이전트를 찾는 플러그인을 만든 기록이다.
+기준은 Herdr 0.9.0 이다.
 
-이 글은 그걸 꺼내서 읽고, 실제로 찔러보고, 그 API 를 쓰는 플러그인을 하나 만든 기록이다.
+- 액션을 부를 때는 액션 ID 를 먼저 쓴다. `--plugin` 을 앞에 두면 `unknown option` 이 난다
+- `agent.wait` 은 지정한 상태가 되거나 제한 시간이 끝날 때까지 요청 하나로 기다린다. 반복 조회가 필요 없다
+- 스키마를 zsh 의 `echo` 로 옮기면 JSON 이 깨진다. 파일로 바로 받는다
 
-## 문서를 번역하려다 그만둔 이야기
+## 문서와 스키마가 나눠 갖는 것
 
-원래는 herdr.dev 문서를 한국어로 옮겨볼 생각이었다. 옮기기 전에 원문을 다 읽었는데,
-**옮길 게 없었다.**
+| 알고 싶은 것 | 보는 곳 |
+|---|---|
+| 어떤 메서드가 있나 | Socket API 문서의 Raw methods 표. [0.9.0 태그의 문서](https://github.com/herdrdev/herdr/blob/v0.9.0/docs/next/website/src/content/docs/socket-api.mdx)에는 89개가 있고, [현재 페이지](https://herdr.dev/tui/docs/socket-api/)는 `pane.graphics.*` 4개가 빠져 85개다 |
+| 파라미터 이름·필수 여부·응답 필드 | `herdr api schema --json` |
+| 플러그인 매니페스트와 환경변수 | [플러그인 문서](https://herdr.dev/tui/docs/plugins/) |
 
-- `Connecting Machines` — `herdr machine add <name>` 한 줄. 나머지는 "클라우드 곧 나옴"
-- `API` — 위에 적은 그대로. 스펙이 없다
+스키마의 요청 메서드는 102개로 표보다 많다. `server.live_handoff`, `integration.list` 처럼 표에 없는 이름도 스키마에는 있다.
 
-문서가 얇다는 게 이 도구가 부실하다는 뜻은 아니었다. 뒤에서 보겠지만 **구현은 문서보다
-훨씬 앞서 있었다.** 적어두지 않았을 뿐이다.
-
-그래서 방향을 바꿨다. 문서가 안 알려주는 걸 직접 알아내기로.
-
-## 스키마는 바이너리 안에 있었다
+## 스키마는 바이너리 안에 있다
 
 `herdr api` 에 하위 명령이 둘 있다.
 
@@ -55,7 +55,7 @@ schema_version: 1
 schemas: error_response, event, request, subscription_event, success_response
 ```
 
-243바이트. 여기서 멈추면 아무것도 못 얻는다. 실물은 `--json` 뒤에 있다.
+전체 스키마는 `--json` 을 붙여야 나온다.
 
 ```bash
 herdr api schema --json > schema.json
@@ -66,19 +66,24 @@ herdr api schema --json > schema.json
 `usage: herdr api schema [--json | --output PATH]` 로 거절당한다.
 파일로 받고 싶으면 위처럼 리다이렉트하거나 `--output` 만 쓴다.
 
-### 파싱이 한 번 막힌다
+### 파싱이 깨지면 스키마보다 옮긴 방법을 본다
 
-그대로 `json.load()` 하면 깨진다.
+받은 스키마를 `json.load()` 로 읽다가 이 오류를 만났다.
 
 ```
 JSONDecodeError: Invalid control character at: line 7627 column 109
 ```
 
-설명문 안에 **원시 개행이 그대로** 들어 있어서다. 엄격 모드가 이걸 거부한다.
-`strict=False` 로 읽으면 통과한다.
+문자열 안에 실제 줄바꿈이 들어 있다는 뜻이다. 처음에는 Herdr 스키마에 줄바꿈이 그대로 들어 있다고 보고 `strict=False` 로 읽었다.
+그런데 [0.9.0 저장소의 스키마 파일](https://github.com/herdrdev/herdr/blob/v0.9.0/docs/next/api/herdr-api.schema.json)은 엄격 모드로도 읽힌다.
+그 줄의 줄바꿈은 `\n` 두 글자로 올바르게 적혀 있다.
 
-```python
-d = json.load(open("schema.json"), strict=False)
+같은 파일을 zsh 변수에 담아 `echo` 로 저장하면 **같은 줄 같은 칸에서 같은 오류가 난다**(2026-12-30 별도 재현).
+zsh 의 `echo` 는 `\n` 을 실제 줄바꿈으로 바꾼다. 당시 명령 기록은 없지만 원인은 이쪽일 가능성이 크다.
+
+```bash
+x=$(herdr api schema --json); echo "$x" > schema.json   # zsh 에서 깨진다
+herdr api schema --json > schema.json                   # 그대로 저장된다
 ```
 
 ## 메서드 102개
@@ -104,7 +109,7 @@ d = json.load(open("schema.json"), strict=False)
 | `server.*` | 5 | `stop` · `live_handoff` · `reload_config` |
 | 나머지 13계열 | 22 | `worktree` · `layout` · `integration` · `events` … |
 
-**102개다.** 공식 문서가 이 중 적어둔 것은 0개다.
+합치면 102개다. 요청 스키마의 타입 정의는 121개다.
 
 <div class="diagram">
 {% include diagrams/herdr--api-surface.svg %}
@@ -152,32 +157,32 @@ def call(method, params=None):
                  "surface_interest":true,"health_check":true}}}
 ```
 
-💡 **`capabilities` 5개는 요청 스키마(`PingParams`)에서는 보이지 않는다.** 요청 쪽을 아무리 읽어도
-안 나온다. 응답 쪽에만 있으니 **실제로 한 번 쳐봐야** 알 수 있다.
-스키마를 읽는 것과 찔러보는 것은 서로를 대체하지 못한다.
+`capabilities` 의 필드 이름과 타입은 응답 스키마(`success_response` 의 `ServerCapabilities`)에 있다.
+**지금 붙은 서버에서 각 값이 켜져 있는지는 `ping` 을 쳐야 안다.**
 
 ## 판 상태가 그대로 나온다
 
 `agent.list` 를 부르면 지금 돌고 있는 것들이 전부 나온다.
 
 ```
-  wE:p1    claude   idle     JIRA(주간보고)
-  wE:p2    claude   idle     옵시디언 내용 정리
+  wE:p1    claude   idle     작업 A
+  wE:p2    claude   idle     노트 정리
   w4:p1    claude   idle     dotfiles
   w9:p2    claude   working  Herdr collie 포스트 작성
   wA:p2    claude   working  Claude 세션 내용 확인
   w2:p3    claude   done     Runcat 메모리 사용량 분석
-  wG:p1    claude   idle     광명 9월달 주간보고서 월간계획서
+  wG:p1    claude   idle     작업 B
 
 분포: {'idle': 4, 'working': 2, 'done': 1}
 ```
 
-`w9:p2` 가 `working` 으로 잡혀 있다. **이 글을 쓰고 있는 판이다.**
-API 로 나를 관측한 셈이 됐다.
+업무 이름 두 개는 바꿔 적었다. `w9:p2` 는 이 글을 쓰고 있던 판이다.
+
+응답은 `result.agents` 배열이다. 항목마다 `pane_id`, `agent_status`, `workspace_id`, `tab_id`, `terminal_id`, `focused`, `revision` 이 반드시 있고, `agent` 와 `terminal_title_stripped` 는 비어 있을 수 있다.
 
 ### `agent_session` — 판이 아니라 대화를 가리킨다
 
-각 항목에 이런 필드가 붙어 온다.
+세션 정보가 보고된 항목에는 이런 필드가 붙어 온다. 훅을 깔기 전에 시작한 세션처럼 보고가 없으면 빠져 있다.
 
 ```json
 "agent_session": {"source":"herdr:claude", "agent":"claude",
@@ -187,8 +192,8 @@ API 로 나를 관측한 셈이 됐다.
 Claude Code 의 **세션 UUID** 다. Herdr 가 판 번호만 들고 있는 게 아니라
 **그 안에서 돌던 대화를 식별**하고 있다.
 
-앞 글에서 "새로 띄우는 것이 아니라 아까 그 대화에 그대로 이어 붙는다"고 썼는데,
-그때는 화면을 보고 쓴 문장이었다. 이 필드가 그 문장의 실제 근거다.
+[Collie 글](/AI/Claude/collie-폰에서-에이전트-조종.html)에서 폰으로 보낸 답은 새 대화가 아니라 하던 대화에 이어진다.
+이 필드로 그게 어느 대화인지 확인할 수 있다.
 
 ## 핵심은 `agent.wait` 이었다
 
@@ -219,7 +224,7 @@ Claude Code 의 **세션 UUID** 다. Herdr 가 판 번호만 들고 있는 게 �
 call("agent.wait", {"target": "w4:p1", "until": ["blocked"]})
 ```
 
-**상대 에이전트가 승인을 기다리며 막힐 때까지 기다린다.**
+**상대 에이전트가 승인이나 답을 기다리며 막힐 때까지 기다린다.**
 "일이 끝날 때까지"가 아니라 "사람 손이 필요해질 때까지"다.
 위 `call()` 은 소켓 대기를 10초로 걸어 두었으므로, 그보다 오래 기다리려면 소켓 대기도 함께 늘려야 한다.
 
@@ -232,9 +237,8 @@ call("agent.wait", {"target": "w4:p1", "until": ["blocked"]})
 | 이미 `idle` 인 판에 `until:["idle"]` | 즉시 `agent_info` | **0.030초** |
 | 아무도 `blocked` 아닌데 `until:["blocked"]`, 4초 제한 | `{"code":"timeout"}` | **4.062초** |
 
-조건을 이미 만족하면 즉시 돌려주고, 아니면 **붙잡고 있다가** 타임아웃으로 끝낸다.
-클라이언트가 반복 조회할 필요 없이 요청 하나가 결과를 기다린다. 0.030 과 4.062 — 스키마만 읽어서는 알 수 없고
-직접 재야 나오는 숫자다.
+조건을 이미 만족하면 즉시 돌려주고, 아니면 조건을 만족하거나 제한 시간이 끝날 때까지 **붙잡고 있는다.**
+클라이언트가 반복 조회할 필요 없이 요청 하나가 결과를 기다린다. 문서도 `agent.wait` 을 서버가 맡는 이벤트 기반 대기라고 설명한다.
 
 실패는 예외가 아니라 **에러 코드**로 온다.
 
@@ -253,6 +257,8 @@ call("agent.wait", {"target": "w4:p1", "until": ["blocked"]})
 - 섹션 6종: `build` · `startup` · `actions` · `events` · `panes` · `link_handlers`
 - ⚠️ `command` 는 **argv 배열**이고 **셸을 거치지 않는다** — 파이프도 `~` 확장도 없다
 
+폴더 하나(`herdr-blocked-plugin/`)에 매니페스트 `herdr-plugin.toml` 과 `blocked.py` 를 나란히 둔다. 매니페스트는 이렇다.
+
 ```toml
 id = "local.blocked-watch"
 name = "Blocked Watch"
@@ -268,12 +274,31 @@ contexts = ["workspace"]
 command = ["python3", "blocked.py"]
 ```
 
-스크립트는 위의 `call()` 과 거의 같다. 딱 한 군데만 다르다.
+당시 쓴 `blocked.py` 원본은 남아 있지 않다. 아래는 0.9.0 스키마에 맞춰 같은 일을 하도록 다시 쓴 예시다.
+가짜 소켓 서버로 응답 처리만 확인했고, 실제 Herdr 에 붙여 돌린 코드는 아니다.
 
 ```python
+import json, os, socket, sys
+
 sock_path = os.environ.get("HERDR_SOCKET_PATH")
 if not sock_path:
     sys.exit("HERDR_SOCKET_PATH 가 없다 — Herdr 가 띄운 게 맞나?")
+
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+    s.settimeout(10)
+    s.connect(sock_path)
+    s.sendall(b'{"id":"blocked-1","method":"agent.list","params":{}}\n')
+    reply = json.loads(s.makefile(encoding="utf-8").readline())
+
+if "error" in reply:
+    sys.exit(f"agent.list 실패: {reply['error']}")
+
+agents = reply["result"]["agents"]
+blocked = [a for a in agents if a["agent_status"] == "blocked"]
+print(f"전체 {len(agents)}개 중 막힌 것 {len(blocked)}개")
+for a in blocked:
+    title = a.get("terminal_title_stripped") or ""
+    print(f"  - {a['pane_id']} {a.get('agent')} {title}")
 ```
 
 **소켓 경로를 박아 넣지 않는다.** Herdr 가 실행할 때 환경변수로 주입한다.
@@ -298,7 +323,7 @@ GitHub 에 올리고 토픽을 달고 인덱싱 30분을 기다릴 필요가 없
 
 ## 실행하다 만난 함정
 
-액션을 부르려는데 세 번 틀렸다. 헬프는 이렇게 적혀 있다.
+액션을 부르려는데 세 번 틀렸다. 도움말은 이렇게 적혀 있다.
 
 ```
 Usage: herdr plugin action invoke [OPTIONS] <ACTION_ID>
@@ -314,18 +339,23 @@ herdr plugin action invoke --plugin local.blocked-watch list-blocked   # unknown
 herdr plugin action invoke --plugin=local.blocked-watch list-blocked   # unknown option
 ```
 
-정답은 **가장 단순한 형태**였다.
+액션 ID 만 주자 실행됐다.
 
 ```bash
 herdr plugin action invoke list-blocked
 ```
 
-💡 **`--plugin` 은 헬프에 적혀 있지만 파서가 받지 않는다** (0.9.0 실측).
-같은 플러그인 ID 를 콜론으로 붙이면(`local.blocked-watch:list-blocked`)
-`plugin_action_not_found` 가 난다. 액션 ID 만 준다.
+원인은 **인자 순서**다. 도움말의 `[OPTIONS] <ACTION_ID>` 는 옵션을 먼저 쓰는 것처럼 보인다.
+하지만 [0.9.0 의 파서](https://github.com/herdrdev/herdr/blob/v0.9.0/src/cli/plugin.rs)는 첫 인자를 무조건 액션 ID 로 읽고, 그 뒤에서만 `--plugin` 을 찾는다.
+[CLI 문서](https://herdr.dev/tui/docs/cli-reference/)의 형식은 이렇다.
 
-헬프를 믿고 세 번 틀린 셈인데, 이건 문서가 얇아서 생긴 문제가 아니다.
-**헬프와 구현이 어긋나 있다.** 문서가 두꺼웠어도 똑같이 틀렸을 것이다.
+```bash
+herdr plugin action invoke list-blocked --plugin local.blocked-watch
+herdr plugin action invoke local.blocked-watch.list-blocked   # 액션 이름이 겹칠 때. 점으로 잇는다
+```
+
+이 두 형태는 문서와 소스에서 확인했고 직접 실행하지는 않았다.
+콜론으로 이은 `local.blocked-watch:list-blocked` 는 `plugin_action_not_found` 로 끝났다.
 
 ### 부르지 않은 정보가 딸려온다
 
@@ -353,6 +383,8 @@ herdr plugin log list
  "stderr":"", "stdout":"전체 7개 중 막힌 것 0개\n  - wE:p1 idle …"}
 ```
 
+이 로그는 당시 원본이 낸 것이다. 모든 판을 찍던 버전이라, 막힌 판만 찍는 위 예시와 출력이 다르다.
+
 `exit_code: 0`. 소켓까지 닿아 7개를 읽어왔다.
 시작과 끝 타임스탬프 차이가 **119ms** — 파이썬 프로세스 기동까지 포함한 값이다.
 
@@ -361,42 +393,32 @@ herdr plugin log list
 
 ## 알고 쓸 것
 
-⚠️ **이 API 는 공식 문서에 없는 표면이다.** 스키마에 `protocol: 22`,
-`schema_version: 1` 이 박혀 있는데, 문서화되지 않았다는 것은 **예고 없이 바뀔 수 있다**는
-뜻이다. 버전을 확인하지 않고 스크립트를 짜두면 업데이트 한 번에 조용히 깨진다.
+[문서](https://herdr.dev/tui/docs/socket-api/)는 JSON API 를 쓰는 쪽에 두 가지를 요구한다. 모르는 필드는 무시하고, 지원하지 않는 메서드는 일반 오류로 처리하는 것이다.
+위 코드가 필요한 필드만 꺼내고 `error` 를 먼저 보는 이유다. 버전이 다른 서버에 붙일 때는 `ping` 의 `version` 과 `protocol` 을 먼저 확인한다.
 
-앞 글에서 Collie 의 `promptBinding` 을 다룰 때와 같은 처리를 한다 —
-쓰되, 무엇에 기대고 있는지 적어둔다.
-
-그리고 이 글에서 알아낸 것 중 **설계 의도를 개발자에게 확인한 것은 하나도 없다.**
-전부 스키마와 실측에서 나온 관찰이다. `agent.wait` 이 왜 블로킹인지,
-`--plugin` 이 왜 안 받는지는 추측일 뿐 확인된 바 없다.
+문서의 표에 없고 스키마에만 있는 메서드는 문서로 설명되지 않은 것이다. 플러그인에는 표에 있는 메서드를 먼저 쓴다.
 
 ## 정리
 
-- 공식 문서의 API 페이지는 엔드포인트 **0개**. `herdr api schema --json` 은 **275KB**
-- 그 안에 메서드 **102개**, 타입 정의 **121개**
-- 소켓은 JSON Lines, 핸드셰이크 없음. 권한은 `600` 으로 내 계정 전용
-- `AgentStatus` 는 `idle` · `working` · `blocked` · `done` · `unknown` **5종**
-- `agent.wait` 은 폴링이 아니라 **블로킹** — 즉시 0.030초 / 타임아웃 4.062초
-- `agent_session` 이 판이 아니라 **대화 UUID** 를 들고 있다
-- 플러그인은 `herdr plugin link` 로 마켓 없이 붙는다. 액션 실행 **119ms**
-- 함정: `--json`+`--output` 동시 불가 / 스키마에 원시 개행 / `--plugin` 은 헬프에만 있다
-
-문서가 얇았던 게 오히려 나았다. 번역했으면 반 페이지를 옮기고 끝났을 것이고,
-**이 102개는 영영 못 봤을 것이다.**
+- 메서드 이름은 문서에서, 파라미터와 응답 구조는 `herdr api schema --json` 에서 본다
+- 소켓은 JSON Lines 이고 핸드셰이크가 없다. 권한은 `600` 으로 내 계정 전용이다
+- `agent.wait` 은 요청을 붙잡고 기다린다. 조건을 이미 만족하면 0.030초, 4초 제한에 걸리면 4.062초였다
+- `agent.list` 의 `agent_status` 가 `blocked` 인 항목이 사람 손을 기다리는 에이전트다
+- 플러그인은 `herdr plugin link` 로 마켓 없이 붙인다. 액션 실행은 119ms 였다
+- 액션 ID 를 먼저, `--plugin` 은 뒤에 쓴다
+- 스키마는 `echo` 를 거치지 않고 파일로 바로 받는다
 
 ---
 
 같이 읽을 글:
-[Herdr 란](/AI/Claude/herdr란.html) ·
-[폰에서 에이전트를 조종했다 — Collie](/AI/Claude/collie-폰에서-에이전트-조종.html) ·
-[SSH 로는 되는데 Herdr 만 못 찾는다](/Linux/zshenv-비대화식-ssh-path.html)
+[Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html) ·
+[Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html) ·
+[비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 
 ### 연재 목록
 
 1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
-2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+2. [에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 3. 에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기 (이 글)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. [에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인](/Infra/VAPID-란.html)

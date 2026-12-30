@@ -1,83 +1,113 @@
 ---
-title:  "에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정"
-subtitle: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
-description: "원격 호스트의 .zshenv에 ~/.local/bin을 추가해 비대화식 SSH에서도 herdr를 찾도록 했다"
+title:  "에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정"
+subtitle: "접속하면 되는데 ssh 호스트 명령 으로 부르면 command not found 가 날 때, zsh 가 읽는 설정 파일을 확인하고 PATH 를 .zshenv 로 옮기는 방법을 정리했다"
+description: "접속하면 되는데 ssh 호스트 명령 으로 부르면 command not found 가 날 때, zsh 가 읽는 설정 파일을 확인하고 PATH 를 .zshenv 로 옮기는 방법을 정리했다"
 categories:
   - Linux
 tags:
   - 셸 환경 설정
 
 date: 2026-09-08
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/herdr_card.png"
 ---
 
-## 한 줄로
+## 결론부터
 
-`~/.local/bin` 을 `.zshrc` 에 넣었는데도 원격 도구가 바이너리를 못 찾았다.
-**비대화식(non-interactive) SSH 에서 zsh 는 `.zshrc` 를 읽지 않는다.** `.zshenv` 에 넣어야 했다.
+SSH 로 접속해서 치면 되는 명령이 `ssh <호스트> '<명령>'` 이나 원격 도구로 부르면 `command not found` 가 난다면, 원격 셸이 zsh 인지와 PATH 를 어느 파일에 적었는지부터 본다. **비대화식(non-interactive, 사람이 입력하지 않는) SSH 에서 zsh 는 `.zshrc` 를 읽지 않는다.**
 
-"내가 SSH 로 직접 들어가면 멀쩡한데 프로그램만 못 찾는다"는 상태가 여기서 나온다.
-내가 들어갈 때는 대화형 셸이라 `.zshrc` 가 읽히고, 프로그램이 붙을 때는 안 읽히기 때문이다.
+원격 호스트의 `~/.zshenv` 에 PATH 를 적으면 된다.
 
----
+```bash
+# 원격 호스트에서 한 번 실행한다
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshenv
+```
 
-## 무엇을 하려던 것인가
+확인은 접속해서 하지 않고 같은 비대화식으로 한다.
 
-Herdr(코딩 에이전트용 터미널 멀티플렉서) 0.9.0 에 다중 머신(SSH) 통합이 들어왔다.
-로컬 세션과 SSH 로 붙은 원격 머신을 한 창에서 관리하는 기능이다.
+```bash
+ssh -o BatchMode=yes <호스트> 'echo $SHELL; echo $PATH; command -v <명령> || echo NOT_FOUND'
+```
 
-이걸 Tailscale 로 연결해 둔 개인 맥미니에 붙였다.
+- `BatchMode=yes` 는 비밀번호나 확인 질문이 필요하면 기다리지 않고 실패하게 한다. 프로그램이 붙을 때와 같은 조건이다
+- 작은따옴표로 감싸야 `$PATH` 를 로컬이 아니라 원격 셸이 펼친다
+- `$SHELL` 이 `zsh` 로 끝나지 않으면 아래 "zsh 가 아니면 파일이 다르다" 로 간다
 
-| 항목 | 값 |
+## zsh 는 켜진 방식에 따라 다른 파일을 읽는다
+
+[zsh 문서](https://zsh.sourceforge.io/Doc/Release/Files.html)의 순서를 zsh 5.9 에서 확인했다. 파일마다 자기 이름을 출력하게 하고 네 가지 방식으로 켰다.
+
+| 켜는 방식 | 예 | 읽은 파일 (순서대로) |
+|---|---|---|
+| **비로그인 + 비대화식** | `ssh 호스트 '명령'`, `zsh -c`, zsh 스크립트 | `.zshenv` |
+| 로그인 + 비대화식 | `zsh -lc '명령'` | `.zshenv` → `.zprofile` → `.zlogin` |
+| 비로그인 + 대화형 | 셸 안에서 `zsh` 를 또 실행 | `.zshenv` → `.zshrc` |
+| 로그인 + 대화형 | `ssh 호스트` 로 접속, macOS 터미널을 염 | `.zshenv` → `.zprofile` → `.zshrc` → `.zlogin` |
+
+`ssh 호스트 '명령'` 은 로그인 셸 대신 [그 명령을 실행한다](https://man.openbsd.org/ssh.1). 그래서 첫 줄에 해당한다. `.zprofile` 에 적은 PATH 도 이때는 읽히지 않는다.
+
+확인이 엇갈리는 이유도 이 표에 있다. 사람이 접속해서 `<명령> --version` 을 치면 네 번째 줄이라 되고, 프로그램이 부르면 첫 번째 줄이라 안 된다. 접속해서 확인하면 문제가 보이지 않는다.
+
+## 어디를 고칠지 고른다
+
+| 상황 | 방법 | 한계 |
+|---|---|---|
+| 원격 도구가 여러 명령을 이름으로 부른다 | `~/.zshenv` 에 PATH 를 적는다 | 모든 zsh 가 읽으므로 PATH 처럼 가벼운 것만 둔다 |
+| 내 스크립트에서 한두 개만 부른다 | `ssh 호스트 '~/.local/bin/<명령>'` 처럼 경로를 적는다 | 그 명령이 안에서 다른 명령을 이름으로 부르면 다시 걸린다 |
+| 원격 파일을 고칠 수 없고 PATH 가 `.zprofile` 에 있다 | `ssh 호스트 "zsh -lc '<명령>'"` | `.zshrc` 에만 적은 PATH 는 여전히 안 읽힌다 |
+| PATH 가 `.zshrc` 에만 있다 | `ssh 호스트 "zsh -ic '<명령>'"` 로 급한 확인만 한다 | 프롬프트·플러그인 초기화까지 실행된다. 상시로 쓰지 않는다 |
+
+네 방법 모두 홈 디렉터리를 새로 만들어 `~/.local/bin` 의 실행 파일을 찾는지로 확인했다. 원격 접속 없이 로컬 zsh 를 같은 방식으로 켠 결과다.
+
+## .zshenv 에 넣을 때 주의할 것
+
+### 출력하는 명령을 넣지 않는다
+
+`.zshenv` 는 `rsync` 나 `scp` 가 원격에서 셸을 켤 때도 읽힌다. `echo welcome` 한 줄을 넣고 `rsync` 를 돌리면 그 글자가 프로토콜에 섞여 멈춘다. macOS 의 openrsync 에서는 이렇게 나왔고 파일은 복사되지 않았다.
+
+```text
+rsync(75665): error: unexpected tag -7 (0x1d), len 29
+```
+
+### 셸을 겹쳐 켜면 같은 경로가 쌓인다
+
+`.zshenv` 는 셸을 켤 때마다 실행된다. `zsh` 안에서 `zsh` 를 세 번 겹치면 `~/.local/bin` 도 PATH 에 세 번 들어간다. 동작에는 문제가 없지만 지저분하면 중복을 지우는 한 줄을 앞에 둔다.
+
+```bash
+# ~/.zshenv
+typeset -U path PATH                    # 같은 경로는 하나만 남긴다
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### macOS 로그인 셸에서는 순서가 바뀐다
+
+macOS 의 로그인 셸은 `.zshenv` 다음에 `/etc/zprofile` 의 `path_helper` 를 돌려 시스템 경로를 앞으로 옮긴다. `.zshenv` 에만 적으면 `~/.local/bin` 의 자리가 갈린다.
+
+| 셸 | `~/.local/bin` 의 위치 |
 |---|---|
-| 클라이언트 | 회사 맥 (macOS, arm64), Herdr 0.9.0 |
-| 원격 | 개인 맥미니 (macOS, arm64) |
-| 연결 | Tailscale, `active; direct` (릴레이 경유 아님) |
-| 인증 | macOS 원격 로그인 + 공개키 |
+| `zsh -c` (비로그인) | 맨 앞 |
+| `zsh -l -c` (로그인) | 시스템 경로 뒤 |
 
-한 가지 짚어둘 것 — **Tailscale 의 SSH 기능은 꺼져 있다**(`TailscaleSSHEnabled: None`).
-Tailscale 은 네트워크 경로만 뚫어주고, 실제 접속은 macOS 기본 원격 로그인이 받는다.
+시스템에도 같은 이름의 명령이 있으면 접속했을 때와 원격으로 부를 때 다른 버전이 실행될 수 있다. `.zshrc` 에 원래 있던 줄은 지우지 말고 `.zshenv` 에 추가한다. 그러면 접속한 셸에서도 다시 맨 앞에 온다.
 
-그리고 이 편이 Herdr 에 맞다. Herdr 는 끊기면 배경에서 다시 붙는데,
-그 재접속이 **비대화식**이라 비밀번호를 물어볼 창구가 없다. 키 인증이 필요하다.
-(공식 문서도 passphrase 걸린 키는 `ssh-add` 를 먼저 하라고 적어 뒀다. 같은 이유다.)
+## zsh 가 아니면 파일이 다르다
 
----
+- **bash** — `sshd` 가 켠 비대화식 bash 는 [`~/.bashrc` 를 읽는다](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)고 매뉴얼에 적혀 있다. 배포판의 기본 `.bashrc` 앞부분에 대화형이 아니면 바로 끝내는 코드(`case $- in *i*) ;; *) return;; esac` 같은 것)가 있으면 PATH 를 **그 위에** 적는다
+- **cron** — SSH 와 달리 기본으로 `/bin/sh` 를 쓴다. `.zshenv` 를 고쳐도 소용없다. crontab 에 `PATH=` 를 적거나 절대경로로 부른다
 
-## 설치 — 첫 줄 에러는 에러가 아니었다
+## 실제로 걸린 곳: 원격 Herdr 설치
+
+[Herdr](/AI/Claude/herdr란.html)(코딩 에이전트용 터미널 멀티플렉서) 0.9.0 으로 회사 맥에서 개인 맥미니에 붙을 때 이 문제를 만났다. 두 맥은 Tailscale 로 연결돼 있고, 접속은 macOS 기본 원격 로그인과 공개키로 한다.
 
 ```
 $ herdr machine add <맥미니> --label "맥미니"
-could not inspect the running remote herdr server on <맥미니> (session default)
-before installing: could not parse remote server status JSON from ``: EOF while parsing a value at line 1 column 0
-continue installing the remote herdr binary? [y/N] y
-matching herdr 0.9.0 is not installed on <맥미니> (session default) for macos-aarch64.
-Install the current local herdr binary to "$HOME/.local/bin/herdr"? [Y/n] y
+...
 herdr: installed remote binary to ~/.local/bin/herdr, but the remote shell does not resolve `herdr` to that path
 Saved SSH machine <ID>. Remote server is ready.
 ```
 
-첫 줄의 `` could not parse remote server status JSON from ` `` 는 **아무것도 없는 응답**을
-JSON 으로 파싱하려다 난 것이다. **원격에서 상태 응답이 비어 있었고**, 바로 다음 줄이 맞는 버전이 설치돼 있지 않다고 하니 상태를 돌려줄 서버가 떠 있지 않았던 것으로 보인다.
-그래서 바로 다음 줄에서 설치 여부를 물어본다. 정상 흐름이고, 마지막 줄도 `Remote server is ready` 다.
-
-설치가 대화형 프롬프트로 물어보는 것도 설계다. 문서에 따르면 설치·교체는 **대화형 터미널에서만**
-물어보고, 배경 연결은 절대 스스로 설치하지 않는다. 자고 있는 사이에 바이너리가 갈리지 않는다는 뜻이다.
-
-문제는 마지막에서 두 번째 줄이다.
-
-```
-installed remote binary to ~/.local/bin/herdr, but the remote shell does not resolve `herdr` to that path
-```
-
-설치는 됐는데 **`herdr` 라는 이름으로는 해석이 안 된다.**
-
----
-
-## 본론 — 왜 `.zshrc` 가 아니라 `.zshenv` 인가
-
-Herdr 가 접속할 때와 같은 조건, 즉 비대화식으로 직접 확인해 봤다.
+설치는 됐지만 `herdr` 라는 이름으로는 찾지 못한다는 경고다. `~/.local/bin` 은 맥미니의 `.zshrc` 에 이미 있었다. 비대화식으로 다시 재니 PATH 에 없었다.
 
 ```
 $ ssh -o BatchMode=yes <맥미니> 'echo $PATH; command -v herdr || echo NOT_FOUND'
@@ -85,44 +115,7 @@ $ ssh -o BatchMode=yes <맥미니> 'echo $PATH; command -v herdr || echo NOT_FOU
 NOT_FOUND
 ```
 
-`~/.local/bin` 이 PATH 에 없다. 그런데 `.zshrc` 에는 넣어 뒀다.
-
-### zsh 는 셸 종류마다 다른 파일을 읽는다
-
-zsh 가 시작할 때 무엇을 읽는지는 셸이 **어떤 종류로 켜졌는가**에 달려 있다.
-
-| 셸 종류 | 언제 | `.zshenv` | `.zshrc` |
-|---|---|---|---|
-| 로그인 + 대화형 | 터미널을 열고 SSH 로 들어감 | 읽음 | 읽음 |
-| 비로그인 + 대화형 | 셸 안에서 `zsh` 를 또 실행 | 읽음 | 읽음 |
-| **비대화식** | **`ssh 호스트 '명령'`, 스크립트, 프로그램의 원격 실행** | **읽음** | **안 읽음** |
-
-`.zshrc`는 **zsh의 대화형 셸 설정 파일**이다.
-프롬프트 모양, 별칭, 자동완성처럼 사람이 앞에 앉아 있을 때만 의미가 있는 것들의 자리다.
-사람이 없는 비대화식 셸에서는 읽을 이유가 없으니 zsh 가 건너뛴다.
-
-`.zshenv` 는 **env — 환경변수**다. 어떤 종류로 켜지든 항상 읽힌다.
-이 원격 실행에서도 필요한 PATH 설정은 `.zshrc`만으로는 부족해 `.zshenv`에 두었다.
-
-### 이게 만드는 증상
-
-이 차이가 특히 헷갈리는 이유는 **사람이 확인하는 경로와 프로그램이 쓰는 경로가 다르기** 때문이다.
-
-- 내가 `ssh <맥미니>` 로 들어가서 `herdr --version` → **된다.** 대화형이라 `.zshrc` 가 읽혔다.
-- Herdr 가 배경에서 붙어 명령을 실행 → **못 찾는다.** 비대화식이라 안 읽혔다.
-
-들어가서 확인해 보면 멀쩡하니 "설정은 맞는데 프로그램이 이상하다"로 결론이 나기 쉽다.
-확인 자체를 같은 조건에서 해야 보인다. 그래서 위에서 `ssh -o BatchMode=yes <호스트> '명령'` 형태로 쟀다.
-
-### 조치
-
-맥미니에서 한 줄이다.
-
-```
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshenv
-```
-
-검증은 다시 **같은 비대화식 조건**으로 했다.
+`.zshenv` 에 한 줄을 넣고 같은 조건으로 확인했다.
 
 ```
 $ ssh -o BatchMode=yes <맥미니> 'command -v herdr; herdr --version'
@@ -130,75 +123,20 @@ $ ssh -o BatchMode=yes <맥미니> 'command -v herdr; herdr --version'
 herdr 0.9.0
 ```
 
----
+경고가 떴을 때도 마지막 줄은 `Remote server is ready` 였고 원격 세션은 붙었다. 그래서 넘기기 쉽지만, 비대화식 셸에서 `herdr` 를 이름으로 부르는 스크립트는 고치기 전까지 실패한다.
 
-## 그런데 왜 연결은 처음부터 됐나
-
-경고가 떴는데도 `Remote server is ready` 였고, 실제로 원격 세션이 붙었다.
-
-Herdr 가 머신 프로필에 **절대경로**를 기억해 두고 그걸로 실행하기 때문이다.
-`~/.local/bin/herdr` 를 통째로 알고 있으면 PATH 탐색이 필요 없다.
-
-즉 이 경고는 **"지금 안 된다"가 아니라 "이름으로 찾는 경로만 안 된다"** 는 뜻이다.
-당장은 굴러가지만, 원격 셸에서 `herdr` 를 직접 치거나 절대경로가 아닌 방식으로 부르는
-자리에서는 걸린다. 고쳐두는 게 맞다.
-
----
-
-## 세션 공유 실험 — 서버는 둘, 세션은 하나
-
-붙이고 나니 궁금해졌다. **SSH 로 붙은 Herdr 와 맥미니에서 직접 켠 Herdr 는 같은 것인가?**
-
-맥미니 서버에 `공유테스트` 라는 워크스페이스를 만들고 양쪽에서 조회해 봤다.
-
-| 어디서 조회 | 결과 |
-|---|---|
-| 맥미니 서버 | `['~', '공유테스트']` — 보임 |
-| 회사 맥(로컬) 서버 | 기존 12개 그대로. `공유테스트` 없음 |
-
-**서버가 두 개이고 각자 자기 것만 갖는다.** 합쳐지는 게 아니다.
-
-ID 도 서로 겹친다. 양쪽 다 `w2` 가 있는데 서로 다른 워크스페이스다.
-공식 문서도 못을 박아 뒀다 — *"Workspace, tab, pane IDs … are scoped to one server"*.
-`w2` 라는 ID 는 어느 서버에서 부르는가에 따라 다른 것을 가리킨다.
-
-그럼 무엇이 공유되는가. **세션이다.**
-
-맥미니의 `default` 세션에 회사 맥이 창을 하나 더 붙여서 보는 구조다.
-맥미니 앞에서 직접 `herdr` 를 켜도 같은 `default` 세션(같은 소켓)에 붙는다.
-맥미니에서 돌리던 에이전트를 회사 맥에서 그대로 이어 보게 되는데,
-정확히는 세션이 "이어지는" 게 아니라 **애초에 끊긴 적이 없다.**
-
-0.9.0 에서 `--no-session` 모드가 삭제되고 모든 실행이 배경 서버에 붙게 된 것과 같은 방향이다.
-붙는 창이 로컬이든 SSH 너머든, 세션은 서버에 남는다.
-
----
-
-## 알고 있어야 할 제약
-
-**프로필은 한 세션만 겨냥한다.** 위 출력에도 `(session default)` 가 찍혀 있다.
-맥미니에서 `herdr --session 딴이름` 으로 켜면 그 세션은 회사 맥에서 안 보인다.
-
-**CLI 는 사이드바 선택을 따라가지 않는다.** 로컬에서 `herdr workspace list` 를 치면
-사이드바가 원격 머신을 보고 있어도 **로컬 것**이 나온다.
-화면이 원격을 보고 있다고 명령어까지 원격으로 가지는 않는다.
-
-여기에 실험용으로 만든 `공유테스트` 워크스페이스는 지워 원상복구했다.
-
----
+Herdr 는 끊긴 연결을 배경에서 다시 붙인다. 이때 비밀번호를 물을 곳이 없으므로 키 인증이 필요하고, 암호가 걸린 키는 [먼저 `ssh-add` 로 올려 둔다](https://herdr.dev/tui/docs/connecting-machines/). 원격에 붙은 뒤 서버와 세션이 어떻게 나뉘는지는 [1편](/AI/Claude/herdr란.html)에 적었다.
 
 ## 정리
 
-- 원격 도구가 바이너리를 못 찾으면 **같은 비대화식 조건으로 다시 재본다.**
-  `ssh -o BatchMode=yes <호스트> 'echo $PATH; command -v <명령>'`
-- 비대화식 원격 실행에도 필요한 PATH 는 `.zshrc` 만으로는 부족하니 `.zshenv` 에 둔다. `.zshrc` 는 사람이 앞에 있을 때만 읽힌다.
-- 절대경로를 기억하는 도구는 이 문제가 있어도 일단 동작한다. 경고를 무시하기 쉬운 구조다.
-- 다중 머신은 서버를 합치는 게 아니라 **각 서버의 세션에 창을 더 붙이는 것**이다. ID 는 서버마다 따로 논다.
+1. `ssh -o BatchMode=yes <호스트> 'echo $PATH; command -v <명령>'` 으로 **프로그램과 같은 조건에서** 잰다
+2. zsh 라면 비대화식에 필요한 PATH 를 `~/.zshenv` 에 적는다. 출력하는 명령은 넣지 않는다
+3. 1번을 다시 돌려 경로가 나오는지 본다
 
 ### 연재 목록
 
 1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
-2. 에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정 (이 글)
+2. 에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정 (이 글)
 3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. [에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인](/Infra/VAPID-란.html)

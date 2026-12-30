@@ -10,6 +10,7 @@ tags:
   - 아웃박스 패턴
 
 date: 2026-12-17 16:06
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -45,7 +46,7 @@ Kafka 4.4.0 기준이다.
 
 > This represents an SLA on how soon consumers must read their data.
 
-SLA(Service Level Agreement, 지켜야 할 수준을 약속한 값)라는 단어 그대로, 보존 기간은 소비자가 이 안에 읽어야 하는 기한이다. 장애로 멈춘 소비자를 보존 기간 안에 되살리지 못하면 그 사이 메시지는 다시 읽을 수 없다. 어제 처리한 이벤트를 다시 처리해야 할 때도 같다. 다시 읽을 수 있는지는 그 이벤트가 아직 보존 기간 안에 있는지에 달려 있다.
+SLA(Service Level Agreement, 지켜야 할 수준을 약속한 값)라는 단어 그대로, 보존 기간은 소비자가 이 안에 읽어야 하는 기한이다. 소비자가 멈춘 채 복구가 늦어지면, 그 사이 메시지 가운데 먼저 들어온 것부터 지워져 읽지 못하게 된다. 어제 처리한 이벤트를 다시 처리해야 할 때도 같다. 다시 읽을 수 있는지는 그 이벤트가 로그에 아직 남아 있는지에 달려 있다. 크기 한도를 걸었다면 보존 기간 안에도 지워질 수 있다.
 
 `retention.bytes` 는 이름과 달리 토픽 전체가 아니라 파티션 단위다.
 
@@ -101,7 +102,7 @@ SLA(Service Level Agreement, 지켜야 할 수준을 약속한 값)라는 단어
 - 로그의 최근 구간(head, 로그 끝 쪽)을 따라 읽고 있는 소비자는 쓰인 메시지를 전부 본다. 오프셋도 연속이다
 - 순서는 바뀌지 않는다. "Compaction will never re-order messages, just remove some."
 - 메시지의 오프셋은 바뀌지 않는다. 압축으로 지워진 오프셋을 가리켜도 유효한 위치로 취급한다
-- 처음부터 읽는 소비자는 모든 키의 **최소한 마지막 상태**를 쓰인 순서대로 본다
+- 처음부터 읽는 소비자는 모든 키의 **최소한 마지막 상태**를 쓰인 순서대로 본다. 지운 키의 삭제 표시까지 보려면 `delete.retention.ms` 안에 로그 끝까지 읽어야 한다(아래 툼스톤 절)
 
 마지막 항목의 "최소한(at least)" 은 키마다 1건만 남는다는 뜻이 아니다. 압축은 백그라운드 스레드 풀(log cleaner)이 따로 돌리고, 아직 압축되지 않은 최근 구간(head)에는 같은 키의 값이 여러 건 남아 있다. 키당 정확히 1건을 기대하고 소비자를 짜면 안 된다.
 
@@ -116,11 +117,11 @@ SLA(Service Level Agreement, 지켜야 할 수준을 약속한 값)라는 단어
 | 설정 | 기본값 | 뜻 | 도입 |
 |---|---|---|---|
 | `min.compaction.lag.ms` | 0 | 메시지가 압축되지 않고 남아 있는 최소 시간 | 0.10.1.0 ([KIP-58](https://cwiki.apache.org/confluence/display/KAFKA/KIP-58+-+Make+Log+Compaction+Point+Configurable)) |
-| `max.compaction.lag.ms` | Long.MAX_VALUE | 메시지가 압축되지 않고 남을 수 있는 최대 시간 | 2.3.0 (KIP-354, [KAFKA-7321](https://archive.apache.org/dist/kafka/2.3.0/RELEASE_NOTES.html)) |
+| `max.compaction.lag.ms` | Long.MAX_VALUE | 메시지가 압축 대상이 되기까지 걸리는 최대 시간 | 2.3.0 (KIP-354, [KAFKA-7321](https://archive.apache.org/dist/kafka/2.3.0/RELEASE_NOTES.html)) |
 
-활성 세그먼트를 압축하지 않기 때문에, 4.4 문서는 압축 토픽에서 `max.compaction.lag.ms` 가 롤링 시점에도 관여한다고 적는다. 시간 기준 롤링은 `segment.ms` 와 `max.compaction.lag.ms` 중 작은 값에서 일어난다. 오래된 값이 일정 시간 안에 지워져야 하는 토픽이면 이 값을 줄인다.
+활성 세그먼트를 압축하지 않기 때문에, 4.4 문서는 압축 토픽에서 `max.compaction.lag.ms` 가 롤링 시점에도 관여한다고 적는다. 시간 기준 롤링은 `segment.ms` 와 `max.compaction.lag.ms` 중 작은 값에서 일어난다. 오래된 값을 더 일찍 지우고 싶은 토픽이면 이 값을 줄인다. 다만 삭제 시한을 보장하지는 않는다. log cleaner 스레드가 밀리거나 압축이 오래 걸리면 실제 삭제는 더 늦어진다.
 
-log cleaner 는 로그를 처음부터 끝까지 다시 복사하면서 뒤에 같은 키가 또 나오는 레코드를 빼고, 새로 만든 세그먼트로 바로 바꿔 끼운다. 그래서 추가로 필요한 디스크는 로그 전체가 아니라 세그먼트 하나 크기라고 문서는 쓴다. 이 cleaner 를 켜고 끄던 `log.cleaner.enable` 은 4.1.0 에서 deprecated 됐고, 업그레이드 노트는 false 로 두지 말라고 적는다 (KIP-1148).
+log cleaner 는 활성 세그먼트를 뺀 로그를 앞에서부터 다시 복사하면서 뒤에 같은 키가 또 나오는 레코드를 빼고, 새로 만든 세그먼트로 바로 바꿔 끼운다. 그래서 추가로 필요한 디스크는 로그 전체가 아니라 세그먼트 하나 크기라고 문서는 쓴다. 이 cleaner 를 켜고 끄던 `log.cleaner.enable` 은 4.1.0 에서 deprecated 됐고, 업그레이드 노트는 false 로 두지 말라고 적는다 (KIP-1148).
 
 ### 툼스톤과 delete.retention.ms
 
@@ -130,11 +131,11 @@ log cleaner 는 로그를 처음부터 끝까지 다시 복사하면서 뒤에 �
 
 > it is possible for a consumer to miss delete markers if it lags by more than delete.retention.ms.
 
-압축 토픽을 읽어 다른 저장소에 상태를 복제하는 소비자가 `delete.retention.ms` 보다 오래 밀리면, 삭제된 키를 자기 쪽에서 지우지 못한 채 남는다. 토픽 설정 문서도 이 값을 "처음부터 읽기 시작한 소비자가 마지막 상태의 온전한 스냅숏을 얻으려면 이 안에 읽기를 끝내야 하는 시간" 으로 설명한다.
+압축 토픽을 읽어 다른 저장소에 상태를 복제하는 소비자가 `delete.retention.ms` 보다 오래 밀리면 툼스톤을 놓쳐, 원본에서 지운 키가 복제한 저장소에 남을 수 있다. 토픽 설정 문서도 이 값을 "처음부터 읽기 시작한 소비자가 마지막 상태의 온전한 스냅숏을 얻으려면 이 안에 읽기를 끝내야 하는 시간" 으로 설명한다.
 
 ## delete 정책이 맞는 데이터
 
-압축 토픽은 처음부터 읽으면 모든 키의 마지막 값을 얻는다. 그렇다고 이벤트 토픽을 전부 압축으로 바꾸면 재처리가 안 되는 경우가 생긴다.
+압축 토픽을 처음부터 `delete.retention.ms` 안에 끝까지 읽으면 모든 키의 마지막 상태를 얻는다. 그렇다고 이벤트 토픽을 전부 압축으로 바꾸면 재처리가 안 되는 경우가 생긴다.
 
 설계 문서가 압축 토픽에 대해 보장하는 것은 "모든 키의 마지막 값의 전체 스냅숏" 이다. 같은 예약 ID 로 "생성 → 변경 → 취소" 이벤트가 쌓였다면, 압축 뒤에는 "취소" 만 남을 수 있다. 중간 이벤트를 하나씩 다시 처리해야 하는 소비자(이력 집계, 감사 로그)에게 압축 토픽은 재처리 원본이 되지 못한다.
 
@@ -146,7 +147,7 @@ log cleaner 는 로그를 처음부터 끝까지 다시 복사하면서 뒤에 �
 
 ## 다시 읽으려면 소비자 그룹의 오프셋을 되감는다
 
-보존 기간 안에 메시지가 남아 있으면, 소비자 그룹의 커밋 오프셋을 옮겨 다시 읽게 할 수 있다. 명령줄 도구는 `kafka-consumer-groups.sh --reset-offsets` 다 ([운영 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/)). 0.11.0.0 에 [KIP-122](https://cwiki.apache.org/confluence/display/KAFKA/KIP-122%3A+Add+Reset+Consumer+Group+Offsets+tooling)로 들어왔다.
+메시지가 로그에 남아 있으면, 소비자 그룹의 커밋 오프셋을 옮겨 다시 읽게 할 수 있다. 명령줄 도구는 `kafka-consumer-groups.sh --reset-offsets` 다 ([운영 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/)). 0.11.0.0 에 [KIP-122](https://cwiki.apache.org/confluence/display/KAFKA/KIP-122%3A+Add+Reset+Consumer+Group+Offsets+tooling)로 들어왔다.
 
 문서가 붙인 전제는 둘이다.
 
@@ -167,14 +168,16 @@ bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
   --reset-offsets --group my-group --topic topic1 --to-latest
 ```
 
-어제 0시 이후 메시지를 다시 처리하려면 시각으로 옮긴다. 같은 명령에 `--execute` 를 붙여야 실제로 바뀐다.
+어제 0시 이후 메시지를 다시 처리하려면 시각으로 옮긴다. 같은 명령에 `--execute` 를 붙여야 실제로 바뀐다. **시각에 시간대를 적지 않으면 UTC 로 읽는다.** Kafka 가 값 끝에 `Z` 를 붙이기 때문이다 ([Utils.getDateTime](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/common/utils/Utils.java)). 한국 시각 0시를 뜻하고 `2026-12-17T00:00:00.000` 만 적으면 오전 9시부터 읽어 앞의 9시간이 재처리에서 빠진다.
 
 ```bash
-# 지정한 시각을 기준으로 오프셋을 옮긴다. --execute 가 있으므로 실제로 바뀐다. 시각 형식은 YYYY-MM-DDThh:mm:ss.sss
+# 한국 시각 12월 17일 0시로 옮긴다. --execute 가 있으므로 실제로 바뀐다
 bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
   --reset-offsets --group my-group --topic topic1 \
-  --to-datetime 2026-12-17T00:00:00.000 --execute
+  --to-datetime 2026-12-17T00:00:00.000+09:00 --execute
 ```
+
+UTC 로 바꿔 `2026-12-16T15:00:00.000` 이라고 적어도 같다. Kafka 3.9.0 컨테이너에서 메시지 두 건 사이의 한국 시각으로 `--dry-run` 을 돌려 보니, `+09:00` 을 붙이면 둘째 메시지의 오프셋이 나왔고 붙이지 않으면 맨 끝 오프셋이 나왔다.
 
 옮길 위치를 고르는 옵션은 문서에 여덟 개가 있다.
 
@@ -189,7 +192,7 @@ bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
 
 ### 코드에서 시각으로 오프셋을 찾을 때
 
-애플리케이션 안에서 같은 일을 하려면 [KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)의 `offsetsForTimes` 로 시각에 해당하는 오프셋을 구한 뒤 `seek` 으로 옮긴다. `offsetsForTimes` 가 돌려주는 값은 "주어진 타임스탬프보다 크거나 같은 타임스탬프를 가진 가장 이른 오프셋" 이고, 찾지 못한 파티션은 `null` 이다. 소비자에 그 파티션이 할당돼 있지 않아도 호출할 수 있다. 시각 기준이므로 앞에서 본 `CreateTime` / `LogAppendTime` 설정에 따라 결과가 달라진다.
+애플리케이션 안에서 같은 일을 하려면 [KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)의 `offsetsForTimes` 로 시각에 해당하는 오프셋을 구한 뒤 `seek` 으로 옮긴다. `offsetsForTimes` 가 돌려주는 값은 "주어진 타임스탬프보다 크거나 같은 타임스탬프를 가진 가장 이른 오프셋" 이고, 찾지 못한 파티션은 `null` 이다. `offsetsForTimes` 는 그 파티션이 할당돼 있지 않아도 호출할 수 있지만, `seek` 은 할당된 파티션에만 쓸 수 있고 아니면 `IllegalStateException` 이 난다. 시각 기준이므로 앞에서 본 `CreateTime` / `LogAppendTime` 설정에 따라 결과가 달라진다.
 
 ### 커밋 오프셋에도 보존 기간이 있다
 
@@ -237,8 +240,8 @@ local.retention.ms=86400000
 ### 계층별 동작
 
 - Connect — 기본 동작은 오류가 나면 바로 멈추는 것("fail fast")이다 ([Connect 사용자 가이드](https://kafka.apache.org/44/kafka-connect/user-guide/)). `errors.tolerance` 기본값은 `none` 이고, DLQ 토픽 이름도 기본은 비어 있어 아무것도 기록하지 않는다 ([Connect 설정](https://kafka.apache.org/44/configuration/kafka-connect-configs/))
-- Streams — 4.2.0 부터 이 설정을 주고 `DefaultProductionExceptionHandler` 를 쓰면 예외를 일으킨 레코드가 DLQ 토픽으로 간다. 직접 만든 예외 핸들러를 쓰면 DLQ 레코드도 그 핸들러가 만든다 ([Streams 업그레이드 가이드](https://kafka.apache.org/44/streams/upgrade-guide/))
-- share group — 4.4.0 부터 최대 전달 횟수를 넘겨 해제됐거나 소비자가 거부한 레코드를 브로커가 DLQ 토픽에 쓴다. 기능 버전 `share.version` 을 2 로 올려야 켜진다 ([4.4 업그레이드 노트](https://kafka.apache.org/44/getting-started/upgrade/)). 브로커가 DLQ 쓰기를 share group 상태 기록과 원자적으로 하지 않아서, 드물게 한 레코드에 대해 DLQ 레코드가 두 건 이상 생길 수 있다고 KIP-1191 이 적는다
+- Streams — 4.2.0 부터 이 설정을 주고 `DefaultProductionExceptionHandler` 를 쓰면 예외를 일으킨 레코드가 DLQ 토픽으로 간다. 다만 이 핸들러는 재시도할 수 없는 오류에서 [DLQ 레코드를 만들면서 `FAIL` 을 돌려주므로](https://github.com/apache/kafka/blob/4.4.0/streams/src/main/java/org/apache/kafka/streams/errors/DefaultProductionExceptionHandler.java) 처리는 멈춘다. 다음 메시지로 넘어가려면 `RESUME` 을 돌려주는 핸들러를 직접 만든다. 직접 만든 예외 핸들러를 쓰면 DLQ 레코드도 그 핸들러가 만든다 ([Streams 업그레이드 가이드](https://kafka.apache.org/44/streams/upgrade-guide/))
+- share group — 4.4.0 부터 최대 전달 횟수를 넘겨 해제됐거나 소비자가 거부한 레코드의 정보를 브로커가 DLQ 토픽에 쓴다. [기본값은 원본의 토픽·파티션·오프셋 같은 정보만 남기는 것](https://kafka.apache.org/44/operations/basic-kafka-operations/)이라, 원본이 보존 기간을 넘겨 지워지면 DLQ 만으로는 재처리할 수 없다. 키와 값까지 복사하려면 그룹에 `errors.deadletterqueue.copy.record.enable=true` 를 준다. DLQ 토픽 자동 생성도 기본으로 꺼져 있다. 직접 만든 토픽은 이름을 `dlq.`(기본 접두어)로 시작하게 하고 `errors.deadletterqueue.group.enable=true` 를 준다. 기능 버전 `share.version` 을 2 로 올려야 켜진다 ([4.4 업그레이드 노트](https://kafka.apache.org/44/getting-started/upgrade/)). 브로커가 DLQ 쓰기를 share group 상태 기록과 원자적으로 하지 않아서, 드물게 한 레코드에 대해 DLQ 레코드가 두 건 이상 생길 수 있다고 KIP-1191 이 적는다
 - Spring Kafka (Kafka 프로젝트 밖, 보조 출처) — [`DeadLetterPublishingRecoverer`](https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html)가 실패한 레코드를 기본적으로 `<원래 토픽>-dlt` 토픽의 **같은 파티션 번호**로 보낸다. 그래서 DLT(dead-letter topic, Spring Kafka 가 DLQ 토픽을 부르는 이름) 토픽의 파티션 수는 원래 토픽보다 적으면 안 된다. 이 recoverer 를 지정하지 않으면 기본 recoverer 는 재시도가 끝난 레코드를 로그로만 남긴다
 
 어느 쪽이든 DLQ 로 뺀 메시지는 원래 토픽에서 그 뒤에 있던 메시지보다 늦게 처리된다. 같은 키의 뒤 메시지가 먼저 처리된 상태에서 앞 메시지가 나중에 들어올 수 있으니, 재처리하는 쪽이 이 순서를 견디는지 따로 봐야 한다.
@@ -265,7 +268,8 @@ transaction log tailing 방식의 구현 하나로 Debezium 이 있다 ([Outbox 
 | `id` (uuid) | 헤더. 중복 제거에 쓸 수 있다 |
 | `aggregatetype` | 토픽 이름의 일부 (기본 `outbox.event.<값>`) |
 | `aggregateid` | 메시지 키. 같은 키는 같은 파티션으로 가서 순서가 유지된다 |
-| `type`, `payload` | 이벤트 종류와 값 |
+| `payload` | 메시지 값. 기본 설정에서는 이 값만 들어간다 |
+| `type` | 기본으로는 전달되지 않는다. `transforms.outbox.table.fields.additional.placement=type:header` 를 주면 헤더로 간다 (`outbox` 는 SMT 에 붙인 이름) |
 
 [Debezium 블로그의 예제](https://debezium.io/blog/2019/02/19/reliable-microservices-data-exchange-with-the-outbox-pattern/)는 아웃박스 행을 INSERT 한 뒤 같은 트랜잭션에서 바로 DELETE 한다. 릴레이가 테이블 내용이 아니라 트랜잭션 로그를 읽기 때문에 가능한 방식이고, 이 블로그 예제의 구현일 뿐 규칙은 아니다. 같은 글은 이때 DELETE 를 툼스톤으로 내보내지 않는 이유로 "아웃박스 테이블에서 지운 것이 Kafka 토픽의 보존에 영향을 주면 안 되고, 이벤트 토픽의 보존 기간은 Kafka 에서 따로 정한다" 는 취지를 적는다.
 ### 아웃박스 릴레이의 중복 발행과 소비자 멱등
@@ -281,7 +285,7 @@ transaction log tailing 방식의 구현 하나로 Debezium 이 있다 ([Outbox 
 ## 확인하지 못한 것
 
 - 3.8 문서부터 `retention.ms`·`retention.bytes` 설명에 롤링 문장이 들어간 변경이 어느 KIP·JIRA 인지
-- KIP-1034 원문. Streams DLQ 동작은 업그레이드 가이드 기준으로 적었다
+- KIP-1034 원문. Streams DLQ 동작은 업그레이드 가이드와 4.4.0 소스 기준으로 적었다
 - share group DLQ(KIP-1191)에 별도의 운영 준비(production-ready) 표기가 있는지
 - producer snapshot 파일이 무엇을 담는지. 티어드 스토리지 문서는 한계 항목에서 이름만 든다
 
@@ -289,13 +293,13 @@ transaction log tailing 방식의 구현 하나로 Debezium 이 있다 ([Outbox 
 
 | 설정 | 4.4 기본값 | 정하는 것 |
 |---|---|---|
-| `retention.ms` | 7일 | 메시지를 다시 읽을 수 있는 기간 |
+| `retention.ms` | 7일 | 시간 기준으로 세그먼트를 지우는 조건 |
 | `segment.bytes` | 1 GiB | 삭제·압축의 단위가 되는 파일 크기 |
 | `delete.retention.ms` | 1일 | 압축 토픽의 툼스톤이 남는 기간 |
 | `offsets.retention.minutes` | 7일 | 빈 그룹의 커밋 오프셋이 남는 기간 |
 | `local.retention.ms` | -2 (`retention.ms` 를 따름) | 티어드 스토리지에서 로컬 디스크에 두는 기간 |
 
-재처리할 수 있는지는 메시지가 보존 기간 안에 남아 있는지, 그리고 그 토픽이 `delete` 정책인지로 갈린다. 보존 기간은 세그먼트 단위로 적용되므로 설정값보다 늦게 지워질 수 있고, 압축 토픽은 키마다 마지막 값만 보장한다. 다시 읽을 때는 소비자를 멈추고 `--reset-offsets` 를 `--dry-run` 으로 먼저 확인한 뒤 `--execute` 한다.
+재처리할 수 있는지는 메시지가 로그에 남아 있는지, 그리고 그 토픽이 `delete` 정책인지로 갈린다. 보존 기간은 세그먼트 단위로 적용되므로 설정값보다 늦게 지워질 수 있고, 압축 토픽은 키마다 마지막 값만 보장한다. 다시 읽을 때는 소비자를 멈추고 `--reset-offsets` 를 `--dry-run` 으로 먼저 확인한 뒤 `--execute` 한다.
 
 계속 실패하는 메시지는 DLQ 토픽으로 빼는데, Connect·Streams·share group 은 설정으로 제공하고 일반 소비자 그룹은 애플리케이션이나 라이브러리가 만든다. Kafka 에 들어가기 전 DB 와 Kafka 사이의 유실은 아웃박스 패턴이 막는다. 재처리, DLQ 재투입, 아웃박스 릴레이 모두 같은 메시지를 두 번 보낼 수 있으므로 소비자는 멱등으로 만든다.
 

@@ -1,7 +1,7 @@
 ---
 title:  "GROUP BY 기준이 달라 같은 투입량이 두 공정에 중복 반영됐다"
-subtitle: "집계 기준이 다른 두 CTE 를 JOIN 하면 한 행이 여러 행에 붙어 값이 배로 늘어난다. 산출량 비율로 나눠 총량을 맞춘 SQL 과 확인 방법을 정리했다"
-description: "집계 기준이 다른 두 CTE 를 JOIN 하면 한 행이 여러 행에 붙어 값이 배로 늘어난다. 산출량 비율로 나눠 총량을 맞춘 SQL 과 확인 방법을 정리했다"
+subtitle: "투입 1행이 여러 산출 공정에 붙고 공정마다 전액 반영돼 총량이 늘었다. 산출량 비율로 나눠 총량을 맞춘 SQL 과 확인 방법을 정리했다"
+description: "투입 1행이 여러 산출 공정에 붙고 공정마다 전액 반영돼 총량이 늘었다. 산출량 비율로 나눠 총량을 맞춘 SQL 과 확인 방법을 정리했다"
 
 categories:
   - Database
@@ -9,12 +9,11 @@ tags:
   - 회귀 테스트
 
 date: 2026-08-18
-thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
-card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
+last_modified_at: 2026-12-30
 ---
 ## 문제: 같은 투입량이 공정마다 전액 계상됐다
 
-두 CTE의 `GROUP BY` 축이 달랐다.
+제품의 배출량을 원료부터 폐기까지 계산하는 전과정평가(LCA) 서비스에서 생긴 일이다. 한 공정이 만든 반제품을 다른 공정이 투입하면 그 배출량을 이어서 계산한다. 이때 쓰는 두 CTE의 `GROUP BY` 축이 달랐다. `lup` 은 단위공정 테이블, `lca_id` 는 산정 한 건, `match_key` 는 같은 반제품인지 가르는 값이다.
 
 ```sql
 -- 산출 쪽: 공정별
@@ -62,7 +61,7 @@ GROUP BY lup.lca_id, match_key
 
 ## 수정: 안분(pro-rata)
 
-투입 쪽을 공정별로 바꾸는 게 자연스러워 보인다. 그런데 그 안은 택하지 않았다.
+투입 CTE(`sp_input`)를 공정별로 바꾸는 게 자연스러워 보인다. 그런데 그 안은 택하지 않았다.
 
 > `sp_input` 을 단위공정별로 바꾸는 안은 택하지 않았다 — **"A공정 산출을 B공정이 투입"이 정상 시나리오**인데 소비 공정 기준이 되어 매칭이 전부 깨진다.
 
@@ -81,7 +80,16 @@ UP2 = 100 × (100/200) / 100 = 0.5
 총 귀속 = 100×0.5 + 100×0.5 = 100kg  ← 실제 소비량과 일치
 ```
 
-같은 숫자를 작은 테이블로 옮기면 이런 SQL 이 된다. 실제 코드가 아니라 이 글을 위해 만든 예시이고, MySQL 8.4 에서 실행했다.
+같은 숫자를 작은 테이블로 옮기면 이런 SQL 이 된다. 실제 코드가 아니라 이 글을 위해 만든 예시이고, MySQL 9.6 에서 실행했다. 먼저 표와 입력이다.
+
+```sql
+CREATE TABLE output_item (process_id VARCHAR(10), item VARCHAR(20), qty DECIMAL(12,3));
+CREATE TABLE input_item  (process_id VARCHAR(10), item VARCHAR(20), qty DECIMAL(12,3));
+INSERT INTO output_item VALUES ('UP1', '반제품A', 100), ('UP2', '반제품A', 100);
+INSERT INTO input_item  VALUES ('UP3', '반제품A', 100);
+```
+
+배분은 이렇게 한다.
 
 ```sql
 WITH o AS (SELECT process_id, item, SUM(qty) AS out_qty
@@ -91,24 +99,48 @@ WITH o AS (SELECT process_id, item, SUM(qty) AS out_qty
      i AS (SELECT item, SUM(qty) AS in_qty
            FROM input_item GROUP BY item)
 SELECT o.process_id,
-       i.in_qty * (o.out_qty / g.grand_out)             AS allocated,
-       i.in_qty * (o.out_qty / g.grand_out) / o.out_qty AS ratio
+       i.in_qty * o.out_qty / g.grand_out             AS allocated,
+       i.in_qty * o.out_qty / g.grand_out / o.out_qty AS ratio
 FROM o JOIN g ON g.item = o.item LEFT JOIN i ON i.item = o.item;
 -- UP1: allocated 50, ratio 0.5 / UP2: allocated 50, ratio 0.5
 ```
 
+곱셈을 먼저 한다. `DECIMAL` 나눗셈을 먼저 하면 비율이 반올림되고 그 오차가 수량만큼 커진다. 세 공정이 1,000,000 씩 만들고 2,000,000 을 투입하는 데이터에서 `in_qty * (out_qty / grand_out)` 의 합은 1,999,999.8 이었다.
+
 `g` 없이 `i.in_qty / o.out_qty` 로 계산하면 두 공정 모두 1.0 이 나온다. 배분한 값의 합이 원래 투입량과 같은지 보면 이 오류를 바로 찾을 수 있다.
+
+**이 검사는 행이 나오면 실패다.** 배분 식(`a`)만 자기 쿼리의 것으로 바꾸면 통합 테스트에 그대로 쓸 수 있다.
+
+```sql
+WITH o AS (SELECT process_id, item, SUM(qty) AS out_qty
+           FROM output_item GROUP BY process_id, item),
+     g AS (SELECT item, SUM(qty) AS grand_out
+           FROM output_item GROUP BY item),
+     i AS (SELECT item, SUM(qty) AS in_qty
+           FROM input_item GROUP BY item),
+     a AS (SELECT o.item, SUM(i.in_qty * o.out_qty / g.grand_out) AS allocated
+           FROM o JOIN g ON g.item = o.item JOIN i ON i.item = o.item
+           GROUP BY o.item)
+SELECT i.item, i.in_qty, a.allocated
+FROM i LEFT JOIN a ON a.item = i.item
+WHERE a.allocated IS NULL OR ABS(a.allocated - i.in_qty) > 0.001;
+```
+
+- 위 배분 식 — 0행. 투입 100, 배분 합 100
+- `i.in_qty` 를 그대로 더하는 식(`a` 에서 비율을 뺀 것) — `반제품A | 100 | 200` 한 행
+- `allocated IS NULL` — 투입은 있는데 만든 공정이 없거나, 공정은 있어도 산출 합계가 0인 반제품이다. 0으로 나눈 결과는 `NULL` 이 된다. 둘은 `output_item` 에 행이 있는지로 가른다
+- 허용 오차 0.001 — 나눗셈 반올림 때문에 둔다. 수량 단위에 맞춰 정한다
 
 수정 범위를 좁게 유지한 것도 의도적이다.
 
-- `ratio`의 단위 — 여전히 `source_unit_process_id` 기준 → **사용처 조인 키 변경 불필요**
-- `sp_output`은 손대지 않음 → 이를 참조하는 다른 CTE들도 **무영향**
+- `ratio`의 단위 — 여전히 산출 공정 ID(`source_unit_process_id`) 기준 → **사용처 조인 키 변경 불필요**
+- 산출 CTE(`sp_output`)는 손대지 않음 → 이를 참조하는 다른 CTE들도 **무영향**
 
 계산식만 바꾸고 인터페이스는 그대로 뒀다. 그래서 파급이 없다.
 
-## 함정: 같은 계산이 두 곳에 있었다
+## 함정: 같은 계산이 여러 곳에 있었다
 
-이 도메인에는 구현이 두 개다.
+반영할 곳이 두 군데였다.
 
 - **총량** — DB 뷰
 - **브레이크다운(상세)** — Java의 native SQL
@@ -121,7 +153,7 @@ FROM o JOIN g ON g.item = o.item LEFT JOIN i ON i.item = o.item;
 
 > 상세 계산 서비스의 Javadoc 도 **"할당 규칙 변경 시 반드시 양쪽을 함께 수정할 것"** 이라고 명시한다.
 
-이번엔 그 주석 덕에 양쪽을 함께 고쳤다. 다만 근본적으로는 **같은 규칙이 두 곳에 손으로 적혀 있는 구조 자체**가 부채다. 주석은 사람이 읽어야 작동하는 안전장치라, 못 읽으면 그대로 뚫린다.
+이번엔 그 주석 덕에 양쪽을 함께 고쳤다. 그 뒤 화면 표시용 서비스에도 같은 계산이 하나 더 있는 것을 찾았다. 결과는 맞았지만 주석에는 빠져 있어 적어 넣었다. 근본적으로는 **같은 규칙이 여러 곳에 손으로 적혀 있는 구조 자체**가 부채다. 주석은 사람이 읽어야 작동하는 안전장치라, 못 읽으면 그대로 뚫린다.
 
 ## 왜 이 버그가 살아남았나
 
@@ -157,11 +189,10 @@ QueryDSL처럼 타입이 있는 쿼리 API였다면 컬럼명이나 타입 오�
 
 ## 배포에 딸린 조건
 
-조회 경로가 물질화 테이블이라 SQL만 적용해선 화면에 안 나타난다.
+조회 경로가 물질화 테이블이라 SQL만 적용해선 화면에 안 나타난다. 할 일이 둘이다.
 
-- SQL 적용 후 **ADMIN 전체 재동기화 실행** 필요
-- local/dev/stg — 자동 적용
-- **prod — 사람이 수동 적용**
+1. **뷰 SQL 적용** — local/dev/stg 는 배포 때 자동, prod 는 사람이 직접
+2. **전체 재동기화** — SQL 을 적용한 뒤 관리자가 따로 실행
 
 계산 로직을 고쳤는데 캐시 성격의 테이블이 중간에 있으면, **고친 로직이 반영되는 시점이 배포 시점과 다르다.** 이걸 커밋에 안 적으면 "배포했는데 숫자가 그대로"가 된다.
 

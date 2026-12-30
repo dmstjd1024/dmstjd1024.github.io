@@ -10,6 +10,7 @@ tags:
   - 멱등성
 
 date: 2026-12-17 16:02
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -18,10 +19,10 @@ card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 Kafka 4.4.0 기준이다.
 
 - 파티션은 `명시한 파티션 → 사용자 정의 파티셔너 → 키 해시 → 키가 없으면 sticky` 순서로 정해진다
-- 키가 없는 레코드는 2.4.0 부터 한 파티션에 붙여 보내는 sticky 방식으로 나뉜다. 3.3.0 부터는 `batch.size` 바이트만큼 보낸 뒤 파티션을 바꾼다
-- 배치는 `batch.size`(바이트 상한)가 차거나 `linger.ms`(대기 시간 상한)가 지나면 나간다. `linger.ms` 기본값은 4.0.0 부터 5 다(이전 0)
+- 키가 없는 레코드는 2.4.0 부터 한 파티션에 붙여 보내는 sticky 방식으로 나뉜다. 3.3.0 부터는 보낸 양이 `batch.size` 바이트가 됐는지를 기준으로 파티션을 바꾼다
+- 배치는 `batch.size`(바이트 상한)가 차거나 `linger.ms`(대기 시간 상한)가 지나면 전송 대상이 된다. `linger.ms` 기본값은 4.0.0 부터 5 다(이전 0)
 - `acks` 기본값은 3.0.0 부터 `all` 이다. `all` 은 현재 ISR(In-Sync Replicas, 리더를 따라잡고 있는 복제본 집합) 전원의 확인을 뜻한다
-- 멱등(같은 요청을 여러 번 보내도 결과가 한 번 보낸 것과 같음) 프로듀서(`enable.idempotence`)도 3.0 부터 기본으로 켜진다. 다만 `acks=1` 같은 충돌 설정을 넣고 멱등을 명시하지 않으면 예외 없이 꺼진다
+- 멱등(같은 요청을 여러 번 보내도 결과가 한 번 보낸 것과 같음) 프로듀서(`enable.idempotence`)도 3.0 부터 기본값이 `true` 다. 3.0.0 과 3.1.0 에서는 버그로 이 기본값이 적용되지 않았다. 또 `acks=1` 같은 충돌 설정을 넣고 멱등을 명시하지 않으면 예외 없이 꺼진다
 
 `acks=all` 과 `enable.idempotence=true` 는 KIP-679(KIP 는 Kafka Improvement Proposal, 변경 제안 문서)가 "the strongest delivery guarantee" 를 기본으로 두려고 3.0 에서 바꾼 값이다.
 
@@ -35,11 +36,11 @@ Kafka 4.4.0 기준이다.
 
 1. 키와 값을 바이트로 직렬화한다
 2. 보낼 파티션을 고른다 — 아래 "파티션은 네 단계 순서로 정해진다"
-3. 파티션별 배치 버퍼에 쌓는다 — 아래 "배치는 batch.size 와 linger.ms 중 먼저 닿는 조건에서 나간다"
+3. 파티션별 배치 버퍼에 쌓는다 — 아래 "배치는 batch.size 가 차거나 linger.ms 가 지나면 전송 대상이 된다"
 4. 백그라운드 I/O 스레드가 전송 가능한 배치를 모아 요청을 만들고 그 파티션의 리더 브로커로 보낸다. 리더를 찾는 메타데이터 흐름은 [1편](/Messaging/Kafka-브로커-토픽-파티션-오프셋의-구조.html)에 있다
 5. 리더가 `acks` 설정에 맞는 시점에 응답하고, 결과는 콜백이나 `Future` 로 돌아온다
 
-실패도 5번에서야 알 수 있다. 재시도와 그 부작용은 뒤의 두 섹션에서 다룬다.
+브로커가 쓰는 데 실패했는지는 5번에서야 알 수 있고, `acks=0` 이면 그마저 알 수 없다. 파티셔너가 잘못된 번호를 돌려주거나 버퍼가 가득 차는 실패는 그 전에 클라이언트에서 난다. 재시도와 그 부작용은 뒤의 두 섹션에서 다룬다.
 
 ## 파티션은 네 단계 순서로 정해진다
 
@@ -62,8 +63,8 @@ return Utils.toPositive(Utils.murmur2(serializedKey)) % numPartitions;
 
 이 식에서 두 가지가 따라 나온다.
 
-- 같은 키는 같은 파티션으로 간다. 그래서 같은 키의 레코드끼리는 순서가 유지된다(파티션 안에서만 순서가 보장되는 구조는 [1편](/Messaging/Kafka-브로커-토픽-파티션-오프셋의-구조.html) 참고)
-- 이 성질은 **파티션 수가 그대로일 때만** 성립한다. 식이 `% numPartitions` 이므로 파티션을 늘리면 같은 키가 다른 파티션으로 갈 수 있다. 이 부분은 소스의 식에서 추론한 것이고, 공식 문서가 따로 쓴 문장을 찾지는 못했다
+- 같은 키는 같은 파티션으로 간다. 그래서 소비자는 같은 키의 레코드를 로그에 쓰인 순서대로 읽는다(파티션 안에서만 순서가 보장되는 구조는 [1편](/Messaging/Kafka-브로커-토픽-파티션-오프셋의-구조.html) 참고). 재시도로 쓰이는 순서 자체가 바뀌는 경우는 뒤에서 다룬다
+- 이 성질은 **파티션 수가 그대로일 때만** 성립한다. 식이 `% numPartitions` 이므로 파티션을 늘리면 같은 키가 다른 파티션으로 갈 수 있다. [운영 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/)도 파티션 수를 늘리면 "messages with the same key may be routed to different partitions after the expansion" 이라고 적는다
 
 ### 키가 없는 레코드: 라운드로빈에서 sticky 로
 
@@ -93,7 +94,7 @@ KIP-794 는 KIP-480 방식의 결함을 고쳤다. 새 배치를 만들 때마�
 | `partitioner.adaptive.partitioning.enable` | `true` | 빠른 브로커의 파티션에 더 많이 보낸다 |
 | `partitioner.availability.timeout.ms` | `0` | 0 이면 꺼져 있다. 이 글에서는 동작을 다루지 않는다 |
 | `partitioner.ignore.keys` | `false` | `true` 면 키가 있어도 해시를 쓰지 않는다. 사용자 정의 파티셔너에는 효과가 없다 |
-| `partitioner.rack.aware` | `false` | 4.4.0 신규(KIP-1123, [KAFKA-19193](https://issues.apache.org/jira/browse/KAFKA-19193)). 같은 rack(브로커가 놓인 물리 위치·가용 영역 단위)에 리더가 있는 파티션만 후보로 삼는다 |
+| `partitioner.rack.aware` | `false` | 4.4.0 신규(KIP-1123, [KAFKA-19193](https://issues.apache.org/jira/browse/KAFKA-19193)). 같은 rack(브로커가 놓인 물리 위치·가용 영역 단위)에 리더가 있는 파티션을 우선한다. 하나도 없으면 사용 가능한 전체 파티션에서 고른다. `client.rack` 을 비워 두고 켜면 `ConfigException` 이 난다 |
 
 `partitioner.rack.aware` 의 적용 범위는 키도 파티션도 없거나 `partitioner.ignore.keys=true` 인 경우뿐이다. KIP-1123 은 프로듀서와 파티션 리더가 가용 영역(availability zone)마다 고르게 퍼져 있어야 불균형이 생기지 않는다는 전제를 단다.
 
@@ -108,7 +109,7 @@ partitioner.ignore.keys=true
 
 레코드마다 돌아가며 나누는 동작이 꼭 필요하면 `partitioner.class` 에 `RoundRobinPartitioner` 를 직접 지정해야 한다. 설정 문서는 이 클래스에 새 배치가 생길 때 분포가 고르지 않아지는 알려진 문제가 있다고 적는다(KAFKA-9965).
 
-## 배치는 batch.size 와 linger.ms 중 먼저 닿는 조건에서 나간다
+## 배치는 batch.size 가 차거나 linger.ms 가 지나면 전송 대상이 된다
 
 프로듀서는 같은 파티션으로 가는 레코드를 배치로 묶고, 한 요청에 파티션별 배치를 여러 개 담아 브로커로 보낸다.
 
@@ -143,7 +144,7 @@ partitioner.ignore.keys=true
 boolean sendable = full || expired || exhausted || closed || flushInProgress() || transactionCompleting;
 ```
 
-배치가 나가는 조건을 나열한 식이다. 하나라도 참이면 전송 대상이 된다.
+앞의 두 조건 말고도 네 가지가 더 있다. 하나라도 참이면 전송 대상이 된다.
 
 - `full` — 배치가 `batch.size` 만큼 찼다
 - `expired` — `linger.ms` 가 지났다
@@ -203,19 +204,21 @@ boolean sendable = full || expired || exhausted || closed || flushInProgress() |
 
 > if this configuration is set to be greater than 1 and enable.idempotence is set to false, there is a risk of message reordering after a failed send due to retries (i.e., if retries are enabled); if retries are disabled or if enable.idempotence is set to true, ordering will be preserved.
 
-멱등을 끈 상태에서 순서를 지키려면 이 값을 1 로 둬야 한다. 4.4.0 소스에서는 값이 1 일 때만 전송 스레드가 파티션별로 한 번에 요청 하나만 보내도록 막는다. 멱등을 켜면 5 이하의 어떤 값이어도 순서가 유지된다. 이때 순서를 지키는 방법은 아래의 시퀀스 번호다.
+멱등을 끄고 재시도를 켠 상태에서 순서를 지키려면 이 값을 1 로 둬야 한다. 4.4.0 소스에서는 값이 1 일 때만 전송 스레드가 파티션별로 한 번에 요청 하나만 보내도록 막는다. 멱등을 켜면 5 이하의 어떤 값이어도 순서가 유지된다. 이때 순서를 지키는 방법은 아래의 시퀀스 번호다.
 
-### 멱등 프로듀서는 PID 와 시퀀스 번호로 중복을 거른다
+### 브로커는 PID 와 시퀀스 번호로 멱등 프로듀서의 중복을 거른다
 
-멱등 프로듀서는 0.11.0.0 에서 [KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging) 로 들어왔다. 동작은 KIP-98 에 이렇게 적혀 있다.
+멱등 프로듀서는 0.11.0.0 에서 [KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging) 로 들어왔다. KIP-98 의 설계는 이렇다.
 
 - 프로듀서가 초기화될 때 고유한 PID(Producer ID)를 받는다. 사용자에게는 드러나지 않는다
 - PID 마다, 그리고 보내는 파티션마다 시퀀스 번호가 0 부터 하나씩 올라간다
 - 브로커는 PID·파티션 쌍마다 받은 시퀀스 번호를 메모리에 둔다. 새 요청의 번호가 그 쌍에서 마지막으로 커밋된 메시지의 번호보다 정확히 1 크지 않으면 거절한다
-  - 더 작으면 중복 오류다. 프로듀서는 무시해도 된다
+  - 더 작으면 중복 오류다
   - 더 크면 순서 오류(`OutOfOrderSequenceException`)다. 중간 레코드가 사라졌다는 뜻이고, KIP-98 은 이를 치명적(fatal) 오류로 설계했다. 4.4 Javadoc 이 적는 현재 동작은 아래 "멱등 프로듀서의 보장 범위: 내부 재시도·한 세션" 끝에 있다
 
-PID 와 시퀀스 번호는 배치 헤더의 `producerId`, `producerEpoch`, `baseSequence` 필드에 실려 간다. 같은 배치를 재시도하면 같은 시퀀스 번호로 가므로 브로커가 중복으로 판정해 다시 쓰지 않는다.
+4.4.0 브로커의 판정은 이 설계와 다르다([UnifiedLog.java](https://github.com/apache/kafka/blob/4.4.0/storage/src/main/java/org/apache/kafka/storage/internals/log/UnifiedLog.java), [ProducerStateEntry.java](https://github.com/apache/kafka/blob/4.4.0/storage/src/main/java/org/apache/kafka/storage/internals/log/ProducerStateEntry.java), [ProducerAppendInfo.java](https://github.com/apache/kafka/blob/4.4.0/storage/src/main/java/org/apache/kafka/storage/internals/log/ProducerAppendInfo.java)). 같은 PID·파티션에서 세대 번호(`producerEpoch`)가 같고, 기억해 둔 최근 배치와 첫 번호·끝 번호도 모두 같으면 중복으로 보고, 다시 쓰지 않고 기존 오프셋을 돌려준다. 세대는 같은데 일치하는 배치가 없고 번호도 이어지지 않으면, 번호가 작아도 `OutOfOrderSequenceException` 이다.
+
+PID 와 시퀀스 번호는 배치 헤더의 `producerId`, `producerEpoch`, `baseSequence` 필드에 실려 간다. 같은 배치를 재시도하면 같은 시퀀스 번호로 가므로 중복으로 걸러진다.
 
 `max.in.flight.requests.per.connection` 이 5 이하여야 하는 이유도 여기서 나온다. 설정 문서의 설명이다.
 
@@ -238,7 +241,7 @@ PID 와 시퀀스 번호는 배치 헤더의 `producerId`, `producerEpoch`, `bas
 
 무한 재시도 중에도 실패가 돌아오는 경우(버퍼에서 기다리다 `delivery.timeout.ms` 를 넘긴 경우 등)에 대해 Javadoc 은 프로듀서를 닫고 마지막으로 보낸 레코드가 중복되지 않았는지 확인하라고 권한다. 멱등이 켜져 있어도 `OutOfOrderSequenceException` 뒤에 계속 보내면 대기 중인 레코드의 순서가 어긋날 수 있으니 프로듀서를 새로 만들라고도 적는다.
 
-## 멱등 프로듀서가 꺼져 있는 두 경우
+## 멱등 프로듀서가 꺼져 있는 세 경우
 
 3.0.0 부터 기본값이 `true` 라고 해서 항상 켜져 있지는 않다.
 
@@ -246,7 +249,7 @@ PID 와 시퀀스 번호는 배치 헤더의 `producerId`, `producerEpoch`, `bas
 
 3.x 업그레이드 노트에 따르면 3.0.0 과 3.1.0 에는 버그가 있어서, 사용자가 `enable.idempotence=true` 를 직접 적지 않으면 멱등이 꺼진 채였다([KAFKA-13598](https://issues.apache.org/jira/browse/KAFKA-13598)). 3.0.1, 3.1.1, 3.2.0 에서 고쳐졌다. 같은 노트는 `acks=all` 기본값 변경에는 이 버그의 영향이 없었다고 적는다.
 
-### 충돌하는 설정을 넣고 멱등을 명시하지 않으면 꺼진다
+### 멱등을 명시하지 않고 `acks`·`retries` 를 충돌하는 값으로 바꾸면 꺼진다
 
 멱등을 켜려면 `max.in.flight.requests.per.connection` 5 이하, `retries` 0 초과, `acks=all` 이 필요하다. 이 조건과 충돌하는 값을 넣었을 때의 규칙이 설정 문서에 있다.
 
@@ -275,8 +278,26 @@ enable.idempotence=true
 
 > The enable.idempotence configuration will no longer automatically fall back when the max.in.flight.requests.per.connection value exceeds 5.
 
-`max.in.flight.requests.per.connection` 을 5 보다 크게 두면 4.0 부터는 멱등이 자동으로 꺼지지 않는다는 문장이다.
-Kafka Connect 는 다양한 브로커 버전을 지원하려고 자기 프로듀서의 멱등을 기본으로 끈다고 3.x 업그레이드 노트가 적는다.
+멱등이 꺼지는 대신 예외가 난다. 4.4.0 의 [ProducerConfig.java](https://github.com/apache/kafka/blob/4.4.0/clients/src/main/java/org/apache/kafka/clients/producer/ProducerConfig.java) 는 멱등을 명시하지 않았어도 이 값이 5 를 넘으면 `ConfigException` 을 던진다(4.0.0 소스도 같다). `kafka-clients` 4.4.0 으로 `ProducerConfig` 만 만들어 본 결과다.
+
+| 바꾼 설정 | 결과 |
+|---|---|
+| `acks=1` | 예외 없음, 멱등 꺼짐 |
+| `retries=0` | 예외 없음, 멱등 꺼짐 |
+| `max.in.flight.requests.per.connection=6` | `ConfigException` |
+| `max.in.flight.requests.per.connection=6`, `enable.idempotence=false` | 예외 없음, 멱등 꺼짐 |
+
+예외 메시지는 이렇다.
+
+```text
+To use the idempotent producer, max.in.flight.requests.per.connection must be set to at most 5. Current value is 6.
+```
+
+위에 인용한 설정 문서의 규칙("명시하지 않으면 꺼진다")은 4.x 에서 `acks` 와 `retries` 에만 맞는다. 3.x 에서 이 값을 5 보다 크게 두고 멱등을 명시하지 않은 프로듀서는 4.x 클라이언트로 올리면 생성 단계에서 실패한다.
+
+### Kafka Connect 는 자기 프로듀서의 멱등을 끈다
+
+3.x 업그레이드 노트는 Kafka Connect 가 다양한 브로커 버전을 지원하려고 자기 프로듀서의 멱등을 기본으로 끈다고 적는다. 4.4.0 의 [Worker.java](https://github.com/apache/kafka/blob/4.4.0/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/Worker.java) 도 기본 프로듀서 설정에 `enable.idempotence=false`, `acks=all`, `max.in.flight.requests.per.connection=1` 을 넣는다. exactly-once 소스 태스크의 프로듀서는 기본으로 멱등을 켠다. 커넥터가 만든 중복을 볼 때는 애플리케이션 프로듀서의 기본값이 아니라 이 값을 기준으로 삼는다.
 
 ## 소비자 쪽 중복 처리가 필요한 경우
 
@@ -286,7 +307,7 @@ Kafka Connect 는 다양한 브로커 버전을 지원하려고 자기 프로듀
 
 소비자 쪽 처리 방법과 이 블로그의 적용 사례는 [5편](/Messaging/Kafka-전달-보장-수준과-트랜잭션.html)에 있다.
 
-발행 쪽 유실은 멱등 프로듀서의 범위 밖이다. `delivery.timeout.ms` 를 넘기거나 `send()` 전에 프로세스가 죽으면 레코드는 브로커에 닿지 않는다. 발행 쪽 유실을 다루는 아웃박스 패턴은 [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html)에서 다룬다.
+발행 쪽 유실은 멱등 프로듀서의 범위 밖이다. `send()` 전에 프로세스가 죽으면 레코드는 브로커에 닿지 않는다. `delivery.timeout.ms` 를 넘겨 실패로 보고된 레코드는 브로커에 쓰였는지 알 수 없다. 요청은 갔는데 응답만 받지 못했을 수도 있기 때문이다. 발행 쪽 유실을 다루는 아웃박스 패턴은 [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html)에서 다룬다.
 
 ## 공식 문서끼리 어긋나는 곳
 
@@ -297,7 +318,7 @@ Kafka Connect 는 다양한 브로커 버전을 지원하려고 자기 프로듀
 | [ProducerRecord Javadoc](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/producer/ProducerRecord.html) | 키도 파티션도 없으면 "round-robin fashion" 으로 배정 | 2.4.0 부터 sticky, 3.3.0 부터 적응형 sticky |
 | KafkaProducer Javadoc | "By default a buffer is available to send immediately" 등 `linger.ms=0` 시절 설명 | 4.0.0 부터 `linger.ms` 기본값 5 |
 
-설계 문서의 "Kafka guarantees at-least-once delivery by default" 는 이 표에 넣지 않았다. 소비까지 포함한 기본 동작으로는 지금도 맞는 문장이고, 프로듀서 구간만 보면 3.0 이후 멱등 기본값으로 재시도 중복이 막힌다. 이 문장은 [5편](/Messaging/Kafka-전달-보장-수준과-트랜잭션.html)에서 다룬다.
+설계 문서의 "Kafka guarantees at-least-once delivery by default" 는 이 표에 넣지 않았다. 소비까지 포함한 기본 동작으로는 지금도 맞는 문장이고, 프로듀서 구간만 보면 멱등 기본값이 적용되는 버전(3.0.1·3.1.1·3.2.0 부터)에서 재시도 중복이 막힌다. 이 문장은 [5편](/Messaging/Kafka-전달-보장-수준과-트랜잭션.html)에서 다룬다.
 
 ## 확인하지 못한 것
 
@@ -305,8 +326,7 @@ Kafka Connect 는 다양한 브로커 버전을 지원하려고 자기 프로듀
 - 비트랜잭션 멱등 프로듀서가 PID 를 어느 브로커에서 받는지 — KIP-98 은 트랜잭션 코디네이터 기준으로만 적고 있어 4.4 기준 경로를 확인하지 못했다
 - 토픽 `compression.type` 을 프로듀서와 다른 코덱으로 두었을 때 브로커가 다시 압축하는 동작의 상세 — 설정 설명까지만 읽었다
 - `retry.backoff.max.ms`, 압축 레벨 설정이 들어온 KIP 번호 — 찾지 못했다
-- 4.0 에서 `max.in.flight.requests.per.connection` 이 5 를 넘을 때의 동작 — 자동으로 꺼지지 않는다는 노트 문장만 있고, 그 대신 어떤 결과(예외인지)가 나는지와 이 변경의 KIP 번호는 노트에 없다
-- Kafka Connect 가 4.4 에서도 자기 프로듀서의 멱등을 기본으로 끄는지
+- `max.in.flight.requests.per.connection` 이 5 를 넘을 때 예외를 던지게 바꾼 KIP 번호 — 업그레이드 노트에 없다
 
 ## 정리
 
@@ -322,11 +342,11 @@ Kafka Connect 는 다양한 브로커 버전을 지원하려고 자기 프로듀
 | `max.in.flight.requests.per.connection` | 5 | — | 응답 전 보낼 수 있는 요청 수. 멱등이면 5 이하 |
 | `enable.idempotence` | `true` | 3.0.0 (KIP-679), 실제 적용은 3.0.1·3.1.1·3.2.0 | PID·시퀀스 번호로 재시도 중복 제거 |
 
-- 키가 있으면 같은 키는 같은 파티션으로 간다. 파티션 수가 바뀌면 이 대응도 바뀔 수 있다
+- 기본 설정에서 같은 키는 같은 파티션으로 간다. 파티션 수가 바뀌면 이 대응도 바뀔 수 있다
 - 키가 없으면 `batch.size` 단위로 파티션을 바꾸는 sticky 방식으로 나뉜다
-- 배치는 `batch.size` 와 `linger.ms` 중 먼저 닿는 조건에서 나가고, 압축은 그 배치 단위로 한다
+- 배치는 보통 `batch.size` 가 차거나 `linger.ms` 가 지나면 전송 대상이 되고, 압축은 그 배치 단위로 한다
 - `acks=all` 이 기다리는 대상은 현재 ISR 이다. 하한은 `min.insync.replicas`(기본 1)가 정한다
-- 멱등 프로듀서는 한 세션 안의 내부 재시도 중복만 막는다. `acks`·`retries`·`max.in.flight` 를 바꿀 때는 `enable.idempotence=true` 를 같이 적어야, 충돌 시 조용히 꺼지는 대신 `ConfigException` 으로 드러난다
+- 멱등 프로듀서는 한 세션 안의 내부 재시도 중복만 막는다. `acks`·`retries` 를 바꿀 때는 `enable.idempotence=true` 를 같이 적어야, 충돌 시 조용히 꺼지는 대신 `ConfigException` 으로 드러난다. `max.in.flight.requests.per.connection` 은 4.0 부터 멱등을 명시하지 않아도 5 를 넘으면 `ConfigException` 이 난다
 
 ### 연재 목록
 

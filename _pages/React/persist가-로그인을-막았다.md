@@ -9,6 +9,7 @@ tags:
   - 세션 관리
 
 date: 2026-05-09
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
 ## 문제: 로그인 페이지가 "로딩 중..."에서 안 넘어간다
@@ -90,6 +91,15 @@ if (!isTokenValid(token)) {
 
 `refreshAuth()`가 상태를 정리하지 않는 이상 — 그쪽으로 보내는 건 정리 없이 통과시키는 것과 동일
 
+이 수정에는 대가가 있다. 앱이 켜질 때 `checkAuth()` 가 서버 요청보다 먼저 로그아웃시키므로, 리프레시 토큰이 아직 유효해도 서버 필터가 토큰을 갱신할 기회가 없다. **액세스 토큰이 만료된 뒤 다시 들어온 사용자는 로그인을 한 번 더 해야 한다.**
+
+| 선택지 | 만료 후 재진입 | 필요한 것 |
+|---|---|---|
+| 이번 수정 — 만료면 로그아웃 | 다시 로그인 | 없음 |
+| 갱신을 실제로 시도 | 성공하면 로그인 유지, 실패하면 로그아웃 | 새 토큰을 돌려주는 요청, 동시에 여러 번 갱신하지 않게 막는 처리 |
+
+로그인 화면에 갇히는 문제를 먼저 끊으려면 위쪽으로 충분하다. 액세스 토큰 수명이 짧아 재로그인이 잦다면 아래쪽을 구현해야 한다. 어느 쪽이든 실패하면 반드시 로그아웃으로 끝나야 같은 교착이 생기지 않는다.
+
 ### 2. 렌더 가드에서 리다이렉트 책임 분리
 
 ```tsx
@@ -101,7 +111,7 @@ if (isAnyLoading) {
 ```
 
 - 잔존 조건은 `isAnyLoading` 하나
-- 정의 — `isLoading || loginMutation.isPending`. 사용자가 방금 누른 로그인 요청 진행 중일 때만 참. 시작과 끝이 명확한 조건
+- 정의 — `isLoading || loginMutation.isPending`. 앱을 켤 때의 인증 확인이나 방금 누른 로그인 요청이 진행 중일 때 참. 둘 다 끝나는 시점이 정해져 있다
 - `isAuthenticated` 제외 — 이미 인증된 사용자를 로그인 페이지에서 내보내는 건 `useEffect` 리다이렉트의 역할
 
 같은 상태를 렌더 가드에서도 처리 시 — 책임이 둘로 분산
@@ -140,6 +150,30 @@ if (isAnyLoading) {
 - `isAuthenticated`의 정체 — 토큰 수명에 종속된 파생값인데 원본과 별도 저장
 - 원본 만료 시 — 사본은 그대로
 - 예방책 — persist 대상에서 제외하고 토큰에서 매번 계산
+
+이번 수정 두 군데에는 이 예방책이 들어 있지 않다. 적용한다면 아래 모양이다. Zustand 5 에서 저장 내용과 만료 판정만 따로 돌려 본 설명용 예시다.
+
+```ts
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      token: null,
+      refreshToken: null,
+      logout: () => set({ token: null, refreshToken: null }),
+    }),
+    {
+      name: "auth",
+      // 토큰만 저장한다. isAuthenticated 는 상태에도 저장소에도 두지 않는다
+      partialize: (s) => ({ token: s.token, refreshToken: s.refreshToken }),
+    },
+  ),
+);
+
+// 필요할 때마다 토큰에서 계산한다
+export const useIsAuthenticated = () => useAuthStore((s) => isTokenValid(s.token));
+```
+
+만료된 토큰이 저장소에 남아 있어도 `isTokenValid` 가 거짓을 돌려주므로 "로그인됨"으로 보이지 않는다. 다만 시간이 지났다고 화면이 저절로 다시 그려지지는 않는다. 켜 둔 채 만료되는 경우는 401 응답에서 따로 처리한다.
 
 이 화면에서는 리다이렉트가 처리할 인증 상태를 로딩 가드에서 제외했다.
 

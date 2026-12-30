@@ -13,9 +13,9 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="129" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="240" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 두 공정이 각각 전액…</text>
+  <text class="dg-t" x="240" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 공정마다 전액 계상</text>
   <rect class="dg-item" x="368" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="479" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg 의…</text>
+  <text class="dg-t" x="479" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#groupby--axis-mismatch-arw-w)"/>
 
   <!-- 산출 — GROUP BY 공정 -->
@@ -48,9 +48,9 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="68" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 두 공정이 각각 전액…</text>
+  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 공정마다 전액 계상</text>
   <rect class="dg-item" x="68" y="122" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg 의…</text>
+  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#groupby--axis-mismatch-arw-n)"/>
 
   <!-- 산출 — GROUP BY 공정 -->

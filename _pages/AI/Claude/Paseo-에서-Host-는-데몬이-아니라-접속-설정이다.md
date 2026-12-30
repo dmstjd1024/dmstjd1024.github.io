@@ -1,7 +1,7 @@
 ---
 title:  "에이전트 원격 운영 9편 · Paseo의 Host 접속 설정과 작업 공간 구조"
-subtitle: "데몬 → 프로젝트 → 워크스페이스 → 에이전트 순서로 처음 쓰는 사람이 헷갈리는 용어를 묶었다"
-description: "데몬 → 프로젝트 → 워크스페이스 → 에이전트 순서로 처음 쓰는 사람이 헷갈리는 용어를 묶었다"
+subtitle: "Host 는 앱에 저장한 접속 설정이고 데몬은 에이전트가 도는 서버다. 이 구분으로 접속 오류를 고칠 쪽을 가르고, 프로젝트·워크스페이스·에이전트 용어를 정리했다"
+description: "Host 는 앱에 저장한 접속 설정이고 데몬은 에이전트가 도는 서버다. 이 구분으로 접속 오류를 고칠 쪽을 가르고, 프로젝트·워크스페이스·에이전트 용어를 정리했다"
 
 categories:
   - AI
@@ -9,19 +9,23 @@ tags:
   - 에이전트 세션 관리
 
 date: 2026-11-30
+last_modified_at: 2026-12-30
 ---
 ## 결론부터
 
-Paseo 용어는 네 층으로 쌓으면 안 헷갈린다. **데몬 안에 프로젝트가, 프로젝트 안에 워크스페이스가, 워크스페이스 안에 에이전트가 있다.**
+Paseo 용어는 안에 든 순서대로 쌓으면 안 헷갈린다. **데몬 안에 워크스페이스가, 워크스페이스 안에 에이전트가 있다.** 워크스페이스는 보통 프로젝트로 묶이지만 프로젝트 없이도 만들 수 있다.
 
 ```text
 Daemon (에이전트가 실제로 도는 서버)
-└── Project: my-app (등록한 최상위 폴더)
-    ├── Workspace: main            ← 프로젝트 폴더에서 작업
-    │   ├── Agent session (탭)
-    │   └── Terminal (탭)
-    └── Workspace: fix-login-flow  ← 새 worktree 에서 작업
-        ├── Agent session (탭)
+├── Project: my-app (등록한 최상위 폴더)
+│   ├── Workspace: main            ← 프로젝트 폴더에서 작업
+│   │   ├── Agent session (탭)
+│   │   └── Terminal (탭)
+│   └── Workspace: fix-login-flow  ← 새 worktree 에서 작업
+│       ├── Agent session (탭)
+│       └── Agent session (탭)
+└── No project (0.22.0 부터)
+    └── Workspace: scratch         ← 프로젝트 없이 작업
         └── Agent session (탭)
 
 Host = 앱에 저장한 "저 데몬에 이렇게 붙는다" 는 설정 (트리 밖, 클라이언트 쪽)
@@ -29,7 +33,7 @@ Host = 앱에 저장한 "저 데몬에 이렇게 붙는다" 는 설정 (트리 �
 
 위 트리에서 Host 만 바깥에 있다. 나머지는 전부 데몬 쪽에 있고, Host 는 앱 쪽에 있다. 이 구분 하나가 접속 용어 전체를 정리해 준다.
 
-이 글의 정의는 Paseo 공식 [용어집(glossary)](https://github.com/getpaseo/paseo/blob/main/docs/glossary.md)과 [문서 색인](https://paseo.sh/llms.txt)의 각 문서에서 가져왔다. 용어집은 개발 브랜치(main) 기준이라 설치된 버전과 다를 수 있다. 직접 대조한 범위는 마지막 절에 적었다.
+이 글의 정의는 Paseo 공식 [용어집(glossary)](https://github.com/getpaseo/paseo/blob/main/docs/glossary.md)과 [문서 색인](https://paseo.sh/llms.txt)의 각 문서에서 가져왔다. **기준 버전은 둘이다.** 처음에는 0.18.1 로 썼고, 2026-12-30 에 CLI 0.22.4 와 그때의 문서로 다시 확인했다. 그사이 바뀐 기본값은 버전을 붙여 적었다.
 
 ## 접속: 데몬은 서버이고, Host 는 그 서버를 가리키는 설정이다
 
@@ -40,26 +44,36 @@ Host = 앱에 저장한 "저 데몬에 이렇게 붙는다" 는 설정 (트리 �
 
 Host 에 경로가 여러 개 묶인다는 것은 문서의 예에서 보인다. 릴레이로 페어링한 Host 에 Tailscale 직접 연결을 추가하면, Paseo 는 새 Host 를 만들지 않고 **같은 Host 에 연결을 하나 더** 붙인다. 데몬은 하나이고, 그 데몬에 가는 길이 둘이 된 것이다.
 
-릴레이는 새로 설치하면 꺼져 있다. 앱에서 켜거나 아래 명령으로 페어링한다.
+릴레이는 새로 설치하면 꺼져 있다. 앱에서 켜거나, 아래처럼 켜면서 페어링한다. 꺼진 채로 `--relay` 없이 `pair` 만 부르면 실패한다.
 
 ```bash
-paseo daemon pair
+paseo daemon pair --relay
 ```
 
 이 명령은 QR 코드와 페어링 링크를 출력한다. 폰 앱으로 QR 을 찍거나 링크를 붙여 넣으면 연결된다.
 
-[보안 문서](https://paseo.sh/docs/security.md)는 릴레이를 **신뢰하지 않아도 되게** 설계했다고 밝힌다. 폰과 데몬 사이는 종단간 암호화(중간 서버도 내용을 못 보는 암호화)라서 릴레이가 보는 것은 IP 주소, 접속 시각, 메시지 크기 같은 것뿐이다. 대신 페어링 링크에 데몬의 공개키가 들어 있으므로 링크는 비밀번호처럼 다룬다.
+[릴레이 암호화 문서](https://paseo.sh/docs/security/relay-encryption.md)는 릴레이를 **신뢰하지 않아도 되게** 설계했다고 밝힌다. 폰과 데몬 사이는 종단간 암호화(중간 서버도 내용을 못 보는 암호화)라서 릴레이가 보는 것은 IP 주소, 접속 시각, 메시지 크기 같은 것뿐이다. 대신 페어링 링크에 데몬의 공개키가 들어 있으므로 링크는 비밀번호처럼 다룬다.
 
-한 가지 주의할 점이 있다. 앱의 Host 설정 화면이 접속 설정만 다루는 것은 아니다. 이 화면에서 만드는 Agent profile 은 용어집 기준으로 데몬 설정에 저장되고, Check usage 스위치는 그 Host 에 붙는 모든 기기에 적용된다. **화면 이름이 Host 여도 바뀌는 값은 데몬 쪽에 있을 수 있다.**
+한 가지 주의할 점이 있다. 앱의 Host 설정 화면이 접속 설정만 다루는 것은 아니다. 이 화면에서 만드는 Agent profile 은 데몬 설정에 저장되고, 요금제 사용량을 조회할지 정하는 Check usage 스위치는 그 Host 에 붙는 모든 기기에 적용된다. **화면 이름이 Host 여도 바뀌는 값은 데몬 쪽에 있을 수 있다.**
 
-데몬이 어느 주소에서 접속을 받는지는 데몬 설정이다. 이 값을 건드렸다가 앱이 끊긴 일은 [앞 글](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)에 적었다.
+### 접속이 안 될 때 어느 쪽 설정을 보나
+
+앞의 두 편에서 겪은 오류를 이 구분에 대 보면 고칠 곳이 갈린다.
+
+| 증상 | 고칠 쪽 | 볼 값 |
+|---|---|---|
+| 같은 머신의 앱이 `localhost` 로 붙다가 `code 1006` 으로 끊긴다 | 데몬 | `daemon.listen`. Tailscale IP 만 듣게 바꾼 것이 원인이었다 ([7편](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)) |
+| 데몬이 `getaddrinfo ENOTFOUND` 로 죽는다 | 데몬 | `daemon.listen`. 0.17.4 는 쉼표로 이은 주소를 받지 못했다 ([8편](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)) |
+| `Password required(4401)` 이 나온다 | Host | 앱의 접속 설정에 비밀번호를 넣는다 (8편) |
+
+데몬이 **어디서 접속을 받는지**는 데몬 설정이고, 앱이 **어디로 무엇을 들고 가는지**는 Host 다. 데몬이 듣지 않는 주소라면 Host 를 같은 주소로 다시 만들어도 풀리지 않는다.
 
 ## 작업 공간: 워크스페이스는 자리이고, worktree 는 그 자리를 꾸리는 한 방법이다
 
 ### Project 와 Workspace
 
 - Project — 등록한 최상위 폴더다. git 레포여도 되고, GitHub 프로젝트여도 되고, **git 이 아닌 그냥 폴더여도 된다.** 앱에서는 "Add project" 로 등록한다
-- Workspace — 작업 하나가 벌어지는 자리다. 작업 폴더(cwd) 하나를 갖고, 정확히 한 프로젝트에 속한다. 그 안에 에이전트 세션, 터미널, 브라우저, diff 를 여러 개 함께 연다
+- Workspace — 작업 하나가 벌어지는 자리다. 작업 폴더(cwd) 하나를 갖고, 보통 한 프로젝트에 속한다. 0.22.0 부터는 프로젝트를 고르지 않고도 만들 수 있고, 이런 워크스페이스는 사이드바의 **No project** 아래에 모인다. 그 안에 에이전트 세션, 터미널, 브라우저, diff 를 여러 개 함께 연다
 
 [워크스페이스 문서](https://paseo.sh/docs/workspaces.md)는 이렇게 설명한다. 실제 개발은 긴 채팅 하나에 들어가지 않는다. 한 에이전트에게 기능을 만들게 하고, 터미널에서 서비스를 띄우고, 다른 에이전트에게 diff 리뷰를 시키고, 옆에 브라우저를 켜 둔다. 이것들은 같은 작업이니 같은 자리에 둔다.
 
@@ -73,14 +87,23 @@ paseo daemon pair
 
 **Isolation 은 생성 때 한 번 쓰는 입력이지 워크스페이스의 속성이 아니다.** 용어집은 생성 뒤 워크스페이스에 남는 성질을 Workspace kind 라는 이름으로 따로 부른다. 폴더의 실제 git 상태를 보고 정해지는 값이다.
 
-CLI 에서는 Isolation 이 `local` 과 `worktree` 두 값이다. Existing worktree 는 세 번째 값이 아니라, worktree 경로를 폴더로 넘긴 `local` 이다.
+CLI 의 `--isolation` 은 0.18.1 에서 `local` 과 `worktree` 두 값이었고, 0.22.4 에서는 `managed` 가 더해졌다.
+
+| 값 | 작업 폴더 |
+|---|---|
+| `local` | `--path` 로 넘긴 폴더를 그대로 쓴다. Existing worktree 도 그 경로를 넘긴 `local` 이다 |
+| `worktree` | 새 worktree 를 만든다 |
+| `managed` | 프로젝트를 지정하지 않을 때 Paseo 가 관리하는 폴더를 쓴다. `--path`·`--project` 와 같이 쓸 수 없다 |
+
+경로·프로젝트·worktree 옵션을 모두 빼면 `managed` 가 기본이다. 프로젝트 폴더에서 일하게 하려면 `--path` 를 빠뜨리지 않는다.
 
 ```bash
 paseo workspace create --isolation local --path ~/dev/my-app --title main
 paseo workspace create --isolation worktree --path ~/dev/my-app --base origin/main
+paseo workspace create --isolation worktree --path ~/dev/my-app --base refs/heads/main
 ```
 
-첫 줄은 프로젝트 폴더에서 작업하는 워크스페이스를, 둘째 줄은 `origin/main` 에서 갈라진 새 worktree 워크스페이스를 만든다. [worktree 문서](https://paseo.sh/docs/worktrees.md)는 `main` 대신 `origin/main` 을 쓰라고 한다. 로컬 `main` 은 마지막으로 pull 받은 시점에 멈춰 있을 수 있어서다.
+첫 줄은 프로젝트 폴더에서 작업하는 워크스페이스를, 둘째 줄은 원격의 `main` 에서, 셋째 줄은 내 컴퓨터의 `main` 에서 갈라진 새 worktree 워크스페이스를 만든다. 그냥 `--base main` 이라고 쓰면 원격 브랜치를 먼저 찾는다. **아직 push 하지 않은 로컬 커밋이 빠질 수 있으니**, 거기서 갈라지려면 [worktree 문서](https://paseo.sh/docs/worktrees.md)대로 `refs/heads/main` 을 넘긴다.
 
 ### 한 worktree 를 여러 워크스페이스가 쓸 수 있다
 
@@ -96,7 +119,7 @@ paseo workspace create --isolation worktree --path ~/dev/my-app --base origin/ma
 워크스페이스를 보관(archive)하면 활성 목록에서 빠지고, 그 워크스페이스가 가진 것이 함께 보관된다. 폴더를 지우는지는 경우마다 다르다.
 
 - 일반 폴더 — 지우지 않는다
-- Paseo 가 만든 worktree — 그 worktree 를 쓰는 **마지막 워크스페이스가 보관될 때** 지운다
+- Paseo 가 만든 worktree — 그 worktree 를 쓰는 **마지막 워크스페이스가 보관될 때** 지운다. 커밋하지 않은 변경이나 추적하지 않는 파일이 있으면 보관이 막힌다. 단, **gitignore 된 파일(`.env` 등)은 막지 않고 폴더와 함께 지워질 수 있다** ([worktree 문서](https://paseo.sh/docs/worktrees.md)의 What archiving removes)
 - `git worktree add` 로 직접 만든 worktree — Existing worktree 목록에는 나오지만 Paseo 가 지우지 않는다
 
 ## 에이전트: 에이전트 세션 하나가 탭 하나로 열린다
@@ -111,7 +134,7 @@ Provider·Model·Mode·Thinking 을 묶어서 이름을 붙인 것이 Agent prof
 
 - Agent profile — Provider, Model, Mode, Thinking, 기능 설정, 선택적 시스템 프롬프트, 메모(**When to use**)를 묶은 이름표다. 앱이 아니라 데몬 설정에 저장된다
 
-**프로필은 적용할 때 값을 채워 넣을 뿐, 그 뒤로는 연결이 끊긴다.** 용어집 표현으로는 "적용하면 잊힌다". 선택된 프로필이라는 상태도, 기본 프로필도 없다. 그래서 저장된 프로필을 나중에 고쳐도 이미 띄운 에이전트는 바뀌지 않는다. 시스템 프롬프트는 새 에이전트를 만들 때만 들어가고, 돌고 있는 에이전트에 프로필을 적용하면 건너뛴다.
+**프로필은 적용할 때 값을 채워 넣을 뿐, 그 뒤로는 연결이 끊긴다.** 세션이 프로필에 묶이지 않는다. 그래서 저장된 프로필을 나중에 고쳐도 이미 띄운 에이전트는 바뀌지 않는다. 시스템 프롬프트는 새 에이전트를 만들 때만 들어가고, 돌고 있는 에이전트에 프로필을 적용하면 건너뛴다.
 
 When to use 메모는 사람보다 에이전트를 위한 칸이다. 다른 에이전트에게 일을 나눠 주는 에이전트가 이 메모를 읽고 어떤 설정으로 띄울지 고른다.
 
@@ -123,7 +146,7 @@ When to use 메모는 사람보다 에이전트를 위한 칸이다. 다른 에�
 
 같은 명령도 누가 치느냐에 따라 결과가 다르다. 사람이 자기 터미널에서 `paseo run` 을 치면 새 워크스페이스에 에이전트가 생긴다. Paseo 안의 에이전트가 치면 **그 에이전트의 워크스페이스에 subagent 로** 생긴다.
 
-에이전트가 MCP(에이전트와 외부 도구를 잇는 규약) 도구로 다른 에이전트를 다루게 하려면 Host 설정의 **Enable Paseo tools** 를 켜야 한다. [오케스트레이션 문서](https://paseo.sh/docs/orchestration.md)에 따르면 기본값은 꺼짐이다. 셸을 쓸 수 있는 에이전트는 이걸 켜지 않아도 CLI 로 같은 일을 한다.
+에이전트가 MCP(에이전트와 외부 도구를 잇는 규약) 도구로 다른 에이전트를 다루는 기능은 **0.19.0 부터 기본으로 켜져 있다.** 0.18.1 때는 꺼져 있어 직접 켜야 했다. [오케스트레이션 문서](https://paseo.sh/docs/orchestration.md)에 따르면 끄는 곳은 Settings → Host → Tools & prompts 의 **Enable tools** 다. 셸을 쓸 수 있는 에이전트는 이걸 꺼도 CLI 로 같은 일을 할 수 있다.
 
 ### Queue · Steer · Interrupt
 
@@ -133,7 +156,9 @@ When to use 메모는 사람보다 에이전트를 위한 칸이다. 다른 에�
 - Steer — 진행 중인 턴에 끼워 넣는다
 - Interrupt — 진행 중인 턴을 끊고 대체한다
 
-기본값은 보내는 쪽에 따라 다르다. 에이전트가 보내면 Queue 가 기본이고, 사람이 보내면 Interrupt 가 기본이며 Steer 를 고를 수 있다. 앱에서는 정지 버튼과 Esc 가 Interrupt 다. 용어집에 따르면 턴을 끊으면 Provider 가 아직 읽지 않은 Steer 도 함께 버려진다.
+기본값은 보내는 쪽에 따라 다르다. 사람이 보내면 Interrupt 가 기본이다. 에이전트가 보내면 0.19.1 부터 Steer 가 기본이고, Provider 가 Steer 를 지원하지 않으면 Queue 처럼 턴이 끝나기를 기다린다. 0.18.1 때는 에이전트도 턴이 끝나기를 기다리는 쪽이 기본이었다.
+
+끼워 넣은 메시지를 Provider 가 읽기 전에 턴이 끊기면 그 메시지를 잃을 수 있다. 꼭 전달돼야 하는 지시라면 보낸 뒤 대화에 반영됐는지 본다.
 
 ### Schedule 과 Heartbeat
 
@@ -159,16 +184,7 @@ git 의 fork 와는 상관이 없다. 파일을 떼어 내는 것은 worktree �
   - `/paseo-handoff` — 작업과 맥락을 다른 에이전트에게 넘긴다
   - `/paseo-advisor` — 다른 에이전트에게 두 번째 의견을 받는다. 파일은 고치지 않는다
   - `/paseo-committee` — 두 에이전트가 어려운 문제를 따로 분석하게 한다
-- Plugin — 데몬 하나에 설치하는 TypeScript 프로젝트다. 화면, 사이드바 항목, 슬래시 명령, 테마를 더하거나 새 Provider 를 붙일 수 있다. 앱 쪽 기여는 그 데몬에 붙은 **모든 클라이언트**에서 돈다. 폰도 포함이다
-
-스킬은 Host 설정의 **Tools & prompts → Paseo skills** 에서 고르거나 `npx skills add getpaseo/paseo` 로 설치한다. 플러그인은 `paseo plugin add owner/slug` 로 설치한다.
-
-### Usage report
-
-- Usage report — 계정 하나의 요금제 사용량을 정리한 보고다. Usage 창에 보고 하나가 카드 하나로 나온다
-- Usage source — 계정을 찾고 사용량을 가져오는 등록 항목이다. 용어집은 이것을 플러그인 쪽 등록으로 정의한다
-
-Host 단위 스위치 **Check usage** 는 기본으로 켜져 있다. 끄면 그 Host 에서 로그인 탐색과 업체 요청이 멈추고, 모든 기기에서 사용량이 꺼짐 상태로 보인다. 사이드바 하단의 Usage 항목은 반대로 기본이 꺼짐이라 **Summary in sidebar** 를 켜야 보인다.
+- Plugin — 데몬 하나에 설치하는 확장이다. 에이전트가 읽는 지시문인 Skill 과 달리 Paseo 자체의 화면·명령·Provider 를 늘린다. 만들고 설치하는 법은 [플러그인 문서](https://paseo.sh/docs/plugins.md)에 있다
 
 ## 그럼 git 레포가 아니면 Paseo 를 못 쓰나
 
@@ -180,9 +196,10 @@ Host 단위 스위치 **Check usage** 는 기본으로 켜져 있다. 끄면 그
 
 ## 이 글이 확인한 것과 못 한 것
 
-- 용어집은 GitHub 의 개발 브랜치(main) 문서다. 설치된 Paseo 0.18.1 의 앱 화면과 이름이나 동작이 다를 수 있다
-- 0.18.1 CLI 로 직접 대조한 것은 셋이다. `paseo send --help` 의 `--behavior` 설명, `paseo workspace create --isolation` 이 `local|worktree` 두 값을 받는 것, `--host` 가 데몬 주소를 받는 것
-- 앱 화면의 메뉴 이름(Settings → Host → … 같은 경로)은 문서에서 옮긴 것이고 0.18.1 앱에서 하나하나 눌러 보지는 않았다
+- CLI 0.22.4 로 다시 본 것은 도움말이다. `paseo send --help` 의 `--behavior` 기본값과 `paseo workspace create` 의 `--isolation`·`--base` 설명을 확인했다. 기본값이 바뀐 버전은 변경 이력에서 찾았다
+- 용어집은 GitHub 의 개발 브랜치(main) 문서라 설치된 버전과 다를 수 있다
+- 처음 쓸 때 0.18.1 CLI 로 직접 대조한 것은 셋이다. `paseo send --help` 의 `--behavior` 설명, `paseo workspace create --isolation` 이 `local|worktree` 두 값을 받는 것, `--host` 가 데몬 주소를 받는 것
+- 앱 화면의 메뉴 이름(Settings → Host → … 같은 경로)은 문서에서 옮긴 것이고 앱에서 하나하나 눌러 보지는 않았다
 - Thinking 은 용어집에 독립 항목이 없다. 에이전트 컨트롤과 프로필 문서에 나오는 설명만 옮겼다
 
 ## 정리
@@ -199,12 +216,12 @@ Host 단위 스위치 **Check usage** 는 기본으로 켜져 있다. 끄면 그
 
 Session 은 짝이 아니라 한 단어에 뜻이 둘이다. 하나는 클라이언트와 데몬 사이의 접속으로, 내부에서만 쓰는 말이다. 다른 하나는 사용자가 보는 에이전트 세션이다. 화면이나 문서에서 그냥 "세션" 이라고 하면 대개 후자다. Claude Code 나 Codex 가 자기 쪽에 남기는 세션 기록은 이 둘과 또 다른 것이다.
 
-다른 도구에서 Paseo 로 세션을 옮긴 경위는 [herdr 세션 32개 중 29개만 Paseo로 넘어왔다](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)에 적었다.
+다른 도구에서 Paseo 로 세션을 옮긴 경위는 [Paseo 데몬의 Tailscale 접속과 localhost 1006 오류](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html)에 적었다.
 
 ### 연재 목록
 
 1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
-2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+2. [에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. [에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인](/Infra/VAPID-란.html)

@@ -47,6 +47,8 @@
       {%- endfor -%}
       {%- assign chars = text | strip_html | size -%}
       {%- assign mins = chars | divided_by: 500 | plus: 1 -%}
+      <a href="{{ '/' | prepend: site.baseurl }}" rel="author">{{ site.author.name }}</a>
+      <span aria-hidden="true">·</span>
       <span>읽는 데 {{ mins }}분</span>
     </div>
     {%- if page.tags and page.tags.size > 0 -%}

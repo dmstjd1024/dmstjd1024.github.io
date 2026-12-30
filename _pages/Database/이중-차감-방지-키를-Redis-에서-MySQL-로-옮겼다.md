@@ -12,13 +12,13 @@ tags:
   - MySQL
 
 date: 2026-12-08
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
 같은 요청이 두 번 처리되지 않게 막는 멱등 키는 **막으려는 쓰기와 같은 DB 트랜잭션에 저장한다.** 키를 유니크 열에 INSERT 하고, 중복 키 오류가 나면 409 를 돌려준다. Redis `setIfAbsent` 는 간단하지만 DB 커밋과 따로 움직여서 막지 못하는 경우가 남는다.
 
-크레딧을 직접 상쇄하는 API 에서 요청이 두 번 차감되는 결함을 고치며 정한 방식이다.
+크레딧을 직접 상쇄하는 API 에서 같은 요청으로 크레딧이 두 번 차감되는 결함을 고치며 정한 방식이다.
 
 ## 멱등 키란
 
@@ -68,6 +68,8 @@ public void offset(String requestKey, long creditId, int amount) {
 
 [`DuplicateKeyException`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/dao/DuplicateKeyException.html) 만 잡는다. 다른 DB 예외까지 409 로 바꾸면 처리되지 않은 요청이 "이미 처리됨"으로 보인다.
 
+첫 요청이 아직 처리 중이면 두 번째 `INSERT` 는 바로 실패하지 않고 첫 요청의 커밋이나 롤백을 기다린다. `innodb_lock_wait_timeout` 을 넘기면 다른 예외가 난다. Spring Boot 3.5.16 과 MySQL 9.6 에서는 `CannotAcquireLockException` 이었다. 처리 여부가 정해지지 않은 상태이므로 409 가 아니라 **같은 키로 다시 시도하라**고 응답한다.
+
 ### 키는 소문자로 맞춰 저장한다
 
 MySQL 8.4 의 기본 정렬 규칙은 대소문자를 구분하지 않는다. `abc-1` 을 넣고 `ABC-1` 을 넣으면 이렇게 막힌다.
@@ -86,6 +88,7 @@ ERROR 1062 (23000): Duplicate entry 'ABC-1' for key 'offset_request.PRIMARY'
 - 같은 시도를 다시 보낼 때는 **같은 키**를 쓴다
 - 새 작업을 시작할 때는 **새 키**를 만든다
 - 409 를 받고 새 키로 자동 재전송하지 않는다. 서버가 막은 이중 차감을 클라이언트가 다시 만들게 된다
+- **재전송에서 받은 409 는 실패로 표시하지 않는다.** 첫 요청은 커밋됐는데 응답만 잃은 경우다. 현재 잔액이나 처리 내역을 다시 조회해 화면에 보여 준다
 
 ## 테이블을 코드보다 먼저 배포한다
 

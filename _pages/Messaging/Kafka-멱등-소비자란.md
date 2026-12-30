@@ -9,7 +9,7 @@ tags:
   - Kafka
 
 date: 2026-10-01
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -45,15 +45,42 @@ ON CONFLICT (event_id) DO NOTHING;
 
 `event_id` 는 **생산자가 이벤트를 만들 때 한 번** 정해야 한다. 소비자가 받을 때마다 새로 만들면 중복을 알아볼 수 없다.
 
+### 소비자 쪽: 자동 커밋을 끄고, DB 다음에 오프셋을 커밋한다
+
+[자동 커밋](https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)이 켜져 있으면 DB 에 넣기 전에 오프셋이 저장될 수 있다. `enable.auto.commit=false` 로 끄고 직접 커밋한다. 아래는 설명용 예시다. 아래에서 말하는 골프 예약 소비자의 코드는 아니다. 반복문의 순서와 실패했을 때 커밋하지 않는 것은 kafka-clients 3.9.1 의 `MockConsumer` 로 확인했다.
+
+```java
+props.put("enable.auto.commit", "false");
+
+try (var consumer = new KafkaConsumer<String, String>(props)) {
+    consumer.subscribe(List.of("booking-events"));
+    while (true) {
+        ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(500));
+        if (records.isEmpty()) continue;
+
+        saveInOneTransaction(records);  // 위 INSERT 를 실행하고 DB 커밋까지 끝낸다
+        consumer.commitSync();          // 그다음에 오프셋을 커밋한다
+    }
+}
+```
+
+- DB 저장이 실패하면 예외가 그대로 나가 소비자가 멈춘다. 다시 뜨면 커밋한 자리부터 같은 메시지를 받는다. 새 그룹이 첫 커밋 전에 실패하면 돌아갈 자리가 없고, 기본값 `latest` 는 그 메시지를 건너뛸 수 있다. 처음부터 받아야 하면 [`auto.offset.reset=earliest`](/Messaging/Kafka-소비자-그룹의-오프셋-커밋과-리밸런싱.html) 로 둔다
+- **예외를 잡고 다음 `poll` 로 넘어가면 안 된다.** 읽는 위치는 이미 앞으로 갔으므로, 다음 묶음의 `commitSync()` 가 실패한 메시지까지 처리한 것으로 만든다
+- DB 커밋 뒤, `commitSync()` 전에 죽으면 메시지를 다시 받는다. 이 중복을 `ON CONFLICT DO NOTHING` 이 막는다
+
 ## 집계나 상태 변경이 있으면 처리 기록을 문지기로 쓴다
 
 `count = count + 1` 처럼 두 번 실행하면 결과가 달라지는 작업은 이벤트 저장만으로 막히지 않는다. 처리 기록을 먼저 넣고, **실제로 들어갔을 때만** 나머지를 실행한다.
 
 ```sql
+CREATE TABLE processed_event (event_id uuid PRIMARY KEY);
+CREATE TABLE booking_count (booking_id text PRIMARY KEY, n int NOT NULL);
+INSERT INTO booking_count VALUES ('b1', 0);
+
 WITH first AS (
   INSERT INTO processed_event (event_id)
   VALUES ('6f1c0d1e-0000-4000-8000-000000000001')
-  ON CONFLICT DO NOTHING
+  ON CONFLICT (event_id) DO NOTHING
   RETURNING event_id
 )
 UPDATE booking_count SET n = n + 1
@@ -61,9 +88,11 @@ WHERE booking_id = 'b1' AND EXISTS (SELECT 1 FROM first);
 -- 첫 번째: UPDATE 1, 두 번째: UPDATE 0
 ```
 
+`event_id` 의 기본 키가 중복을 막는다. 이 제약 없이 `ON CONFLICT DO NOTHING` 만 쓰면 충돌이 생기지 않아 오류 없이 두 번 집계된다. 위처럼 대상 열을 적어 두면 제약이 빠졌을 때 SQL 이 오류로 멈춘다.
+
 `RETURNING` 은 [실제로 들어간 행만 돌려준다](https://www.postgresql.org/docs/16/sql-insert.html). 그래서 중복이면 `first` 가 비고 갱신도 일어나지 않는다. 처리 기록과 갱신은 같은 트랜잭션 안에 있어야 한다. 이메일 발송이나 외부 API 호출은 DB 와 함께 롤백되지 않으므로 이 방법으로 막을 수 없다.
 
-이 SQL 은 `booking_count` 에 `b1` 행이 **이미 있을 때만** 맞다. 행이 없으면 첫 실행도 `UPDATE 0` 인데 처리 기록은 남아서, 다시 받아도 집계가 빠진 채로 끝난다. 행이 없을 수 있으면 `UPDATE` 를 아래로 바꾼다. `booking_id` 에 기본 키나 UNIQUE 제약이 있어야 한다.
+이 SQL 은 `booking_count` 에 `b1` 행이 **이미 있을 때만** 맞다. 행이 없으면 첫 실행도 `UPDATE 0` 인데 처리 기록은 남아서, 다시 받아도 집계가 빠진 채로 끝난다. 행이 없을 수 있으면 `UPDATE` 를 아래로 바꾼다.
 
 ```sql
 INSERT INTO booking_count (booking_id, n)

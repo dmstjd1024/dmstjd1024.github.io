@@ -29,10 +29,10 @@
   <text class="dg-s" x="178" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">받은 객체를 그대로 쓴다</text>
   <rect class="dg-item" x="279" y="122" width="99" height="52" rx="6"/>
   <text class="dg-t" x="328" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">역할 목록이</text>
-  <text class="dg-s" x="328" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비어 있다</text>
+  <text class="dg-s" x="328" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">초기화 안 됨</text>
   <rect class="dg-item" x="394" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="510" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2분 52초 뒤 — 앞 필터의 쿼리를…</text>
-  <text class="dg-s" x="510" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">엔티티를 넘겨줄 때는 "무엇을 넘기나"가 아니라…</text>
+  <text class="dg-t" x="510" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2분 52초 뒤 — 앞 필터도 fetch join</text>
+  <text class="dg-s" x="510" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">어떤 쿼리로 가져왔는지도 계약이다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 544" role="img" aria-labelledby="tps--fetch-contract-title" aria-describedby="tps--fetch-contract-desc">
 
@@ -63,8 +63,8 @@
   <text class="dg-s" x="179" y="359" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">받은 객체를 그대로 쓴다</text>
   <rect class="dg-item" x="130" y="386" width="99" height="52" rx="6"/>
   <text class="dg-t" x="179" y="408" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">역할 목록이</text>
-  <text class="dg-s" x="179" y="425" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비어 있다</text>
+  <text class="dg-s" x="179" y="425" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">초기화 안 됨</text>
   <rect class="dg-item" x="64" y="452" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="474" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2분 52초 뒤 — 앞 필터의 쿼리를…</text>
-  <text class="dg-s" x="180" y="491" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">엔티티를 넘겨줄 때는 "무엇을 넘기나"가 아니라…</text>
+  <text class="dg-t" x="180" y="474" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2분 52초 뒤 — 앞 필터도 fetch join</text>
+  <text class="dg-s" x="180" y="491" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">어떤 쿼리로 가져왔는지도 계약이다</text>
 </svg>

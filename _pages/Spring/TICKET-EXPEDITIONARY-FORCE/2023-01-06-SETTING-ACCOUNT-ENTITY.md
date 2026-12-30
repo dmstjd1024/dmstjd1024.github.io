@@ -8,7 +8,7 @@ tags:
   - JPA
 
 date: 2023-01-06
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 redirect_from:
@@ -54,6 +54,23 @@ System.out.println(After.values()[saved]);  // GUEST
 
 이름으로 저장하면 순서를 바꾸거나 중간에 값을 넣어도 `USER`는 그대로 `USER`다.
 
+### 기존 값은 안전하지만 새 값 저장은 실패할 수 있다
+
+이미 저장된 값의 뜻이 유지된다는 것과, 새 상수를 바로 저장할 수 있다는 것은 다르다. Hibernate 가 테이블을 만들었다면 열이 옛 상수 목록에 묶여 있을 수 있다. [Hibernate 6.2 마이그레이션 가이드](https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc)에 두 가지가 적혀 있다.
+
+- MySQL 에서는 enum 이 기본으로 `ENUM` 타입 열에 저장된다
+- enum 매핑에 체크 제약(허용 값을 제한하는 규칙)이 생성된다
+
+어느 쪽이든 `GUEST` 를 추가한 코드만 배포하면 INSERT 가 거부된다. MySQL 8.4 에서 `ENUM('ADMIN','USER')` 열에 `'GUEST'` 를 넣으면 `ERROR 1265 Data truncated for column 'role'` 이 난다. 새 상수를 추가하기 전에 실제 열을 확인하고, 필요하면 DDL 을 먼저 배포한다.
+
+```sql
+-- 열 타입과 CHECK 제약을 함께 보여 준다 (MySQL)
+SHOW CREATE TABLE account;
+
+-- ENUM 열이면 새 값을 허용하도록 먼저 넓힌다. 원래 있던 NOT NULL·DEFAULT 도 함께 적는다
+ALTER TABLE account MODIFY role ENUM('ADMIN','USER','GUEST') NOT NULL;
+```
+
 ## STRING도 이름을 바꾸면 깨진다
 
 `STRING`은 상수 이름에 묶인다. `USER`를 `MEMBER`로 바꾸면 DB에 남은 `USER`를 대응할 상수가 없다. 자바의 `Enum.valueOf`는 없는 이름을 받으면 이런 예외를 던진다.
@@ -73,6 +90,25 @@ java.lang.IllegalArgumentException: No enum constant ...
 3. 대응하지 않는 값이 없는지 센다
 4. 엔티티가 새 열을 보게 바꾼다
 
+`enum Role { USER, ADMIN }` 을 숫자로 저장해 온 경우의 예시다. 티켓 프로젝트에서 쓴 SQL 이 아니라 설명용으로 만들어 MySQL 8.4 에서 돌려 본 것이다.
+
+```sql
+-- 1. 새 열. 아직 비어 있으므로 NULL 을 허용한다
+ALTER TABLE account ADD COLUMN role_name VARCHAR(20) NULL;
+
+-- 2. 선언 순서대로 옮긴다. ELSE 를 쓰지 않아야 모르는 값이 NULL 로 남는다
+UPDATE account
+SET role_name = CASE role WHEN 0 THEN 'USER' WHEN 1 THEN 'ADMIN' END;
+
+-- 3. 대응하지 못한 값과 건수. 한 행이라도 나오면 멈추고 그 숫자의 정체부터 확인한다
+SELECT role, COUNT(*) FROM account WHERE role_name IS NULL GROUP BY role;
+
+-- 3번이 0행일 때만 실행한다
+ALTER TABLE account MODIFY role_name VARCHAR(20) NOT NULL;
+```
+
+일부러 `role = 7` 인 행을 섞어 돌리면 3번에서 `7, 1건` 이 나온다. 엔티티는 `@Column(name = "role_name")` 으로 새 열을 보게 한다. 2번과 배포 사이에 들어온 행은 새 열이 비어 있으므로, 쓰기를 멈추고 옮기거나 배포 직전에 2번과 3번을 한 번 더 돌린다. 옛 열은 되돌릴 필요가 없어진 뒤에 지운다. 옛 열이 `NOT NULL` 이면 새 엔티티의 INSERT 가 실패하므로 먼저 NULL 을 허용한다.
+
 옮기기 전까지는 enum의 순서를 바꾸지 않고, 새 값은 맨 뒤에만 추가한다.
 
 ## 정리
@@ -80,3 +116,4 @@ java.lang.IllegalArgumentException: No enum constant ...
 - enum 필드에는 `@Enumerated(EnumType.STRING)`을 직접 적는다
 - `ORDINAL`은 선언 순서가, `STRING`은 상수 이름이 DB와의 약속이 된다
 - 상수 이름을 바꾸는 일은 코드 수정이 아니라 데이터 마이그레이션으로 다룬다
+- 상수를 추가할 때도 열이 `ENUM` 이거나 체크 제약이 있으면 DDL 이 먼저다

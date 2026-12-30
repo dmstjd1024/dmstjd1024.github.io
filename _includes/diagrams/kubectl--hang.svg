@@ -23,7 +23,7 @@
   <text class="dg-s" x="497" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">폐쇄망 · kind 다중 클러스터</text>
   <rect class="dg-item" x="244" y="122" width="232" height="52" rx="6"/>
   <text class="dg-t" x="360" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기다림이 위로 전파된다</text>
-  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">kubectl 이 무한 대기 → 스크립트가 그 앞에서…</text>
+  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">kubectl 대기 → 스크립트 대기 → 앱 대기</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 280" role="img" aria-labelledby="kubectl--hang-title" aria-describedby="kubectl--hang-desc">
 
@@ -48,5 +48,5 @@
   <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">폐쇄망 · kind 다중 클러스터</text>
   <rect class="dg-item" x="64" y="188" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기다림이 위로 전파된다</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">kubectl 이 무한 대기 → 스크립트가 그 앞에서…</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">kubectl 대기 → 스크립트 대기 → 앱 대기</text>
 </svg>

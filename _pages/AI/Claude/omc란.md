@@ -1,7 +1,7 @@
 ---
 title:  "OMC가 여러 에이전트에 작업을 나누는 방식과 자동 실행 조건"
-subtitle: "oh-my-claudecode 5.0.0은 plan·execute·review·verify로 단계를 나눈다. 자동 실행을 켤 때는 파일 수보다 구현과 검증을 반복해야 하는지를 기준으로 삼는다"
-description: "oh-my-claudecode 5.0.0은 plan·execute·review·verify로 단계를 나눈다. 자동 실행을 켤 때는 파일 수보다 구현과 검증을 반복해야 하는지를 기준으로 삼는다"
+subtitle: "oh-my-claudecode는 plan·execute·review·verify로 단계를 나눈다. 자동 실행은 작업 규모와 구현·검증 반복, 두 조건을 모두 만족할 때만 켠다"
+description: "oh-my-claudecode는 plan·execute·review·verify로 단계를 나눈다. 자동 실행은 작업 규모와 구현·검증 반복, 두 조건을 모두 만족할 때만 켠다"
 categories:
   - AI
 tags:
@@ -11,7 +11,7 @@ tags:
   - 무인 코딩 루프
 
 date: 2026-08-27
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 redirect_from:
   - /AI/Claude/omc-긴-과정-줄이기.html
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
@@ -26,33 +26,61 @@ OMC. MIT 라이선스이고 [Yeachan-Heo/oh-my-claudecode](https://github.com/Ye
 [Superpowers](/AI/Claude/superpowers란.html) 가 **절차**를 세운다면 OMC 는 **인력**을
 나눈다. 층이 달라서 둘을 같이 쓴다.
 
-아래 숫자와 인용은 글을 쓴 2026년 8월의 5.0.0 기준이다. 이후 버전은 다를 수 있다.
+처음 쓴 것은 2026년 8월의 5.0.0 때이고, 숫자와 인용은 2026-12-30 에 내 컴퓨터에 설치된 5.31.1 로 다시 셌다.
 
-| 항목 | 수 |
-|---|---:|
-| 스킬 | 31 |
-| 에이전트 | 19 |
-| MCP 도구 | 54 |
-| 브리지 코드 | 31,928줄 |
+설치는 Claude Code 안에서 한 줄씩 입력한다. 버전을 고르지 않으므로 그때의 최신판이 깔린다.
+
+```text
+/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
+/plugin install oh-my-claudecode
+/omc-setup
+```
+
+파일 하나를 고치는 일이라면 필요 없다. 여러 모듈을 고치며 구현과 검증을 되풀이할 때 쓴다. 판단 기준은 아래 자동 실행 절에 있다.
+
+## 버전이 바뀌어도 남은 것
+
+넉 달 사이 스킬은 여섯 배로 늘었지만 뼈대는 그대로다. 새로 설치했다면 스킬 목록을 훑기보다 네 단계와 모델 핀부터 본다.
+
+| 항목 | 5.0.0 (8월) | 5.31.1 (12월) |
+|---|---|---|
+| 정식 흐름 | plan · execute · review · verify | 같다 |
+| 작성과 승인을 나누는 지침 | 있다 | 있다 |
+| 에이전트 | 19개 | 19개 |
+| 모델 핀 (opus · sonnet · haiku) | 7 · 10 · 2 | 6 · 11 · 2 |
+| 스킬 | 31개 | **198개** |
+| MCP 도구 | 54개 | 50개 |
+
+5.0.0 은 스킬을 41개에서 31개로 줄인 버전이었다. 그 뒤로 다시 크게 늘었다.
 
 ## 뼈대는 4단계다
 
-31개 스킬이 흩어져 있는 게 아니라 정식 흐름이 하나 있다.
+정식 흐름은 하나다.
 
 ```
 plan  →  execute  →  review  →  verify
 ```
 
-각 스킬 문서에 "canonical" 이라고 못박혀 있다. `execute` 문서에는 이런 문장이 있다.
+순서대로만 가야 하는 관문은 아니다. `execute` 문서는 `review` 나 `verify` 중 하나로 넘기라고 적는다.
+`execute` 문서에는 이런 문장도 있다.
 
 ```
 This is the canonical execution workflow.
-autopilot, ralph, ultrawork, ultragoal, ultrapilot, pipeline,
-and swarm route here.
+autopilot, ralph, ultragoal, ultrapilot, pipeline, and swarm
+route here.
 ```
 
 즉 `ralph` 든 `autopilot` 이든 결국 같은 실행 경로를 탄다. 겉으로 보이는 이름이 여럿일 뿐
 안쪽은 하나다.
+
+단계마다 무엇을 남기는지는 스킬 문서에 정해져 있다. 내가 돌린 결과가 아니라 문서가 요구하는 산출물이다.
+
+| 단계 | 남겨야 하는 것 |
+|---|---|
+| `plan` | `.omc/plans/` 의 계획 문서. `pending approval` 표시가 붙는다 |
+| `execute` | 바뀐 파일, 구현한 내용, 동작한다는 근거, 남은 일 |
+| `review` | 심각도 순 지적(파일·줄·실패 시나리오), 확인한 것과 판단하지 못한 것 |
+| `verify` | 무엇을 검증했는지, 실행한 명령, 통과한 것, 실패했거나 검증하지 못한 것. 파일이나 명령 출력이 없는 결과는 통과가 아니라 `INCONCLUSIVE` 다 |
 
 ## 자기 승인을 못 하게 막아뒀다
 
@@ -77,12 +105,19 @@ AI 에게 일을 맡길 때 제일 위험한 게 **스스로 "다 됐다" 고 �
 
 | 티어 | 수 | 예 |
 |---|---:|---|
-| opus | 7 | analyst, architect, critic, code-reviewer, security-reviewer, planner, code-simplifier |
-| sonnet | 10 | executor, debugger, test-engineer, verifier, git-master, tracer … |
+| opus | 6 | analyst, architect, critic, code-reviewer, planner, code-simplifier |
+| sonnet | 11 | executor, debugger, test-engineer, verifier, security-reviewer, git-master … |
 | haiku | 2 | explore, writer |
 
 설계 의도는 명확하다 — **판단이 필요한 일에 opus, 실행에 sonnet, 단순 조회에 haiku.**
 README 는 이 라우팅으로 토큰을 30~50% 아낀다고 주장한다.
+
+핀은 버전마다 바뀐다. 5.0.0 에서 opus 였던 security-reviewer 는 지금 sonnet 이다. 설치된 값은 이렇게 본다.
+
+```bash
+cd ~/.claude/plugins/cache/omc/oh-my-claudecode/5.31.1   # 설치된 버전으로 바꾼다
+grep -H '^model:' agents/*.md
+```
 
 ### 그런데 함정이 있다
 
@@ -91,11 +126,13 @@ README 는 이 라우팅으로 토큰을 30~50% 아낀다고 주장한다.
 
 ```
 The session model set via /model governs the main loop only;
-delegated agents run on their pinned tier
+delegated agents run on their pinned tier unless you pass `model`
+explicitly or set a per-agent `agents.<name>.model` override.
 ```
 
 즉 세션을 가볍게 해뒀어도 `ralph` 나 `team` 에서 **opus 로 고정된 에이전트에 위임하면 opus 가 호출된다.**
 그래서 자동으로 켜지는 조건을 좁혀야 했다. 아래 "자동 실행은 조건과 제외 목록을 같이 둔다" 에 적었다.
+핀 자체를 바꾸려면 프로젝트의 `.claude/omc.jsonc` 에 에이전트별 모델을 적는다. 이 설정은 문서에서 확인했고 써 보지는 않았다.
 
 ## 실행 모드 넷
 
@@ -124,48 +161,28 @@ PR 이 머지됐다고 끝났다고 보지 않는다. PRD 항목이 전부 `pass
 
 ## 절반이 기억 도구다
 
-MCP 브리지가 제공하는 도구 54개를 범주로 나누면 이렇다.
+MCP 서버가 제공하는 도구 50개를 범주로 나누면 이렇다.
 
 | 범주 | 수 |
 |---|---:|
-| LSP (코드 탐색) | 12 |
+| LSP (코드 탐색, 서버 목록을 보는 `lsp_servers` 포함) | 12 |
 | wiki | 7 |
 | notepad | 6 |
-| state | 5 |
+| state | 6 |
 | shared_memory | 5 |
-| project_memory | 4 |
-| 그 외 | 15 |
+| project_memory | 3 |
+| 그 외 | 11 |
 
-**wiki + notepad + state + shared_memory + project_memory = 27개.** 절반이 코드를 만지는
+**wiki + notepad + state + shared_memory + project_memory = 27개.** 절반 남짓이 코드를 만지는
 도구가 아니라 **세션을 넘어 맥락을 유지하는 도구**다.
 
 여러 에이전트가 일을 나눠 하려면 서로 뭘 했는지 알아야 하고, 세션이 끊겨도 이어져야 한다.
 그 요구가 도구 구성에 그대로 드러난다.
 
-## 5.0.0 이 표면적을 깎았다
+## 없어진 이름을 규칙에서 지운다
 
-이전 버전(4.15.10)에는 스킬이 41개였다. 5.0.0 에서 **31개로 줄었다.**
-
-CHANGELOG 의 표현이 단호하다.
-
-```
-removes 17 legacy names outright
-rather than keeping them as compatibility aliases
-```
-
-호환 별칭조차 안 남기고 지웠다는 것이다. `ultrawork`, `ultraqa`, `deep-dive`, `sciomc` 등이
-사라졌다.
-
-### 줄이는 과정이 부채를 남겼다
-
-여기서 실제로 확인한 게 있다. **지운 이름들이 문서 곳곳에 살아 있다.**
-
-| 어디 | 무엇 |
-|---|---|
-| `cancel` 스킬 설명 | 없는 모드 4개(`ultrawork`·`swarm`·`ultrapilot`·`pipeline`)를 나열 |
-| `ralph` 스킬 본문 | "직접 제어하려면 `ultrawork` 를 쓰라" — 없는 스킬로 안내 |
-| `execute` 스킬 | retired 된 이름들이 "route here" 목록에 그대로 |
-| MCP 브리지 | `merge-readiness` 스킬은 지웠는데 도구 5개는 남음 |
+버전이 오르면 스킬 이름이 사라진다. 5.0.0 은 옛 이름 17개를 호환 별칭 없이 지웠고, 5.31.1 의 변경 기록에도 `ultrawork`·`ultraqa`·`deep-dive` 등 남아 있던 옛 이름 11개를 지웠다고 적혀 있다.
+문서는 뒤늦게 따라온다. 5.31.1 의 `execute` 문서도 스킬 목록에 없는 `ultrapilot`·`pipeline`·`swarm` 을 여전히 나열한다.
 
 내 규칙 파일도 삭제된 `ultrawork` 를 가리키고 있었다. 그 규칙을 고친 과정과 낡은 이름을 찾는 스크립트는
 [CLAUDE.md의 낡은 규칙을 찾는 법](/AI/Claude/내가-쓴-규칙을-검증했다.html)에 적었다.
@@ -173,7 +190,7 @@ rather than keeping them as compatibility aliases
 ## 자동 실행은 조건과 제외 목록을 같이 둔다
 
 OMC 의 실행 모드는 `ralph`·`team`·`autopilot` 같은 키워드로 켠다. 그런데 나는 그 키워드를 쓰지 않았다.
-23일치 대화에서 내 발화 565건을 검색했더니, OMC·superpowers 의 키워드 11종이 **전부 0회**였다.
+8월에 23일치 대화에서 내 발화 565건을 검색했더니, OMC·superpowers 의 키워드 11종이 **전부 0회**였다.
 
 그래서 키워드가 없어도 조건이 맞으면 켜지도록 전역 `CLAUDE.md` 에 규칙을 넣었다. 승인을 묻는 대신 한 줄로 알리고 바로 시작하고,
 "직접 해줘" 라고 하면 단독으로 처리하게 했다.
@@ -190,7 +207,7 @@ OMC 의 실행 모드는 `ralph`·`team`·`autopilot` 같은 키워드로 켠다
 | 문서 작성 | 코드 변경이 없다 |
 | 기계적 일괄 변경 | 이름 바꾸기는 파일 30개라도 검증 루프가 필요 없다 |
 
-**기준은 파일 수가 아니라 "구현하고 검증하는 일을 반복해야 하는가" 다.** 여러 에이전트를 쓰는 이득이 그 반복에서 나온다고 봤다.
+**파일 수만으로 결정하지 않는다.** 규모 조건과 "구현하고 검증하는 일을 반복해야 하는가" 를 모두 만족해야 켠다. 여러 에이전트를 쓰는 이득이 그 반복에서 나온다고 봤다.
 두 규칙을 비교해 토큰을 재지는 않았으므로 얼마나 줄었는지는 모른다.
 
 규칙으로 옮기면 이런 모양이다. 내가 쓴 규칙을 줄인 예시다.
@@ -201,7 +218,6 @@ OMC 의 실행 모드는 `ralph`·`team`·`autopilot` 같은 키워드로 켠다
 아래를 모두 만족할 때만 자동으로 실행한다.
 - 파일·모듈이나 독립된 하위 작업이 5개 이상이다
 - 구현하고 검증하는 일을 실제로 반복해야 한다
-- 여러 턴이 걸리는 규모다
 
 조사·분석, 설정 파일 수정, 문서 작업, 기계적 일괄 변경에는 실행하지 않는다.
 시작할 때 한 줄로 알린다. 사용자가 "직접 해줘" 라고 하면 단독으로 처리한다.
@@ -212,10 +228,10 @@ OMC 의 실행 모드는 `ralph`·`team`·`autopilot` 같은 키워드로 켠다
 
 - **무엇** — 에이전트 19개에 일을 나눠 실행시키는 오케스트레이션 층 (MIT)
 - **뼈대** — `plan → execute → review → verify`. plan·execute·review 에 자기 승인을 막는 지침이 있다
-- **비용** — README 는 모델 핀으로 아낀다고 하지만, **위임 에이전트는 세션 모델을 무시한다**
-- **성격** — MCP 도구 54개 중 27개가 기억 계열
-- **자동 실행** — 파일 수보다 구현·검증 반복이 필요한지를 본다. 조사·설정·문서·일괄 변경은 제외한다
-- **주의** — 5.0.0 이 스킬을 41→31 로 줄였고, 옛 이름을 가리키는 문서가 곳곳에 남아 있다
+- **비용** — README 는 모델 핀으로 아낀다고 하지만, **위임 에이전트는 따로 지정하지 않으면 세션 모델을 따르지 않는다**
+- **성격** — MCP 도구 50개 중 27개가 기억 계열
+- **자동 실행** — 작업이 5개 이상으로 나뉘고 구현·검증 반복이 필요할 때만 켠다. 조사·설정·문서·일괄 변경은 제외한다
+- **주의** — 스킬은 5.0.0 의 31개에서 5.31.1 의 198개로 늘었고 이름과 모델 핀도 바뀐다. 업데이트한 뒤에는 규칙에 적은 이름이 아직 있는지 확인한다
 
 같이 읽을 글:
 [Superpowers 란](/AI/Claude/superpowers란.html)

@@ -15,7 +15,7 @@
   <rect class="dg-item" x="155" y="56" width="164" height="52" rx="6"/>
   <text class="dg-t" x="237" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">운송 원데이터 목록 조회</text>
   <rect class="dg-item" x="335" y="56" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="449" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 회사가 늘어도 내 화면이 느려…</text>
+  <text class="dg-t" x="449" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 회사가 늘면 같이 느려진다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#bottleneck--correlated-scope-arw-w)"/>
 
   <!-- 바깥 WHERE -->
@@ -48,7 +48,7 @@
   <rect class="dg-item" x="98" y="56" width="164" height="52" rx="6"/>
   <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">운송 원데이터 목록 조회</text>
   <rect class="dg-item" x="65" y="122" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 회사가 늘어도 내 화면이 느려…</text>
+  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 회사가 늘면 같이 느려진다</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#bottleneck--correlated-scope-arw-n)"/>
 
   <!-- 바깥 WHERE -->

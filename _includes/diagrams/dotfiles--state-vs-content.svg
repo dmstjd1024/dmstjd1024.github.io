@@ -20,9 +20,9 @@
   <text class="dg-s" x="303" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파된다 · CLAUDE.md · .zshrc</text>
   <rect class="dg-item" x="403" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="519" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시스템 상태</text>
-  <text class="dg-s" x="519" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파되지 않는다 · 홈 링크 · 플래그 · 등록 상…</text>
+  <text class="dg-s" x="519" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파 안 됨 · 홈 링크 · 플래그 · 등록</text>
   <rect class="dg-item" x="254" y="122" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그래서 pull 성공 시 install.sh…</text>
+  <text class="dg-t" x="360" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그래서 pull 뒤 install.sh 실행</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 346" role="img" aria-labelledby="dotfiles--state-vs-content-title" aria-describedby="dotfiles--state-vs-content-desc">
 
@@ -44,7 +44,7 @@
   <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파된다 · CLAUDE.md · .zshrc</text>
   <rect class="dg-item" x="64" y="188" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시스템 상태</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파되지 않는다 · 홈 링크 · 플래그 · 등록 상…</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">전파 안 됨 · 홈 링크 · 플래그 · 등록</text>
   <rect class="dg-item" x="74" y="254" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="285" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그래서 pull 성공 시 install.sh…</text>
+  <text class="dg-t" x="180" y="285" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">그래서 pull 뒤 install.sh 실행</text>
 </svg>

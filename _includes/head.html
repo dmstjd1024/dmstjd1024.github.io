@@ -50,8 +50,8 @@
   <meta name="description" content="{{ page_desc }}">
 {%- endif -%}
 
-{%- comment -%} 태그 페이지는 글 목록을 다시 묶은 것뿐이라 검색에 싣지 않는다(링크는 따라가게 둔다) {%- endcomment -%}
-{%- if page.tag != nil %}
+{%- comment -%} 태그 페이지는 글 목록을 다시 묶은 것뿐이라 검색에 싣지 않는다(링크는 따라가게 둔다). front matter 에 noindex: true 가 있는 페이지도 같다 {%- endcomment -%}
+{%- if page.tag != nil or page.noindex %}
 <meta name="robots" content="noindex, follow">
 {%- endif %}
 

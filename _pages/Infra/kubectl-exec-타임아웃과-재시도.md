@@ -1,7 +1,7 @@
 ---
 title:  "kubectl exec 무한 대기에 타임아웃과 재시도 적용하기"
-subtitle: "kubectl 은 기본적으로 요청 제한 시간이 없다. 작업별 --request-timeout 과 재시도 함수, 재시도 뒤의 파일 검증을 bash 로 넣었다"
-description: "kubectl 은 기본적으로 요청 제한 시간이 없다. 작업별 --request-timeout 과 재시도 함수, 재시도 뒤의 파일 검증을 bash 로 넣었다"
+subtitle: "kubectl 은 기본적으로 요청 제한 시간이 없다. 작업별 --request-timeout 과 재시도 함수, 재시도 뒤의 파일 검증을 bash 로 넣었다. 실행 전체의 상한은 timeout 명령으로 따로 건다"
+description: "kubectl 은 기본적으로 요청 제한 시간이 없다. 작업별 --request-timeout 과 재시도 함수, 재시도 뒤의 파일 검증을 bash 로 넣었다. 실행 전체의 상한은 timeout 명령으로 따로 건다"
 categories:
   - Infra
 tags:
@@ -9,6 +9,7 @@ tags:
   - 셸 스크립트
 
 date: 2026-05-11
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kubernetes_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kubernetes_card.png"
 ---
@@ -36,6 +37,8 @@ card_thumbnail: "/assets/img/thumbnail/kubernetes_card.png"
 - 조치: `kubectl` 호출을 감싸는 함수 추가
 
 ```bash
+log() { echo "$*" >&2; }
+
 # 사용: kubectl_with_retry <max_retry> <sleep_sec> kubectl exec ...
 kubectl_with_retry() {
   local max_retry=$1; shift
@@ -45,15 +48,17 @@ kubectl_with_retry() {
     if "$@"; then
       return 0
     fi
-    log "    ⚠️ kubectl 명령 실패 (attempt ${attempt}/${max_retry}), ${sleep_sec}s 후 재시도..."
-    sleep ${sleep_sec}
+    log "    ⚠️ kubectl 명령 실패 (attempt ${attempt}/${max_retry})"
     attempt=$((attempt + 1))
+    # 마지막 실패 뒤에는 쉬지 않는다
+    if [ ${attempt} -le ${max_retry} ]; then sleep ${sleep_sec}; fi
   done
   log "    ❌ kubectl 명령 ${max_retry}회 모두 실패"
   return 1
 }
 ```
 
+- 당시 함수는 마지막 실패 뒤에도 한 번 더 쉬었다. 그 부분은 고쳐서 옮겼다
 - 핵심은 `"$@"`
 - 명령을 문자열로 받아 `eval` 시 → 인자 안의 공백·따옴표 파손
 - 앞 두 인자를 `shift`로 제거하고 나머지를 배열 그대로 실행 → 원본 명령의 인자 경계 유지
@@ -64,7 +69,17 @@ kubectl_with_retry() {
 - 즉 **재시도의 전제 조건이 타임아웃**
 
 - 모든 호출에 `--request-timeout` 부착
-- 단, 이 옵션은 API 요청 타임아웃이다. `exec`의 스트리밍과 원격 명령 전체 실행 시간을 같은 값으로 제한한다고 보장할 수는 없다. 실행 전체의 상한이 필요하면 별도의 프로세스 타임아웃도 검증해야 한다
+- 단, 이 옵션은 API 요청 하나의 제한이다. `exec` 의 스트리밍과 원격 명령 전체를 같은 값으로 끊어 준다는 보장은 문서에 없다. **전체 실행의 상한은 GNU `timeout` 으로 따로 건다**
+
+```bash
+# 시도마다 90초가 지나면 kubectl 프로세스를 끝내고 다음 시도로 넘어간다
+kubectl_with_retry 3 5 timeout -k 5s 90s \
+  kubectl exec "$POD" --request-timeout=90s -- ls /tmp/admin-msp
+```
+
+- `timeout` 은 시간이 지나면 프로세스를 끝내고 124 를 돌려주므로 위 래퍼가 실패로 본다. `kubectl exec` 자리에 `sleep 100` 을 넣고 제한 2초, 재시도 간격 1초로 돌리니 세 번 끊고 8초 만에 실패로 끝났다
+- 끊기는 것은 내 쪽 프로세스다. pod 안의 명령은 남아 있을 수 있으므로 다시 실행해도 안전한 명령에만 쓴다
+- 당시 작업에서 적용한 것은 `--request-timeout` 까지다. `timeout` 은 이 글을 고치며 더한 보완이고, 적용 뒤 멈춤이 완전히 사라졌는지는 기록에 남아 있지 않다
 - 작업 성격에 따라 값 차등
 
 | 작업 | 타임아웃 |
@@ -75,34 +90,9 @@ kubectl_with_retry() {
 
 - 일괄 단일값의 문제: 짧은 쪽은 실패 인지 지연, 긴 쪽은 정상 작업 중단
 
-### 3. heredoc을 printf로 바꿨다
+### 3. heredoc 은 원인이라는 근거가 없다
 
-- 가장 뜻밖의 발견 — pod 안 설정 파일 생성을 위해 `kubectl exec`에 heredoc 사용 중
-
-```bash
-kubectl exec ... -- sh -c "
-  cat > /tmp/admin-msp/config.yaml << 'CONFIGEOF'
-NodeOUs:
-  Enable: true
-  ...
-CONFIGEOF
-"
-```
-
-- 위 코드는 heredoc 본문까지 `sh -c`의 문자열 인수로 전달
-- 원격 셸이 그 문자열에서 종료 마커를 읽으므로 `kubectl`의 stdin 스트리밍을 사용하지 않음
-- 따라서 이 코드만으로 stdin 종료 신호가 hang의 원인이었다고 단정할 수는 없음
-
-- 조치: `printf` 한 줄로 변경
-
-```bash
-printf 'NodeOUs:\n  Enable: true\n  ClientOUIdentifier:\n    Certificate: cacerts/cacert.pem\n ...' > /tmp/admin-msp/config.yaml
-```
-
-- 대가: 가독성 저하
-- 변경 사실: 같은 내용을 `printf`로 생성하도록 전환
-
-명령을 바꾼 사실과 hang의 원인 설명은 구분해야 한다.
+당시에는 pod 안에 설정 파일을 만들던 heredoc 도 멈춤을 일으킬 수 있다고 보고 `printf` 로 바꿨다. 하지만 `kubectl exec ... -- sh -c "..."` 의 문자열 안에 든 heredoc 은 원격 셸이 읽는다. `kubectl` 의 표준입력을 쓰지 않으므로 원인이라는 근거가 없다. 따라 할 필요는 없다.
 
 ### 4. 재시도에 검증을 붙였다
 
@@ -112,7 +102,20 @@ printf 'NodeOUs:\n  Enable: true\n  ClientOUIdentifier:\n    Certificate: cacert
 - `kubectl cp`가 0을 반환했는데 파일이 실제로 없는 상황 가능 — 특히 부분적으로 끊긴 연결
 - 조치 — 권한 설정 단계 뒤에 필수 파일 존재 검증. `cert.pem`, `priv_sk`, `cacert.pem` 중 하나라도 없으면 즉시 실패
 
-**검증 없는 재시도는 "성공했다고 주장하는 실패"를 세 번 반복하는 것에 불과하다.**
+```bash
+# 새로 쓴 예시. test -s 는 파일이 있고 크기가 0보다 큰지 본다. 검증도 멈출 수 있어 상한을 건다
+timeout -k 5s 40s kubectl exec "$POD" --request-timeout=30s -- sh -c '
+  missing=0
+  for f in signcerts/cert.pem keystore/priv_sk cacerts/cacert.pem; do
+    test -s "/tmp/admin-msp/$f" || { echo "없거나 비어 있음: $f" >&2; missing=1; }
+  done
+  exit $missing
+' || { log "    ❌ MSP 파일 검증 실패"; exit 1; }
+```
+
+있기만 한지 보는 `test -f` 로는 복사가 끊겨 생긴 빈 파일을 놓친다. 안쪽 스크립트만 컨테이너에서 돌려, `cacert.pem` 을 빈 파일로 두면 1, 내용을 채우면 0 으로 끝나는 것을 확인했다.
+
+**재시도는 종료 코드가 0이면 바로 끝난다. 그래서 검증이 없으면 첫 번째 거짓 성공을 그대로 통과시킨다.**
 
 - 오히려 해로운 이유: 재시도 로직의 존재 자체가 안심을 줌
 - 결과: 뒤쪽 단계가 터졌을 때 이 지점을 의심 대상에서 제외
@@ -123,7 +126,13 @@ printf 'NodeOUs:\n  Enable: true\n  ClientOUIdentifier:\n    Certificate: cacert
 - CRD 생성 직후 — 오퍼레이터가 아직 Pod 미생성 상태라 여기 걸림
 - 조치 — Pod가 생길 때까지 최대 **60초** 폴링 후 readiness 대기
 
-- 전제 지식: "기다리는 명령"이 사실은 안 기다린다는 점
+- 전제 지식: 대상이 아직 하나도 없으면 "기다리는 명령"이 기다리지 않는다는 점
+- 이름을 아는 리소스라면 kubectl 1.31 부터 [`--for=create`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/) 로 생성부터 기다릴 수 있다
+
+```bash
+kubectl wait --for=create pod/my-pod --timeout=60s
+kubectl wait --for=condition=Ready pod/my-pod --timeout=60s
+```
 
 ## 별건: `helm uninstall --wait`가 만든 연쇄
 
@@ -150,12 +159,12 @@ PV finalizer 잔존
 
 **재시도와 검증은 세트다.**
 
-- 재시도만 있을 때 — 거짓 성공 반복
+- 재시도만 있을 때 — 거짓 성공을 그대로 통과
 - 검증만 있을 때 — 일시적 장애가 영구 실패로 전환
 
 **"기다린다"고 이름 붙은 도구가 정말 기다리는지 확인한다.**
 
-- `kubectl wait` — 안 기다림
+- `kubectl wait --for=condition=...` — 대상이 있으면 기다리고, 0개면 바로 오류로 끝난다. 생성부터 기다리려면 `--for=create` 를 먼저 둔다
 - `helm --wait` — 후속 정리가 필요해도 타임아웃까지 먼저 기다릴 수 있음
 - 공통점: 이름의 약속과 실제 동작 불일치
 

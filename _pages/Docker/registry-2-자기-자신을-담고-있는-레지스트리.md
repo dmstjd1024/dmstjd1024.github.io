@@ -9,7 +9,7 @@ tags:
   - 설정 동기화
 
 date: 2026-08-28
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/docker_card.png"
 ---
@@ -55,7 +55,7 @@ docker run -d --restart=always --name kind-registry \
   -p "127.0.0.1:5001:5000" registry:2
 ```
 
-내가 쓴 구성은 `0.0.0.0:5001` 로 열려 있었다. 그러면 인증 없는 레지스트리가 모든 네트워크 인터페이스에 노출되고, 막아 주는 것은 방화벽뿐이다. 같은 서버 안에서만 쓴다면 위처럼 `127.0.0.1` 로 묶는다.
+`-p 5001:5000` 처럼 주소를 빼면 인증 없는 레지스트리가 모든 네트워크 인터페이스에 열린다. 같은 서버 안에서만 쓴다면 위처럼 `127.0.0.1` 로 묶는다. 다른 서버에서도 받아야 한다면 [TLS 와 인증](https://distribution.github.io/distribution/about/deploying/)을 먼저 붙인다.
 
 ### 2. 클러스터가 certs.d 폴더를 읽게 한다
 

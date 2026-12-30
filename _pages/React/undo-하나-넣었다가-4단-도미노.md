@@ -1,7 +1,7 @@
 ---
-title:  "AG Grid 실행 취소 기능을 고치며 생긴 포커스·한글 입력 문제"
-subtitle: "얕은 복사 스냅샷을 고친 뒤 포커스 손실과 한글 자모 분리가 이어졌다. 각 원인과 수정 방법을 정리했다"
-description: "얕은 복사 스냅샷을 고친 뒤 포커스 손실과 한글 자모 분리가 이어졌다. 각 원인과 수정 방법을 정리했다"
+title:  "AG Grid 실행 취소를 추가한 뒤 나온 포커스·한글 입력 문제"
+subtitle: "실행 취소 스냅샷 때문에 useCallback 의존성이 바뀌어 포커스가 사라졌고, 고치자 한글이 낱자로 갈라졌다. 늦게 돌아온 값이 조합을 덮지 않는 입력 컴포넌트를 함께 정리했다"
+description: "실행 취소 스냅샷 때문에 useCallback 의존성이 바뀌어 포커스가 사라졌고, 고치자 한글이 낱자로 갈라졌다. 늦게 돌아온 값이 조합을 덮지 않는 입력 컴포넌트를 함께 정리했다"
 
 categories:
   - React
@@ -11,164 +11,173 @@ tags:
   - 상태 관리
 
 date: 2026-08-22
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
-## 시작: undo 스냅샷이 과거를 바꿨다
+## 하루에 이어진 네 가지 결함
 
-그리드에 Ctrl+Z를 붙였다. 그런데 되돌리면 엉뚱한 값이 되살아났다.
+업무 프로젝트의 AG Grid 입력 화면에 실행 취소(Ctrl+Z)가 들어간 날, 같은 화면에서 수정이 네 번 이어졌다. 작업은 동료가 했고, 나는 남은 커밋을 순서대로 따라가며 정리했다. 예시 코드는 이 글을 위해 새로 썼다.
 
-재현이 딱 떨어졌다.
+| 순서 | 증상 | 원인 | 고친 방법 |
+|---|---|---|---|
+| 1 | 한 글자마다 포커스가 사라짐 | `useCallback` 의존성이 `[]` → `[rows]` 로 바뀜 | 최신 행을 ref 로 읽고 의존성을 `[]` 로 되돌림 |
+| 2 | "안녕"이 "ㅇㅏㄴㄴㅕㅇ" 으로 갈라짐 | 그리드를 돌아온 옛 값이 조합 중인 입력칸을 덮음 | 표시값을 입력 컴포넌트가 따로 들고 있음 |
+| 3 | 조합 중 붙여넣기·취소가 사라짐, 셀이 굳음 | 외부 변경을 버림, 종료 이벤트가 안 온 경우를 빠뜨림 | 보류했다가 반영, `onBlur` 로도 해제 |
+| 4 | 취소하면 다른 행의 값이 되살아남 | 스냅샷이 행 객체를 공유함 | 행까지 복제해 저장 |
 
-- 행1 월 셀에 **11** 입력
-- 행2 월 셀에 **22** 입력
-- Ctrl+Z **2회**
-- 결과 — 행1은 0으로 복원되는데 **행2가 22로 되살아남** (기대 0)
+**네 결함은 모두 "이 값이 언제 같은 것으로 취급되고, 언제 최신인가"를 잘못 본 데서 나왔다.**
 
-원인은 얕은 복사였다.
+## 1. 의존성 한 줄이 입력칸을 다시 만들었다
 
-```js
-// 배열만 새로 만들고 행 객체 참조는 그대로 담았다
-undoStack.push([...rows]);
-```
+직접 입력 칸은 셀 편집기가 아니라, 셀 렌더러 안에 항상 떠 있는 평범한 `<input>` 이었다. 실행 취소를 넣으면서 편집 전 행을 저장하려고 행 수정 콜백의 의존성에 `rows` 를 더했다.
 
-그리고 ag-grid 셀 에디터의 `valueSetter`가 **`params.data`를 제자리 변형(in-place mutation)** 한다. `params.data`는 곧 `rows`의 그 행 객체다.
-
-- 스냅샷을 찍는다 → 배열은 새것, **행 객체는 같은 것**
-- 나중 행을 편집한다 → `valueSetter`가 그 객체를 직접 고친다
-- **과거 스냅샷에 담긴 같은 객체도 함께 바뀐다**
-
-<div class="diagram" role="img" aria-label="배열만 복사하고 행 객체는 참조를 공유해 나중 편집이 과거 스냅샷까지 바꾼다">
-{% include diagrams/domino--shallow-snapshot.svg %}
-</div>
-
-수정은 행과 그 안의 사용량까지 얕은 복제하는 헬퍼를 만들고, 스택에 push하는 **4개 지점 전부**에 적용한 것이다. 한 곳만 고치면 나머지 경로로 같은 버그가 남는다.
-
-테스트는 이렇게 확인했다.
-
-> 수정 전 코드로 실행해 **실제로 실패함을 확인한 뒤**(행2가 22로 남음), 수정본에서 통과함을 확인했다.
-
-여기까지는 깔끔하다. 문제는 이 수정이 **다음 세 개를 연쇄로 불렀다**는 것이다.
-
-## 도미노 1: 포커스가 사라졌다
-
-배출시설 직접입력 칸에 글자를 치면 **한 글자마다 포커스가 날아갔다.** 이미 고쳤던 문제의 재발이었다.
-
-원인 체인이 길다. 커밋에 적힌 그대로다.
-
-1. undo 스냅샷을 찍으려고 `handleRowUpdate`의 `useCallback` deps를 `[]` → **`[rows]`** 로 바꿨다
-2. `rows`가 바뀔 때(= **매 keystroke**)마다 `handleRowUpdate`의 identity가 바뀐다
-3. 그 identity가 `emsColumn`(useMemo, deps에 포함) → `columnDefs`(useMemo)로 **전파**된다
-4. ag-grid가 컬럼 정의가 바뀌었다고 판단해 **cellRenderer를 재생성**한다
-5. 그 cellRenderer 안에 **항상 마운트돼 있던 순수 React `<input>`** 이 언마운트·재마운트된다
-6. 포커스가 날아간다
+1. 글자를 치면 `rows` 가 바뀐다
+2. 의존성에 `rows` 가 있으니 `handleRowUpdate` 가 새 함수가 된다
+3. 이 함수를 쓰는 `emsColumn` 과 `columnDefs` 의 `useMemo` 가 다시 계산된다
+4. AG Grid 가 컬럼 정의가 바뀌었다고 보고 셀 렌더러를 다시 만든다
+5. 안의 `<input>` 이 새로 마운트되어 포커스가 사라진다
 
 <div class="diagram" role="img" aria-label="deps 한 줄 변경이 useCallback 에서 useMemo 를 거쳐 ag-grid cellRenderer 재생성과 input 재마운트로 전파된다">
 {% include diagrams/domino--identity-chain.svg %}
 </div>
 
-**deps 배열 한 줄이 DOM 언마운트까지 도달했다.** 중간의 어느 단계도 잘못 짜인 게 없다. `useMemo`가 deps 변화에 반응한 것도, ag-grid가 컬럼 정의 변화에 반응한 것도 정상 동작이다. 정상 동작 다섯 개가 이어지니 사고가 됐다.
-
-수정은 `rows`의 현재 값을 **동기적으로 미러링하는 `rowsRef`** 를 두고, deps를 다시 `[]`로 고정한 것이다.
-
-여기서 `useEffect`로 ref를 동기화하지 않은 이유가 중요하다.
-
-> `useEffect` 기반 동기화의 **커밋-이후 지연**(같은 틱 연속 호출 시 스테일 위험)을 피했다.
-
-`useEffect`는 렌더가 커밋된 **뒤에** 돈다. 같은 틱에서 핸들러가 연속 호출되면 ref가 아직 옛값이다. 그래서 `setRows`를 부르는 **같은 문장에서** ref도 함께 갱신하는 방식을 택했다.
-
-## 도미노 2: 한글이 깨졌다
-
-포커스는 유지됐다. 이번엔 한글이 낱자로 분리됐다.
-
-```
-"안녕" → "ㅇㅏㄴㄴㅕㅇ"
-```
-
-원인은 **controlled input의 값 왕복**이었다.
+각 단계는 정상 동작이다. 이어진 결과가 문제였다. 콜백이 최신 행을 ref 로 읽게 하면 의존성을 비워 둘 수 있다.
 
 ```jsx
-<input value={row.manualEmsName ?? ""} ... />
+const rowsRef = useRef(rows);
+
+const commitRows = useCallback((next) => {
+  rowsRef.current = next;   // setRows 와 같은 자리에서 바로 갱신한다
+  setRows(next);
+}, []);
+
+const handleRowUpdate = useCallback((id, patch) => {
+  commitRows(rowsRef.current.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+}, [commitRows]);
 ```
 
-이 값은 이렇게 한 바퀴 돈다.
+ref 를 `useEffect` 에서 맞추면 화면에 반영된 **뒤에야** 갱신된다. 한 이벤트 안에서 수정이 두 번 이어지면 두 번째가 옛 행을 읽는다. `setRows((prev) => { rowsRef.current = ...; })` 처럼 업데이터 안에서 쓰는 것도 맞지 않다. 업데이터는 보통 다음 렌더 때 실행되고, StrictMode 에서는 두 번 불린다. 실제로 네 곳이 이 모양으로 남아 있다가 코드 리뷰에서 잡혔다.
 
+회귀 테스트는 글자를 이어 치는 동안 `document.activeElement` 가 그 입력칸으로 유지되는지를 본다. 의존성을 `[rows]` 로 되돌려 실패하는 것까지 확인한 뒤 복원했다.
+
+## 2. 포커스를 고치자 한글이 갈라지는 문제가 보였다
+
+이번에는 포커스는 남아 있는데 글자가 낱자로 들어갔다. 입력칸의 값이 그리드를 한 바퀴 돌아오고 있었다.
+
+```text
+onChange → handleRowUpdate → setRows → AG Grid rowData → params.data → value
 ```
-onChange → handleManualEmsNameChange → handleRowUpdate
-        → setRows → AG Grid rowData → params.data → value
+
+한글은 여러 키 입력이 모여 한 글자가 되는 조합(composition)을 거친다. 왕복이 한 렌더 늦으면 React 가 조합 중인 입력칸에 **이전 값을 다시 써 넣고**, 브라우저의 조합이 끊긴다. 영문 입력에는 조합 상태가 없어 같은 테스트로 드러나지 않는다.
+
+### 늦게 온 값을 순번으로 가려내는 입력 컴포넌트
+
+입력칸이 표시값을 따로 들고 있으면 왕복이 늦어도 화면은 흔들리지 않는다. 대신 밖에서 온 값이 **내가 올린 값의 메아리인지, 붙여넣기나 실행 취소 같은 진짜 변경인지** 가려야 한다.
+
+처음에 나는 예시를 "마지막으로 올린 값과 같으면 메아리"로 썼다. 이 비교는 왕복이 두 번 이상 밀리면 틀린다. "ㅎ", "하" 를 올린 뒤 늦은 "ㅎ" 이 도착하면 외부 변경으로 오해해, 조합이 끝나는 순간 화면이 "하" 에서 "ㅎ" 으로 돌아갔다. 그래서 값 대신 순번을 붙여 비교한다.
+
+```jsx
+export function ImeInput({ value, echoOf, onEmit }) {
+  const [draft, setDraft] = useState(value);
+  const composingRef = useRef(false);          // 조합 중인가
+  const seqRef = useRef(0);                    // 내가 마지막으로 올린 값의 순번
+  const pendingRef = useRef(null);             // 조합 중에 온 외부 변경
+
+  useEffect(() => {
+    if (echoOf !== null) {                     // 내가 올렸던 값이 돌아왔다. 늦게 온 옛 값도 여기서 버린다
+      if (echoOf === seqRef.current) pendingRef.current = null;
+    } else if (composingRef.current) {
+      pendingRef.current = value;              // 조합 중이면 보류한다
+    } else {
+      setDraft(value);                         // 붙여넣기·Undo 같은 외부 변경
+    }
+  }, [value, echoOf]);
+
+  const endComposition = () => {
+    composingRef.current = false;
+    if (pendingRef.current !== null) setDraft(pendingRef.current);
+    pendingRef.current = null;
+  };
+
+  return (
+    <input
+      value={draft}
+      onCompositionStart={() => { composingRef.current = true; }}
+      onCompositionEnd={endComposition}
+      onBlur={endComposition}                  // compositionend 가 안 와도 풀린다
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onEmit(e.target.value, ++seqRef.current); // 조합 중에도 상위에는 알린다
+      }}
+    />
+  );
+}
 ```
 
-**이 왕복이 늦어 이전 값이 다시 전달되면**, React가 조합 중인 DOM input에 **이전(stale) 값을 다시 써 넣을 수 있다.** 그러면 브라우저의 IME 조합 상태가 파괴된다.
+부모는 값과 순번을 함께 저장한다. **밖에서 값을 바꿀 때는 순번을 `null` 로 지운다.**
 
-한글 입력은 여러 keystroke가 모여 한 글자가 되는 **조합(composition)** 과정이다. 그 도중에 DOM의 `value`를 밖에서 덮어쓰면 브라우저는 조합을 포기한다. 이번 영문 입력 테스트에서는 조합 상태가 없어 이 문제가 드러나지 않았다. **IME 조합을 포함한 테스트가 필요하다.**
+```jsx
+<ImeInput
+  value={row.name}
+  echoOf={row.nameSeq ?? null}
+  onEmit={(name, nameSeq) => handleRowUpdate(row.id, { name, nameSeq })}
+/>
 
-수정의 핵심은 **AG Grid에서 돌아온 `row` 값을 input의 `value`에 직접 물리지 않는 것**이다.
+// 붙여넣기, 실행 취소, 다시 조회한 값은 입력칸이 올린 값이 아니다
+const asExternal = (row) => ({ ...row, nameSeq: null });
+```
 
-- 별도 컴포넌트를 만들어 **로컬 draft state로 DOM value를 관리**
-- `composingRef` / `lastEmittedRef`로 **조합 중인지, 내가 emit한 값이 돌아온 건지** 판별
-- 붙여넣기·Undo/Redo 같은 **진짜 외부 변경만** draft에 동기화
-- `onChange`는 조합 중에도 **항상 상위에 알린다** — 저장·검증용 데이터는 최신 유지
+실행 취소 스냅샷에는 옛 순번이 들어 있으므로, 되돌릴 때 `asExternal` 을 거치지 않으면 메아리로 보고 무시한다.
 
-즉 **DOM 표시값과 애플리케이션 데이터를 일부러 분리**했다. input은 로컬 draft를 값으로 받는 controlled input으로 유지하되, AG Grid를 거친 값 왕복으로 조합 중인 표시값이 덮이지 않게 했다. 이 구조에서 선택한 해결책이다.
+React 19.3 과 jsdom(브라우저를 흉내 내는 테스트 환경)에서 조합 이벤트를 보내 확인한 결과다.
 
-## 도미노 3: 그 수정에도 결함이 있었다
+| 순서 | 화면에 남은 값 |
+|---|---|
+| "ㅎ", "하" 입력 → 늦은 "ㅎ" 도착 → 조합 종료 | "하" |
+| 이어서 "하ㄴ" 입력 → 늦은 "하" 도착 | "하ㄴ" |
+| 조합 중 외부 변경 도착 → 조합 종료 | 외부 변경 |
+| 조합 중 외부 변경 도착 → 계속 입력해 그 값이 돌아옴 → 조합 종료 | 나중에 입력한 값 |
+| 조합 종료 이벤트 없이 `blur` | 보류한 외부 변경. 이후 변경도 반영됨 |
 
-코드리뷰에서 두 가지가 더 나왔다.
+조합 이벤트를 흉내 낸 결과라, 실제 브라우저에서 한글로 한 번 더 쳐 봐야 한다.
 
-**① `rowsRef` 갱신 위치가 틀렸다**
+## 3. 조합 중에 온 변경을 버리고 있었다
+
+2번 수정의 첫 버전에는 구멍이 둘 있었고 코드 리뷰에서 나왔다.
+
+- 조합 중에 붙여넣기나 실행 취소가 오면 그 값을 그냥 버렸다. 조합이 끝나면 조합 결과가 외부 값을 덮었다
+- `compositionend` 가 오지 않으면 "조합 중" 표시가 켜진 채 굳었다. 그 셀은 이후의 외부 변경에 반응하지 않았다
+
+위 예시의 `pendingRef` 와 `onBlur` 가 각각의 해결이다. `compositionend`, `transitionend` 처럼 **끝을 알리는 이벤트로 플래그를 내린다면, 그 이벤트가 오지 않을 때의 해제 경로도 함께 둔다.**
+
+## 4. 스냅샷이 행 객체를 공유하고 있었다
+
+마지막으로 실행 취소 자체의 결함이 나왔다. 재현은 이렇다.
+
+- 행1 의 월 칸에 11, 행2 의 월 칸에 22 를 넣는다
+- Ctrl+Z 를 두 번 누른다
+- 행1 은 0 으로 돌아가는데 **행2 는 22 로 되살아난다**
 
 ```js
-// 잘못된 위치 — updater 콜백 "안"
-setRows(prev => {
-    const next = ...;
-    rowsRef.current = next;   // 여기
-    return next;
-});
+// 수정 전 — 배열만 새것이고 안의 행 객체는 같은 것이다
+undoStack.push([...rows]);
+
+// 수정 후 — 행과 그 안의 월별 값까지 복제한다
+const snapshotRows = (rows) => rows.map((r) => ({ ...r, usage: { ...r.usage } }));
+undoStack.push(snapshotRows(rows));
 ```
 
-문제가 두 겹이다.
+AG Grid 의 `valueSetter` 는 `params.data` 를 제자리에서 고치는 방식으로 쓰고 있었다. `params.data` 는 `rows` 의 그 행이므로, 나중 편집이 과거 스냅샷에 담긴 같은 객체까지 바꾼다.
 
-> updater는 **다음 렌더에서 실행**되므로 `handleRowUpdate` 주석이 세운 "setRows와 같은 문장에서 동기 갱신" 불변식이 이 경로엔 성립하지 않았고, 순수해야 할 updater 안의 ref 쓰기는 **렌더 단계 부수효과라 StrictMode 이중 실행 대상**이었다.
+<div class="diagram" role="img" aria-label="배열만 복사하고 행 객체는 참조를 공유해 나중 편집이 과거 스냅샷까지 바꾼다">
+{% include diagrams/domino--shallow-snapshot.svg %}
+</div>
 
-내가 도미노 1에서 세운 규칙("같은 문장에서 동기 갱신")을 **다른 4곳에서는 지키지 않고 있었다.** 그리고 `setState`의 updater는 순수 함수여야 하는데 거기서 ref를 쓰면 React 18 StrictMode에서 두 번 실행된다.
+스택에 넣는 자리가 네 곳(행 수정, 셀 편집 종료, 취소, 다시 실행)이라 모두 바꿨다. 한 곳만 고치면 나머지 경로로 같은 결함이 남는다.
 
-**② `composingRef`가 굳으면 셀이 영구 무반응**
+## 같은 화면을 고칠 때 볼 것
 
-- 조합 중 외부 값 변경(붙여넣기·Undo)이 오면 → 동기화 이펙트가 early-return하며 **그냥 버렸다**
-- `compositionend`가 유실되면(조합 중 포커스 이동 등) → `composingRef`가 **`true`로 굳는다**
-- 그 셀은 이후 **외부 값 변경에 영구히 무반응**
-
-수정은 보류 큐(`pendingExternalRef`)를 두어 조합 중 온 외부 변경을 **버리지 않고 보관했다가 조합 종료 시 채택**하고, `onBlur`를 안전망으로 추가해 고착을 풀도록 한 것이다.
-
-상태 플래그를 쓸 때 **"해제 이벤트가 안 올 수도 있다"** 를 항상 가정해야 한다는 교훈이다. `compositionend`, `transitionend`, `animationend` 같은 종료 이벤트가 오지 않는 경우에 대비해 해제 경로를 따로 둔다.
-
-## 도미노를 되짚으면
-
-| 단계 | 고친 것 | 그 수정이 부른 것 |
-|---|---|---|
-| 0 | undo 스냅샷 참조 공유 | deps `[]` → `[rows]` |
-| 1 | 포커스 유실 (deps 전파) | `rowsRef` 도입 |
-| 2 | 한글 IME 붕괴 (controlled 왕복) | draft state + composingRef |
-| 3 | ref 갱신 위치 · composingRef 고착 | — |
-
-네 단계가 **전부 같은 주제**다. **참조 동일성(referential identity)과 상태 동기화 타이밍.**
-
-- 0단계 — 객체 참조를 공유해서 과거가 바뀜
-- 1단계 — 함수 참조가 매번 바뀌어서 컴포넌트가 재생성됨
-- 2단계 — 값이 한 바퀴 도는 사이 이전 값이 조합 중인 입력을 덮어씀
-- 3단계 — updater 안의 ref 갱신이 setRows 직후 최신값을 보장하지 못하고, 플래그가 안 풀림
-
-React에서 "무엇이 언제 같은 것으로 취급되는가"가 어긋나면, 증상은 포커스·IME·undo처럼 전혀 달라 보여도 원인은 하나다.
-
-## 배운 것
-
-**① 참조 동일성 변경은 "전파 범위"를 먼저 그린다.**
-deps에 값 하나 추가하는 건 한 줄이지만, 그 identity가 `useMemo` 사슬을 타고 어디까지 가는지는 한 줄이 아니다. 특히 ag-grid처럼 **참조 비교로 재생성을 판단하는 라이브러리**가 끝에 있으면 DOM까지 도달한다.
-
-**② 한글 입력은 반드시 한글로 테스트한다.**
-IME 조합은 영문 입력에 없는 상태 머신이다. controlled input, 값 왕복, 외부 동기화가 얽히면 **이번처럼 영문 테스트에서는 안 드러나고 한글 조합 중에만 깨질 수 있다.** 자동화 테스트도 조합 이벤트를 흉내 내야 잡힌다.
-
-**③ 회귀 테스트는 "되돌리면 실패하는가"까지 확인한다.**
-포커스 회귀 테스트가 그 예다. `deps`를 `[rows]`로 되돌려 테스트가 실제로 빨간불이 되는지 **수동으로 확인한 뒤** 복원했다. 수정 후에만 초록불인 테스트는 그 버그를 잡는다는 보장이 없다.
-
-**④ 내가 세운 불변식을 내가 안 지키고 있는지 본다.**
-도미노 3의 `rowsRef` 건이 정확히 그랬다. 주석으로 "같은 문장에서 동기 갱신"이라 적어두고, 다른 4곳에서는 updater 안에서 갱신하고 있었다. 규칙을 만들었으면 **그 규칙을 지키는지 검사하는 방법**까지 같이 만들어야 한다.
+- **의존성에 값을 더하기 전에 그 함수를 누가 쓰는지 본다.** `useMemo` 를 거쳐 컬럼 정의까지 가면 입력칸이 다시 마운트된다
+- **한글 입력칸은 조합 이벤트를 넣어 테스트한다.** 늦게 온 옛 값과 외부 변경을 각각 넣어야 한다. 옛 값은 하나가 아니라 두 단계 밀린 경우까지 본다
+- **회귀 테스트는 수정을 되돌리면 실패하는지 확인한다.** 수정 후에 통과하는 것만 봐서는 그 버그를 잡는다고 말할 수 없다
+- **스냅샷은 제자리 수정이 닿는 깊이까지 복제한다.** 배열만 복제하면 안의 객체는 계속 공유된다

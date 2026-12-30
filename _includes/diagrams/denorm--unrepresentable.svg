@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 292" role="img" aria-labelledby="denorm--unrepresentable-title" aria-describedby="denorm--unrepresentable-desc">
-  <title id="denorm--unrepresentable-title">조인으로 조직을 유도하는 모델에서는 고객이 없는 장비의 조직을 표현할 수 없다</title>
-  <desc id="denorm--unrepresentable-desc">조인으로 조직을 유도하는 모델에서는 고객이 없는 장비의 조직을 표현할 수 없다</desc>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="denorm--unrepresentable-title" aria-describedby="denorm--unrepresentable-desc">
+  <title id="denorm--unrepresentable-title">고객을 거쳐 조직을 찾는 모델은 고객이 없는 장비와 고객과 조직이 다른 장비를 표현할 수 없어서, 장비에 org_id 를 직접 둔다</title>
+  <desc id="denorm--unrepresentable-desc">고객을 거쳐 조직을 찾는 모델은 고객이 없는 장비와 고객과 조직이 다른 장비를 표현할 수 없어서, 장비에 org_id 를 직접 둔다</desc>
 
   <defs>
     <marker id="denorm--unrepresentable-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -8,30 +8,37 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 기존 — 장비 → 고객 → 조직 조인 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="120" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표현할 수 없는 상태</text>
-  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">고객에 아직 배정 안 된 장비 · 고객과 다른 조…</text>
-  <rect class="dg-item" x="368" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비에 org_id 를 직접 둔다</text>
-  <text class="dg-s" x="484" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">고객이 없어도 조직을 가질 수 있다 · 조인 두…</text>
+  <rect class="dg-mask" x="40" y="26" width="150" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기존 — 장비 → 고객 → 조직 조인</text>
+  <rect class="dg-item" x="200" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="248" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비 A</text>
+  <rect class="dg-item" x="312" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객 B</text>
+  <rect class="dg-item" x="424" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="472" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#denorm--unrepresentable-arw-w)"/>
 
-  <!-- 기존 — 조인으로 유도 -->
+  <!-- 이 모델로 표현할 수 없는 상태 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기존 — 조인으로 유도</text>
-  <rect class="dg-item" x="200" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="248" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비 A</text>
-  <rect class="dg-item" x="312" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객 B</text>
-  <rect class="dg-item" x="424" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="472" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직</text>
+  <rect class="dg-mask" x="40" y="170" width="132" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 모델로 표현할 수 없는 상태</text>
+  <rect class="dg-item" x="207" y="200" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="270" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객이 없는 장비</text>
+  <rect class="dg-item" x="349" y="200" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="431" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객과 조직이 다른 장비</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#denorm--unrepresentable-arw-w)"/>
+
+  <!-- 바꾼 뒤 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="39" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">바꾼 뒤</text>
+  <rect class="dg-item" x="270" y="344" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비에 org_id 를 직접 둔다</text>
+  <text class="dg-s" x="360" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">두 상태 모두 조직을 가진다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 424" role="img" aria-labelledby="denorm--unrepresentable-title" aria-describedby="denorm--unrepresentable-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="denorm--unrepresentable-title" aria-describedby="denorm--unrepresentable-desc">
 
   <defs>
     <marker id="denorm--unrepresentable-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -39,26 +46,33 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 기존 — 장비 → 고객 → 조직 조인 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표현할 수 없는 상태</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">고객에 아직 배정 안 된 장비 · 고객과 다른 조…</text>
-  <rect class="dg-item" x="64" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비에 org_id 를 직접 둔다</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">고객이 없어도 조직을 가질 수 있다 · 조인 두…</text>
+  <rect class="dg-mask" x="40" y="26" width="150" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기존 — 장비 → 고객 → 조직 조인</text>
+  <rect class="dg-item" x="76" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="124" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비 A</text>
+  <rect class="dg-item" x="188" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객 B</text>
+  <rect class="dg-item" x="132" y="122" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#denorm--unrepresentable-arw-n)"/>
 
-  <!-- 기존 — 조인으로 유도 -->
+  <!-- 이 모델로 표현할 수 없는 상태 -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기존 — 조인으로 유도</text>
-  <rect class="dg-item" x="76" y="266" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비 A</text>
-  <rect class="dg-item" x="188" y="266" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객 B</text>
-  <rect class="dg-item" x="132" y="332" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직</text>
+  <rect class="dg-mask" x="40" y="236" width="132" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 모델로 표현할 수 없는 상태</text>
+  <rect class="dg-item" x="117" y="266" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객이 없는 장비</text>
+  <rect class="dg-item" x="98" y="332" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고객과 조직이 다른 장비</text>
+  <path class="dg-arw" d="M180,408 V446" marker-end="url(#denorm--unrepresentable-arw-n)"/>
+
+  <!-- 바꾼 뒤 -->
+  <rect class="dg-zone" x="24" y="452" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="446" width="39" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="455" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">바꾼 뒤</text>
+  <rect class="dg-item" x="90" y="476" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">장비에 org_id 를 직접 둔다</text>
+  <text class="dg-s" x="180" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">두 상태 모두 조직을 가진다</text>
 </svg>

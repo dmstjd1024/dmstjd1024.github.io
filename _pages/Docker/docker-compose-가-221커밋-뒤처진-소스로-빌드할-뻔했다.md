@@ -10,7 +10,7 @@ tags:
   - 헬스체크·롤백
 
 date: 2026-11-11
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -64,18 +64,29 @@ git -C "$DEPLOY_DIR" rev-parse HEAD   # 배포하려는 커밋인지 확인
 
 ## 빌드 뒤: 이미지 안의 파일을 비교한다
 
-경로 설정은 나중에 다시 어긋날 수 있다. 그래서 빌드 결과도 확인한다. 아래도 예시이며, `/app/main.py` 자리에는 이미지에 들어가는 실제 파일을 적는다.
+경로 설정은 나중에 다시 어긋날 수 있다. 그래서 빌드 결과도 확인한다. **파일 하나만 비교하면 안 된다.** 그 파일이 두 커밋 사이에 바뀌지 않았다면 뒤처진 소스로 만든 이미지도 통과한다. 이미지에 들어가는 추적 파일을 전부 비교한다.
+
+아래도 예시다. Dockerfile 이 `src/` 를 `/app/src/` 로 복사한다고 가정했다.
 
 ```bash
 set -euo pipefail
-expected=$(git -C "$DEPLOY_DIR" show "$DEPLOY_SHA:main.py" | shasum -a 256 | cut -d' ' -f1)
-actual=$(docker run --rm --entrypoint cat my-app /app/main.py | shasum -a 256 | cut -d' ' -f1)
+work=$(mktemp -d)
+cid=$(docker create my-app)            # 실행하지 않고 파일만 꺼낸다
+docker cp "$cid:/app/." "$work"
+docker rm "$cid" >/dev/null
 
-if [ "$expected" != "$actual" ]; then
-  echo "이미지의 파일이 배포할 커밋과 다르다" >&2
-  exit 1
-fi
+total=0; bad=0
+while IFS= read -r -d '' f; do
+  total=$((total + 1))
+  git -C "$DEPLOY_DIR" show "$DEPLOY_SHA:$f" | cmp -s - "$work/$f" \
+    || { echo "다르거나 없다: $f" >&2; bad=1; }
+done < <(git -C "$DEPLOY_DIR" ls-tree -rz --name-only "$DEPLOY_SHA" -- src)
+
+# 비교한 파일이 0개면 경로를 잘못 적은 것이므로 실패로 본다
+[ "$total" -gt 0 ] && [ "$bad" -eq 0 ] || exit 1
 ```
+
+비교 반복문은 로컬 폴더로 돌려, 뒤처진 소스에서 바뀐 파일과 빠진 파일을 모두 잡는 것을 확인했다. `docker create`·`docker cp` 부분은 실행해 보지 않았다. `.dockerignore` 로 뺀 파일이나 빌드 중에 바뀌는 파일은 목록에서 제외해야 한다. 이미지에만 남아 있는 옛 파일은 이 방법으로 찾지 못한다.
 
 커밋 해시를 이미지 라벨로 넣는 방법만으로는 부족하다. 라벨은 빌드할 때 넘긴 문자열일 뿐이라, 소스가 다른 폴더에서 와도 원하는 해시가 그대로 찍힌다.
 

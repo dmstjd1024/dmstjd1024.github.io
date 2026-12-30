@@ -6,6 +6,7 @@ categories:
   - AI
 
 date: 2026-08-31
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
@@ -31,6 +32,19 @@ imageSaved = true        // ← 다른 변수
 
 LSP 는 1개만 찾는다. 나머지가 **이름만 비슷한 남**이라는 걸 알기 때문이다.
 주석인지, 문자열인지, 다른 변수인지를 **문법으로** 구분한다.
+
+### 같은 예제를 언어 서버에 물어본 결과
+
+위 예제에 `class User { save() {...} }` 정의와 `const user = new User()` 를 더한 파일로 2026-12-30 에 다시 돌려 봤다. 언어 서버의 참조 찾기와 이름 변경을 직접 호출했다.
+
+| 방법 | 결과 |
+|---|---|
+| `grep -n save` | 4줄 — 정의, 호출, 주석, 문자열 |
+| 참조 찾기 | 2곳 — 정의, 호출 |
+| `persist` 로 이름 변경 | 2곳만 수정 — 정의, 호출 |
+
+실제 프로젝트에서도 차이가 났다. 자바 파일 4,653개짜리 프로젝트에서 공용 타입 하나의 참조를 찾자, 모듈 3개에 걸친 **195곳**이 줄과 칸까지 나왔다.
+`grep` 으로 얻은 것은 파일 46개의 목록이었고, 빌드 때 생성되는 QueryDSL 코드의 참조가 빠져 있었다. 이름을 바꿀 때 이걸 놓치면 빌드가 깨진다.
 
 이게 왜 중요한가. AI 가 코드를 고칠 때 **"이 함수를 쓰는 곳을 전부 바꿔라"** 같은 일을
 한다. `grep` 기준으로 하면 주석과 문자열까지 바꾼다.
@@ -63,7 +77,7 @@ VS Code 용 자바 지원, IntelliJ 용 자바 지원, Vim 용 자바 지원을 
 
 ## 무엇을 물어볼 수 있나
 
-내 환경(OMC 플러그인)에는 LSP 관련 도구가 **11개** 붙어 있다. 대표적인 것들이다.
+내가 쓰는 OMC 플러그인 5.0.0 에는 LSP 관련 도구가 **12개** 들어 있다. 설치된 서버 목록을 보는 `lsp_servers` 까지 센 수다. 대표적인 것들이다.
 
 | 묻는 것 | 도구 |
 |---|---|
@@ -89,6 +103,14 @@ VS Code 용 자바 지원, IntelliJ 용 자바 지원, Vim 용 자바 지원을 
 - 파이썬 → `ty`
 - 러스트 → `rust-analyzer`
 
+서버만 깔아서는 Claude Code 가 쓰지 못한다. **서버를 연결해 주는 플러그인도 필요하다.** OMC 를 쓰지 않는다면 [공식 코드 인텔리전스 플러그인](https://code.claude.com/docs/en/plugins/code-intelligence)이 있다. 서버를 깐 뒤 Claude Code 안에서 설치한다.
+
+```text
+/plugin install typescript-lsp@claude-plugins-official
+```
+
+자바는 `jdtls-lsp`, 러스트는 `rust-analyzer-lsp` 다. 파이썬용 `pyright-lsp` 는 `ty` 가 아니라 `pyright` 를 쓴다.
+
 **안 깔린 언어에서는 이 능력이 그냥 없다.** AI 는 다른 방법(대개 `grep`)으로 찾게 된다.
 에러가 안 나면 **못 쓰고 있다는 사실을 알아채기 어렵다.**
 
@@ -110,14 +132,7 @@ VS Code 용 자바 지원, IntelliJ 용 자바 지원, Vim 용 자바 지원을 
 | `clangd`, `sourcekit-lsp` | **Xcode 명령줄 도구**에 기본 포함 |
 | `dart` | **Flutter** 설치 시 함께 |
 
-앞의 둘은 `/usr/bin` 아래 **root 소유**이고, 아래 `ls -la` 출력에서는 **수정 시각이 같다.**
-다만 이 출력은 설치 시각을 보여주지 않으므로, 이것만으로 설치 출처를 확정할 수는 없다.
-
-```
-$ ls -la /usr/bin/clangd /usr/bin/sourcekit-lsp
--rwxr-xr-x  root  13 Aug 11:51  /usr/bin/clangd
--rwxr-xr-x  root  13 Aug 11:51  /usr/bin/sourcekit-lsp
-```
+`/usr/bin` 에 있는 앞의 둘은 서버 본체가 아니라 Xcode 명령줄 도구로 이어 주는 작은 실행 파일이다. `codesign -dv` 로 보면 둘 다 식별자가 `com.apple.dt.xcode_select.tool-shim-public` 이다.
 
 Dart SDK는 **Flutter SDK에 포함**돼 함께 설치된 것이었다.
 
@@ -131,13 +146,33 @@ Dart SDK는 **Flutter SDK에 포함**돼 함께 설치된 것이었다.
 주력 언어 넷을 깔았다. **3개 → 7개**가 됐다.
 
 ```bash
-npm install -g typescript-language-server typescript   # TypeScript
-brew install ty                                        # Python
-brew install jdtls                                     # Java
-brew install rust-analyzer                             # Rust
+# 7.x 를 깔면 언어 서버가 TypeScript 를 찾지 못한다. 5.9 로 묶는다
+npm install -g typescript-language-server typescript@5.9
+brew install ty                # Python
+brew install jdtls             # Java
+brew install rust-analyzer     # Rust
 ```
 
 설치 후 도구로 다시 조회해 7개 전부 인식되는 것을 확인했다.
+
+인식된 것과 답을 하는 것은 다르다. 버전을 묶지 않고 `typescript` 를 깔면 2026-12-30 기준으로 7.1.2 가 들어온다. 이 조합에서 언어 서버는 초기화부터 실패한다.
+
+```text
+Could not find a valid TypeScript installation. Please ensure that the "typescript"
+dependency is installed in the workspace or that a valid `tsserver.path` is specified. Exiting.
+```
+
+이 오류를 넘기고 참조를 요청하면 **빈 목록**이 온다. 도구가 오류를 보여 주지 않으면 "쓰는 곳이 없다" 로 읽힌다. 위 예제 파일로 버전만 바꿔 직접 요청한 결과다.
+
+| `typescript-language-server` | `typescript` | 초기화 | 참조 찾기 |
+|---|---|---|---|
+| 6.1.0 | 5.9.3 | 성공 | 정의와 호출 2곳 |
+| 6.1.0 | 7.1.2 | 위 오류 | 빈 목록 |
+| 6.0.0 | 7.0.2 | 위 오류 | 빈 목록 |
+
+프로젝트의 `node_modules` 에 5.9 가 있으면 전역 버전 대신 그것을 쓴다. **설치한 뒤에는 답을 아는 심볼 하나로 참조 찾기를 해 본다.**
+
+자바는 첫 호출이 실패할 수 있다. 위 프로젝트에서는 처음 색인에 90초가 걸려 15초 제한을 넘겼고, 1~2분 뒤 다시 부르면 됐다.
 
 한 가지 알아둘 점이 있다. **TypeScript 만 설치 위치가 다르다.**
 
@@ -192,13 +227,13 @@ Dart 는 사정이 또 달랐다. Flutter 를 지우면 같이 사라지는데, 
 - LSP 로 붙는 언어 서버는 코드를 **글자가 아니라 문법으로** 이해한다. `grep` 은 비슷한 글자, LSP 는 같은 것
 - 원래 **사람용 에디터 기능**이다. 규약이라 AI 도 그대로 끼어들 수 있다
 - 에디터×언어 조합을 **덧셈으로** 바꾼 게 이 규약의 발명이다
-- **언어마다 따로 깔아야 한다.** 안 깔리면 다른 방법으로 찾게 되고, 에러가 안 나면 알아채기 어렵다
+- **언어마다 서버를 깔고, 플러그인으로 연결해야 한다.** 안 깔리면 다른 방법으로 찾게 되고, 에러가 안 나면 알아채기 어렵다
 - ⚠️ 도구는 **"PATH 에 있나" 만 본다.** 그래서 **우연히 딸려온 것이 켜지고 주력 언어는
   꺼져 있는** 상태가 되기 쉽다. 한 번 확인해볼 값어치가 있다
 - 안 쓰는 건 **지우지 마라** — 못 지우거나(SIP), 지워서 얻는 게 확인되지 않거나, 묶음째 지우면 다른 게 딸려 나간다
 - 켜져 있어도 **평소엔 안 돈다.** 그 언어 파일을 열 때만 뜬다
 
 같이 읽을 글:
-[MCP 12개, 도구 281개](/AI/Claude/mcp-12개-무엇을-왜-붙였나.html) ·
+[Claude Code MCP 서버 등록의 스코프 선택과 API 키 관리](/AI/Claude/mcp-12개-무엇을-왜-붙였나.html) ·
 [OMC 란](/AI/Claude/omc란.html) ·
 [Claude Code 설정을 맥 4대에 나눠 담기](/AI/Claude/claude-code-셋업-계층과-플러그인.html)

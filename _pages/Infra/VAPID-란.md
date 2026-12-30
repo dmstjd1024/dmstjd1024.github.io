@@ -83,7 +83,7 @@ collie 의 `--force` 도 키를 새로 만드는 옵션이다. 쓰고 나면 등
 ### 연재 목록
 
 1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
-2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+2. [에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. 에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인 (이 글)

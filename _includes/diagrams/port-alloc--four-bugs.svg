@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 280" role="img" aria-labelledby="port-alloc--four-bugs-title" aria-describedby="port-alloc--four-bugs-desc">
-  <title id="port-alloc--four-bugs-title">포트 할당 경로를 네 번 연속 고친 과정과, 마지막에 드러난 다른 층위의 누락</title>
-  <desc id="port-alloc--four-bugs-desc">포트 할당 경로를 네 번 연속 고친 과정과, 마지막에 드러난 다른 층위의 누락</desc>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 358" role="img" aria-labelledby="port-alloc--four-bugs-title" aria-describedby="port-alloc--four-bugs-desc">
+  <title id="port-alloc--four-bugs-title">포트 할당 경로를 네 번 고친 과정. 앞의 세 번은 기업 사이의 범위 충돌, 네 번째는 한 기업 안의 개별 포트 충돌이다</title>
+  <desc id="port-alloc--four-bugs-desc">포트 할당 경로를 네 번 고친 과정. 앞의 세 번은 기업 사이의 범위 충돌, 네 번째는 한 기업 안의 개별 포트 충돌이다</desc>
 
   <defs>
     <marker id="port-alloc--four-bugs-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -8,27 +8,36 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="232" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="120" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 소프트 삭제된 기업을 뺐다</text>
-  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB엔 지웠지만 클러스터는 살아서 · 포트를 쥐고…</text>
-  <rect class="dg-item" x="368" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② 7분 뒤 — 아직 INACTIVE를 뺐…</text>
-  <text class="dg-s" x="484" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">예약은 기업당 1000개, 실사용은 10개 · 범위를…</text>
-  <rect class="dg-item" x="120" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 같은 날 저녁 — 쿼리를 분리</text>
-  <text class="dg-s" x="236" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">findAll()이 다른 화면의 삭제 필터와 · 얽혀…</text>
-  <rect class="dg-item" x="368" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 다음날 — 층위가 달랐다</text>
-  <text class="dg-s" x="484" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 문제 · 이건 한 기업 안에…</text>
-  <rect class="dg-item" x="244" y="188" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결국 고른 것 — 포트 재사용을 아예…</text>
-  <text class="dg-s" x="360" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">항상 max(마지막 포트) + 1 부터 할당한다. 충…</text>
+  <!-- 기업 사이 — 포트 범위 할당 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="124" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기업 사이 — 포트 범위 할당</text>
+  <rect class="dg-item" x="61" y="56" width="191" height="52" rx="6"/>
+  <text class="dg-t" x="156" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 소프트 삭제된 기업을 뺐다</text>
+  <text class="dg-s" x="156" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">지운 뒤에도 클러스터가 포트를 쥔다</text>
+  <rect class="dg-item" x="268" y="56" width="181" height="52" rx="6"/>
+  <text class="dg-t" x="358" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② INACTIVE 도 빼고 있었다</text>
+  <text class="dg-s" x="358" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7분 뒤 · 모든 기업을 세게 바꿨다</text>
+  <rect class="dg-item" x="465" y="56" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="562" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 전용 쿼리로 떼어냈다</text>
+  <text class="dg-s" x="562" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 날 저녁 · 이름에 의도를 적었다</text>
+  <rect class="dg-item" x="270" y="122" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고른 방식 — 최고 포트 + 1</text>
+  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">중간에 빈 범위는 메우지 않는다</text>
+  <path class="dg-arw" d="M360,198 V236" marker-end="url(#port-alloc--four-bugs-arw-w)"/>
+
+  <!-- 기업 안 — 개별 포트 할당 -->
+  <rect class="dg-zone" x="24" y="242" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="236" width="116" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기업 안 — 개별 포트 할당</text>
+  <rect class="dg-item" x="173" y="266" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="263" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 고정 포트를 세지 않았다</text>
+  <text class="dg-s" x="263" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다음날 · 서비스별 오프셋 누락</text>
+  <rect class="dg-item" x="369" y="266" width="177" height="52" rx="6"/>
+  <text class="dg-t" x="457" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">남은 결함 — 오프셋 0~2</text>
+  <text class="dg-s" x="457" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">allocatePort() 는 비었다고 본다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 412" role="img" aria-labelledby="port-alloc--four-bugs-title" aria-describedby="port-alloc--four-bugs-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 556" role="img" aria-labelledby="port-alloc--four-bugs-title" aria-describedby="port-alloc--four-bugs-desc">
 
   <defs>
     <marker id="port-alloc--four-bugs-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -36,23 +45,32 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="364" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 소프트 삭제된 기업을 뺐다</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB엔 지웠지만 클러스터는 살아서 · 포트를 쥐고…</text>
-  <rect class="dg-item" x="64" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② 7분 뒤 — 아직 INACTIVE를 뺐…</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">예약은 기업당 1000개, 실사용은 10개 · 범위를…</text>
-  <rect class="dg-item" x="64" y="188" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 같은 날 저녁 — 쿼리를 분리</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">findAll()이 다른 화면의 삭제 필터와 · 얽혀…</text>
-  <rect class="dg-item" x="64" y="254" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 다음날 — 층위가 달랐다</text>
-  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">①~③은 기업 사이의 문제 · 이건 한 기업 안에…</text>
-  <rect class="dg-item" x="64" y="320" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="342" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결국 고른 것 — 포트 재사용을 아예…</text>
-  <text class="dg-s" x="180" y="359" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">항상 max(마지막 포트) + 1 부터 할당한다. 충…</text>
+  <!-- 기업 사이 — 포트 범위 할당 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="298" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="124" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기업 사이 — 포트 범위 할당</text>
+  <rect class="dg-item" x="84" y="56" width="191" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 소프트 삭제된 기업을 뺐다</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">지운 뒤에도 클러스터가 포트를 쥔다</text>
+  <rect class="dg-item" x="89" y="122" width="181" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② INACTIVE 도 빼고 있었다</text>
+  <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7분 뒤 · 모든 기업을 세게 바꿨다</text>
+  <rect class="dg-item" x="83" y="188" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 전용 쿼리로 떼어냈다</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 날 저녁 · 이름에 의도를 적었다</text>
+  <rect class="dg-item" x="90" y="254" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고른 방식 — 최고 포트 + 1</text>
+  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">중간에 빈 범위는 메우지 않는다</text>
+  <path class="dg-arw" d="M180,330 V368" marker-end="url(#port-alloc--four-bugs-arw-n)"/>
+
+  <!-- 기업 안 — 개별 포트 할당 -->
+  <rect class="dg-zone" x="24" y="374" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="368" width="116" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="377" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기업 안 — 개별 포트 할당</text>
+  <rect class="dg-item" x="90" y="398" width="180" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="420" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 고정 포트를 세지 않았다</text>
+  <text class="dg-s" x="180" y="437" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다음날 · 서비스별 오프셋 누락</text>
+  <rect class="dg-item" x="91" y="464" width="177" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="486" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">남은 결함 — 오프셋 0~2</text>
+  <text class="dg-s" x="179" y="503" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">allocatePort() 는 비었다고 본다</text>
 </svg>

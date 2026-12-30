@@ -9,7 +9,7 @@ tags:
   - 로깅·모니터링
 
 date: 2026-11-02
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -27,6 +27,7 @@ Claude 의 Settings > Usage 화면에 '현재 세션'(Current session, 5시간 �
 | Ultra, 검증됨 | 없다 | 있다 |
 | Ultra, 검증 전 | 임시 한도가 있다 | 있다 |
 
+- **Ultra 의 주간 한도는 둘이다.** 전체 모델에 걸리는 한도와 Fable 에만 걸리는 한도가 따로 있다. 화면을 읽는 스크립트라면 어느 쪽 값인지 구분해서 읽는다
 - 기존 Max 20x 요금제의 이름이 Ultra 로 바뀌었고, 기존 가입자는 자동으로 옮겨졌다
 - 검증은 계정과 결제 이력 등을 보고 자동으로 된다. 결제할 때 하는 전화번호 인증과는 별개다
 - 주간 한도는 계정마다 정해진 요일과 시각에 초기화된다([사용량 한도 문서](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work))
@@ -47,7 +48,7 @@ Claude 의 Settings > Usage 화면에 '현재 세션'(Current session, 5시간 �
 - 주간 사용량 옆에 이번 주가 얼마나 지났는지를 함께 표시한다
 - 리셋 시각을 읽지 못하면 그 표시만 빼고 사용량은 그대로 보낸다
 
-같은 원리를 줄인 예시 코드다. 내 스크립트의 코드는 아니다.
+같은 원리를 줄인 예시 코드다. 내 스크립트의 코드는 아니다. `weekly` 는 전체 모델 주간 사용량이다. Fable 주간 값도 알리려면 `None` 일 수 있는 인자를 하나 더 받아 같은 방식으로 붙인다.
 
 ```python
 from datetime import datetime, timedelta

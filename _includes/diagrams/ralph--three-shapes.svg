@@ -24,7 +24,7 @@
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 플러그인</text>
   <rect class="dg-item" x="159" y="200" width="232" height="52" rx="6"/>
   <text class="dg-t" x="275" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션 하나</text>
-  <text class="dg-s" x="275" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 종료를 막고 · 같은 프롬프트를 재투…</text>
+  <text class="dg-s" x="275" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 같은 지시문을 다시 넣는다</text>
   <rect class="dg-item" x="407" y="200" width="153" height="52" rx="6"/>
   <text class="dg-t" x="483" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">걸음 수가 계속 쌓인다</text>
   <path class="dg-arw" d="M360,276 V314" marker-end="url(#ralph--three-shapes-arw-w)"/>
@@ -35,7 +35,7 @@
   <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
   <rect class="dg-item" x="162" y="344" width="232" height="52" rx="6"/>
   <text class="dg-t" x="278" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
-  <text class="dg-s" x="278" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 밖에서 다시 띄운다 · 상태는 파일에만 남…</text>
+  <text class="dg-s" x="278" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
   <rect class="dg-item" x="410" y="344" width="148" height="52" rx="6"/>
   <text class="dg-t" x="484" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
 </svg>
@@ -63,7 +63,7 @@
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 플러그인</text>
   <rect class="dg-item" x="64" y="200" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션 하나</text>
-  <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 종료를 막고 · 같은 프롬프트를 재투…</text>
+  <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 같은 지시문을 다시 넣는다</text>
   <rect class="dg-item" x="103" y="266" width="153" height="52" rx="6"/>
   <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">걸음 수가 계속 쌓인다</text>
   <path class="dg-arw" d="M180,342 V380" marker-end="url(#ralph--three-shapes-arw-n)"/>
@@ -74,7 +74,7 @@
   <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
   <rect class="dg-item" x="64" y="410" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
-  <text class="dg-s" x="180" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 밖에서 다시 띄운다 · 상태는 파일에만 남…</text>
+  <text class="dg-s" x="180" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
   <rect class="dg-item" x="106" y="476" width="148" height="52" rx="6"/>
   <text class="dg-t" x="180" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
 </svg>

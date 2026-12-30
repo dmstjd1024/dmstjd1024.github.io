@@ -10,10 +10,11 @@ tags:
   - 쿼리 최적화
 
 date: 2026-05-07
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 ---
-## 3분 만에 되돌린 최적화
+## 3분 만에 고친 최적화의 부작용
 
 인증 경로에서 DB를 네 번 때리던 걸 걷어낸 이야기는 [인증 필터가 매 요청 DB를 네 번 때리고 있었다](/Spring/인증-필터가-매-요청-db를-네번-때렸다.html)에 썼다. 감사 로그 비동기화, 커넥션 풀, 인메모리 캐시까지 29분 동안 커밋 여섯 개가 나갔다.
 
@@ -73,9 +74,23 @@ List<Role> roleList = user.getUserRoleList().stream()
 
 - 권한 필터는 원래 **역할을 fetch join 한 쿼리**로 직접 조회했다. 그래서 `getUserRoleList()`가 동작했다
 - 재조회를 없애면서 받게 된 객체는 **역할이 로딩되지 않은** 사용자다
-- 필터 체인은 트랜잭션·영속성 컨텍스트 밖이라, 그 시점에 역할 목록을 채울 방법이 없다
+- 이 필터는 트랜잭션·영속성 컨텍스트 밖에서 돌아, 그 시점에 역할 목록을 채울 방법이 없다
 
-fallback은 도움이 되지 않았다. `AUTH_USER`가 `null`이 아니었기 때문이다 — 객체는 멀쩡히 있었고, 안이 비어 있었을 뿐이다. **`null` 체크는 "값이 있나"를 묻지, "쓸 수 있는 값인가"를 묻지 않는다.**
+fallback은 도움이 되지 않았다. `AUTH_USER`가 `null`이 아니었기 때문이다 — 객체는 있었고, 역할 목록이 초기화되지 않은 상태였다.
+
+**초기화되지 않은 지연 컬렉션은 빈 목록이 아니다.** 영속성 컨텍스트 밖에서 건드리면 보통 예외가 난다. 같은 모양을 Spring Boot 3.5.6 과 H2 로 만들어 보면 이렇다. 재현 예시에서는 역할 목록 대신 `groups` 라는 이름을 썼다.
+
+```text
+user.getGroups() == null                              → false
+isLoaded(user, "groups")                              → false
+user.getGroups().size()                               → 예외
+org.hibernate.LazyInitializationException: failed to lazily initialize
+  a collection of role: demo.User.groups: could not initialize proxy - no Session
+```
+
+당시 로그에 어떤 예외가 찍혔는지는 기록에 남아 있지 않다. 필터에서 예외를 잡아 거부로 바꾸는 코드가 있으면 화면에는 권한 오류만 보인다.
+
+**`null` 체크는 "값이 있나"를 묻지, "쓸 수 있는 값인가"를 묻지 않는다.**
 
 수정은 인증 필터의 쿼리를 권한 필터가 쓰던 것으로 올리는 것이었다.
 
@@ -84,6 +99,23 @@ fallback은 도움이 되지 않았다. `AUTH_USER`가 `null`이 아니었기 �
 +User user = userRepository.findUserWithRoleByUsername(username)
      .orElseThrow();
 ```
+
+이 diff 를 그대로 따라 하기 전에 볼 것이 있다. 원래 메서드 이름에는 `DelYnFalse`(삭제되지 않은 사용자) 조건이 드러나는데 바꾼 이름에는 없다. 여기서는 바꾼 쿼리 본문에도 같은 조건이 들어 있어 삭제된 사용자가 새로 통과하지는 않았다. 이름만으로는 알 수 없으니 **인증 조회를 바꿀 때는 fetch 범위와 함께 걸러 내던 조건도 확인한다.**
+
+조인 종류도 결과를 바꾼다. 바꾼 쿼리는 역할을 inner join 으로 가져왔다. 이러면 역할이 하나도 없는 사용자는 아예 조회되지 않아 권한 검사가 아니라 인증에서 실패한다. 역할이 없는 사용자도 조회하려면 `left join` 을 쓴다. 두 조건을 한 쿼리에 드러내면 이렇다.
+
+```java
+@Query("""
+    select distinct u from User u
+    left join fetch u.userRoleList ur
+    left join fetch ur.role
+    where u.username = :username
+      and u.delYn = false
+    """)
+Optional<User> findActiveUserWithRoles(@Param("username") String username);
+```
+
+새로 쓴 예시다. 같은 구조로 돌렸을 때 삭제 표시한 사용자는 조회되지 않았고, 마지막 조건을 빼자 조회됐다. 삭제된 사용자로 인증을 시도하는 테스트를 하나 두면 이 회귀가 드러난다.
 
 ## 무엇을 착각했나
 
@@ -107,7 +139,7 @@ fallback은 도움이 되지 않았다. `AUTH_USER`가 `null`이 아니었기 �
 
 - 최적화는 대체로 무언가를 공유하는 일이다. 공유하는 순간 "이게 어떤 상태여야 하는가"라는 조건이 생긴다
 - 그 조건이 코드에 안 적혀 있으면, 조건을 아는 사람이 떠난 뒤에 깨진다
-- 여기서는 조건을 만든 사람과 깨뜨린 사람이 같았고, 간격이 3분이었다
+- 여기서는 조건을 깨뜨린 사람과 고친 사람이 같았고, 간격이 3분이었다
 
 **`null`이 아니라고 쓸 수 있는 값은 아니다.**
 

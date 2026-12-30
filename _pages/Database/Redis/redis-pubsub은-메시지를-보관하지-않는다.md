@@ -8,6 +8,7 @@ tags:
   - Redis
 
 date: 2026-09-22
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/redis_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/redis_card.png"
 ---
@@ -22,12 +23,12 @@ Redis 로 메시지를 나르는 방법은 세 가지다. Pub/Sub, List, Streams
 
 **첫 갈림길은 "서버가 이 메시지를 기억하는가"다.**
 
-| 구분 | Pub/Sub | List | Streams |
+| 구분 | Pub/Sub | List (`RPOP`) | Streams (수동 ack) |
 |---|---|---|---|
 | 키 공간에 남는가 | 안 남는다 | 남는다 | 남는다 |
 | 받는 사람이 없으면 | 사라진다 | 쌓인다 | 쌓인다 |
 | 꺼낸 뒤 처리 실패하면 | 알 방법이 없다 | 그 1건은 증발 | PEL 에 남는다 |
-| 한 메시지를 여럿이 받나 | 구독자 전원 | 한 명만 | 그룹별로 전원 |
+| 한 메시지를 여럿이 받나 | 구독자 전원 | 한 명만 | 그룹마다 한 명씩 |
 | 지난 메시지 다시 읽기 | 불가 | 불가 | 가능 |
 
 전달 보장(at-most-once / at-least-once)이라는 용어 자체가 낯설다면
@@ -78,13 +79,13 @@ Pub/Sub 만으로는 재시도 로직을 짤 수가 없다는 게 핵심이다. 
 Streams 로 같은 걸 해보면 차이가 분명해진다.
 
 ```
-127.0.0.1:6379> XADD room:2 '*' msg "first"      # 구독자가 없는 상태에서 넣어도
+127.0.0.1:6379> XADD room:2 '*' msg "first"
 "1758500000000-0"
-127.0.0.1:6379> XLEN room:2                      # 남아 있다
+127.0.0.1:6379> XLEN room:2
 (integer) 1
 ```
 
-나중에 붙은 소비자가 `0` 부터 읽으면 아까 그 메시지를 받는다. Pub/Sub 과 갈리는 지점이다.
+구독자가 없는 상태에서 넣어도 남아 있다. 나중에 붙은 소비자가 `0` 부터 읽으면 아까 그 메시지를 받는다. Pub/Sub 과 갈리는 지점이다.
 
 ### 그런데 이게 단점만은 아니다
 
@@ -104,11 +105,11 @@ List 를 큐로 쓰는 건 Redis 의 오래된 관용구다. 문서도 이걸 �
 Ruby 의 resque·sidekiq 같은 잡 큐 라이브러리가 이 위에 만들어졌다.
 
 ```
-LPUSH bikes:repairs bike:1     # 왼쪽으로 넣고
-RPOP  bikes:repairs            # 오른쪽에서 꺼낸다 → FIFO
+LPUSH bikes:repairs bike:1
+RPOP  bikes:repairs
 ```
 
-넣는 쪽과 꺼내는 쪽을 반대로 두면 먼저 넣은 것이 먼저 나온다. 이게 전부다.
+왼쪽으로 넣고 오른쪽에서 꺼낸다. 넣는 쪽과 꺼내는 쪽을 반대로 두면 먼저 넣은 것이 먼저 나온다. 이게 전부다.
 
 폴링을 피하려면 `BRPOP` 을 쓴다. 메시지가 올 때까지 블로킹으로 기다리다가
 들어오면 즉시 꺼낸다. 1초마다 `RPOP` 을 때리는 루프보다 낫다.
@@ -156,23 +157,32 @@ Streams 는 append-only 로그다. `XADD` 로 넣으면 지우기 전까지 남�
 `XREADGROUP` 으로 메시지를 읽으면 그 메시지는 **PEL(Pending Entries List)** 에 등록된다.
 "이 소비자가 가져갔는데 아직 완료 신호를 안 보냈다"는 기록이다.
 
+앞에서 만든 `room:2` 에 그룹을 만들고 읽는다. 읽은 메시지는 PEL 에 등록되고 `XPENDING` 에 나온다.
+
 ```
-XREADGROUP GROUP mygroup consumer1 STREAMS race:france >   # 읽으면 PEL 에 등록
-XACK race:france mygroup 1692632086370-0                   # 처리 끝나면 PEL 에서 제거
+XGROUP CREATE room:2 mygroup 0
+XREADGROUP GROUP mygroup consumer1 STREAMS room:2 >
+XPENDING room:2 mygroup
+```
+
+처리가 끝나면 방금 읽은 메시지의 ID 로 완료를 알린다. 그때 PEL 에서 빠진다.
+
+```
+XACK room:2 mygroup <읽은 메시지 ID>
 ```
 
 `XACK` 을 보내야 비로소 완료로 친다. 워커가 처리 도중 죽으면 `XACK` 이 안 오고,
 그 메시지는 PEL 에 미처리로 남는다. **List 에서 직접 짜야 했던 "처리중 목록"이
 서버 쪽 기본 기능으로 있는 것이다.**
 
-남은 것을 회수하는 명령도 있다.
+`XACK` 이 오지 않아 남은 것을 회수하는 명령도 있다.
 
 ```
-XAUTOCLAIM race:france mygroup consumer2 3600000 0-0
+XAUTOCLAIM room:2 mygroup consumer2 3600000 0-0
 ```
 
 "1시간(3600000ms) 넘게 PEL 에 방치된 메시지를 consumer2 가 인수한다"는 뜻이다.
-죽은 워커의 일을 산 워커가 넘겨받는 과정이 명령 하나다.
+죽은 워커의 일을 산 워커가 넘겨받는 과정이 명령 하나다. 1시간이 안 지났으면 빈 결과가 나온다. 바로 시험하려면 `XACK` 을 보내지 않은 채 `3600000` 을 `0` 으로 바꾼다.
 
 ### 대신 지워줄 사람이 필요하다
 
@@ -180,15 +190,17 @@ XAUTOCLAIM race:france mygroup consumer2 3600000 0-0
 숙제가 여기서 생긴다. `XADD` 에 `MAXLEN` 을 걸어 오래된 것부터 버린다.
 
 ```
-XADD race:france MAXLEN 100 * rider Castilla speed 30.2   # 100건까지만 유지
-XTRIM race:france MAXLEN ~ 1000                           # ~ 는 근사 트리밍 — 더 싸다
+XADD room:2 ACKED MAXLEN 100 * msg "second"
+XTRIM room:2 MAXLEN ~ 1000 ACKED
 ```
 
-`~` 를 붙이면 정확히 1000건이 아니라 "대략 그쯤"에서 멈춘다. 내부 노드 단위로
+위는 넣으면서 100건을 넘는 오래된 것을 지운다. 아래처럼 `~` 를 붙이면 정확히 1000건이 아니라 "대략 그쯤"에서 멈춘다. 내부 노드 단위로
 잘라내서 비용이 싸다. 정확한 개수가 중요한 게 아니라면 이쪽을 쓴다.
 
+⚠️ **`ACKED` 없이 자르면 아직 처리하지 못한 메시지의 본문도 지워진다.** PEL 에는 ID 만 남아 [`XAUTOCLAIM`](https://redis.io/docs/latest/commands/xautoclaim/) 으로도 되찾지 못한다. 위 예시의 `ACKED` 는 Redis 8.2 에 [추가된 옵션](https://redis.io/docs/latest/commands/xadd/)이고, 모든 그룹이 읽고 ack 한 메시지만 지운다. 대신 소비가 밀리면 한도를 넘어 쌓인다. 그보다 낮은 버전에서는 `MAXLEN` 을 밀릴 수 있는 양보다 넉넉히 잡는다.
+
 **트리밍을 안 걸면 스트림이 무한히 자란다.** Streams 를 쓰기로 했다면
-`MAXLEN` 을 같이 정하는 것까지가 한 세트다.
+트리밍 기준을 같이 정하는 것까지가 한 세트다.
 
 ## Spring 에서는 어떻게 붙나
 
@@ -206,11 +218,13 @@ public class RoomNotifier {
     private final StringRedisTemplate redisTemplate;
 
     public void notify(String roomId, String message) {
-        // 반환값은 받은 구독자 수. 0 이어도 예외가 아니다 — 그냥 아무도 못 받은 것이다
+        // 받은 구독자가 없어도 예외가 나지 않는다
         redisTemplate.convertAndSend("room:" + roomId, message);
     }
 }
 ```
+
+`convertAndSend` 의 반환값은 메시지를 받은 구독자 수다. 단일 노드에서 0 이면 아무도 못 받은 것이다. 클러스터에서는 [발행한 노드에 붙은 구독자만 세므로](https://redis.io/docs/latest/commands/publish/) 0 이어도 다른 노드의 구독자가 받았을 수 있다.
 
 받는 쪽은 컨테이너에 리스너를 얹는다. `@KafkaListener` 처럼 애너테이션 하나로 끝나지 않는다.
 
@@ -243,8 +257,8 @@ public class RoomSubscriber implements MessageListener {
 }
 ```
 
-**`onMessage` 안에서 던진 예외는 아무도 받아주지 않는다.** 로그에 남을 뿐
-메시지는 복구되지 않는다. 이 메서드 안에서 DB 를 건드린다면 그 실패를
+**`onMessage` 안에서 예외가 나도 메시지는 다시 오지 않는다.** 컨테이너가 예외를 받아
+오류 처리기에 넘기거나 로그를 남길 뿐이다. 이 메서드 안에서 DB 를 건드린다면 그 실패를
 스스로 감당하는 코드가 있어야 한다.
 
 ### Streams — 소비자를 등록하고 ack 을 보낸다
@@ -304,9 +318,27 @@ public StreamMessageListenerContainer<String, MapRecord<String, String, String>>
 }
 ```
 
+⚠️ **이 코드는 처리 중 예외가 한 번 나면 구독이 멈춘다.** Spring Data Redis 3.2.0 의 [컨테이너 소스](https://github.com/spring-projects/spring-data-redis/blob/3.2.0/src/main/java/org/springframework/data/redis/stream/StreamMessageListenerContainer.java)를 보면 `receive()` 는 오류가 났을 때 구독을 취소하는 조건을 기본값(항상 참)으로 둔다. 기본 오류 처리기는 로그만 남긴다. 애플리케이션은 떠 있는데 소비만 멈춘 상태가 된다.
+
+계속 소비하려면 `receive()` 대신 `register()` 로 취소 조건과 오류 처리기를 직접 정한다.
+
+```java
+    var request = StreamMessageListenerContainer.StreamReadRequest
+            .builder(StreamOffset.create("orders", ReadOffset.lastConsumed()))
+            .consumer(Consumer.from("order-group", "consumer-1"))
+            .autoAcknowledge(false)
+            .cancelOnError(t -> false)                            // 예외가 나도 구독을 유지한다
+            .errorHandler(t -> log.error("주문 스트림 처리 실패", t))
+            .build();
+
+    container.register(request, consumer);
+```
+
+`cancelOnError` 가 거짓이면 다음 메시지로 넘어간다. 실패한 메시지는 PEL 에 남지만 `lastConsumed()` 로는 다시 읽히지 않는다. 앞의 `XAUTOCLAIM` 으로 회수하는 루프가 있어야 재처리된다. 기본값은 버전마다 다를 수 있으니 자기 버전의 `StreamReadRequest` 를 확인한다.
+
 `receive()` 대신 `receiveAutoAck()`도 있는데, **이는 Redis의 NOACK 옵션으로 읽어 PEL에 등록하지 않는다.**
 처리 중 죽어도 PEL 에 안 남으므로, 미처리 추적·회수가 목적이었다면 그 이점을 잃는다.
-유실이 곤란해서 Streams 를 골랐다면 `receive()` 를 쓰고 직접 `acknowledge()` 한다.
+유실이 곤란해서 Streams 를 골랐다면 자동 ack 을 끄고 직접 `acknowledge()` 한다.
 
 ⚠️ **그룹은 먼저 만들어져 있어야 한다.** 없는 그룹으로 `receive()` 하면
 `NOGROUP` 에러가 난다. 애플리케이션 기동 시 한 번 만들어 준다.
@@ -345,18 +377,18 @@ String job = redisTemplate.opsForList().rightPop("jobs", Duration.ofSeconds(5));
 ```
 
 `rightPop` 에 `Duration` 을 주면 `BRPOP` 이 된다. 앞서 말한 유실이 걱정되면
-`rightPop` 과 같은 방식으로, `Duration` 을 준 `move(..., Duration)` 은 `LMOVE` 의 블로킹 버전인 `BLMOVE` 가 된다. 이걸로 처리중 리스트에 옮긴다.
+`rightPop` 대신 `move` 로 처리중 리스트에 옮긴다. `Duration` 을 주면 `LMOVE` 의 블로킹 버전인 `BLMOVE` 가 된다.
 
 ```java
 String job = redisTemplate.opsForList().move(
         "jobs", RedisListCommands.Direction.RIGHT,
         "jobs:processing", RedisListCommands.Direction.LEFT,
         Duration.ofSeconds(5));
-// 처리가 끝나면 jobs:processing 에서 지운다. 안 지워진 채 남은 것이 죽은 워커의 일이다
+// 처리가 끝나면 jobs:processing 에서 지운다. 오래 남은 것이 회수 후보다
 ```
 
 **세 방식의 코드량 차이가 곧 책임의 차이다.** List 가 짧은 건 회수 로직이
-아직 안 쓰였기 때문이고, Streams 가 긴 건 그걸 서버가 대신 해주는 대가다.
+아직 안 쓰였기 때문이고, Streams 가 긴 건 서버가 주는 미처리 추적 기능에 맞춰 그룹과 ack 을 붙이기 때문이다. 회수 루프는 Streams 에서도 따로 짜야 한다.
 
 ## 그럼 Kafka 는 이제 안 쓰나
 
@@ -394,7 +426,7 @@ Redis 7.0 이 이걸 위해 sharded Pub/Sub 을 넣었다.
 | 서버 간 캐시 무효화 신호 | Pub/Sub | TTL·재검증 등 누락 복구 수단이 있을 때 |
 | WebSocket 브로드캐스트 (다중 인스턴스) | Pub/Sub | 연결이 끊긴 클라이언트는 어차피 못 받는다 |
 | 간단한 백그라운드 잡 큐 | List | `BRPOP` 하나로 끝난다. 유실을 감당할 수 있을 때 |
-| 유실이 곤란한 잡 큐 | Streams | PEL + 주기적 `XAUTOCLAIM` 호출로 미처리 회수 |
+| 유실이 곤란한 잡 큐 | Streams | PEL + 주기적 `XAUTOCLAIM` 호출로 미처리 회수. 미처리 메시지를 지우지 않는 트리밍 필요 |
 | 여러 소비자가 같은 이벤트를 각자 처리 | Streams | 그룹별 진행 위치·미처리를 보관. 보존·복구 정책 필요 |
 | 며칠치 이벤트를 쌓고 재처리 | Redis 가 아닌 것 | 인메모리에 묶인 용도가 아니다 |
 
@@ -407,9 +439,9 @@ List 는 그 사이에서 "지금 당장 간단히"가 필요할 때의 선택�
 직접 재보지 않았기 때문이다.
 
 - Pub/Sub 과 Streams 의 처리량 차이 — 재본 적 없다. 워크로드마다 다를 것이라 인용도 하지 않았다
-- `XAUTOCLAIM` 의 실제 운영 동작 — 명령의 의미는 문서로 확인했지만, 소비자가 실제로 죽는 상황을 만들어 인수까지 돌려보지는 않았다
+- `XAUTOCLAIM` 의 실제 운영 동작 — Redis 8.6.1 에서 위 명령으로 인수되는 것은 확인했지만, 소비자가 실제로 죽는 상황은 만들어 보지 않았다
 - sharded Pub/Sub 의 전파 비용 감소 폭 — 문서가 "제한된다"고 한 것까지만 확인했다
-- **위 Spring 코드는 이 글을 위해 쓴 것이고 프로젝트에서 돌려본 것이 아니다.** API 시그니처는 Spring Data Redis 문서 기준이며, 버전에 따라 다를 수 있다. 붙일 때는 자기 버전의 문서를 확인하는 게 맞다
+- **위 Spring 코드는 이 글을 위해 쓴 것이고 프로젝트에서 돌려본 것이 아니다.** API 시그니처는 Spring Data Redis 문서 기준이고, `register()` 예시는 3.5.1 로 컴파일만 해 봤다. 버전에 따라 다를 수 있다. 붙일 때는 자기 버전의 문서를 확인하는 게 맞다
 
 이 블로그의 [Redis 로 동시 접속 기기를 제한한 글](/Database/Redis/장부만-지우고-세션은-살려뒀다.html)
 에서 Pub/Sub 으로 세션 종료 알림을 보냈다. 거기서 알림을 먼저 보내고 `Thread.sleep(200)` 을
@@ -423,6 +455,6 @@ List 는 그 사이에서 "지금 당장 간단히"가 필요할 때의 선택�
 - **Pub/Sub 은 자료구조가 아니다.** 키 공간에 아무것도 만들지 않고, 그래서 공식 자료구조 비교 문서에도 없다
 - 문서가 명시한 보장은 **at-most-once** 다. 구독자가 없거나 처리에 실패하면 `the message is forever lost`
 - **List 는 꺼낸 뒤가 문제다.** `RPOP` 한 1건은 워커가 죽으면 증발한다. `LMOVE` 로 처리중 목록을 만들 수 있지만 회수 로직은 직접 짠다
-- **Streams 는 회수에 쓰는 미처리 목록과 인수 명령이 내장이다.** PEL 에 미처리가 남고 `XAUTOCLAIM` 으로 다른 소비자가 인수한다. 대신 `MAXLEN` 트리밍이 숙제로 붙는다
+- **Streams 는 회수에 쓰는 미처리 목록과 인수 명령이 내장이다.** PEL 에 미처리가 남고 `XAUTOCLAIM` 으로 다른 소비자가 인수한다. 대신 미처리 메시지를 지우지 않는 트리밍이 숙제로 붙는다
 - 컨슈머 그룹이 Kafka 와 개념이 같다고 대체재는 아니다. **인메모리라는 제약이 보관 기간을 정한다**
 - 첫 판단 기준은 **서버가 이 메시지를 기억해야 하는가**다. 기억하지 않는 쪽을 골랐다면 서버가 대신 해 주는 재시도를 같이 버린 것이다

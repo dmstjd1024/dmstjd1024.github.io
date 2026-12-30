@@ -9,6 +9,7 @@ tags:
   - PostgreSQL
 
 date: 2026-03-21
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 ---
@@ -22,11 +23,26 @@ card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 - 행이 늘수록 SQL 하나의 바인드 파라미터 개수도 선형 증가
 - 그 개수에 상한 존재
 
+당시의 오류 문구는 남아 있지 않다. `postgres:16` 에서 멀티 로우 INSERT 의 행 수를 늘려 따로 재현하면 드라이버 버전에 따라 다르게 실패한다.
+
+```text
+# pgJDBC 42.7.4, 65,536개
+PreparedStatement can have at most 65,535 parameters. Please consider using arrays,
+or splitting the query in several ones, or using COPY. Given query has 65,536 parameters
+
+# pgJDBC 42.3.9, 32,768개
+An I/O error occurred while sending to the backend.
+Caused by: java.io.IOException: Tried to send an out-of-range integer as a 2-byte value: 32768
+```
+
+- 옛 드라이버의 문구는 파라미터 얘기를 하지 않고 연결까지 끊어서, 네트워크 장애로 오해하기 쉬움
+
 ## 원인
 
 - PostgreSQL 확장 쿼리 프로토콜의 Bind 메시지 → 파라미터 개수를 **int16**으로 표현
 - 부호 없는 16비트, 최대 **65,535개**
 - 서버 설정으로 늘릴 수 있는 값이 아님 — 와이어 프로토콜 자체의 구조적 한계
+- **pgJDBC 42.4.0 미만은 32,767개가 한도** — [42.4.0 에서 65,535개로 늘어남](https://jdbc.postgresql.org/changelogs/2022-06-09-42.4.0-release/). 아래 청크 크기는 42.4.0 이상일 때의 값
 
 - 한도가 걸리는 지점 — **행 수가 아니라 파라미터 수**
 
@@ -90,10 +106,19 @@ int chunkSize = 500;
 
 - 여기만 500이라는 훨씬 작은 값
 - 근거가 다르기 때문
-- `IN` 절은 파라미터 한도보다 **플래너 비용**이 먼저 문제
-- 원소 수천 개 → 실행 계획 수립 자체가 무거워짐
-- 옵티마이저가 인덱스 스캔 대신 해시 조인·시퀀셜 스캔으로 도망가기 쉬움
-- 즉 프로토콜 한도가 아니라 성능 특성에서 나온 숫자
+- 프로토콜 한도가 아니라, 원소가 많으면 실행 계획이 무거워질 것을 걱정해 정한 숫자
+- **500 은 재지 않고 보수적으로 고른 값**
+
+나중에 별도로 재 봤다. 20만 행 테이블의 기본키를 `IN` 으로 조회하고 `EXPLAIN ANALYZE` 를 한 번씩 돌린 값이다. 파라미터가 아니라 값을 직접 적은 쿼리다.
+
+| 원소 수 | 실행 계획 | 계획 시간 | 실행 시간 |
+|---|---|---|---|
+| 500 | Index Scan | 0.9ms | 0.3ms |
+| 5,000 | Index Scan | 3.9ms | 2.9ms |
+| 20,000 | Seq Scan | 16.0ms | 14.2ms |
+| 60,000 | Seq Scan | 52.9ms | 16.7ms |
+
+이 표에서는 5,000개까지도 인덱스를 탔고, 계획 시간이 실행 시간보다 늘 길었다. 500 은 지나치게 작았을 수 있다. 테이블 크기와 인덱스에 따라 바뀌므로 자기 테이블에서 재고 정한다.
 
 - 정리: 같은 "청킹"이나 상한의 근거가 다르고, 따라서 숫자도 다름
 
@@ -102,7 +127,7 @@ int chunkSize = 500;
 **배치 크기는 상수가 아니라 계산 결과다.**
 
 ```
-청크 크기 = (한도 ÷ 행당 파라미터 수) 에서 마진을 뺀 값
+청크 크기 = (드라이버의 한도 ÷ 행당 파라미터 수) 에서 마진을 뺀 값
 ```
 
 - 이 식을 모른 채 1000 같은 숫자를 넣을 때의 두 가지 오류
@@ -119,6 +144,21 @@ int chunkSize = 500;
 
 대량 업로드 기능을 만들 때는 실제 최대 규모에 가까운 데이터로 한 번은 돌려봐야 한다.
 
-- JDBC 드라이버 버전 업그레이드로 해결되지 않음 — 프로토콜에 int16으로 박힌 값
-- 청킹 외에도 배열 하나를 바인딩해 `ANY`/`UNNEST`로 처리하는 등 파라미터 수 자체를 줄이는 방법이 있다
+- pgJDBC 버전부터 확인 — 42.4.0 미만이면 위의 56,000개, 40,000개 청크도 실패. 올려도 65,535개를 넘을 수는 없음
 - 수십만 행을 자주 밀어넣어야 한다면 `COPY` 검토
+
+### 파라미터 수를 줄이는 방법: unnest
+
+컬럼마다 배열 하나를 바인딩하면 행이 몇 개든 파라미터는 컬럼 수만큼이다. 아래 형태로 10만 행이 파라미터 2개로 들어가는 것을 재현으로 확인했다.
+
+```java
+String sql = "INSERT INTO t (id, name) SELECT * FROM unnest(?::bigint[], ?::text[])";
+try (PreparedStatement ps = conn.prepareStatement(sql)) {
+    ps.setArray(1, conn.createArrayOf("bigint", ids));    // Long[]
+    ps.setArray(2, conn.createArrayOf("text", names));    // String[], 길이가 같아야 한다
+    ps.executeUpdate();
+}
+```
+
+- 배열 길이가 다르면 오류 없이 짧은 쪽이 `NULL` 로 채워짐 — 넣기 전에 길이를 비교
+- MyBatis 에서는 배열용 `TypeHandler` 가 필요

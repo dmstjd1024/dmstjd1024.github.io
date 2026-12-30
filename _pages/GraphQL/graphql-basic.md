@@ -1,34 +1,31 @@
 ---
-title:  "GraphQL의 요청·실행 방식과 REST 비교"
-subtitle: "스키마와 리졸버를 설명하고 Spring for GraphQL 예제로 조회와 변경 요청을 구현한다"
-description: "스키마와 리졸버를 설명하고 Spring for GraphQL 예제로 조회와 변경 요청을 구현한다"
+title:  "GraphQL의 리졸버 실행 방식과 N+1 해결, REST와의 비교"
+subtitle: "필드마다 리졸버를 부르는 실행 방식 때문에 사용자 3명 조회에 글 조회가 3번 나갔다. @BatchMapping 으로 바꾸면 한 번으로 줄어든다. REST 와 비교해 언제 쓸지도 정리했다"
+description: "필드마다 리졸버를 부르는 실행 방식 때문에 사용자 3명 조회에 글 조회가 3번 나갔다. @BatchMapping 으로 바꾸면 한 번으로 줄어든다. REST 와 비교해 언제 쓸지도 정리했다"
 categories:
  - GraphQL
 tags:
   - API 설계
+  - N+1
 
 date: 2026-08-22
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/graphql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/graphql_card.png"
 ---
 GraphQL 이란
 =====
 -----
-**API 를 통해 데이터를 주고받기 위한 쿼리 언어(Query Language, 원하는 데이터를 문장으로 적어 요청하는 문법)**
-- 클라이언트가 "무엇이 필요한지"를 직접 적어서 보내면, 서버가 딱 그만큼만 돌려준다
-- 2012년 페이스북이 사내에서 만들어 2015년에 공개했다. 지금은 GraphQL Foundation 이 관리하는 오픈 스펙이다
-- **데이터베이스가 아니다.** 이름에 Query 가 들어가서 자주 오해받는데, GraphQL 은 저장소가 아니라 API 를 설계하고 호출하는 방식이다
+**클라이언트가 필요한 필드를 적어 보내면 서버가 그만큼만 돌려주는 API 쿼리 언어다.** 데이터베이스가 아니라 API 를 설계하고 호출하는 방식이다.
 
-## 왜 만들어졌나
-페이스북이 웹에서 모바일 앱으로 넘어가면서 겪은 문제에서 출발했다.
+대신 서버는 필드마다 값을 채우는 함수(리졸버)를 부른다. 그래서 목록 안의 목록을 요청하면 조회가 항목 수만큼 늘어난다. 이 글의 Spring 예제를 돌려 센 값이다.
 
-모바일 화면 하나를 그리려면 사용자 정보, 그 사람이 쓴 글 목록, 각 글의 댓글 수가 필요하다. 그런데 리소스별로 짜인 REST 서버에서는 이게 API 3번 호출이 되기 쉽다. 게다가 사용자 정보 API 는 화면에 안 쓰는 주소·가입일까지 전부 실어 보낸다.
+| 사용자 3명과 각자의 글을 요청 | 글 조회 횟수 |
+|---|---|
+| `@SchemaMapping` (사용자마다 호출) | 3번 |
+| `@BatchMapping` (모아서 한 번 호출) | 1번 |
 
-- 네트워크가 느리고 불안정한 환경에서는 **왕복 횟수 자체가 비용**이다
-- 화면마다 필요한 데이터 모양이 다른데, 서버 응답 모양은 고정돼 있다
-- 그래서 화면이 바뀔 때마다 서버에 새 엔드포인트를 추가하게 된다
-
-GraphQL 은 이 셋을 "요청하는 쪽이 응답 모양을 정한다"는 한 가지 원칙으로 풀었다.
+바로 고치는 코드가 필요하면 [N+1 문제](#n1-문제)로 내려가면 된다. 처음이라면 REST 와 다른 점부터 읽는다.
 
 REST 와 무엇이 다른가
 =====
@@ -173,7 +170,6 @@ type Subscription {
 }
 ```
 - 서버가 이벤트를 밀어주는 방식. 보통 WebSocket 위에서 동작한다
-- 입문 단계에서는 "이런 게 있다" 정도로 알아두면 된다. Query·Mutation 없이 Subscription 부터 쓸 일은 없다
 
 리졸버 - GraphQL 이 실제로 도는 방식
 =====
@@ -206,7 +202,7 @@ query {
 Spring for GraphQL 로 만들어보기
 =====
 -----
-스프링에서는 `spring-boot-starter-graphql` 하나로 시작한다.
+스프링에서는 `spring-boot-starter-graphql` 을 쓴다. HTTP 로 받으려면 웹 스타터도 함께 넣는다.
 
 ```gradle
 dependencies {
@@ -221,6 +217,7 @@ dependencies {
 ```graphql
 type Query {
     user(id: ID!): User
+    users: [User!]!
 }
 
 type Mutation {
@@ -241,7 +238,15 @@ type Post {
 ```
 
 ## 2. 리졸버
-스프링에서는 컨트롤러에 애너테이션을 붙여 리졸버를 만든다.
+스프링에서는 컨트롤러에 애너테이션을 붙여 리졸버를 만든다. 데이터는 아래 두 record 에 담는다. `userId` 는 글의 작성자를 찾는 내부 필드다. 스키마에 적지 않았으므로 클라이언트는 요청할 수 없다.
+
+```java
+// User.java
+public record User(String id, String name) {}
+
+// Post.java
+public record Post(String id, String title, String content, String userId) {}
+```
 
 ```java
 @Controller
@@ -261,11 +266,16 @@ public class UserController {
         return userService.findById(id);
     }
 
+    @QueryMapping
+    public List<User> users() {
+        return userService.findAll();
+    }
+
     // User 타입의 posts 필드를 담당한다.
     // 부모인 User 가 인자로 넘어온다.
     @SchemaMapping
     public List<Post> posts(User user) {
-        return postService.findByUserId(user.getId());
+        return postService.findByUserId(user.id());
     }
 
     @MutationMapping
@@ -286,9 +296,22 @@ public class UserController {
 - 메서드 이름이 스키마의 필드 이름과 같으면 자동으로 연결된다. 다르면 `@QueryMapping(name = "user")` 처럼 지정한다
 - `@SchemaMapping` 은 첫 번째 파라미터 타입으로 어느 타입의 필드인지 판단한다. `User user` 를 받으므로 `User.posts` 가 된다
 - `@Argument` 는 쿼리에 적힌 인자를 메서드 파라미터로 받는다
-- `id`, `name`, `title` 처럼 객체에 이미 있는 필드는 리졸버를 안 짜도 된다. 게터로 자동 매핑된다
+- `id`, `name`, `title` 처럼 객체에 이미 있는 필드는 리졸버를 안 짜도 된다. 게터나 record 접근자로 자동 매핑된다
 
 ## 3. 확인하기
+예제를 Spring Boot 3.5.6 에서 띄우고 `curl` 로 보낸 요청과 응답이다. 저장소는 메모리 목록으로 대신했다. 위 코드의 `user.id()` 가 record 접근자다. 일반 클래스라면 `getId()` 로 바꾼다.
+
+```bash
+curl -s localhost:8080/graphql -H 'Content-Type: application/json' \
+  -d '{"query":"{ user(id: \"1\") { name posts { title } } }"}'
+```
+
+```json
+{"data":{"user":{"name":"kim","posts":[{"title":"첫 글"},{"title":"둘째 글"}]}}}
+```
+
+`id` 와 `content` 는 적지 않았으므로 응답에 없다.
+
 개발 중에는 브라우저에서 쿼리를 짜볼 수 있는 화면을 켜두면 편하다.
 
 ```yaml
@@ -301,16 +324,53 @@ spring:
 - 스키마를 읽어 자동완성과 문서를 보여준다. 별도 API 문서를 만들지 않아도 되는 이유가 이것이다
 - **운영 환경에서는 GraphiQL을 꺼둔다.** 다만 GraphiQL 화면을 끄는 것과 스키마 인트로스펙션(스키마를 조회하는 기능)을 제한하는 것은 별도 설정이다
 
-입문 다음에 만나는 것들
+운영에 붙이기 전에 처리할 것들
 =====
 -----
-개념만 알고 실제로 붙이면 곧 만나는 문제들이다. 지금은 이름만 알아두면 된다.
+운영에 붙이기 전에 반드시 처리해야 하는 문제들이다.
 
 ## N+1 문제
-앞의 리졸버 실행 모델 때문에 생긴다. 사용자 10명을 조회하고 각각의 `posts` 를 요청하면, `User.posts` 리졸버가 **10번 호출된다.** 리졸버는 사용자 한 명씩 받아 동작하므로 각자 쿼리를 날린다.
+앞의 리졸버 실행 모델 때문에 생긴다. 위 `posts(User user)` 는 사용자를 한 명씩 받으므로, 목록을 요청하면 사용자 수만큼 조회가 나간다. `{ users { name posts { title } } }` 를 보냈을 때 서비스에 찍은 로그다.
 
-- 사용자 조회 1번 + 글 조회 10번 = 11번. 이게 N+1 이다
-- 해결책은 **DataLoader**. 같은 요청 안에서 발생한 조회를 모아 한 번에 처리한다. 스프링에서는 `@BatchMapping` 으로 쓴다
+```text
+QUERY findAllUsers()
+QUERY findByUserId(1)
+QUERY findByUserId(2)
+QUERY findByUserId(3)
+```
+
+사용자 조회 1번에 글 조회 3번, 이게 N+1 이다. `@SchemaMapping` 메서드를 지우고 사용자 목록을 한꺼번에 받는 `@BatchMapping` 으로 바꾼다.
+
+```java
+// 수정 전 — 사용자마다 한 번씩 불린다
+@SchemaMapping
+public List<Post> posts(User user) {
+    return postService.findByUserId(user.id());
+}
+```
+
+```java
+// 수정 후 — 같은 요청의 사용자를 모아 한 번 불린다
+@BatchMapping
+public Map<User, List<Post>> posts(List<User> users) {
+    List<String> ids = users.stream().map(User::id).toList();
+    Map<String, List<Post>> byUserId = postService.findByUserIdIn(ids).stream()
+        .collect(Collectors.groupingBy(Post::userId));
+    // 글이 없는 사용자도 빈 목록으로 채운다. posts 는 [Post!]! 라 null 이면 오류다
+    return users.stream().collect(Collectors.toMap(
+        u -> u, u -> byUserId.getOrDefault(u.id(), List.of())));
+}
+```
+
+같은 요청의 로그가 두 줄로 줄었고 응답은 같았다.
+
+```text
+QUERY findAllUsers()
+QUERY findByUserIdIn([1, 2, 3])
+```
+
+- `@BatchMapping` 은 같은 요청 안의 조회를 모으는 DataLoader 를 스프링이 대신 등록해 주는 방식이다
+- 조회 횟수는 줄지만 `IN` 목록은 길어진다. 목록 쿼리에 `limit` 같은 상한을 같이 둔다
 - 앞에서 본 REST 의 여러 번 호출은 클라이언트가 HTTP 를 더 부르는 문제였고, 여기서는 중첩 필드를 처리하는 동안 **서버 안의 조회가 늘어나는** 문제다. 어떤 필드를 중첩해 요청하느냐에 따라 발생 여부가 달라진다. 서버 코드만 봐서는 언제 터질지 알기 어렵다
 
 ## POST 중심으로 쓰면 HTTP 캐싱이 까다롭다
@@ -336,7 +396,7 @@ HTTP 상태 코드와 응답 본문의 errors를 함께 확인한다.
 
 - 쿼리 일부가 실패해도 **HTTP 200** 이 나가고, 응답 본문의 `errors` 배열에 내용이 담긴다
 - `data` 와 `errors` 가 동시에 있을 수 있다. 일부 필드만 실패한 경우다
-- 실행 전 파싱·검증 오류는 보통 400으로 응답하며, 세부 동작은 응답 미디어 타입과 구현에 따라 다르다. 따라서 상태 코드만 보고 모든 필드의 성공을 판단하면 안 된다.
+- 없는 필드를 요청한 검증 오류도 위 예제 서버는 **200** 으로 돌려줬다. `Accept` 를 지정하지 않은 `curl` 요청이었다. [GraphQL over HTTP](https://graphql.org/learn/serving-over-http/) 규격에서는 응답 미디어 타입에 따라 이 경우 400 을 쓰기도 한다. 그래서 상태 코드만으로 성공을 판단하면 안 된다
 
 언제 쓰고, 언제 쓰지 않나
 =====
@@ -360,16 +420,6 @@ HTTP 상태 코드와 응답 본문의 errors를 함께 확인한다.
 - **필요한 데이터가 고정된 서버 간 통신이다** — 부르는 쪽과 필요한 필드가 정해져 있으니 응답 모양을 고를 이유가 적다
 - **팀에 GraphQL 경험이 없고 일정이 촉박하다** — N+1·복잡도 제한·에러 처리는 나중에 배우는 게 아니라 처음부터 필요하다. 배울 시간이 없으면 그 비용이 그대로 남는다
 
-## 정리하면
-
-| 구분 | REST | GraphQL |
-|---|---|---|
-| 클라이언트 | 하나 | 여럿, 요구가 제각각 |
-| 응답 모양 | 안정적 | 화면마다 다르고 자주 바뀜 |
-| 주 트래픽 | 파일·공개 읽기 | 화면 데이터 조회 |
-| 캐싱 | HTTP 캐싱 활용 | GET·persisted query 또는 애플리케이션 캐시 설계 |
-| 팀 상황 | 경험 유무 무관 | 학습 시간이 필요 |
-
 ## 둘 중 하나만 골라야 하는 건 아니다
 실무에서는 섞어 쓰는 경우가 많다.
 
@@ -385,28 +435,8 @@ HTTP 상태 코드와 응답 본문의 errors를 함께 확인한다.
 - GraphQL 은 **클라이언트가 응답 모양을 정하는** API 방식이다. 데이터베이스가 아니다
 - 스키마(SDL)가 명세이자 검증 규칙이다. 별도 API 문서를 유지할 필요가 줄어든다
 - 진입점은 Query(읽기)·Mutation(쓰기)·Subscription(실시간) 셋
-- 실행은 **필드마다 리졸버를 호출**하는 방식이다. 이 모델을 알면 N+1 이 왜 생기는지가 보인다
+- 실행은 **필드마다 리졸버를 호출**하는 방식이다. 그래서 N+1 이 생기고, 스프링에서는 `@BatchMapping` 으로 모은다
 - REST 가 공짜로 주던 HTTP 캐싱·상태 코드는 직접 설계해야 한다. **더 쉬워지는 게 아니라 문제의 종류가 바뀐다**
-
-용어 정리
-=====
------
-
-| 용어 | 한 줄 정의 |
-|---|---|
-| 스키마(Schema) | API 에 어떤 데이터가 어떤 모양으로 있는지 정의한 것 |
-| SDL | 스키마를 적는 문법 (Schema Definition Language) |
-| 스칼라 타입(Scalar) | 더 쪼갤 수 없는 값. Int, Float, String, Boolean, ID |
-| 오브젝트 타입(Object) | 필드를 가지는 타입. User, Post 등 |
-| non-null (`!`) | 이 필드는 널이 될 수 없다는 표시 |
-| Query | 데이터를 읽는 진입점 |
-| Mutation | 데이터를 바꾸는 진입점 |
-| Subscription | 변경을 실시간으로 받는 진입점 |
-| 리졸버(Resolver) | 필드 하나의 값을 실제로 채워 오는 함수 |
-| 오버페칭(Over-fetching) | 쓰지 않는 필드까지 받아오는 것 |
-| 언더페칭(Under-fetching) | 한 번으로 부족해 추가 호출이 필요한 것 |
-| DataLoader | 같은 요청 안의 조회를 모아 N+1 을 막는 장치 |
-| GraphiQL | 브라우저에서 쿼리를 짜보는 개발용 화면 |
 
 ## 참고 문서
 

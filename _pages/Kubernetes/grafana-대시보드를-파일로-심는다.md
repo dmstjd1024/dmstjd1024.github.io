@@ -10,7 +10,7 @@ tags:
   - 타임아웃·재시도
 
 date: 2026-08-28
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/grafana_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/grafana_card.png"
 ---
@@ -29,6 +29,9 @@ card_thumbnail: "/assets/img/thumbnail/grafana_card.png"
 `kube-prometheus-stack` 으로 깐 Grafana 에는 사이드카(같은 파드에 붙는 보조 컨테이너)가 있다. [Grafana 차트 문서](https://github.com/grafana-community/helm-charts/blob/main/charts/grafana/README.md)에 따르면 이 컨테이너가 ConfigMap 을 지켜보다가 지정한 라벨이 붙은 것을 골라 대시보드 폴더에 쓴다.
 
 ```bash
+name=overview
+file=./overview.json      # Grafana 에서 내보낸 대시보드 JSON
+
 kubectl create configmap "grafana-dashboard-${name}" \
   --from-file="${name}.json=${file}" \
   --namespace monitoring --dry-run=client -o yaml | \
@@ -50,7 +53,8 @@ kubectl -n monitoring logs <grafana 파드> -c <사이드카 이름>        # �
 ```
 
 - **네임스페이스** — 차트 값에 따라 사이드카가 자기 네임스페이스만 볼 수 있다. Grafana 와 같은 곳에 만들거나 검색 범위를 설정한다
-- **조용히 건너뛰는 스크립트** — 내가 쓴 설치 스크립트는 대시보드 폴더가 없으면 아무 메시지 없이 넘어갔다. 그러면 화면만 비고 로그에는 단서가 남지 않는다. 건너뛸 때도 한 줄은 남긴다
+- **`metadata.annotations: Too long`** — `kubectl apply` 는 매니페스트 전체를 [애노테이션에 복사해 둔다](https://kubernetes.io/docs/reference/labels-annotations-taints/#kubectl-kubernetes-io-last-applied-configuration). 애노테이션 한도(262144바이트)를 넘는 큰 대시보드는 여기서 실패한다. 마지막 줄을 `kubectl apply --server-side -f -` 로 바꾸면 이 복사본을 만들지 않는다
+- **경고만 찍고 넘어가는 스크립트** — 내가 쓴 설치 스크립트는 대시보드 폴더가 없으면 `Dashboard directory not found` 경고만 남기고 설치를 성공으로 끝낸다. ConfigMap 이 하나도 없다면 설치 로그에서 이런 경고부터 찾는다
 - **화면에서 고친 내용** — 파일로 등록한 대시보드는 화면에서 고쳐도 [원본 파일에 자동으로 저장되지 않는다](https://grafana.com/docs/grafana/latest/administration/provisioning/). 원본 JSON 을 고친다
 
 ## 로그인하면 다시 로그인 화면으로 돌아왔다
@@ -58,7 +62,7 @@ kubectl -n monitoring logs <grafana 파드> -c <사이드카 이름>        # �
 Ingress 뒤의 `/grafana` 경로에 붙였더니 로그인이 계속 반복됐다. 비밀번호 오류는 뜨지 않았다. Grafana 가 아는 주소와 브라우저의 주소가 달랐다.
 
 ```
-브라우저가 쓰는 주소  : http://<서버>:10001/grafana
+브라우저가 쓰는 주소  : http://<서버>:20001/grafana
 Grafana 가 아는 주소  : localhost 기준
 ```
 
@@ -71,22 +75,20 @@ Grafana 가 아는 주소  : localhost 기준
 | `/grafana` 를 떼고 넘김 | 하위 경로까지 포함한 외부 주소 | `false` (기본값) |
 | `/grafana` 를 그대로 넘김 | 하위 경로까지 포함한 외부 주소 | `true` |
 
-나는 Ingress 가 경로를 떼는 구성이라 첫 번째에 해당했다. Helm 값으로는 이렇게 쓴다(예시).
+Ingress 가 경로를 떼는 구성이라면 첫 번째 줄이고, Helm 값으로는 이렇게 쓴다(예시).
 
 ```yaml
 grafana:
   grafana.ini:
     server:
-      root_url: "http://grafana.example.com:10001/grafana/"
+      root_url: "http://grafana.example.com:20001/grafana/"
 ```
 
-회사마다 포트가 달라서 외부 주소를 애플리케이션 설정에서 설치 스크립트까지 파라미터로 넘기도록 고쳤고, 로그인 반복이 사라졌다. 쿠키와 리다이렉트 중 어느 쪽이 직접 원인이었는지는 따로 나눠 확인하지 않았다.
+내가 바꾼 것은 `root_url` 뿐이다. `localhost` 대신 환경별 설정에 적은 외부 주소를 설치 스크립트까지 넘기도록 고쳤고, 로그인 반복이 사라졌다. 내 구성은 Ingress 가 경로를 떼면서 `serve_from_sub_path` 도 `true` 인 상태로 남아 있어 위 표의 조합과는 다르다. 새로 만든다면 표를 따른다. 쿠키와 리다이렉트 중 어느 쪽이 직접 원인이었는지는 따로 나눠 확인하지 않았다.
 
 ## 라이브 대시보드의 값이 조용히 멈췄다
 
-Grafana 라이브 기능은 WebSocket 으로 값을 받는다. 지표가 변하지 않는 동안 데이터가 오가지 않자 프록시가 120초 뒤에 연결을 끊었다. 화면은 그대로인데 숫자만 바뀌지 않았고 에러도 뜨지 않았다.
-
-Ingress 와 그 앞 nginx 의 제한 시간을 모두 120초에서 3600초로 늘려 해결했다. [nginx 는 프록시 대상이 정해진 시간 동안 데이터를 보내지 않으면 연결을 닫는다](https://nginx.org/en/docs/http/websocket.html). **한 곳만 늘리면 더 짧은 쪽에서 끊긴다.** 설정 값은 [Ingress 글](/Kubernetes/ingress로-포트-3개를-1개로-줄였다.html)에 적었다.
+화면은 그대로인데 숫자만 바뀌지 않고 에러도 없다면, 프록시가 유휴 WebSocket 을 끊었는지 본다. Ingress 만이 아니라 **경로에 있는 모든 프록시**의 제한 시간을 확인하고, 목표보다 짧은 곳을 늘린다. 겪은 과정과 설정 값은 [Ingress 글](/Kubernetes/ingress로-포트-3개를-1개로-줄였다.html)에 적었다.
 
 ## 정리
 

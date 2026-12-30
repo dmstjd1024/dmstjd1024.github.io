@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 292" role="img" aria-labelledby="tab-url--derived-state-title" aria-describedby="tab-url--derived-state-desc">
-  <title id="tab-url--derived-state-title">상태를 URL 과 useState 양쪽에 두면 어긋나고 URL 하나에서 파생시키면 어긋날 수 없다</title>
-  <desc id="tab-url--derived-state-desc">상태를 URL 과 useState 양쪽에 두면 어긋나고 URL 하나에서 파생시키면 어긋날 수 없다</desc>
+  <title id="tab-url--derived-state-title">상태를 URL 과 useState 양쪽에 두면 옛 state 가 새 URL 을 덮어쓰고 URL 하나에서 파생시키면 어긋날 수 없다</title>
+  <desc id="tab-url--derived-state-desc">상태를 URL 과 useState 양쪽에 두면 옛 state 가 새 URL 을 덮어쓰고 URL 하나에서 파생시키면 어긋날 수 없다</desc>
 
   <defs>
     <marker id="tab-url--derived-state-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -17,8 +17,8 @@
   <rect class="dg-item" x="262" y="56" width="96" height="52" rx="6"/>
   <text class="dg-t" x="310" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useState</text>
   <rect class="dg-item" x="374" y="56" width="196" height="52" rx="6"/>
-  <text class="dg-t" x="472" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">URL 은 바뀌었는데 탭은 그대로</text>
-  <text class="dg-s" x="472" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">새로고침해야 맞는 탭이 뜬다</text>
+  <text class="dg-t" x="472" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">옛 state 가 새 URL 을 덮는다</text>
+  <text class="dg-s" x="472" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">링크를 눌러도 이전 탭으로 돌아온다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#tab-url--derived-state-arw-w)"/>
 
   <!-- URL 에서 파생 -->
@@ -50,8 +50,8 @@
   <rect class="dg-item" x="188" y="56" width="96" height="52" rx="6"/>
   <text class="dg-t" x="236" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useState</text>
   <rect class="dg-item" x="82" y="122" width="196" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">URL 은 바뀌었는데 탭은 그대로</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">새로고침해야 맞는 탭이 뜬다</text>
+  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">옛 state 가 새 URL 을 덮는다</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">링크를 눌러도 이전 탭으로 돌아온다</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#tab-url--derived-state-arw-n)"/>
 
   <!-- URL 에서 파생 -->

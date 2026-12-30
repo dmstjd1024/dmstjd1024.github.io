@@ -9,13 +9,15 @@ tags:
   - Kafka
 
 date: 2026-12-17 16:01
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
 ## 결론부터
 
 기준 버전은 [Kafka 4.4.0](https://kafka.apache.org/community/downloads/) 이다. 다운로드 페이지에 2026-10-22 릴리스로 적혀 있다.
-인용과 기본값은 4.4 공식 문서, KIP, 4.4.0 소스에서 가져왔고, 버전에 따라 바뀐 값은 바뀐 버전과 KIP(Kafka Improvement Proposal, Kafka 의 변경 제안 문서) 번호를 같이 적었다.
+인용과 기본값은 4.4 공식 문서, KIP, 4.4.0 소스에서 가져왔고, 디스크에 쌓인 모습은 `apache/kafka:4.4.0` 컨테이너를 로컬에 띄워 직접 봤다.
+버전에 따라 바뀐 값은 바뀐 버전과 KIP(Kafka Improvement Proposal, Kafka 의 변경 제안 문서) 번호를 같이 적었다.
 
 | 용어 | 무엇인가 |
 |---|---|
@@ -27,7 +29,7 @@ card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 
 - 레코드는 토픽마다 정한 보존 기간(기본 7일)이 지나면 세그먼트 단위로 지워진다
 - 소비자가 어디까지 읽었는지는 파티션마다 정수 하나(다음에 읽을 오프셋)로 기록한다
-- 클라이언트는 아무 브로커에나 메타데이터를 물어 파티션의 리더 브로커(그 파티션의 읽기·쓰기를 받는 복제본을 가진 브로커)를 알아내고, 생산·소비 요청은 그 리더에게 직접 보낸다
+- 클라이언트는 아무 브로커에나 메타데이터를 물어 파티션의 리더 브로커(그 파티션의 읽기·쓰기를 받는 복제본을 가진 브로커)를 알아내고, 요청을 그 리더에게 직접 보낸다. 생산은 리더만 받고, 소비는 설정하면 팔로워에서도 읽는다
 
 ## 레코드 한 건은 key·value·timestamp·headers 로 이루어진다
 
@@ -36,7 +38,7 @@ card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 
 > Conceptually, an event has a key, value, timestamp, and optional metadata headers.
 
-- key — 파티션을 고를 때 쓰인다. 같은 key 는 같은 파티션으로 간다 (다음다음 절)
+- key — 파티션을 고를 때 쓰인다. 기본 파티션 선택 방식이고 파티션 수가 그대로면 같은 key 는 같은 파티션으로 간다 (다음다음 절)
 - value — 레코드의 내용
 - timestamp — 생산자가 따로 정하지 않으면 생산자가 자기 현재 시각을 찍는다. 토픽 설정 `message.timestamp.type` 의 기본값은 `CreateTime`(생산자가 찍은 값을 쓴다)이고, `LogAppendTime` 으로 바꾸면 브로커가 로그에 덧붙이는 시각으로 덮어쓴다 ([ProducerRecord Javadoc](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/producer/ProducerRecord.html), [토픽 설정](https://kafka.apache.org/44/configuration/topic-configs/))
 - headers — 선택 항목. 헤더의 key 는 null 이 될 수 없고 value 는 null 이 될 수 있다. 헤더 순서는 생산할 때와 소비할 때 같다 ([메시지 형식 문서](https://kafka.apache.org/44/implementation/message-format/))
@@ -69,7 +71,7 @@ Kafka 는 서버와 클라이언트가 TCP 위의 이진 프로토콜로 통신�
 서로 다른 파티션에 들어간 레코드 사이의 순서는 보장 대상이 아니다.
 그래서 순서를 지켜야 하는 레코드끼리는 같은 key 를 준다. 문서의 예로는 같은 고객 ID, 같은 차량 ID 다.
 
-key 가 있는 레코드는 key 해시를 파티션 개수로 나눈 나머지로 파티션을 고른다. 계산 코드는 [2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html)에서 본다.
+기본 설정에서 key 가 있는 레코드는 key 해시를 파티션 개수로 나눈 나머지로 파티션을 고른다. 계산 코드는 [2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html)에서 본다.
 
 어느 파티션에 쓸지는 클라이언트가 정한다. [프로토콜 문서](https://kafka.apache.org/44/design/protocol/)는 브로커가 어떤 레코드를 어느 파티션에 둬야 하는지 강제하지 않는다고 적는다.
 
@@ -94,6 +96,41 @@ my-topic-0/
 my-topic-1/
   00000000000000000000.log
 ```
+
+### 실제 파일을 열어 보면
+
+파티션 2개짜리 토픽을 만들고 `car-1:start`, `car-2:start`, `car-1:stop` 을 한 번에, `car-1:park` 를 따로 보냈다. 콜론 앞이 key 다.
+
+```bash
+# 컨테이너 안 /opt/kafka/bin 에서 실행했다. 4.1 이하에서는 --reader-property 대신 --property 를 쓴다
+./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic my-topic --partitions 2 --replication-factor 1
+printf 'car-1:start\ncar-2:start\ncar-1:stop\n' | ./kafka-console-producer.sh --bootstrap-server localhost:9092 \
+  --topic my-topic --reader-property parse.key=true --reader-property key.separator=:
+printf 'car-1:park\n' | ./kafka-console-producer.sh --bootstrap-server localhost:9092 \
+  --topic my-topic --reader-property parse.key=true --reader-property key.separator=:
+ls /tmp/kraft-combined-logs/my-topic-1
+./kafka-dump-log.sh --print-data-log --files /tmp/kraft-combined-logs/my-topic-1/00000000000000000000.log
+```
+
+파티션 1의 파일 목록과 덤프다. 덤프는 이 글에서 보는 필드만 남겼다.
+
+```text
+00000000000000000000.index  00000000000000000000.log  00000000000000000000.timeindex
+leader-epoch-checkpoint  partition.metadata
+
+baseOffset: 0 lastOffset: 1 count: 2 position: 0  size: 94
+| offset: 0 key: car-1 payload: start
+| offset: 1 key: car-1 payload: stop
+baseOffset: 2 lastOffset: 2 count: 1 position: 94 size: 77
+| offset: 2 key: car-1 payload: park
+```
+
+- `car-1` 세 건은 모두 파티션 1에 있고, `car-2` 는 파티션 0에 들어갔다
+- 한 번에 보낸 두 건은 배치 하나(`count: 2`)로 묶였다. 둘째 레코드의 오프셋 1은 `baseOffset` 0에 차이 1을 더한 값이다
+- 다음 배치는 파일의 94바이트 위치(`position`)에 있지만 오프셋은 2다. 오프셋이 바이트 위치가 아니라 순번이라는 것이 여기서 보인다
+- `.index` 는 오프셋을, `.timeindex` 는 타임스탬프를 찾는 인덱스 파일이고 `.log` 와 이름이 같다
+
+### 세그먼트와 인덱스 설정
 
 롤 기준은 `segment.bytes`(기본 1 GiB)와 `segment.ms`(기본 7일)이고, 보존과의 관계까지 [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html)에서 다룬다. 인덱스를 정하는 토픽 설정은 다음과 같다 ([토픽 설정](https://kafka.apache.org/44/configuration/topic-configs/)).
 
@@ -134,7 +171,7 @@ my-topic-1/
 |---|---|---|
 | `baseOffset`, `lastOffsetDelta` | 배치가 차지하는 오프셋 범위 | 이 글 |
 | `baseTimestamp`, `maxTimestamp` | 배치 안 레코드의 시간 범위 | [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html) 보존 |
-| `producerId`, `producerEpoch`, `baseSequence` | 멱등 프로듀서가 중복을 가려내는 값 | [2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html) |
+| `producerId`, `producerEpoch`, `baseSequence` | 브로커가 멱등 프로듀서의 재시도 중복을 가려내는 값 | [2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html) |
 | `attributes` | 압축 코덱(bit 0~2), 트랜잭션 배치 여부(bit 4), 제어 배치 여부(bit 5) | [2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html), [5편](/Messaging/Kafka-전달-보장-수준과-트랜잭션.html) |
 | `crc` | CRC-32C 체크섬 | — |
 
@@ -162,7 +199,7 @@ my-topic-1/
 
 > A consumer can deliberately rewind back to an old offset and re-consume data. This violates the common contract of a queue, but turns out to be an essential feature for many consumers.
 
-존재하지 않는 오프셋을 요청하면 소비자는 `OutOfRangeException` 을 받고, 쓰임새에 따라 위치를 초기화하거나 실패한다 ([로그 구현 문서](https://kafka.apache.org/44/implementation/log/) Reads 절).
+남아 있는 범위를 벗어난 오프셋을 요청하면 소비자는 `auto.offset.reset` 에 따라 위치를 초기화한다. 이 값이 `none` 이면 자바 클라이언트는 `OffsetOutOfRangeException` 을 던진다(4.4.0 에서 확인). [로그 구현 문서](https://kafka.apache.org/44/implementation/log/)에는 `OutOfRangeException` 이라고 적혀 있다.
 오프셋을 커밋하는 방식과 되감기 명령은 [3편](/Messaging/Kafka-소비자-그룹의-오프셋-커밋과-리밸런싱.html)과 [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html)에서 다룬다.
 
 ## 소비자 그룹 하나가 논리적 구독자 하나로 동작한다
@@ -201,7 +238,7 @@ at-most-once·at-least-once 같은 전달 보장 용어가 낯설면 [비동기 
 
 [프로토콜 문서](https://kafka.apache.org/44/design/protocol/)의 "Partitioning and bootstrapping" 절이 이 과정을 설명한다.
 
-- 생산·소비 요청은 그 파티션의 리더 브로커에게만 보낼 수 있다. 브로커가 이를 강제한다
+- 생산·소비 요청은 그 파티션의 리더 브로커에게 보낸다. 다른 브로커에 보내면 `NOT_LEADER_OR_FOLLOWER` 오류가 온다. 예외로 소비는 설정하면 팔로워에서도 읽는다([4편](/Messaging/Kafka-복제-ISR-KRaft-와-내구성-설정.html))
 - 어느 브로커든 메타데이터 요청에 답한다. 메타데이터에는 토픽 목록, 토픽별 파티션, 파티션마다의 리더 브로커, 브로커의 호스트와 포트가 들어 있다
 - 그래서 클라이언트에는 브로커 전체 목록이 아니라 처음 접속할 주소 몇 개만 준다. 문서는 2~3개를 권한다
 
@@ -229,26 +266,24 @@ bootstrap.servers=<broker-1>:<port>,<broker-2>:<port>,<broker-3>:<port>
 
 두 오류 코드는 프로토콜 문서의 오류표에서 재시도 가능(retriable)으로 표시돼 있다.
 
-알고 있던 브로커가 모두 사라졌을 때 부트스트랩부터 다시 할지는 `metadata.recovery.strategy` 가 정한다. 기본값이 3.9 문서에서는 `none`, 4.0 문서부터는 `rebootstrap` 이다.
+알고 있던 브로커가 모두 사라졌을 때 부트스트랩부터 다시 할지는 `metadata.recovery.strategy` 가 정한다. 기본값이 3.9 문서에서는 `none`, 4.0 문서부터는 `rebootstrap` 이다. 이 변경을 제안한 문서는 [KIP-1102](https://cwiki.apache.org/confluence/display/KAFKA/KIP-1102%3A+Enable+clients+to+rebootstrap+based+on+timeout+or+error+code) 다.
 
 클라이언트는 데이터가 있는 브로커마다 연결을 따로 유지한다. 한 TCP 연결 안에서는 요청이 보낸 순서대로 처리되고 응답도 그 순서로 돌아온다.
 
-읽기는 리더뿐 아니라 팔로워에서도 할 수 있다고 [설계 문서](https://kafka.apache.org/44/design/design/)가 적는다("reads can go to the leader or the followers"). 이를 켜는 방법과 복제 구조, 4.0.0 에서 ZooKeeper(메타데이터를 맡던 외부 코디네이션 서비스) 모드를 제거하고 KRaft(Kafka 자체 Raft 쿼럼으로 메타데이터를 관리하는 모드)만 남긴 변화는 [4편](/Messaging/Kafka-복제-ISR-KRaft-와-내구성-설정.html)에서 다룬다.
+앞에서 예외로 든 팔로워 읽기는 [설계 문서](https://kafka.apache.org/44/design/design/)가 적는다("reads can go to the leader or the followers"). 켜는 방법과 복제 구조, 4.0.0 에서 ZooKeeper(메타데이터를 맡던 외부 코디네이션 서비스) 모드를 제거하고 KRaft(Kafka 자체 Raft 쿼럼으로 메타데이터를 관리하는 모드)만 남긴 변화는 [4편](/Messaging/Kafka-복제-ISR-KRaft-와-내구성-설정.html)에서 다룬다.
 
 ## 파티션 수를 정할 때와 4.x 로 올릴 때 주의할 것
 
 - 파티션 수는 줄일 수 없다. [운영 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/): "Kafka does not currently support reducing the number of partitions for a topic."
-- 파티션 수를 늘리면 같은 key 가 다른 파티션으로 갈 수 있다. key → 파티션 계산식에 파티션 개수가 들어 있기 때문이다([2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html))
+- 파티션 수를 늘리면 같은 key 가 다른 파티션으로 갈 수 있다. key → 파티션 계산식에 파티션 개수가 들어 있기 때문이다([2편](/Messaging/Kafka-생산자의-파티션-선택-배치-acks-설정.html)). 이미 쌓인 레코드는 옮겨지지 않는다. [운영 문서](https://kafka.apache.org/44/operations/basic-kafka-operations/): "Kafka will not attempt to automatically redistribute existing data." 그래서 늘리기 전후로 같은 key 의 레코드가 두 파티션에 나뉘면 그 사이의 순서는 보장되지 않는다
 - 4.0 으로 올리려면 클라이언트(Streams·Connect 포함)가 2.1 이상이어야 한다. 4.0 에서 오래된 프로토콜 API 버전이 제거됐다 ([업그레이드 노트](https://kafka.apache.org/44/getting-started/upgrade/))
 - 오래된 글에는 `NotLeaderForPartition` 이라는 이름이 나온다. 4.0 에서 `NotLeaderForPartitionException` 클래스가 제거됐고, 오류표의 이름은 `NOT_LEADER_OR_FOLLOWER` 다. 4.4 프로토콜 문서 본문 한 군데에는 아직 옛 이름이 남아 있다
 - SSL 을 켜면 브로커가 `sendfile` 전송을 쓰지 않는다
 
 ## 확인하지 못한 것
 
-- 세그먼트 옆에 생기는 인덱스 파일의 이름·형식 — 4.4 로그 구현 문서 본문에 설명이 없다. 본문의 인덱스 역할은 토픽 설정 설명을 근거로 적었다
+- 인덱스 파일의 내부 형식 — 4.4 로그 구현 문서 본문에 설명이 없다. 파일 이름은 위 실행에서 봤고, 역할은 토픽 설정 설명을 근거로 적었다
 - 토픽 전체의 순서를 보장한다는 문장 — 4.4 공식 문서에서 찾지 못했다. 보장 대상은 topic-partition 이다
-- 파티션을 늘릴 때 기존 레코드를 새 파티션으로 옮기는지 — 4.4 운영 문서에서 확인하지 못했다
-- `metadata.recovery.strategy` 기본값을 `rebootstrap` 으로 바꾼 KIP 번호
 
 ## 정리
 
@@ -262,7 +297,7 @@ bootstrap.servers=<broker-1>:<port>,<broker-2>:<port>,<broker-3>:<port>
 | 소비 위치 | 파티션마다 정수 하나. 되감아 다시 읽을 수 있다 | [3편](/Messaging/Kafka-소비자-그룹의-오프셋-커밋과-리밸런싱.html) 소비자 그룹 |
 
 생산자는 key 가 있으면 key 로 파티션을 고른다. 브로커는 그 파티션의 활성 세그먼트 끝에 배치를 덧붙이고, 덧붙은 레코드는 파티션 안 순번인 오프셋으로 가리킨다.
-소비자는 리더 브로커에 오프셋을 지정해 가져가고, 다음에 읽을 오프셋 하나를 기록한다.
+소비자는 기본으로 리더 브로커에 오프셋을 지정해 가져가고, 다음에 읽을 오프셋 하나를 기록한다.
 레코드는 보존 기준(기본 7일)에 걸린 세그먼트 단위로 지워진다.
 
 ### 연재 목록

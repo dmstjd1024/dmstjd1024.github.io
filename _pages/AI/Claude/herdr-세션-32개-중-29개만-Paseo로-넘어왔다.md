@@ -9,7 +9,7 @@ tags:
   - 에이전트 세션 관리
 
 date: 2026-11-25
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -20,6 +20,8 @@ Transport closed (code 1006)
 ```
 
 내 경우 `daemon.listen` 을 Tailscale IP 로 바꾼 것이 원인이었다. **데몬이 Tailscale IP 에서만 듣고 있으면 `localhost` 로 들어오는 접속은 받지 않는다.** 처음에는 이 설정으로 네 대를 묶었지만, 다음 날 회사 맥의 데몬은 `127.0.0.1:6767` 로 되돌리고 다른 기기는 릴레이(중계 서버를 거치는 연결)로 붙였다.
+
+이 증상을 겪은 버전은 0.17.4 다. 0.22.0 부터 로컬 CLI 와 데스크톱 앱은 별도의 로컬 소켓으로 데몬에 붙는다([변경 기록](https://github.com/getpaseo/paseo/blob/main/CHANGELOG.md)). 새 버전에서는 `localhost` 주소로 직접 붙는 클라이언트에 해당하는 이야기다.
 
 ## 데몬이 듣는 주소를 확인하고 되돌린다
 
@@ -33,7 +35,7 @@ paseo daemon config set daemon.listen 127.0.0.1:6767
 paseo daemon restart
 ```
 
-첫 번째 주소를 바꾸면 데몬을 재시작해야 반영된다([설정 문서](https://paseo.sh/docs/configuration)). 앱에 저장한 접속 주소도 데몬이 실제로 접속을 받는 주소여야 한다. 데몬이 `0.0.0.0` 으로 듣는다면 앱에는 그 머신의 실제 IP 를, 같은 머신이면 `localhost` 를 적는다.
+`daemon.listen` 의 주소를 바꾸면 데몬을 재시작해야 반영된다([설정 문서](https://paseo.sh/docs/configuration)). 앱에 저장한 접속 주소도 데몬이 실제로 접속을 받는 주소여야 한다. 데몬이 `0.0.0.0` 으로 듣는다면 앱에는 그 머신의 실제 IP 를, 같은 머신이면 `localhost` 를 적는다.
 
 ## 다른 기기에서 붙는 방법은 세 가지다
 
@@ -47,11 +49,20 @@ Tailscale 은 내 기기끼리만 통하는 사설망을 만드는 VPN 이다. �
 
 나는 첫 번째로 시작해 세 번째로 옮겼다. `0.0.0.0` 은 접속 범위가 넓어져 쓰지 않았다. 공식 문서도 데몬을 localhost 밖으로 열 때는 비밀번호를 설정하라고 한다.
 
-현재 설정 문서는 로컬과 Tailscale 주소를 쉼표로 이어 둘 다 들을 수 있다고 설명한다. 다만 당시 설치된 0.17.4 에서는 이 형식이 데몬을 죽였다. 경위는 [다음 글](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)에 적었다. 쉼표 형식을 쓰려면 설치된 버전부터 확인한다.
+현재 설정 문서는 로컬과 Tailscale 주소를 쉼표로 이어 둘 다 들을 수 있다고 설명한다. 다만 당시 설치된 0.17.4 에서는 이 형식이 데몬을 죽였다. 경위는 [다음 글](/Infra/Paseo-데몬-listen-에-쉼표를-넣자-데몬이-죽었다.html)에 적었다. 같은 글에 0.22.4 에서 되는 것을 확인한 결과도 있다. 쉼표 형식을 쓰려면 설치된 버전부터 확인한다.
 
 ## 세션을 옮길 때: already has an active writer
 
 데몬 설정은 Herdr 에서 돌던 세션을 Paseo 로 옮기면서 했다. 세션 32개 중 29개를 가져왔고, 못 가져온 3개는 모두 Codex 세션이다.
+
+세션 ID 를 하나씩 넘기는 스크립트로 가져왔고, 스크립트는 임시 폴더에 두어 남아 있지 않다. 남은 기록에 있는 방식은 세션마다 `herdr_session=<ID>` 라벨을 달아 다시 돌릴 때 이미 가져온 것을 건너뛰는 것이다. 지금 CLI 도움말로 옮기면 세션 하나를 가져오는 명령은 이렇다.
+
+```bash
+# claude 자리에는 그 세션을 만든 도구를, --cwd 에는 세션이 돌던 폴더를 넣는다
+paseo import --provider claude --cwd ~/my-project --label herdr_session=<세션ID> <세션ID>
+# 가져온 목록 확인
+paseo ls -g
+```
 
 두 개는 이 오류로 거부됐다.
 
@@ -81,7 +92,7 @@ Codex 와 OpenCode 도 함께 쓰고 싶었고, 에이전트가 다른 에이전
 ### 연재 목록
 
 1. [에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기](/AI/Claude/herdr란.html)
-2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+2. [에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. [에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인](/Infra/VAPID-란.html)

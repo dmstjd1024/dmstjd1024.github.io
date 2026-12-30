@@ -8,6 +8,7 @@ tags:
   - 클린 코드
 
 date: 2025-05-27
+published: false
 thumbnail: "/assets/img/thumbnail/clean_code_cover.jpg"
 card_thumbnail: "/assets/img/thumbnail/clean_code_thumbnail.png"
 ---

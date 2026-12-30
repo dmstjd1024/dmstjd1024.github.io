@@ -11,6 +11,7 @@ tags:
   - 멱등성
 
 date: 2026-12-17 16:05
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -24,9 +25,9 @@ Kafka 4.4.0 기준이다.
 |---|---|---|
 | 생산자 재시도로 생기는 중복 | 멱등 프로듀서 (3.0 부터 기본값) | 한 프로듀서 세션 안, 파티션별 |
 | 여러 파티션 쓰기 + 입력 오프셋 커밋 | 트랜잭션 (`transactional.id`) | Kafka 토픽 안 |
-| 소비자가 무엇을 읽는가 | `isolation.level=read_committed` | 커밋된 트랜잭션의 메시지만 |
+| 소비자가 무엇을 읽는가 | `isolation.level=read_committed` | 파티션마다 첫 열린 트랜잭션 직전까지. 그 안에서 중단된 트랜잭션의 메시지는 뺀다 |
 | 토픽 → 처리 → 토픽 전체 | Kafka Streams `exactly_once_v2` | 입력 오프셋·상태 저장소(state store, 상태가 있는 연산이 쓰는 저장소)·출력 토픽 |
-| 외부 DB 쓰기 | 오프셋을 DB 에 같이 저장, 멱등 소비자 | Kafka 트랜잭션 밖 |
+| 외부 DB 쓰기 | 오프셋을 DB 에 조건부로 같이 저장하고 그 위치에서 재개, 멱등 소비자 | Kafka 트랜잭션 밖 |
 
 Kafka 가 제공하는 exactly-once 는 Kafka 토픽에서 읽어 Kafka 토픽에 쓰는 구간의 보장이다. DB 처럼 Kafka 밖에 쓰는 순간 그 쓰기는 이 보장에 들어오지 않는다.
 
@@ -83,15 +84,20 @@ KIP-98 은 트랜잭션이 필요한 경우를 consume-transform-produce(읽고 
 
 ### 설정
 
-[설계 문서의 Using Transactions 절](https://kafka.apache.org/44/design/design/)에 따르면 `transactional.id` 는 생산자에만 있는 설정이다. 소비자 쪽에는 두 설정이 필요하다.
+[설계 문서의 Using Transactions 절](https://kafka.apache.org/44/design/design/)에 따르면 `transactional.id` 는 생산자에만 있는 설정이다. 소비자 쪽에는 `isolation.level` 과 `enable.auto.commit` 두 설정이 필요하다. `group.id` 는 아래 예제의 `subscribe()` 에 필요하고, `auto.offset.reset` 은 재시작 때문에 더했다.
 
 ```properties
-# 생산자 — 재시작해도 같은 값을 쓴다. 이 값이 있으면 enable.idempotence 도 켜진 것으로 본다
+# 생산자 — 재시작해도 같은 값을 쓴다. 동시에 도는 인스턴스끼리는 다른 값을 준다.
+# 같으면 나중에 뜬 쪽이 먼저 뜬 쪽을 쓰지 못하게 막는다(펜싱). 이 값이 있으면 enable.idempotence 도 켜진 것으로 본다
 transactional.id=order-processor-1
 
-# 소비자 — 커밋된 트랜잭션만 읽고, 오프셋은 트랜잭션 안에서 커밋한다
+# 소비자 — 재시작해도 같은 그룹 ID 를 쓴다. 바뀌면 커밋된 오프셋을 찾지 못해 처음부터 다시 읽는다
+group.id=order-processor
+# 중단된 트랜잭션의 메시지를 거르고, 오프셋은 트랜잭션 안에서 커밋한다
 isolation.level=read_committed
 enable.auto.commit=false
+# 커밋된 오프셋이 아직 없을 때 처음부터 읽는다. 기본값은 latest
+auto.offset.reset=earliest
 ```
 
 `transactional.id` 는 프로듀서 세션을 넘어서는 보장을 위한 값이다. [생산자 설정 문서](https://kafka.apache.org/44/configuration/producer-configs/)는 같은 `transactional.id` 를 쓰는 이전 트랜잭션이 끝난 뒤에야 새 트랜잭션을 시작하게 해 준다고 설명한다. 멱등 프로듀서의 세션 한계를 이 값이 메운다.
@@ -113,6 +119,77 @@ KIP-98 은 생산자에 메서드 다섯 개를 추가했다. KIP 문서의 `sen
 3. `send()` — 결과를 여러 파티션에 쓴다
 4. `sendOffsetsToTransaction(offsets, groupMetadata)` — 입력 오프셋을 이 트랜잭션의 일부로 커밋한다. 트랜잭션이 커밋돼야만 이 오프셋도 커밋된 것으로 친다
 5. `commitTransaction()` 또는 `abortTransaction()`
+
+주문을 읽어 바꿔 쓰는 처리 한 번을 코드로 옮기면 이렇다. `initTransactions()` 는 프로듀서를 만든 직후 한 번만 부른다.
+
+```java
+// 시작할 때 한 번: producer.initTransactions(); consumer.subscribe(List.of("orders-in"));
+// TimeoutException·InterruptException 은 org.apache.kafka.common.errors 의 것이다. log 는 SLF4J Logger 다
+static void processOnce(KafkaConsumer<String, String> consumer,
+                        KafkaProducer<String, String> producer) {
+    ConsumerRecords<String, String> records = consumer.poll(Duration.ofSeconds(1));
+    if (records.isEmpty()) return;
+
+    boolean committing = false;
+    producer.beginTransaction();
+    try {
+        Map<TopicPartition, OffsetAndMetadata> offsets = new HashMap<>();
+        for (ConsumerRecord<String, String> r : records) {
+            producer.send(new ProducerRecord<>("orders-out", r.key(), r.value().toUpperCase()));
+            // 커밋할 값은 "다음에 읽을" 오프셋이다
+            offsets.put(new TopicPartition(r.topic(), r.partition()),
+                        new OffsetAndMetadata(r.offset() + 1));
+        }
+        producer.sendOffsetsToTransaction(offsets, consumer.groupMetadata());
+        committing = true;
+        producer.commitTransaction();
+    } catch (ApplicationRecoverableException | OutOfOrderSequenceException
+            | UnsupportedVersionException | AuthorizationException e) {
+        throw e;   // 이 프로듀서로는 복구할 수 없다 (ProducerFencedException 도 여기 들어온다)
+    } catch (RuntimeException e) {
+        if (committing && (e instanceof TimeoutException || e instanceof InterruptException)) {
+            throw e;   // 커밋됐는지 모른다. 여기서 abort 는 할 수 없다
+        }
+        log.warn("트랜잭션을 중단하고 되감는다", e);
+        producer.abortTransaction();
+        // 되감지 않으면 poll 위치가 이미 앞으로 가 있어 이 묶음을 건너뛴다
+        for (TopicPartition tp : records.partitions()) {
+            consumer.seek(tp, records.records(tp).get(0).offset());
+        }
+    }
+}
+```
+
+`processOnce` 가 예외를 던지면 부르는 쪽은 프로듀서와 소비자를 닫고 새로 만든다. 새 소비자는 커밋된 오프셋부터 읽으므로 `seek` 가 필요 없다. 첫 커밋 전에 실패했다면 커밋된 오프셋이 없어 `auto.offset.reset` 을 따른다. 4.4.0 에서 첫 커밋 전에 소비자를 바꿔 보니, 기본값 `latest` 는 실패한 묶음을 건너뛰었고 `earliest` 는 다시 읽었다. `ApplicationRecoverableException` 이 없는 구버전 클라이언트에서는 그 자리에 `ProducerFencedException` 을 쓴다.
+
+**중단할 때 `abortTransaction()` 만 부르면 같은 프로세스는 그 묶음을 다시 읽지 않는다.** 트랜잭션을 중단하면 이번에 보낸 오프셋은 커밋되지 않는다. 그런데 소비자 객체가 메모리에 든 읽기 위치는 이미 앞으로 간 채 남는다. 그래서 `seek` 로 직접 되감는다.
+
+값이 null 인 레코드처럼 매번 실패하는 메시지가 있으면 이 코드는 같은 묶음을 끝없이 되풀이한다. 재시도 횟수 상한이나 DLQ([6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html))는 따로 만들어야 한다.
+
+2026-12-30 에 kafka-clients 4.4.0 과 단일 브로커 4.4.0 으로 돌려 봤다(브로커가 하나라 `transaction.state.log` 의 복제 수와 min ISR 을 1로 낮췄다). 메시지 두 건을 넣고, 처음 두 번은 전송 뒤 일부러 예외를 던지고 세 번째에 커밋했다. 출력 토픽을 두 격리 수준으로 읽은 결과다. `오프셋:값` 형식이다.
+
+```text
+read_committed   [6:A, 7:B]
+read_uncommitted [0:A, 1:B, 3:A, 4:B, 6:A, 7:B]
+```
+
+중단된 두 번의 메시지는 로그에 남아 있고, `read_committed` 만 그것을 걸러 냈다. 빠진 오프셋 2와 5가 아래에서 볼 중단 마커 자리다.
+
+### 커밋이 타임아웃되면 중단할 수 없다
+
+`commitTransaction()` 이 `max.block.ms` 안에 응답을 못 받으면 `TimeoutException` 이 난다. 이때 커밋은 브로커에서 이미 끝났을 수도 있다. [KafkaProducer javadoc](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)은 다시 부르는 것은 안전하지만 `abortTransaction` 같은 다른 동작은 할 수 없고, 재시도하지 않는다면 "the only option is to close the producer" 라고 쓴다.
+
+같은 환경에서 커밋 직전에 브로커 프로세스를 멈춰(`max.block.ms=5000`) 확인한 결과다.
+
+```text
+commitTransaction  → TimeoutException
+abortTransaction   → IllegalStateException: Cannot attempt operation `abortTransaction`
+                     because the previous call to `commitTransaction` timed out and must be retried
+브로커를 다시 움직인 뒤
+commitTransaction  → 성공. 출력 한 건, 입력 오프셋도 커밋됨
+```
+
+재시도 대신 프로듀서와 소비자를 닫고 같은 `transactional.id` 로 새로 만들어도 출력은 한 건만 남았다. 위 코드가 커밋 타임아웃을 그냥 던지는 이유다. 어느 단계에서 났는지 가리지 않고 `RuntimeException` 을 모두 중단으로 처리하면, 이 경우 `IllegalStateException` 이 나면서 원래 예외가 가려진다.
 
 4번에 넘기는 오프셋은 "다음에 읽을 메시지" 의 오프셋이다. 4.0 에서 그룹 ID 문자열을 받던 구형 시그니처 `sendOffsetsToTransaction(Map, String)` 은 제거됐다 ([4.4 업그레이드 노트](https://kafka.apache.org/44/getting-started/upgrade/)).
 
@@ -137,9 +214,15 @@ KIP-98 의 Data Flow 절을 순서대로 줄이면 다음과 같다.
 6번의 마커는 일반 메시지가 아니라 컨트롤 레코드(control record)다. [메시지 형식 문서](https://kafka.apache.org/44/implementation/message-format/)에 따르면 레코드 배치 헤더의 `isControlBatch` 비트가 켜진 배치 안에 레코드 하나로 들어가고, 타입 0 이 ABORT, 1 이 COMMIT 이다. 문서는 "Control records should not be returned to applications" 라고 쓴다.
 
 애플리케이션에는 돌려주지 않지만 로그에서 오프셋은 차지한다. 그래서 트랜잭션을 쓰는 토픽을 읽으면 오프셋 번호가 건너뛴다. KafkaConsumer javadoc 도 "offsets are not guaranteed to be consecutive" 라고 쓰고, 그 예로 압축된 토픽과 트랜잭션으로 쓴 레코드를 든다.
+
 ### 실패했을 때
 
-설계 문서는 가장 단순한 정책으로 "생산자와 소비자 객체를 버리고 새로 만들어 처음부터 시작" 하는 것을 든다. 4.0 업그레이드 노트는 `TimeoutException` 을 진행 중인 트랜잭션을 중단할 이유로 다루라고 쓰고, KIP-890 에서 들어온 `TransactionAbortableException` 도 트랜잭션을 중단하는 계기로 다루라고 쓴다.
+설계 문서는 가장 단순한 정책으로 "생산자와 소비자 객체를 버리고 새로 만들어 처음부터 시작" 하는 것을 든다. 이미 커밋된 오프셋부터 다시 읽게 되므로 되감기를 직접 하지 않아도 된다. 첫 커밋 전이면 앞에서 본 `auto.offset.reset` 이 시작 위치를 정한다.
+
+`TimeoutException` 은 난 자리에 따라 다르게 다룬다.
+
+- `send()`·`sendOffsetsToTransaction()` 단계 — 트랜잭션을 중단하고 되감는다. 4.0 업그레이드 노트도 타임아웃을 진행 중인 트랜잭션을 중단할 이유로 다루라고 쓴다. KIP-890 에서 들어온 `TransactionAbortableException` 도 같은 쪽이다
+- `commitTransaction()` 단계 — 앞 절에서 본 대로 중단할 수 없다. 커밋을 재시도하거나 프로듀서를 닫는다
 
 4.4 설계 문서에는 트랜잭션 예외를 `RetriableException`, `RefreshRetriableException`, `AbortableException`, `ApplicationRecoverableException`, `InvalidConfigurationException`, `KafkaException` 으로 나눈 설명이 있다. 이 분류는 4.0 설계 문서에는 없고 4.1 문서부터 나타난다. 4.0 업그레이드 노트는 KIP-1050 을 근거로 언급한다.
 
@@ -147,7 +230,7 @@ KIP-98 의 Data Flow 절을 순서대로 줄이면 다음과 같다.
 
 생산자가 트랜잭션을 써도 소비자 기본값은 그대로다. [소비자 설정 문서](https://kafka.apache.org/44/configuration/consumer-configs/)의 `isolation.level` 설명을 옮긴다.
 
-- `read_committed` — `poll()` 이 커밋된 트랜잭션 메시지만 돌려준다
+- `read_committed` — `poll()` 이 트랜잭션 메시지 중에서는 커밋된 것만 돌려준다
 - `read_uncommitted` (기본값) — 중단된 트랜잭션의 메시지까지 모두 돌려준다
 - 트랜잭션 없이 쓴 메시지는 두 모드 모두에서 그대로 돌려준다
 
@@ -211,7 +294,7 @@ Kafka 토픽에서 읽고 처리해 Kafka 토픽에 쓰는 구간은 트랜잭�
 처리 결과를 DB 에 쓰는 소비자라면, 문서가 드는 방법은 오프셋을 결과와 같은 곳에 저장하는 것이다.
 
 - 설계 문서 — 소비자 위치와 출력 사이에 2단계 커밋(two-phase commit)을 두는 고전적 방법 대신, 소비자가 오프셋을 출력과 같은 곳에 저장하는 편이 더 단순하다고 쓴다. 예로 HDFS 에 데이터와 읽은 오프셋을 함께 쓰는 Kafka Connect 커넥터를 든다
-- KafkaConsumer javadoc 의 Storing Offsets Outside Kafka 절 — 결과와 오프셋을 DB 의 한 트랜잭션으로 함께 커밋하면 기본 at-least-once 보다 강한 exactly-once 를 얻는다고 쓴다. 이때 `enable.auto.commit=false` 가 필요하다
+- KafkaConsumer javadoc 의 Storing Offsets Outside Kafka 절 — 결과와 오프셋을 DB 의 한 트랜잭션으로 함께 커밋하면 기본 at-least-once 보다 강한 exactly-once 를 얻는다고 쓴다. 이때 `enable.auto.commit=false` 로 두고, 재시작하면 DB 에 저장한 오프셋을 읽어 `seek()` 로 위치를 되돌려야 한다. 파티션을 자동으로 할당받는다면 `ConsumerRebalanceListener` 의 `onPartitionsAssigned` 에서도 같은 일을 한다. 파티션을 빼앗긴 소비자가 처리하던 묶음을 늦게 커밋하면 결과가 두 번 들어간다. DB 의 오프셋이 이 묶음을 읽기 시작한 위치 그대로일 때만 갱신하고, 아니면 결과까지 롤백한다
 
 이 방식은 KIP-447 의 펜싱과는 다른 경로다. 앞에서 본 대로 Kafka 트랜잭션의 그룹 펜싱은 오프셋을 Kafka 에 저장할 때만 성립한다.
 
@@ -251,7 +334,7 @@ Streams 도 경계는 같다. [Streams 설정 문서의 예외 핸들러 절](ht
 
 ## at-least-once 와 멱등 소비자를 계속 쓰는 경우
 
-- 처리 결과가 DB, 외부 API, 메일 발송처럼 Kafka 밖으로 나가면 Kafka 트랜잭션은 그 쓰기를 되돌리지 못한다. 이 구간의 중복은 소비자가 멱등하게 처리하거나, 오프셋을 결과와 같은 저장소에 함께 커밋해야 막힌다
+- 처리 결과가 DB, 외부 API, 메일 발송처럼 Kafka 밖으로 나가면 Kafka 트랜잭션은 그 쓰기를 되돌리지 못한다. 이 구간의 중복은 소비자가 멱등하게 처리하거나, 오프셋을 결과와 같은 저장소에 조건부로 함께 커밋하고 그 위치에서 재개해야 막힌다
 - 트랜잭션은 브로커 쪽 비용을 늘린다. 기본 조건이 브로커 3대이고, 코디네이터와 `__transaction_state` 토픽, 커밋 마커가 추가된다
 - `read_committed` 소비자는 열린 트랜잭션 뒤의 메시지를 받지 못한다. 트랜잭션이 길어지면 소비 지연이 그만큼 늘어난다
 - 트랜잭션을 쓰는 쪽은 생산자 하나가 아니라 생산자·소비자 설정, 예외 처리, 브로커 버전까지 맞춰야 한다
@@ -260,7 +343,7 @@ Streams 도 경계는 같다. [Streams 설정 문서의 예외 핸들러 절](ht
 
 ## 확인하지 못한 것
 
-- 성능 — 트랜잭션을 직접 돌려 잰 값이 없어 성능 수치는 넣지 않았다
+- 성능 — 위 예시는 동작만 확인했고 시간은 재지 않아 성능 수치는 넣지 않았다
 - `transactional.id` 로 트랜잭션 코디네이터(`__transaction_state` 의 어느 파티션)가 정해지는 계산 규칙 — KIP-98 본문은 "each producer is assigned" 까지만 쓴다
 - LSO 의 정확한 경계 — 문서 문장("one less than the offset of the first open transaction")을 그대로 옮겼고 더 풀어 쓰지 않았다
 - KIP-939(2PC 참여)의 도입 버전 — 설정이 4.1 문서에 처음 나타나는 것까지만 확인했고, 릴리스 노트와 업그레이드 노트에서는 KIP-939 언급을 찾지 못했다
@@ -276,7 +359,7 @@ Streams 도 경계는 같다. [Streams 설정 문서의 예외 핸들러 절](ht
 - 트랜잭션은 `transactional.id` 로 세션을 넘고, 여러 파티션 쓰기와 입력 오프셋 커밋을 한 단위로 묶는다. 커밋 마커가 오프셋을 차지해 오프셋 번호가 건너뛴다
 - 소비자 기본값은 `read_uncommitted` 라 중단된 트랜잭션도 읽는다. `read_committed` 는 열린 트랜잭션 뒤의 메시지를 보류한다
 - 2.6.0(KIP-447)부터 그룹 메타데이터로 펜싱하고, 4.0(KIP-890 Part 2)부터 트랜잭션마다 에포크를 올린다
-- 이 보장은 Kafka 토픽 → 처리 → Kafka 토픽 구간이다. 외부 DB 는 오프셋을 같이 저장하거나 멱등 소비자로 따로 막는다
+- 이 보장은 Kafka 토픽 → 처리 → Kafka 토픽 구간이다. 외부 DB 는 오프셋을 조건부로 같이 저장해 그 위치에서 재개하거나 멱등 소비자로 따로 막는다
 
 ### 연재 목록
 

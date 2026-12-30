@@ -1,7 +1,7 @@
 ---
 title:  "에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기"
-subtitle: "코딩 에이전트를 위한 터미널 멀티플렉서"
-description: "코딩 에이전트를 위한 터미널 멀티플렉서"
+subtitle: "여러 터미널에서 도는 AI 에이전트의 상태를 목록 하나로 보는 법, done 과 idle 의 차이, unknown 을 완료로 읽으면 안 되는 이유를 정리했다"
+description: "여러 터미널에서 도는 AI 에이전트의 상태를 목록 하나로 보는 법, done 과 idle 의 차이, unknown 을 완료로 읽으면 안 되는 이유를 정리했다"
 categories:
   - AI
 tags:
@@ -9,18 +9,48 @@ tags:
   - 훅
 
 date: 2026-09-10
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/herdr_card.png"
 ---
 ## 한 줄로
 
-**터미널 판(pane) 안에 무엇이 돌고 있는지를 아는** 멀티플렉서다.
+**터미널 판(pane) 안의 에이전트가 어떤 상태인지를 아는** 멀티플렉서다.
 
-tmux 는 판을 나눠주고 끝난다. 그 안에서 도는 게 셸인지 에이전트인지,
+tmux 는 판을 나누고 거기서 어떤 프로세스가 도는지까지 안다. 그 에이전트가
 답을 기다리는 중인지 일하는 중인지는 모른다. Herdr 는 그걸 안다.
 
 그래서 **에이전트가 다른 에이전트를 부릴 수 있다.** 이 글을 쓰는 지금 이 Claude 도
-Herdr 판 안에서 돌고 있다.
+Herdr 판 안에서 돌고 있다. 2026년 9월, 0.9.0 기준이다. 그 뒤 11월에 [Paseo 로 옮겼다](/AI/Claude/herdr-세션-32개-중-29개만-Paseo로-넘어왔다.html).
+
+## 설치하고 상태를 보기까지
+
+[공식 설치 문서](https://herdr.dev/tui/docs/install/)와 [빠른 시작](https://herdr.dev/tui/docs/quick-start/)에서 옮긴 최소 절차다.
+
+```bash
+# macOS·Linux 설치. Homebrew 를 쓰면 brew install herdr
+curl -fsSL https://herdr.dev/install.sh | sh
+
+# Claude Code 훅을 붙인다. 이후에 시작한 세션부터 세션 ID 가 보고된다
+herdr integration install claude
+
+# 프로젝트 폴더에서 연다. 기본 세션을 만들거나 이미 있으면 거기에 붙는다
+herdr
+```
+
+열린 판에서 평소처럼 `claude` 나 `codex` 를 띄우면 Herdr 가 알아서 인식하고 사이드바에 상태를 보여 준다. 다른 판에서 목록을 뽑는다.
+
+```bash
+herdr workspace list     # 워크스페이스마다 agent_status 가 붙은 JSON
+herdr agent list         # 에이전트만
+```
+
+| 하고 싶은 것 | 방법 |
+|---|---|
+| 판을 옆으로 나누기 | `ctrl+b` 를 누르고 `v` |
+| 새 탭 | `ctrl+b` 를 누르고 `c` |
+| 에이전트를 둔 채 빠져나오기 | `ctrl+b` 를 누르고 `q`. 다시 붙을 때는 `herdr` |
+| 전부 끝내기 | `herdr server stop`. **판에서 돌던 에이전트도 함께 멈춘다** |
 
 ## 왜 필요한가 — tmux 로는 안 되는 것
 
@@ -35,7 +65,7 @@ tmux 가 이걸 못 도와주는 건 버그가 아니다. **tmux 는 판에서 �
 
 | 구분 | tmux | Herdr |
 |---|---|---|
-| 아는 것 | 창·판의 **위치** | 위치 + **그 안의 에이전트** |
+| 아는 것 | 창·판의 **위치**와 도는 프로세스 | 거기에 더해 **에이전트의 작업 상태** |
 | 상태 | 프로세스가 살아 있는가 | `idle` · `working` · `blocked` · `done` · `unknown` |
 | 붙는 법 | 사람이 붙는다 | 사람도 붙고 **에이전트도 붙는다** |
 
@@ -197,13 +227,15 @@ Herdr 를 깐 머신에만 있다.
 직접 알려준다.**
 
 ```python
+# 0.9.0 훅에서 요청을 만드는 부분을 줄인 것
 request = {
+    "id": request_id,                            # 요청마다 새로 만든다. 소켓 API 의 필수 값이다
     "method": "pane.report_agent_session",
     "params": {
         "pane_id": pane_id,
         "source": "herdr:claude",
         "agent": "claude",
-        "agent_session_id": agent_session_id,   # Claude 세션 ID
+        "agent_session_id": agent_session_id,    # Claude 세션 ID
         "agent_session_path": agent_session_path # 트랜스크립트 파일 경로
     },
 }
@@ -243,18 +275,24 @@ if is_subagent:
 멈춘다.** 스킬에도 "명시적으로 의도한 게 아니면 절대 실행하지 말 것"으로 적혀 있다.
 
 **ID 는 서버 단위다.** 다중 머신으로 원격에 붙어도 서버가 합쳐지지 않는다. 양쪽에
-`w2` 가 있으면 **서로 다른 워크스페이스**다. 이건 실제로 실험해 보고
-[다른 글](/Linux/zshenv-비대화식-ssh-path.html)에 정리해 뒀다.
+`w2` 가 있으면 **서로 다른 워크스페이스**다. 원격 맥미니 서버에 `공유테스트` 워크스페이스를
+만들고 양쪽에서 조회해 보니, 맥미니에서는 보이고 회사 맥의 로컬 서버에는 없었다.
+
+**원격에 붙는 것은 그 서버의 세션에 창을 하나 더 여는 것이다.** 맥미니 앞에서 `herdr` 를 켜도
+같은 `default` 세션에 붙으므로, 거기서 돌던 에이전트를 회사 맥에서 그대로 이어 본다. 다만 머신
+프로필 하나는 [원격 세션 하나만 가리킨다](https://herdr.dev/tui/docs/connecting-machines/).
+`herdr --session 다른이름` 으로 켠 세션은 `default` 를 가리키는 프로필에서 보이지 않는다.
 
 **화면이 원격을 봐도 CLI 는 로컬로 간다.** 사이드바에서 원격 머신을 보고 있어도
 `herdr workspace list` 는 로컬 것을 뱉는다. 보는 것과 명령이 가는 곳이 다르다.
+원격에 물으려면 `herdr --machine "<머신 이름>" agent list` 처럼 머신을 지정한다([현재 CLI 문서](https://herdr.dev/tui/docs/cli-reference/) 기준이고 0.9.0 에서는 확인하지 않았다).
 
 **닫힌 ID 는 재사용되지 않는다.** 판을 다른 워크스페이스로 옮기면 새 ID 를 받는다.
 그래서 스킬이 "ID 를 예측하지 말고 JSON 응답에서 읽으라"고 반복해 말한다.
 
 ## 정리
 
-- **판 안에 무엇이 도는지를 아는** 멀티플렉서다. tmux 는 위치까지, Herdr 는 그 안까지
+- **판 안의 에이전트 상태를 아는** 멀티플렉서다. tmux 는 프로세스까지, Herdr 는 작업 상태까지
 - 상태가 목록에 붙어 있어서 **창을 하나씩 열어볼 필요가 없다**
 - `done` 은 `idle` 과 **같은 상태**다. 다른 건 "내가 봤느냐"뿐이고,
   **CLI 로 읽는 건 봤다로 치지 않는다**
@@ -267,15 +305,15 @@ if is_subagent:
 - `herdr server stop` 은 판의 프로세스까지 죽인다. 함부로 치지 않는다
 
 같이 읽을 글:
-[폰에서 에이전트를 조종했다 — Collie](/AI/Claude/collie-폰에서-에이전트-조종.html) ·
-[SSH 로는 되는데 Herdr 만 못 찾는다](/Linux/zshenv-비대화식-ssh-path.html) ·
+[Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html) ·
+[비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html) ·
 [Aside 란](/AI/Claude/aside란.html) ·
-[내가 돌리는 워크플로우 설계](/AI/Claude/내가-돌리는-워크플로우-설계.html)
+[브랜치 생성·PR 병합 스킬](/AI/Claude/내가-돌리는-워크플로우-설계.html)
 
 ### 연재 목록
 
 1. 에이전트 원격 운영 1편 · Herdr로 여러 터미널의 AI 에이전트 상태 확인하기 (이 글)
-2. [에이전트 원격 운영 2편 · Herdr의 비대화식 SSH를 위한 원격 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
+2. [에이전트 원격 운영 2편 · 비대화식 SSH에서 명령을 못 찾을 때 zsh PATH 설정](/Linux/zshenv-비대화식-ssh-path.html)
 3. [에이전트 원격 운영 3편 · Herdr CLI에서 API 스키마를 추출해 플러그인 만들기](/AI/Claude/herdr-소켓-api-플러그인.html)
 4. [에이전트 원격 운영 4편 · Collie로 모바일에서 코딩 에이전트 실행 승인](/AI/Claude/collie-폰에서-에이전트-조종.html)
 5. [에이전트 원격 운영 5편 · 웹 푸시 VAPID 키의 역할과 설정 확인](/Infra/VAPID-란.html)

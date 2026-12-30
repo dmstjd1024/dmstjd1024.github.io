@@ -2,6 +2,10 @@ title: 전은성 Dev
 description: "Java·Spring, 데이터베이스, 쿠버네티스, AI 코딩 도구를 쓰면서 겪은 문제의 원인과 해결 과정을 기록하는 백엔드 개발 블로그"
 logo_img: "/assets/img/favicon.svg"
 profile_img: "/assets/img/profile.webp"
+# 글 머리말의 글쓴이 이름과 jekyll-seo-tag 의 author 메타·JSON-LD 가 쓴다
+author:
+  name: 전은성
+  url: "https://github.com/dmstjd1024"
 
 # Social Links
 email: dmstjd1024@naver.com

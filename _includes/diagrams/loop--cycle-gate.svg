@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="loop--cycle-gate-title" aria-describedby="loop--cycle-gate-desc">
-  <title id="loop--cycle-gate-title">세션은 구현과 커밋만 하고, 태스크를 잡는 일과 done 을 찍는 일은 양쪽 끝에서 CLI 가 맡는다</title>
-  <desc id="loop--cycle-gate-desc">세션은 구현과 커밋만 하고, 태스크를 잡는 일과 done 을 찍는 일은 양쪽 끝에서 CLI 가 맡는다</desc>
+  <title id="loop--cycle-gate-title">세션은 구현·커밋과 막힘 보고를 맡고, 태스크를 잡는 일과 done 을 찍는 일은 양쪽 끝에서 CLI 가 맡는다</title>
+  <desc id="loop--cycle-gate-desc">세션은 구현·커밋과 막힘 보고를 맡고, 태스크를 잡는 일과 done 을 찍는 일은 양쪽 끝에서 CLI 가 맡는다</desc>
 
   <defs>
     <marker id="loop--cycle-gate-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -17,7 +17,7 @@
   <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">태스크를 고르고 · 브랜치를 판다</text>
   <rect class="dg-item" x="341" y="56" width="230" height="52" rx="6"/>
   <text class="dg-t" x="456" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">complete</text>
-  <text class="dg-s" x="456" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">게이트 재검증 · 머지 · git 에 물어 · done…</text>
+  <text class="dg-s" x="456" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">게이트 재검증 · 머지 · git 확인 · done</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#loop--cycle-gate-arw-w)"/>
 
   <!-- 세션이 한다 -->
@@ -60,7 +60,7 @@
   <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">태스크를 고르고 · 브랜치를 판다</text>
   <rect class="dg-item" x="65" y="122" width="230" height="52" rx="6"/>
   <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">complete</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">게이트 재검증 · 머지 · git 에 물어 · done…</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">게이트 재검증 · 머지 · git 확인 · done</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#loop--cycle-gate-arw-n)"/>
 
   <!-- 세션이 한다 -->

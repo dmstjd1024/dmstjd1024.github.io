@@ -9,7 +9,7 @@ tags:
   - MCP
 
 date: 2026-08-27
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 redirect_from:
   - /AI/Claude/MCP-연결이란-방향이-있는-연결은-다시-붙여도-같은-문제를-풀지-못한다.html
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
@@ -27,6 +27,8 @@ card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 | `aside exec` | Aside 의 에이전트 | 여러 단계의 일을 목표만 주고 맡길 때 |
 | `aside repl` | 코드를 쓴 나 | DOM·스크린샷처럼 증거를 직접 확인할 때 |
 | `aside mcp` | 연결한 에이전트(Claude Code 등) | 다른 에이전트가 작업 도중 브라우저를 쓸 때 |
+
+**`repl` 과 `mcp` 는 외부 에이전트의 명령을 묻지 않고 실행한다.** `exec` 은 `Settings > Permissions` 의 규칙을 따르지만 이 둘은 그 규칙으로 제한되지 않는다. 그래서 [공식 문서](https://docs.aside.com/help/developers.md)는 로그인된 사이트를 맡겨도 되는 에이전트만 연결하라고 한다.
 
 > 나는 2026-09-08 에 Claude Code 에서 Aside MCP 등록을 뺐다. 브라우저 작업을 다른 도구 하나로 모으면서다.
 > 아래에서 "공식 문서" 라고 적은 내용은 2026-12-29 에 다시 확인했고, 사용 경험은 그 전의 것이다.
@@ -128,5 +130,5 @@ aside MCP 는 회사 머신에만 등록된다. 개인 머신에는 없다.
 - 402 로 멈췄으면 그 작업의 모델 비용이 어느 계정에서 나가는지부터 본다
 
 같이 읽을 글:
-[Claude Code의 MCP 도구 구성과 등록 경로](/AI/Claude/mcp-12개-무엇을-왜-붙였나.html) ·
+[Claude Code MCP 서버 등록의 스코프 선택과 API 키 관리](/AI/Claude/mcp-12개-무엇을-왜-붙였나.html) ·
 [Claude Code 전역 MCP 등록 해제와 세션 재시작](/AI/Claude/mcp-3종을-전역에서-뺐다.html)

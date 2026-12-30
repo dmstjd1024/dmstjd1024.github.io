@@ -8,7 +8,7 @@ tags:
   - 컨테이너 볼륨
 
 date: 2026-08-19
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
 ---
 ## 결론부터
@@ -254,29 +254,51 @@ from-container.txt  from-host.txt  hostname  hosts  resolv.conf
 **원래 있던 파일이 전부 사라졌다.**
 정확히는 지워진 게 아니라 **가려진 것**이다. 마운트를 빼면 다시 보인다.
 
-볼륨은 조금 다르다. **빈 볼륨**을 파일이 있는 경로에 연결하면 도커가 그 파일을 볼륨으로 [복사한다](https://docs.docker.com/engine/storage/volumes/). 내용이 있는 볼륨은 바인드 마운트처럼 기존 파일을 가린다.
-
 (`hostname`, `hosts`, `resolv.conf` 는 도커가 컨테이너마다 따로 넣어주는 파일이다.)
 
-### 2. 파일 하나만 마운트한 경우
+### 2. 빈 볼륨은 가리지 않고 복사한다
+
+같은 `/etc` 에 **빈 볼륨**과 **빈 호스트 폴더**를 각각 연결하면 결과가 반대다.
+
+```docker
+# 빈 볼륨 (이름을 안 적으면 새 익명 볼륨이 생기고, --rm 이 함께 지운다)
+docker container run --rm -v /etc diamol/base ls /etc
+
+# 빈 호스트 폴더
+mkdir -p emptydir
+docker container run --rm -v "$(pwd)/emptydir:/etc" diamol/base ls /etc
+```
+
+```
+# 빈 볼륨 — 이미지에 있던 파일이 그대로 보인다
+TZ  alpine-release  apk  ca-certificates  conf.d  crontabs  fstab ...
+
+# 빈 호스트 폴더 — 전부 가려진다
+hostname  hosts  resolv.conf
+```
+
+빈 볼륨을 연결하면 도커가 그 경로의 파일을 볼륨으로 [복사한다](https://docs.docker.com/engine/storage/volumes/). 바인드 마운트에는 이 복사가 없다. 그래서 **이름 있는 볼륨으로 잘 되던 설정을 호스트 폴더로 바꾸면 기본 설정 파일이 없다는 오류가 날 수 있다.** 이미 내용이 있는 볼륨은 복사하지 않고 바인드 마운트처럼 기존 파일을 가린다.
+
+### 3. 파일 하나만 마운트한 경우
 
 디렉터리가 아니라 **파일 하나**를 마운트하면 결과가 다르다.
 
 ```docker
 docker container run --rm -v "$(pwd)/hostdir/from-host.txt:/etc/from-host.txt" \
-  diamol/base ls /etc
+  diamol/base ls /etc/from-host.txt /etc/alpine-release
 ```
 
 ```
-TZ  alpine-release  apk  ca-certificates  conf.d ...
+/etc/alpine-release
+/etc/from-host.txt
 ```
 
-기존 파일들이 **그대로 남아 있다.**
+마운트한 `from-host.txt` 가 들어갔고, 이미지에 원래 있던 `alpine-release` 도 **그대로 남아 있다.**
 설정 파일 하나만 바꿔 끼우고 싶을 때 쓰는 방법이다.
 
-> 정리하면 — **디렉터리 마운트는 통째로 덮고, 파일 마운트는 그 파일만 끼워 넣는다.**
+> 정리하면 — **호스트 디렉터리 마운트는 통째로 덮고, 파일 마운트는 그 파일만 끼워 넣는다.**
 
-### 3. 그 외 주의할 점
+### 4. 그 외 주의할 점
 
 - `-v`로 호스트에 없는 경로를 지정하면 도커가 **빈 디렉터리를 만든다**. `--mount type=bind`는 기본적으로 없는 경로를 오류로 처리한다 (오타 주의)
 - 리눅스에서는 호스트 파일의 소유자·권한 때문에 컨테이너가 쓰기에 실패할 수 있다
@@ -310,7 +332,7 @@ TZ  alpine-release  apk  ca-certificates  conf.d ...
 - **볼륨**은 도커가 관리하는 저장소. 컨테이너를 지워도 남는다
 - **바인드 마운트**는 호스트 디렉터리 직접 연결. 개발 중 소스 코드 연결에 유용하다
 - `VOLUME` 인스트럭션은 익명 볼륨을 만들고, **컨테이너를 지워도 남으니** `docker container rm -v` 나 `docker volume prune` 으로 정리한다
-- 디렉터리를 마운트하면 원래 내용이 **가려지고**, 파일 하나만 마운트하면 그 파일만 바뀐다
+- 호스트 디렉터리를 마운트하면 원래 내용이 **가려지고**, 파일 하나만 마운트하면 그 파일만 바뀐다. 빈 볼륨은 원래 내용을 복사해 온다
 
 ## 참고 문서
 

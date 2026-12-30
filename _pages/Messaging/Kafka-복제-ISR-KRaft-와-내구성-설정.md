@@ -1,7 +1,7 @@
 ---
 title:  "Kafka 4편 · 복제·ISR·KRaft 와 내구성 설정"
-subtitle: "acks=all 쓰기가 성공하는 조건, ISR 판정 기준, 리더 선출과 ELR, KRaft 컨트롤러 쿼럼, fsync 기본값을 Kafka 4.4 문서 기준으로 정리했다"
-description: "acks=all 쓰기가 성공하는 조건, ISR 판정 기준, 리더 선출과 ELR, KRaft 컨트롤러 쿼럼, fsync 기본값을 Kafka 4.4 문서 기준으로 정리했다"
+subtitle: "acks=all 쓰기가 성공하는 조건과 3.7 부터 바뀐 소비자 노출 조건을 브로커 3대로 재현하고, 리더 선출·ELR·KRaft·fsync 기본값을 Kafka 4.4 문서로 정리했다"
+description: "acks=all 쓰기가 성공하는 조건과 3.7 부터 바뀐 소비자 노출 조건을 브로커 3대로 재현하고, 리더 선출·ELR·KRaft·fsync 기본값을 Kafka 4.4 문서로 정리했다"
 
 categories:
   - Messaging
@@ -10,6 +10,7 @@ tags:
   - 고가용성
 
 date: 2026-12-17 16:04
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -18,10 +19,10 @@ card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 Kafka 4.4.0 기준이다.
 
 - 쓰기는 파티션 리더가 받고, 팔로워가 리더에서 가져가 복제한다. 리더를 따라잡은 복제본의 목록을 ISR(in-sync replicas)이라 한다
-- `acks=all` 쓰기는 현재 ISR 전원이 받으면 성공한다
-- `min.insync.replicas` 기본값은 1이다. 이 값 그대로면 ISR 이 리더 하나로 줄어도 `acks=all` 쓰기가 성공한다. 문서가 예로 드는 조합은 replication factor 3, `min.insync.replicas=2`, `acks=all` 이다
-- 4.0 부터는 ISR 크기가 `min.insync.replicas` 보다 작으면 acks 설정과 무관하게 high watermark(HW, 소비자에게 보여도 되는 끝 오프셋)가 오르지 않는다. 소비자에게 새 메시지가 보이지 않는다
-- 새 리더는 컨트롤러(클러스터 메타데이터와 리더 선출을 맡는 노드)가 ISR 에서 고른다. ISR 밖 복제본을 리더로 세우는 unclean 선출은 0.11.0.0 부터 기본으로 꺼져 있다. ELR(Eligible Leader Replicas, ISR 밖이지만 HW 까지의 데이터가 보장된 복제본)은 4.0 에서 선택 기능으로 들어왔고, 4.1 부터 새 클러스터에서 기본으로 켜진다
+- `acks=all` 쓰기는 ISR 크기가 `min.insync.replicas`(복제 계수보다 크면 복제 계수) 이상이고 현재 ISR 전원이 받아야 성공한다
+- `min.insync.replicas` (쓰기를 받는 데 필요한 ISR 최소 크기) 기본값은 1이다. 이 값 그대로면 ISR 이 리더 하나로 줄어도 `acks=all` 쓰기가 성공한다. 문서가 예로 드는 조합은 replication factor 3, `min.insync.replicas=2`, `acks=all` 이다
+- 3.7.0 부터는 ISR 크기가 이 하한보다 작으면 acks 설정과 무관하게 high watermark(HW, 소비자에게 보여도 되는 끝 오프셋)가 오르지 않는다. 그래서 `acks=1` 쓰기는 성공하는데 소비자에게는 안 보이는 상태가 생긴다. 설계 문서에는 4.0 판부터 적혀 있다. 아래에서 4.4.0 브로커 3대로 재현했다
+- 새 리더는 컨트롤러(클러스터 메타데이터와 리더 선출을 맡는 노드)가 ISR 에서 고르고, ISR 이 비면 ELR(Eligible Leader Replicas, ISR 밖이지만 HW 까지의 데이터가 보장된 복제본)에서 고른다. 데이터가 보장되지 않은 복제본을 리더로 세우는 unclean 선출은 0.11.0.0 부터 기본으로 꺼져 있다. ELR 은 4.0 에서 선택 기능으로 들어왔고, 4.1 부터 새 클러스터에서 기본으로 켜진다
 - 4.0 부터 ZooKeeper 모드가 없다. 클러스터 메타데이터는 KRaft(ZooKeeper 대신 Kafka 자체 Raft 쿼럼으로 메타데이터를 관리하는 모드) 컨트롤러 쿼럼이 관리한다
 - 기본 설정은 쓰기마다 fsync(파일 내용을 디스크에 강제로 내려쓰는 시스템 호출) 하지 않는다(`log.flush.interval.messages`·`log.flush.scheduler.interval.ms` 기본값이 Long 최댓값)
 
@@ -60,7 +61,7 @@ Kafka 는 과반 투표 대신 ISR 을 쓴다.
 | `replica.fetch.wait.max.ms` | 500 | 문서는 이 값을 `replica.lag.time.max.ms` 보다 항상 작게 두라고 한다 |
 | `num.replica.fetchers` | 1 | 복제용 페치 스레드 수 |
 
-ISR 판정은 `replica.lag.time.max.ms`(시간)로 한다. 메시지 개수 기준 설정은 0.9.0.0 에서 없어졌다.
+리더는 팔로워의 뒤처짐을 `replica.lag.time.max.ms`(시간)로 판정한다. 메시지 개수 기준 설정은 0.9.0.0 에서 없어졌다.
 
 > Configuration parameter replica.lag.max.messages was removed. Partition leaders will no longer consider the number of lagging messages when deciding which replicas are in sync.
 > — [0.9.0.0 업그레이드 노트](https://kafka.apache.org/30/getting-started/upgrade/)
@@ -73,22 +74,22 @@ ISR 에서 빠졌던 팔로워가 다시 들어오는 조건은 설계 문서가
 
 ## 소비자는 커밋된 메시지까지만 읽는다
 
-Kafka 에서 커밋(committed)은 소비자의 오프셋 커밋과 다른 말이다. 여기서는 메시지가 ISR 전원에게 복제된 상태를 가리킨다. 오프셋 커밋은 [3편](/Messaging/Kafka-소비자-그룹의-오프셋-커밋과-리밸런싱.html)에서 다뤘다.
+Kafka 에서 커밋(committed)은 소비자의 오프셋 커밋과 다른 말이다. 여기서는 복제 조건을 채워 소비자에게 보여도 되는 상태를 가리킨다. 메시지가 ISR 전원에게 복제돼야 하고, 3.7.0 부터는 ISR 크기도 `min.insync.replicas`(복제 계수보다 크면 복제 계수) 이상이어야 한다(바로 아래 절). 오프셋 커밋은 [3편](/Messaging/Kafka-소비자-그룹의-오프셋-커밋과-리밸런싱.html)에서 다뤘다.
 
 > Only committed messages are ever given out to the consumer. This means that the consumer need not worry about potentially seeing a message that could be lost if the leader fails.
 > — [설계 문서](https://kafka.apache.org/44/design/design/)
 
 위 문장의 "커밋된 메시지" 경계를 표시하는 값이 high watermark(HW)다. [KIP-966](https://cwiki.apache.org/confluence/display/KAFKA/KIP-966%3A+Eligible+Leader+Replicas)은 HW 를 각 서버가 커밋된 것으로 아는 가장 높은 오프셋이라고 설명한다. 브로커는 `replica.high.watermark.checkpoint.interval.ms`(기본 5000) 주기로 HW 를 디스크에 적는다.
 
-### 4.0 부터 HW 가 오르는 조건에 min.insync.replicas 가 들어갔다
+### 3.7 부터 HW 가 오르는 조건에 min.insync.replicas 가 들어갔다
 
 4.4 설계 문서에는 이 문장이 있다.
 
 > Regardless of the acks setting, the messages will not be visible to the consumers until all the following conditions are met: The messages are replicated to all the in-sync replicas. The number of the in-sync replicas is no less than the min.insync.replicas setting.
 
-이 문장은 [4.0 설계 문서](https://kafka.apache.org/40/design/design/)에는 있고 [3.9 설계 문서](https://kafka.apache.org/39/design/design/)에는 없다. 조사 단계에서 3.9 설계 문서 본문에 `min.insync.replicas` 라는 문자열 자체가 없는 것을 확인했다.
+이 문장은 [4.0 설계 문서](https://kafka.apache.org/40/design/design/)에는 있고 [3.9 설계 문서](https://kafka.apache.org/39/design/design/)에는 없다. 3.9 설계 문서 본문에는 `min.insync.replicas` 라는 문자열 자체가 없다.
 
-변화의 이유는 KIP-966 에 있다. 그전까지 `min.insync.replicas` 는 `acks=all` 요청을 받을지 말지에만 쓰였고, `acks=0`·`acks=1` 요청이나 HW 전진과는 관계가 없었다. KIP-966 은 ISR 크기가 `min.insync.replicas` 이상일 때만 HW 가 오르도록 바꾸자고 제안했다. [4.4 운영 문서](https://kafka.apache.org/44/operations/eligible-leader-replicas/)는 이 규칙을 "strict min ISR" 이라 부르고 일반 적용됐다고 적는다.
+변화의 이유는 KIP-966 에 있다. 그전까지 `min.insync.replicas` 는 `acks=all` 요청을 받을지 말지에만 쓰였고, `acks=0`·`acks=1` 요청이나 HW 전진과는 관계가 없었다. KIP-966 은 ISR 크기가 `min.insync.replicas` 이상일 때만 HW 가 오르도록 바꾸자고 제안했다. 이 변경은 문서보다 먼저 3.7.0 에 들어갔다([KAFKA-15583](https://issues.apache.org/jira/browse/KAFKA-15583)). 3.6.2 의 `Partition.scala` 에는 HW 를 올리기 전에 ISR 크기를 보는 검사가 없고, 3.7.0 에는 있다. [4.4 운영 문서](https://kafka.apache.org/44/operations/eligible-leader-replicas/)는 이 규칙을 "strict min ISR" 이라 부르고 일반 적용됐다고 적는다.
 
 ### HW 기준 로그 절단에서 메시지가 사라지던 경우와 KIP-101
 
@@ -109,7 +110,7 @@ Kafka 에서 커밋(committed)은 소비자의 오프셋 커밋과 다른 말이
 
 > E.g., if a topic has replication.factor of 3 and the ISR set includes all three replicas, then all three replicas must acknowledge an acks=all write for it to succeed, even if min.insync.replicas happens to be less than 3.
 
-`min.insync.replicas=2` 는 "두 개만 응답하면 된다" 는 뜻이 아니다. ISR 이 그 아래로 줄었을 때 쓰기를 거부하는 하한이다. 거부될 때 생산자는 `NotEnoughReplicas` 또는 `NotEnoughReplicasAfterAppend` 예외를 받는다.
+`min.insync.replicas=2` 는 "두 개만 응답하면 된다" 는 뜻이 아니다. ISR 이 그 아래로 줄었을 때 쓰기를 거부하는 하한이다. 실제 하한은 이 값과 복제 계수 중 작은 쪽이다([4.4.0 Partition.scala](https://github.com/apache/kafka/blob/4.4.0/core/src/main/scala/kafka/cluster/Partition.scala)의 `effectiveMinIsr`). 복제 계수가 1이면 2로 설정해도 리더 혼자 받고 성공하므로, 복제 계수도 같이 올려야 한다. 거부될 때 생산자는 `NotEnoughReplicas` 또는 `NotEnoughReplicasAfterAppend` 예외를 받는다.
 
 위 문서 문장들을 `acks=all` 쓰기에 대입하면 이렇게 갈린다.
 
@@ -125,18 +126,79 @@ Kafka 에서 커밋(committed)은 소비자의 오프셋 커밋과 다른 말이
 > A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of "all". This ensures that a majority of replicas must persist a write before it's considered successful by the producer and it's visible to consumers.
 > — [브로커 설정, min.insync.replicas](https://kafka.apache.org/44/configuration/broker-configs/)
 
-설정으로 옮기면 아래와 같다. 앞의 하나는 생산자, 나머지는 토픽 또는 브로커 기본값이다.
+### 브로커를 하나씩 끄며 확인한 결과
+
+로컬 도커에서 `apache/kafka:4.4.0` 으로 컨트롤러 1대와 브로커 3대를 띄워 재현했다(2026-12-30). 컨트롤러를 따로 둔 것은, 브로커와 겸하면 두 대를 끌 때 쿼럼 과반도 사라져 ISR 이 갱신되지 않기 때문이다. 띄운 스크립트는 이렇다(네트워크와 컨테이너 이름만 짧게 바꿨다). 컨트롤러는 `ctl`, 브로커는 `b1`~`b3` 이고 서로 컨테이너 이름으로 찾는다.
+
+```bash
+#!/bin/bash
+docker network create kafka-test
+run() {   # 이름, node.id, 역할, 리스너, 추가 옵션
+  docker run -d --name $1 --network kafka-test \
+    -e KAFKA_NODE_ID=$2 -e KAFKA_PROCESS_ROLES=$3 -e KAFKA_LISTENERS=$4 $5 \
+    -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+    -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT \
+    -e KAFKA_CONTROLLER_QUORUM_VOTERS=9@ctl:9093 -e CLUSTER_ID=4L6g3nShT-eMCtK--X86sw \
+    -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 -e KAFKA_HEAP_OPTS="-Xmx256m -Xms128m" \
+    apache/kafka:4.4.0
+}
+run ctl 9 controller CONTROLLER://:9093 ""
+for i in 1 2 3; do
+  run b$i $i broker PLAINTEXT://:9092 "-e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://b$i:9092"
+done
+```
+
+아래 명령은 `docker exec -it b1 bash` 로 들어가 `/opt/kafka/bin` 에서 실행한다. 브로커를 끄고 켜는 것은 호스트에서 `docker stop b2`, `docker start b2` 로 한다.
+
+```bash
+# weak 토픽은 min.insync.replicas=1 로 똑같이 만든다
+./kafka-topics.sh --bootstrap-server b1:9092 --create --topic safe \
+  --replica-assignment 1:2:3 --config min.insync.replicas=2
+
+# b2 와 b3 을 차례로 끄고, 그때마다 쓰기와 ISR 을 본다
+echo m-3 | ./kafka-console-producer.sh --bootstrap-server b1:9092 --topic safe \
+  --command-property acks=all --command-property enable.idempotence=false
+./kafka-topics.sh --bootstrap-server b1:9092 --describe --topic safe
+
+# b1 만 남았을 때 acks=1 로도 써 보고, 브로커를 다시 켜기 전과 후에 각각 읽는다
+echo m-4 | ./kafka-console-producer.sh --bootstrap-server b1:9092 --topic safe \
+  --command-property acks=1 --command-property enable.idempotence=false
+./kafka-console-consumer.sh --bootstrap-server b1:9092 --topic safe \
+  --partition 0 --offset earliest --timeout-ms 5000
+```
+
+`--command-property` 는 4.2 에서 들어온 이름이다. 4.1 이하에서는 `--producer-property` 를 쓴다.
+
+| 켜진 브로커 | `safe` 의 ISR | 쓰기 | 결과 |
+|---|---|---|---|
+| 3대 | 1,2,3 | `safe`, `acks=all` | 성공 |
+| 2대 | 1,3 | `safe`, `acks=all` | 성공 |
+| 1대 | 1 | `safe`, `acks=all` | `NotEnoughReplicasException` |
+| 1대 | 1 | `safe`, `acks=1` | 쓰기는 성공. **소비자에게 안 보임** |
+| 1대 | 1 | `weak`, `acks=all` | 성공. 소비자에게도 보임 |
+
+네 번째 줄의 메시지는 브로커 하나를 다시 켜 ISR 이 1,2 가 된 뒤에야 읽혔다. 브로커 1대만 남았을 때 `safe` 의 `Elr` 에는 3 이 적혔고, `weak` 의 `Elr` 은 비어 있었다.
+
+거부될 때 생산자에 찍힌 메시지는 이렇다.
+
+```text
+org.apache.kafka.common.errors.NotEnoughReplicasException: Messages are rejected since there are fewer in-sync replicas than required.
+```
+
+설정으로 옮기면 아래와 같다. 세 줄은 넣는 곳이 다르다.
 
 ```properties
 # 생산자: 현재 ISR 전원이 받아야 성공 (3.0 부터 기본값)
 acks=all
-# 토픽(또는 브로커 기본값): ISR 이 2 미만이면 acks=all 쓰기를 거부
+# 토픽: ISR 이 2 미만이면 acks=all 쓰기를 거부
 min.insync.replicas=2
 # 브로커: 자동 생성 토픽의 복제 계수 (기본값 1)
 default.replication.factor=3
 ```
 
-설계 문서가 내구성을 우선할 때 쓰라고 드는 설정은 둘이다. unclean 선출을 끄는 것과 최소 ISR 크기를 정하는 것이다. 대가도 같이 적혀 있다. ISR 이 최소 크기 아래로 떨어지면 그 파티션에는 쓸 수 없다.
+`min.insync.replicas` 의 기본값을 토픽마다 적지 않고 한 번에 바꾸려면 **브로커가 아니라 클러스터 레벨 설정**으로 둔다. 4.1 이후 새 클러스터처럼 ELR 이 켜져 있으면 브로커 레벨 값은 제거되고 바꿀 수도 없다([ELR 운영 문서](https://kafka.apache.org/44/operations/eligible-leader-replicas/)).
+
+설계 문서가 내구성을 우선할 때 쓰라고 드는 설정은 둘이다. unclean 선출을 끄는 것과 최소 ISR 크기를 정하는 것이다. 대가도 같이 적혀 있다. ISR 이 최소 크기 아래로 떨어지면 그 파티션의 `acks=all` 쓰기는 거부된다.
 
 ## 리더가 죽으면 컨트롤러가 ISR 에서 새 리더를 고른다
 
@@ -145,7 +207,7 @@ default.replication.factor=3
 
 ISR 이 하나라도 살아 있으면 커밋된 메시지는 남는다. 설계 문서의 보장 문장은 "a committed message will not be lost, as long as there is at least one in sync replica alive, at all times" 이다.
 
-ISR 이 전부 죽었을 때는 둘 중 하나를 고른다.
+ISR 이 전부 죽었을 때, ELR 을 쓰지 않는다면 둘 중 하나를 고른다. ELR 을 쓰는 경우는 아래 절에서 본다.
 
 - ISR 복제본이 돌아올 때까지 기다린다 — 그동안 파티션을 쓸 수 없다. 문서 표현으로 "If such replicas were destroyed or their data was lost, then we are permanently down."
 - ISR 밖 복제본을 리더로 세운다 — unclean leader election(비정상 리더 선출). 그 복제본에 없던 커밋된 메시지는 사라진다
@@ -265,7 +327,9 @@ log.flush.scheduler.interval.ms=9223372036854775807
 
 > A partition replica can experience local data loss in unclean shutdown scenarios where unflushed data in the OS page cache is lost - such as an availability zone power outage or a server error.
 
-가용 영역 정전처럼 여러 복제본이 동시에 페이지 캐시를 잃으면, 다른 복제본에서 다시 맞추는 전제가 성립하지 않는다. 앞 절의 "last replica standing" 이 이 경우이고, 4.0 의 ELR 이 이 문제에서 나왔다. `broker.rack` 으로 복제본을 가용 영역마다 나눠 두는 것도 같은 사건을 피하는 설정이다.
+가용 영역 정전처럼 여러 복제본이 동시에 페이지 캐시를 잃으면, 다른 복제본에서 다시 맞추는 전제가 성립하지 않는다. 이때는 `broker.rack` 으로 복제본을 가용 영역마다 나눠, 함께 꺼질 확률을 줄인다.
+
+앞 절의 "last replica standing" 은 이와 다른 경우다. 마지막으로 남은 ISR 하나가 데이터를 잃는 문제이고, ELR 이 다루는 것은 이쪽이다. ELR 을 켜도 모든 복제본이 동시에 데이터를 잃는 경우까지 막지는 못한다.
 
 문서끼리 어긋나는 곳이 하나 있다. [구현 문서의 Log 절](https://kafka.apache.org/44/implementation/log/)은 플러시 설정 두 개(메시지 수 M, 시간 S)를 설명하면서 "losing at most M messages or S seconds of data" 를 보장한다고 쓴다. 기본값이 둘 다 사실상 무한이라, 이 보장은 값을 직접 설정했을 때만 해당한다.
 
@@ -282,7 +346,7 @@ log.flush.scheduler.interval.ms=9223372036854775807
 | `UncleanLeaderElectionsPerSec` | unclean 선출 빈도 | 0 |
 | `ElectionFromEligibleLeaderReplicasPerSec` | ELR 에서 리더를 고른 빈도 | 적혀 있지 않음 |
 
-`UnderMinIsrPartitionCount` 가 0이 아니면 그 수만큼의 파티션이 `acks=all` 쓰기를 거부하는 상태이고, 4.0 이후로는 새 메시지가 소비자에게도 보이지 않는다. `AtMinIsrPartitionCount` 는 그 직전 상태다. 복제본 하나가 더 빠지면 거부가 시작된다.
+`UnderMinIsrPartitionCount` 가 0이 아니면 그 수만큼의 파티션이 `acks=all` 쓰기를 거부하는 상태이고, 3.7.0 이후로는 새 메시지가 소비자에게도 보이지 않는다. `AtMinIsrPartitionCount` 는 그 직전 상태다. 복제본 하나가 더 빠지면 거부가 시작된다.
 
 ## 확인하지 못한 것
 
@@ -298,13 +362,13 @@ log.flush.scheduler.interval.ms=9223372036854775807
 | `acks`(생산자) | `all` (3.0 부터) | ISR 전원이지 할당된 복제본 전원이 아니다 |
 | `min.insync.replicas` | 1 | 기본값이면 ISR 이 리더 하나여도 쓰기 성공. 문서 예시는 2 |
 | `default.replication.factor` | 1 | 문서 예시는 3 |
-| `replica.lag.time.max.ms` | 30000 | ISR 판정은 시간 기준 (2.5.0 에서 10초 → 30초) |
+| `replica.lag.time.max.ms` | 30000 | 뒤처짐 판정은 시간 기준 (2.5.0 에서 10초 → 30초) |
 | `unclean.leader.election.enable` | false (0.11.0.0 부터) | 켜면 가용성을 얻고 커밋된 메시지를 잃을 수 있다 |
 | ELR | 4.0 선택, 4.1 새 클러스터 기본 | 켜면 `min.insync.replicas` 설정 규칙이 바뀐다 |
 | `broker.rack` | null | 복제본이 min(랙 수, 복제 계수)개 랙에 나뉜다 |
 | `log.flush.*` | 사실상 무한 | 크래시한 복제본은 다른 복제본에서 다시 맞춘다. 동시 정전은 복제로 못 막는다 |
 
-브로커가 죽었을 때 쓴 메시지가 남는지는 세 값의 조합으로 정해진다. 생산자의 `acks=all`, 토픽의 `min.insync.replicas`, 복제 계수다. `acks=all` 과 복제 계수만 올리고 `min.insync.replicas` 를 기본값 1로 두면, ISR 이 리더 하나로 줄어든 상태의 쓰기도 성공한다. 4.0 부터는 같은 `min.insync.replicas` 가 소비자에게 메시지가 보이는 조건에도 들어간다. 리더 선출에는 ELR 이 4.0 에서 선택 기능으로, 4.1 부터 새 클러스터 기본으로 들어왔다. 메타데이터는 ZooKeeper 없이 KRaft 컨트롤러 쿼럼이 관리한다.
+브로커가 죽었을 때 쓴 메시지가 남는지는 세 값의 조합으로 정해진다. 생산자의 `acks=all`, 토픽의 `min.insync.replicas`, 복제 계수다. `acks=all` 과 복제 계수만 올리고 `min.insync.replicas` 를 기본값 1로 두면, ISR 이 리더 하나로 줄어든 상태의 쓰기도 성공한다. `min.insync.replicas` 를 복제 계수보다 크게 잡아도 하한은 복제 계수까지만 올라간다. 3.7.0 부터는 같은 하한이 소비자에게 메시지가 보이는 조건에도 들어간다. 리더 선출에는 ELR 이 4.0 에서 선택 기능으로, 4.1 부터 새 클러스터 기본으로 들어왔다. 메타데이터는 ZooKeeper 없이 KRaft 컨트롤러 쿼럼이 관리한다.
 
 보존 기간과 로그 압축, 재처리는 [6편](/Messaging/Kafka-보존-기간-로그-압축-재처리.html)에서 다룬다.
 

@@ -12,6 +12,7 @@ tags:
   - 로깅·모니터링
 
 date: 2026-12-14
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 ---
@@ -35,27 +36,46 @@ card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 
 응답 시간과 쿼리 수는 **따로, 순서를 정해서** 쟀다.
 
-1. **응답 시간** — 호출마다 5회 연속으로 부르고 중앙값과 최소~최대를 적었다. Python 클라이언트에서 응답 본문을 끝까지 받을 때까지를 쟀다
+1. **응답 시간** — 호출마다 5회 연속으로 부르고 중앙값과 최소~최대를 적었다(확정 제품 1건 호출만 중앙값 하나가 남아 있다). Python 클라이언트에서 응답 본문을 끝까지 받을 때까지를 쟀다
 2. **쿼리 수** — 그다음에 PostgreSQL 이 모든 문장을 로그로 남기게 바꾸고, 요청을 한 번씩만 보냈다
 
 순서를 이렇게 둔 이유는 하나다. 모든 문장을 로그로 쓰면 그 비용이 응답 시간에 섞인다. 그래서 응답 시간은 로깅을 켜기 전에 끝냈다.
 
-로깅 설정은 서버 재시작 없이 바꿨다. `log_min_duration_statement`(이 시간보다 오래 걸린 문장을 로그에 남긴다)를 0 으로 두면 모든 문장이 찍힌다.
+로깅 설정은 서버 재시작 없이 바꿨다. 바꾸기 전에 `SHOW log_min_duration_statement` 로 원래 값을 적어 둔다. `log_min_duration_statement`(이 시간보다 오래 걸린 문장을 로그에 남긴다)를 0 으로 두면 모든 문장이 찍힌다.
 
 ```sql
 -- 측정 전: 모든 문장을 로그로 (0ms 이상 = 전부)
 ALTER SYSTEM SET log_min_duration_statement = 0;
 SELECT pg_reload_conf();
 
--- 요청 1회 → 로그에서 execute / statement 줄을 센다
+-- 요청 1회 → 로그에서 execute / statement 줄을 센다 (세는 명령은 아래)
 
--- 측정 뒤: 원래대로
+-- 측정 뒤: ALTER SYSTEM 으로 넣은 값을 지운다
 ALTER SYSTEM RESET log_min_duration_statement;
 SELECT pg_reload_conf();
 SHOW log_min_duration_statement;   -- -1 (기본값, 로깅 안 함) 인지 확인
 ```
 
-`ALTER SYSTEM` 은 설정 파일(`postgresql.auto.conf`)에 값을 남긴다. 되돌리지 않으면 DB 가 계속 모든 문장을 로그로 쓴다. 그래서 RESET 뒤 `SHOW` 로 `-1` 이 돌아온 것까지 확인했다.
+당시 쓴 집계 명령은 기록에 남아 있지 않다. 아래는 같은 기준으로 세는 일반 예시이고, 별도로 띄운 PostgreSQL 16 컨테이너의 로그로 돌려 확인했다.
+
+```bash
+# 요청 1회 동안의 로그만 one-request.log 로 잘라 둔다
+# 1) 쿼리 수 — BEGIN·COMMIT·SET 은 뺀다
+grep -E 'duration: .* ms  (execute|statement)' one-request.log \
+  | grep -vciE ': *(BEGIN|COMMIT|SET)'
+
+# 2) 같은 문장이 몇 번 나갔는지 — 많은 순서로
+grep -E 'duration: .* ms  (execute|statement)' one-request.log \
+  | grep -viE ': *(BEGIN|COMMIT|SET)' \
+  | sed -E 's/.*ms  (execute [^:]*|statement): //' \
+  | sort | uniq -c | sort -rn | head -20
+```
+
+JDBC 의 PreparedStatement 처럼 값이 `$1` 로 빠진 문장은 2번에서 한 줄로 묶인다. **앞의 횟수가 화면의 행 수와 같은 문장이 N+1 후보다.** 문장이 여러 줄이면 첫 줄만 묶이므로 비슷한 첫 줄이 있는지 확인한다.
+
+[확장 프로토콜에서는 parse·bind·execute 가 각각 한 줄씩](https://www.postgresql.org/docs/16/runtime-config-logging.html) 찍힌다. `duration:` 줄을 전부 세면 쿼리 수가 부풀어 보이므로 execute 와 statement 만 센다.
+
+`ALTER SYSTEM` 은 설정 파일(`postgresql.auto.conf`)에 값을 남긴다. [`RESET` 은 그 줄을 지울 뿐](https://www.postgresql.org/docs/16/sql-altersystem.html) 이전 값을 되살리지 않는다. 전에 `ALTER SYSTEM` 으로 정해 둔 값이 있었다면 `RESET` 대신 그 값을 다시 `SET` 한다. 되돌리지 않으면 DB 가 계속 모든 문장을 로그로 쓴다. 나는 RESET 뒤 `SHOW` 로 기본값 `-1` 이 돌아온 것까지 확인했다.
 
 센 기준도 정해 뒀다.
 
@@ -67,13 +87,13 @@ SHOW log_min_duration_statement;   -- -1 (기본값, 로깅 안 함) 인지 확�
 
 조회 월은 2025-12 로 고정했다.
 
-| 호출 | 응답 시간 s (중앙값, 최소~최대) | 행 | 쿼리 수 | 쿼리 실행 / 계획 ms |
+| 호출 | 응답 시간 s (중앙값, 최소~최대) | 행 | 쿼리 수 | 쿼리 실행 합계 ms |
 |---|---|---|---|---|
-| 제품 표 (화면 기본) | 1.03 (1.01~1.16) | 326 | 1,726 | 222 / 160 |
-| 제품 표, 확정만 | 1.12 (1.01~1.32) | 239 | 1,707 | 235 / 159 |
-| 제품 표, 작성 중만 | 0.09 (0.09~0.11) | 87 | 48 | 47 / 2 |
-| 제품 표, 확정 제품 1건 | 0.044 | 1 | 40 | 7 / 2 |
-| 대시보드 | 0.91 (0.84~1.10) | 323 | 667 | 456 / 54 |
+| 제품 표 (화면 기본) | 1.03 (1.01~1.16) | 326 | 1,726 | 222 |
+| 제품 표, 확정만 | 1.12 (1.01~1.32) | 239 | 1,707 | 235 |
+| 제품 표, 작성 중만 | 0.09 (0.09~0.11) | 87 | 48 | 47 |
+| 제품 표, 확정 제품 1건 | 0.044 | 1 | 40 | 7 |
+| 대시보드 | 0.91 (0.84~1.10) | 323 | 667 | 456 |
 
 응답은 약 1초였다. 21초와는 거리가 멀다. 하지만 **행 326개짜리 표 하나에 쿼리 1,726개**는 행 수와 무관한 숫자가 아니다.
 
@@ -95,7 +115,7 @@ SHOW log_min_duration_statement;   -- -1 (기본값, 로깅 안 함) 인지 확�
 
 ```
 239행 × 7 = 1,673
-1,726 − 1,673 = 53   ← 행 수와 무관한 고정분
+1,726 − 1,673 = 53   ← 확정 행의 요약 읽기를 뺀 나머지
 ```
 
 ## 원인: 단건 요약 읽기를 행마다 불렀다
@@ -139,10 +159,10 @@ scale = perUnit.scales(company, List.of(project)).get(head.projectId());
 
 [예전에 정리한 N+1 사례들](/Spring/n+1-제거-4종-세트-fetch-join이-답이-아닐-때.html) 중 "루프 안의 집계 쿼리" 와 같은 갈래다. 다른 점은 루프가 눈에 보이지 않았다는 것이다. 행 조립 메서드 안에서 상세 화면용 단건 메서드를 부르는 한 줄이 N 을 만들고 있었다.
 
-### 별도 계측에서 SQL 실행·계획 합계는 382ms였다
+### 별도 계측에서 쿼리 실행 합계는 222ms였다
 
-- 기본 호출의 쿼리 실행 + 계획 시간 합은 222 + 160 = 382ms
-- 응답 시간(1.03초)과 이 합계는 따로 잰 값이라 그대로 빼서 나눌 수는 없다. 나머지는 JDBC 왕복과 Java 계산이 차지할 것으로 **추정**하지만, 프로파일러로 시간 배분을 확인하지는 않았다
+- 1,726개를 실행한 시간의 합이 222ms 다. parse·bind 시간은 여기에 넣지 않았다
+- 응답 시간(1.03초)과 이 합계는 따로 잰 값이라 그대로 빼서 나눌 수는 없다. 나머지는 parse·bind, JDBC 왕복과 Java 계산이 차지할 것으로 **추정**하지만, 프로파일러로 시간 배분을 확인하지는 않았다
 - 로컬은 DB 가 같은 머신에 있어 왕복이 짧다. DB 가 원격이면 이 부분이 쿼리 수에 비례해 커질 것으로 본다 (이것도 추정이다)
 
 ## 화면 쪽 지적은 재현 근거를 못 찾았다
@@ -187,4 +207,4 @@ scale = perUnit.scales(company, List.of(project)).get(head.projectId());
 2. `log_min_duration_statement = 0` 으로 바꾸고 요청을 한 번씩 보내 쿼리 수를 센다
 3. 필터로 행 종류를 나눠 다시 센다. 행 수와 쿼리 수가 비례하는 쪽을 찾는다
 4. 그 쪽의 호출 경로에서 단건 메서드를 목록 안에서 부르는 자리, 한 건짜리 목록으로 부르는 자리를 찾는다
-5. 설정을 RESET 하고 `SHOW` 로 기본값이 돌아왔는지 확인한다
+5. 설정을 되돌리고 `SHOW` 로 측정 전 값과 같은지 확인한다

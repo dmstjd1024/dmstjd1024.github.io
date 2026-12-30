@@ -1,40 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 148" role="img" aria-labelledby="jira--burndown-shapes-title" aria-describedby="jira--burndown-shapes-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 182" role="img" aria-labelledby="jira--burndown-shapes-title" aria-describedby="jira--burndown-shapes-desc">
   <title id="jira--burndown-shapes-title">번다운 차트의 정상 모양과 절벽형, 평평한 구간, 중간 증가 세 가지 문제 모양 비교</title>
-  <desc id="jira--burndown-shapes-desc">번다운 차트의 정상 모양과 절벽형, 평평한 구간, 중간 증가 세 가지 문제 모양 비교</desc>
-
-  <defs>
-    <marker id="jira--burndown-shapes-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0 0 L8 3 L0 6 z"/>
-    </marker>
-  </defs>
-
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="120" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">절벽형 · 평평한 구간</text>
-  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">상태를 그때그때 안 옮겼거나 · 이슈가 너무 커…</text>
-  <rect class="dg-item" x="368" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간에 증가</text>
-  <text class="dg-s" x="484" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">스프린트 도중에 일이 밀려 들어왔다 · 매번 그…</text>
+  <desc id="jira--burndown-shapes-desc">가로축은 스프린트 날짜, 세로축은 남은 스토리 포인트다. 점선은 이상선, 굵은 선은 실제 남은 양이다</desc>
+  <line class="dg-arw" x1="24" y1="16" x2="48" y2="16" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="dg-s" x="54" y="19.5" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">이상선</text>
+  <line class="dg-arw-a" x1="104" y1="16" x2="128" y2="16" stroke-width="2"/>
+  <text class="dg-s" x="134" y="19.5" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">실제 남은 양</text>
+  <path class="dg-arw" d="M24 36 V132 H168" stroke-width="1"/>
+  <line class="dg-arw" x1="24" y1="44" x2="168" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="24.0,44.0 38.4,49.3 52.8,61.6 67.2,67.8 81.6,81.8 96.0,86.2 110.4,98.6 124.8,103.8 139.2,116.2 153.6,122.3 168.0,132.0" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="96" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">정상</text>
+  <text class="dg-s" x="96" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이상선 근처에서 내려간다</text>
+  <path class="dg-arw" d="M200 36 V132 H344" stroke-width="1"/>
+  <line class="dg-arw" x1="200" y1="44" x2="344" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="200.0,44.0 228.8,46.6 272.0,49.3 329.6,52.8 344.0,126.7" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="272" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">절벽형</text>
+  <text class="dg-s" x="272" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">마지막 날 한꺼번에</text>
+  <path class="dg-arw" d="M376 36 V132 H520" stroke-width="1"/>
+  <line class="dg-arw" x1="376" y1="44" x2="520" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="376.0,44.0 390.4,52.8 404.8,63.4 419.2,72.2 476.8,72.2 491.2,91.5 505.6,110.9 520.0,125.0" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="448" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평평한 구간</text>
+  <text class="dg-s" x="448" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">며칠간 줄지 않는다</text>
+  <path class="dg-arw" d="M552 36 V132 H696" stroke-width="1"/>
+  <line class="dg-arw" x1="552" y1="44" x2="696" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="552.0,44.0 566.4,53.7 580.8,63.4 595.2,73.9 609.6,82.7 624.0,58.1 638.4,66.9 652.8,79.2 667.2,93.3 681.6,109.1 696.0,123.2" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="624" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간에 증가</text>
+  <text class="dg-s" x="624" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남은 양이 다시 는다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 214" role="img" aria-labelledby="jira--burndown-shapes-title" aria-describedby="jira--burndown-shapes-desc">
-
-  <defs>
-    <marker id="jira--burndown-shapes-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <path d="M0 0 L8 3 L0 6 z"/>
-    </marker>
-  </defs>
-
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">절벽형 · 평평한 구간</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">상태를 그때그때 안 옮겼거나 · 이슈가 너무 커…</text>
-  <rect class="dg-item" x="64" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간에 증가</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">스프린트 도중에 일이 밀려 들어왔다 · 매번 그…</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 338" role="img" aria-labelledby="jira--burndown-shapes-title" aria-describedby="jira--burndown-shapes-desc">
+  <line class="dg-arw" x1="24" y1="16" x2="48" y2="16" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="dg-s" x="54" y="19.5" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">이상선</text>
+  <line class="dg-arw-a" x1="104" y1="16" x2="128" y2="16" stroke-width="2"/>
+  <text class="dg-s" x="134" y="19.5" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">실제 남은 양</text>
+  <path class="dg-arw" d="M24 36 V132 H168" stroke-width="1"/>
+  <line class="dg-arw" x1="24" y1="44" x2="168" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="24.0,44.0 38.4,49.3 52.8,61.6 67.2,67.8 81.6,81.8 96.0,86.2 110.4,98.6 124.8,103.8 139.2,116.2 153.6,122.3 168.0,132.0" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="96" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">정상</text>
+  <text class="dg-s" x="96" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이상선 근처에서 내려간다</text>
+  <path class="dg-arw" d="M192 36 V132 H336" stroke-width="1"/>
+  <line class="dg-arw" x1="192" y1="44" x2="336" y2="132" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="192.0,44.0 220.8,46.6 264.0,49.3 321.6,52.8 336.0,126.7" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="264" y="150" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">절벽형</text>
+  <text class="dg-s" x="264" y="166" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">마지막 날 한꺼번에</text>
+  <path class="dg-arw" d="M24 192 V288 H168" stroke-width="1"/>
+  <line class="dg-arw" x1="24" y1="200" x2="168" y2="288" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="24.0,200.0 38.4,208.8 52.8,219.4 67.2,228.2 124.8,228.2 139.2,247.5 153.6,266.9 168.0,281.0" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="96" y="306" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평평한 구간</text>
+  <text class="dg-s" x="96" y="322" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">며칠간 줄지 않는다</text>
+  <path class="dg-arw" d="M192 192 V288 H336" stroke-width="1"/>
+  <line class="dg-arw" x1="192" y1="200" x2="336" y2="288" stroke-width="1" stroke-dasharray="4 3"/>
+  <polyline class="dg-arw-a" points="192.0,200.0 206.4,209.7 220.8,219.4 235.2,229.9 249.6,238.7 264.0,214.1 278.4,222.9 292.8,235.2 307.2,249.3 321.6,265.1 336.0,279.2" stroke-width="2" stroke-linejoin="round"/>
+  <text class="dg-t" x="264" y="306" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간에 증가</text>
+  <text class="dg-s" x="264" y="322" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남은 양이 다시 는다</text>
 </svg>

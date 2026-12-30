@@ -8,7 +8,7 @@ tags:
   - MCP
 
 date: 2025-06-04
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 redirect_from:
@@ -16,7 +16,7 @@ redirect_from:
 ---
 ## 결론부터
 
-MCP(Model Context Protocol)는 AI 애플리케이션이 외부 도구와 데이터를 **찾고(`tools/list`) 부르는(`tools/call`) 형식**을 정한 규약이다. 메시지는 JSON-RPC 2.0 이다.
+MCP(Model Context Protocol)는 AI 애플리케이션이 외부 도구를 **찾고(`tools/list`) 부르며(`tools/call`), 데이터를 읽는 형식**을 정한 규약이다. 메시지는 JSON-RPC 2.0 이다.
 
 - 모델은 도구를 직접 실행하지 않는다. 어떤 도구를 어떤 인자로 부를지 고르고, 요청은 애플리케이션 안의 Client 가 보낸다
 - 도구를 실행하는 쪽은 Server 다
@@ -148,7 +148,7 @@ printf '%s\n' \
 | | `2025-11-25` 까지 | `2026-07-28` |
 |---|---|---|
 | 시작 | `initialize` 로 버전과 기능을 합의한다 | 시작 절차가 없다 |
-| 버전 표시 | 시작할 때 합의한다. HTTP 는 이후 요청마다 `MCP-Protocol-Version` 헤더에도 적는다 | 요청마다 `_meta` 에 적는다 |
+| 버전 표시 | 시작할 때 합의한다. HTTP 는 이후 요청마다 `MCP-Protocol-Version` 헤더에도 적는다 | 요청마다 `_meta` 에 적는다. HTTP 는 `MCP-Protocol-Version` 헤더에도 적는다 |
 | 서버 정보 확인 | `initialize` 응답 | `server/discover` (호출은 선택, 서버 구현은 필수) |
 | 상태 | 연결 단위 세션 | 요청 하나하나가 독립적이다 |
 

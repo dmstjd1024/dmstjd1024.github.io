@@ -13,13 +13,13 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">체감 변화 없음 — 겹치는 구간이 없…</text>
+  <text class="dg-t" x="360" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">체감 변화 없음 — 경로가 다르다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#bottleneck--wrong-target-arw-w)"/>
 
-  <!-- 내가 고친 경로 -->
+  <!-- 1차로 고친 경로 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">내가 고친 경로</text>
+  <rect class="dg-mask" x="40" y="170" width="80" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">1차로 고친 경로</text>
   <rect class="dg-item" x="147" y="200" width="202" height="52" rx="6"/>
   <text class="dg-t" x="248" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">탭 재방문 — 상세조회 5분 캐시</text>
   <rect class="dg-item" x="365" y="200" width="207" height="52" rx="6"/>
@@ -46,13 +46,13 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">체감 변화 없음 — 겹치는 구간이 없…</text>
+  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">체감 변화 없음 — 경로가 다르다</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#bottleneck--wrong-target-arw-n)"/>
 
-  <!-- 내가 고친 경로 -->
+  <!-- 1차로 고친 경로 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">내가 고친 경로</text>
+  <rect class="dg-mask" x="40" y="170" width="80" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">1차로 고친 경로</text>
   <rect class="dg-item" x="79" y="200" width="202" height="52" rx="6"/>
   <text class="dg-t" x="180" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">탭 재방문 — 상세조회 5분 캐시</text>
   <rect class="dg-item" x="76" y="266" width="207" height="52" rx="6"/>

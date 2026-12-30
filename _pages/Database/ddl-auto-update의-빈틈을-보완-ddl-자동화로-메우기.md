@@ -11,7 +11,7 @@ tags:
   - MySQL
 
 date: 2026-07-30
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 ---
@@ -57,7 +57,38 @@ EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 ```
 
-두 번째 실행은 `SELECT 1` 로 끝난다. 모든 파일이 이렇게 되어 있으면 어디까지 적용했는지 적어 두는 이력 테이블이 없어도 된다.
+두 번째 실행은 `SELECT 1` 로 끝난다.
+
+인덱스 교체도 같은 틀을 쓴다. 새 인덱스를 먼저 만들고 옛 인덱스를 지운다. 각각 `information_schema.statistics` 에 이름이 있는지로 가른다.
+
+```sql
+SET @ddl = (
+  SELECT IF(COUNT(*) = 0,
+            'ALTER TABLE orders ADD INDEX idx_orders_member_created (member_id, created_at)',
+            'SELECT 1')
+  FROM information_schema.statistics
+  WHERE table_schema = DATABASE()
+    AND table_name = 'orders' AND index_name = 'idx_orders_member_created'
+);
+PREPARE stmt FROM @ddl;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+-- 옛 인덱스는 COUNT(*) > 0 일 때 DROP INDEX 를 고르게 한다
+```
+
+데이터 백필은 **아직 채우지 않은 행만** 고르는 조건을 넣는다.
+
+```sql
+UPDATE orders o
+JOIN members m ON m.id = o.member_id
+SET o.grade = m.grade
+WHERE o.grade IS NULL          -- 이미 채운 행과 사용자가 고친 값은 건너뛴다
+  AND m.grade IS NOT NULL;
+```
+
+같은 MySQL 8.4 에서 두 번 돌리니 바뀐 행이 2건, 0건이었고, 미리 다른 값을 넣어 둔 행은 그대로였다. `NULL` 이 정상값인 열이라면 이 조건으로 "채웠음" 을 구분할 수 없다. `SET amount = amount * 1.1` 처럼 실행할 때마다 값이 달라지는 변경도 마찬가지다. 그런 작업은 이력을 남기는 도구로 한 번만 실행한다.
+
+모든 파일이 이렇게 되어 있으면 어디까지 적용했는지 적어 두는 이력 테이블이 없어도 된다.
 
 ## 시작할 때 실행한다
 
@@ -102,6 +133,20 @@ public class ManualSqlRunner implements ApplicationRunner {
 
 - **파일을 `;` 로 직접 자르지 않는다** — 주석과 여러 줄 문장은 `ScriptUtils` 가 처리한다
 - **커넥션은 직접 닫는다** — [`ScriptUtils`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/init/ScriptUtils.html) 는 받은 커넥션을 닫지 않는다
+
+### 여러 대가 동시에 뜨면 잠금이 필요하다
+
+위 실행기는 **한 번에 한 대만 시작한다**고 가정한다. 존재 확인과 `ALTER` 는 한 동작이 아니다. 두 대가 동시에 뜨면 둘 다 "없음" 을 보고, 늦은 쪽이 중복 오류로 실패할 수 있다.
+
+여러 대라면 실행기 전체를 MySQL 의 [`GET_LOCK`](https://dev.mysql.com/doc/refman/8.4/en/locking-functions.html) 으로 감싼다.
+
+```sql
+SELECT GET_LOCK('manual-sql', 60);   -- 1 이면 획득, 0 이면 60초 안에 못 얻음
+-- 보완 SQL 전체 실행
+SELECT RELEASE_LOCK('manual-sql');
+```
+
+이 잠금은 커넥션에 묶인다. 파일마다 커넥션을 새로 여는 위 예시라면 잠금용 커넥션을 하나 더 열어 끝까지 쥐고 있어야 한다. 다른 세션이 쥔 동안 대기 시간 0으로 부르면 0이 나오는 것까지 확인했고, 실행기에 붙여 두 대로 시험하지는 않았다.
 
 ## 파일 하나의 실패로 서버가 멈추지 않게 한다
 

@@ -7,7 +7,7 @@ categories:
   - Develop
 
 date: 2026-11-04
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
@@ -17,7 +17,17 @@ Jekyll 컬렉션에 목록용 `index.md` 가 섞여 있고 그 파일에 `date` 
 
 ## 증상: 피드에 글 대신 "Index" 가 나온다
 
-글을 `_posts` 가 아니라 컬렉션에 두고, 카테고리마다 목록용 `index.md` 를 둔 구조에서 생긴다. 생성된 피드를 열면 이렇게 보인다.
+글을 `_posts` 가 아니라 컬렉션에 두고, 카테고리마다 목록용 `index.md` 를 둔 구조에서 생긴다. jekyll-feed 는 기본으로 `_posts` 만 싣는다. 그래서 `_config.yml` 에서 **컬렉션을 피드에 넣은 사이트만 해당한다.** 이 블로그의 설정은 이렇다.
+
+```yaml
+feed:
+  posts_limit: 50          # 기본값은 10
+  collections:
+    pages:                 # 컬렉션 이름
+      path: "/posts.xml"   # 지정하지 않으면 /feed/pages.xml
+```
+
+컬렉션 피드의 경로는 기본 피드와 따로 나온다. `/feed.xml` 에는 `_posts` 만 있으므로, 아래 증상은 컬렉션 쪽 파일에서 찾는다. 생성된 피드를 열면 이렇게 보인다.
 
 ```xml
 <title type="html">Index</title>
@@ -95,7 +105,7 @@ end
 - Jekyll 에서 `date` 는 사이트맵, 피드, 글 목록 정렬에 함께 쓰인다
 - 기본값을 바꾼 뒤에는 HTML 만 보지 말고 `sitemap.xml` 과 피드 파일도 연다
 
-피드는 아래 한 줄로 확인한다. 출력이 있으면 목록 페이지가 섞인 것이고, 없으면 정상이다.
+피드는 아래 한 줄로 확인한다. `posts.xml` 은 이 블로그의 경로이니, `path` 를 지정하지 않았다면 `_site/feed/<컬렉션 이름>.xml` 을 넣는다. 출력이 있으면 목록 페이지가 섞인 것이고, 없으면 정상이다.
 
 ```bash
 grep -F '<title type="html">Index</title>' _site/posts.xml

@@ -38,7 +38,7 @@
   <text class="dg-s" x="505" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ 중복 처리가 일어난다</text>
   <rect class="dg-item" x="244" y="266" width="232" height="52" rx="6"/>
   <text class="dg-t" x="360" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">멱등성 — 받는 쪽이 감당한다</text>
-  <text class="dg-s" x="360" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처리한 메시지 ID 를 기억해 두었다가 이미 있으…</text>
+  <text class="dg-s" x="360" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처리한 메시지 ID 가 이미 있으면 건너뛴다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 556" role="img" aria-labelledby="messaging--ack-flow-title" aria-describedby="messaging--ack-flow-desc">
 
@@ -78,5 +78,5 @@
   <text class="dg-s" x="179" y="437" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ 중복 처리가 일어난다</text>
   <rect class="dg-item" x="64" y="464" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="486" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">멱등성 — 받는 쪽이 감당한다</text>
-  <text class="dg-s" x="180" y="503" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처리한 메시지 ID 를 기억해 두었다가 이미 있으…</text>
+  <text class="dg-s" x="180" y="503" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처리한 메시지 ID 가 이미 있으면 건너뛴다</text>
 </svg>

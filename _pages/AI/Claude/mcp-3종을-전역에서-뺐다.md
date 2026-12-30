@@ -9,6 +9,7 @@ tags:
   - Claude Code
 
 date: 2026-10-07
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 ---
@@ -19,6 +20,16 @@ card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 
 전역 등록에서 셋을 빼고 서버를 재시작하니 `node`+`claude` 가
 **15.4GB 에서 5.7GB** 로 떨어졌다. 그중 MCP 몫이 약 7GB 다.
+
+```bash
+claude mcp list                                   # 지금 붙어 있는 것 확인
+claude mcp remove chrome-devtools -s user         # 전역(user 스코프)에서 뺀다
+
+# 필요한 프로젝트 폴더에서만 다시 건다 (.mcp.json 에 기록된다)
+claude mcp add -s project chrome-devtools -- npx -y chrome-devtools-mcp@<버전>
+```
+
+`.mcp.json` 은 레포에 커밋되는 파일이라 팀원에게도 붙는다. 나만 쓸 거면 `-s project` 대신 `-s local` 을 준다. 등록을 바꾼 뒤에는 세션을 다시 시작해야 메모리가 빠진다.
 
 ## 문제: 메모리가 80% 인데 범인이 안 보였다
 
@@ -52,6 +63,27 @@ MCP(Model Context Protocol)는 Claude 에 도구를 붙이는 규격이다. 붙�
 - `sequential-thinking` — 단계적 추론 보조. 둘이 합쳐 **약 3GB**
 
 합쳐서 약 7GB. **대부분의 세션에서 한 번도 쓰이지 않았다.**
+
+### 내 컴퓨터에서 재 보기
+
+서버 이름별로 프로세스 수와 메모리를 합치는 스크립트다. 당시 합산에 쓴 명령은 기록이 없어서, 이 글을 고치며 새로 만들어 돌려 본 확인용이다.
+
+```bash
+snap=$(mktemp)
+ps -axo rss=,command= > "$snap"        # 먼저 떠 놓아야 아래 awk 자신이 세어지지 않는다
+for name in chrome-devtools-mcp server-github server-sequential-thinking; do
+  awk -v n="$name" 'index($0, n) { count++; kb += $1 }
+    END { printf "%-28s %3d개 %6.0f MB\n", n, count, kb / 1024 }' "$snap"
+done
+rm -f "$snap"
+```
+
+이름은 `claude mcp get <서버>` 가 보여 주는 실행 명령에서 고른다. 개수가 세션 수를 따라 늘면 세션마다 뜨는 서버다. 숫자는 이렇게 읽는다.
+
+- RSS(프로세스가 쓰는 물리 메모리)를 더한 값이라 여러 프로세스가 공유하는 메모리는 겹쳐 세어진다. 정확한 절감량이 아니라 **어느 서버가 큰지** 보는 용도다
+- `npx` 로 띄우면 서버 하나가 프로세스 여러 개로 잡힐 수 있다
+- 명령줄에 그 이름이 들어간 다른 프로세스도 세므로 실행 파일 이름처럼 좁은 문자열을 넣는다
+- 서버가 띄운 Chrome 본체는 이름이 달라 빠진다
 
 ## 쓰지도 않는데 왜 떠 있었나
 

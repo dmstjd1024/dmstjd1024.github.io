@@ -10,6 +10,7 @@ tags:
   - 쿼리 최적화
 
 date: 2026-06-12
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 ---
@@ -63,7 +64,7 @@ private List<Lca> lcaList;
 
 - 유형: 엔티티 연관관계 N+1 아님
 - 실제 형태: **애플리케이션 코드가 루프를 돌며 집계 쿼리 반복 호출**
-- 사업장 목록 API — 사업장마다 집계 쿼리 2개 호출
+- 사업장 목록 API — 사업장마다 집계 쿼리 2개 호출. 사업장별 LCA 목록 조회 1개까지 더하면 사업장마다 3개
 - 제품 목록 API — 제품마다 2개씩 호출
 
 - 처방: 새 repository 메서드 신설이 아니라 **기존 IN 쿼리의 집합 확대**
@@ -78,9 +79,36 @@ private List<Lca> lcaList;
 
 | 경로 | 이전 | 이후 |
 |---|---|---|
-| 사업장 집계 | 3N 쿼리 | ~3 고정 |
+| 사업장 집계 전체 | 3N 쿼리 (집계 2N + 목록 N) | 첫 커밋 2 + N, 둘째 커밋까지 3 고정 |
+| └ 그중 사업장 LCA 목록 | N 쿼리 | 1 |
 | 제품 집계 | 2P 쿼리 | 2 고정 |
-| 사업장 LCA 목록 | N 쿼리 | 1 |
+
+첫 커밋 메시지에는 "3N → ~3 고정" 이라고 적었지만, 그 커밋은 집계 두 개만 루프 밖으로 뺐다. 사업장별 LCA 목록 조회는 루프에 남아 있었고 같은 날 둘째 커밋에서 한 번으로 합쳤다. **줄었다고 적은 숫자는 루프 안에 남은 조회까지 세어 확인해야 한다.**
+
+이름을 바꿔 새로 쓴 예시다. 사업장마다 부르던 집계를 id 목록으로 한 번 부른다.
+
+```java
+// 수정 전 — 사업장 수만큼 집계 쿼리가 나간다
+for (Long siteId : siteIds) {
+    result.put(siteId, emissionRepository.sumBySite(siteId));
+}
+```
+
+```java
+// 수정 후 — 한 번 조회하고 메모리에서 사업장별로 나눈다
+@Query("""
+    select new demo.SiteSum(e.siteId, e.type, sum(e.amount))
+    from Emission e
+    where e.siteId in :ids
+    group by e.siteId, e.type
+    """)
+List<SiteSum> sumBySiteIds(@Param("ids") Collection<Long> ids);
+
+Map<Long, List<SiteSum>> result = emissionRepository.sumBySiteIds(siteIds).stream()
+    .collect(Collectors.groupingBy(SiteSum::siteId));
+```
+
+행이 없는 사업장은 `Map` 에 키가 없다. 꺼낼 때 `getOrDefault(siteId, List.of())` 를 쓴다. Spring Boot 3.5.6 과 H2 로 사업장 5개를 넣어 돌리니 SQL 이 5번에서 1번으로 줄었고 사업장별 결과는 같았다.
 
 ### 결과가 변하지 않음을 논증하기
 
@@ -103,8 +131,14 @@ private List<Lca> lcaList;
 - (a)의 첫 케이스 커밋에 포함된 또 하나의 사례
 
 - 증상: 기간별 총량 메서드가 해당 기간 행을 전부 엔티티로 로드 후 Java에서 합산
-- 조치: `SUM(kgAmount)` 집계 쿼리로 전환
+- 조치: `SUM` 집계 쿼리로 전환 (아래는 필드 이름을 바꾼 예시)
 - null 처리: `ZERO`
+
+```java
+// 대상 행이 없으면 SUM 은 null 이라 coalesce 로 0 을 돌려준다
+@Query("select coalesce(sum(e.amount), 0) from Emission e where e.usedOn between :from and :to")
+BigDecimal sumAmount(@Param("from") LocalDate from, @Param("to") LocalDate to);
+```
 
 행이 늘어날수록 격차가 커지는 종류의 문제라, 지금 당장 느리지 않아도 고칠 가치가 있다.
 
@@ -123,6 +157,19 @@ private List<Lca> lcaList;
 - 매퍼는 3인자 오버로드로 확장
 - 기존 2인자 호출부는 위임으로 유지 → 호환성 보존
 
+```java
+// 매핑 행과 역할 그룹을 한 쿼리로 가져온다
+@EntityGraph(attributePaths = "roleGroup")
+List<UserRoleGroup> findWithRoleGroupByUserIdIn(Collection<Long> userIds);
+
+Map<Long, List<String>> roleNames = repository.findWithRoleGroupByUserIdIn(userIds).stream()
+    .collect(Collectors.groupingBy(
+        m -> m.getUser().getId(),
+        Collectors.mapping(m -> m.getRoleGroup().getName(), Collectors.toList())));
+```
+
+같은 예시 환경에서 사용자 5명과 서로 다른 역할 그룹 5개로 비교했다. `@EntityGraph` 없이 이름을 읽으면 SQL 6번, 붙이면 1번이었다.
+
 ## 곁들여 — dev 로깅 끄기
 
 - (b)의 최대 효과 구간 커밋에 포함된 성능 수정 하나 추가
@@ -135,15 +182,17 @@ private List<Lca> lcaList;
 
 ## 남는 교훈
 
-처방 정리:
+이 사례들에서 고른 처방:
 
-| 증상 | 처방 |
+| 증상 | 이 사례의 선택 |
 |---|---|
-| 연관 컬렉션 1개 지연로딩 | fetch join |
-| 연관 컬렉션 2개 이상 | 1개 fetch join + 나머지 @BatchSize |
+| bag 2개 — 제품 목록 | 둘 다 지연 로딩으로 두고 `@BatchSize` |
+| bag 2개 — 다른 조회 경로 | 1개 fetch join + 나머지 `@BatchSize` |
 | 루프 안 집계 쿼리 반복 | IN 집합 확대 + groupingBy 재분배 |
 | 전체 로드 후 Java 집계 | SQL 집계 함수 |
 | DTO 매퍼의 프록시 접근 | @EntityGraph + Map 배치 주입 |
+
+**페이징이 필요한 목록에는 컬렉션 fetch join 을 쓰지 않는다.** 조인으로 행이 불어나 DB 의 `LIMIT` 을 쓸 수 없고, Hibernate 는 전체를 읽은 뒤 메모리에서 자른다. 예시로 돌렸을 때도 `HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory` 경고가 찍혔다. 이때는 부모만 페이징하고 컬렉션은 `@BatchSize` 로 가져온다.
 
 N+1은 원인이 여러 갈래인데 증상이 같아서 하나의 처방으로 뭉뚱그리기 쉽다. 쿼리 로그를 보고 "N번 나간다"까지만 확인한 뒤 fetch join을 붙이면, `MultipleBagFetchException`을 만나거나 (b)처럼 애초에 엔티티 연관관계 문제가 아니어서 붙일 곳조차 없다.
 

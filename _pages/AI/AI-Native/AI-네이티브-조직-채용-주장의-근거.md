@@ -8,12 +8,13 @@ tags:
   - 근거 검증
 
 date: 2026-12-17 09:05
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
 ## 결론부터
 
-2026-12-17 기준으로 원문을 확인한 범위의 결론이다.
+2026-12-17 기준으로 열어본 자료에서 낸 결론이다. 영문 직접 인용은 2026-12-30 에 링크한 페이지의 문장과 다시 대조했다.
 
 - AI 도입으로 업무 기대치와 충원 절차가 바뀐 사례는 있다. Shopify 는 충원을 요청하기 전에 AI 로 할 수 없는 이유를 보이라고 했고(1차 문서), Duolingo 는 AI 가 처리할 수 있는 일에 계약직을 쓰지 않겠다고 밝혔다(2차 보도 기준).
 - "적은 인원으로 높은 매출" 수치는 대부분 회사·창업자의 자기 보고를 언론이 옮긴 것이다. 직원 수와 연환산 매출을 같은 1차 문서에서 함께 확인한 곳은 Cursor 하나였고, 그 매출도 산정 방법이 없다.
@@ -21,19 +22,49 @@ card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 
 **기대치와 절차가 바뀐 것은 확인되지만, 그것이 적은 인원·높은 성과의 원인이라는 것은 열어본 자료 어디에서도 입증되지 않았다.**
 
+## 수치 하나를 읽는 순서 — "45명으로 1억 달러"를 예로
+
+"Lovable 은 45명으로 연 매출 1억 달러를 넘겼다"는 문장을 만났다고 하자. 세 가지를 차례로 묻는다. 근거 링크는 [아래 표](#소규모-팀-고매출-수치는-대부분-자기-보고다)에 있다.
+
+| 순서 | 확인한 것 | 판단 |
+|---|---|---|
+| 1. 누가 말했나 | 언론 기사다. 직원 수와 매출 모두 기사 안에 출처가 없다 | 회사가 공시한 값처럼 옮기지 않는다 |
+| 2. 언제 값인가 | 2025-07 기사는 정규직 45명, 2026-03 기사는 정규직 146명이다 | 날짜 없는 "45명"은 쓰지 않는다. 약 8개월 사이 3배가 넘었다 |
+| 3. 어떻게 쟀나 | 1억 달러는 ARR(반복 매출을 1년치로 환산한 값)이고 환산 방식이 없다. 45명은 정규직만 센 수다 | 지난 1년간 번 돈으로 읽지 않는다. 1억을 45로 나눈 "1인당 매출"도 만들지 않는다 |
+
+세 질문을 거치면 옮겨 쓸 수 있는 문장은 이만큼 줄어든다.
+
+- 쓸 수 있다 — "TechCrunch 는 2025년 7월 Lovable 의 ARR 이 1억 달러를 넘었고 정규직이 45명이라고 보도했다. 산정 방법은 나와 있지 않다"
+- 쓸 수 없다 — "AI 를 쓰면 45명으로 1억 달러를 벌 수 있다". 도입 전과 비교한 값도, 같은 시도를 하고 그만큼 크지 못한 회사의 수도 없다
+
+**채용 계획이나 팀 규모의 근거로 쓰려면 두 번째 문장이 필요한데, 자료가 받쳐 주는 것은 첫 번째 문장까지다.**
+
+## 채용 공고와 회사 소개를 볼 때 물을 것
+
+지원하는 쪽에서도 같은 방식으로 물을 수 있다. 왼쪽은 흔히 볼 법한 문구를 예로 든 것이고, 질문은 이 글의 사례에서 뽑은 제안이다.
+
+| 이런 문구가 있으면 | 물어볼 것 | 이렇게 묻는 이유 |
+|---|---|---|
+| "AI 활용을 평가에 반영한다" | 무엇을 보고 평가하나. 결과물인가, 사용 빈도인가 | Shopify 는 평가 설문에 AI 사용 문항을 넣겠다고 썼지만, 어떤 문항인지는 메일에 없다 |
+| "AI 로 소수 정예를 유지한다" | 지금 몇 명이고 1년 전에는 몇 명이었나 | Lovable 은 약 8개월 만에 정규직이 45명에서 146명이 됐다 |
+| "사람을 더 뽑기 전에 AI 를 먼저 쓴다" | 이 자리는 충원이 승인된 자리인가. AI 로 안 된다고 본 일은 무엇인가 | Shopify 에서는 팀이 그 이유를 보여야 충원을 요청할 수 있다. 그 답이 입사 뒤 맡을 일에 가깝다 |
+| "AI 가 반복 업무를 맡는다" | AI 결과물은 누가 검토하나. 신입에게는 어떤 일이 남나 | Duolingo CEO 는 품질에서 작은 손해를 감수하겠다고 했고, Stanford 자료에서는 AI 노출이 높은 직군의 청년층 신규 채용이 줄었다 |
+
+아래는 이 질문의 근거가 된 자료를 회사와 연구별로 확인한 내용이다.
+
 ## 소규모 팀 고매출 수치는 대부분 자기 보고다
 
 회사별로 누가 어떤 수치를 말했는지 보면 등급이 갈린다. ARR(Annual Recurring Revenue, 연간 반복 매출)과 annualized revenue(연환산 매출)는 둘 다 어떤 기간의 매출을 1년치로 환산한 값이고, 환산 방식은 회사마다 다를 수 있다.
 
 | 회사 | 말한 수치 | 출처 성격과 빠진 것 |
 |---|---|---|
-| Cursor | 연환산 매출 10억 달러 돌파, 직원 "over 300" ([자사 블로그](https://cursor.com/blog/series-d), 2025-11-13) | 1차. 직원 수와 매출이 같은 문서에 있는 유일한 사례. 환산 방식은 페이지에 없다 |
-| Lovable | ARR 1억 달러 이상, 정규직 45명 ([TechCrunch](https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone), 2025-07-23) → ARR 4억 달러 이상, 146명 ([TechCrunch](https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/), 2026-03-11) | 2차. 뒤 기사의 원 발화는 회사 측이다. 앞 기사는 직원 수와 ARR 모두 출처가 없고, 뒤 기사의 직원 수는 CRO 가 Business Insider 에 밝힌 것을 재인용했다 |
+| Cursor | 연환산 매출 10억 달러 돌파, 직원 "over 300" ([자사 블로그](https://cursor.com/blog/series-d), 2025-11-13) | 1차. 직원 수와 매출이 같은 1차 문서에 있는 유일한 사례. 환산 방식은 페이지에 없다 |
+| Lovable | ARR 1억 달러 이상, 정규직 45명 ([TechCrunch](https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone), 2025-07-23) → ARR 4억 달러 이상, 정규직 146명 ([TechCrunch](https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/), 2026-03-11) | 2차. 뒤 기사의 원 발화는 회사 측이다. 앞 기사는 직원 수와 ARR 모두 출처가 없고, 뒤 기사의 직원 수는 CRO 가 Business Insider 에 밝힌 것을 재인용했다 |
 | Gamma | ARR 1억 달러, 직원 약 50명 ([TechCrunch](https://techcrunch.com/?p=3066533), 2025-11-10) | 2차. 원 발화는 CEO 의 X 게시글. 보도자료와 회사 블로그는 HTTP 403 으로 열리지 않았다 |
-| Base44 | 직원 8명 (같은 날 [TechCrunch](https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash), Wix 가 확인), Wix 의 초기 인수 대가 약 8천만 달러 ([Wix 보도자료](https://www.wix.com/press-room/home/post/wix-further-expands-into-vibe-coding-with-acquisition-of-base44-a-hyper-growth-startup-that-simplif), 2025-06-18) | 인수 대가는 1차, 직원 수는 Wix 가 언론에 확인한 값이다. 보도자료에는 ARR·사용자·직원 수가 없다. "solo founder" 로 불리지만 인수 시점 직원은 8명이었다 |
+| Base44 | 직원 8명 (같은 날 [TechCrunch](https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash), Wix 가 확인), Wix 의 초기 인수 대가 약 8천만 달러 ([Wix 보도자료](https://www.wix.com/press-room/home/post/wix-further-expands-into-vibe-coding-with-acquisition-of-base44-a-hyper-growth-startup-that-simplif), 2025-06-18) | 인수 대가는 1차, 직원 수는 Wix 가 언론에 확인한 값이다. 보도자료에는 ARR·사용자·직원 수가 없다. 기사 제목은 "solo-owned" 지만 인수 시점 직원은 8명이었다 |
 | Midjourney | 2023년 매출 2억 달러 "reportedly", 직원 "~40" 과 프로필 헤더의 163 ([Contrary Research](https://research.contrary.com/company/midjourney)) | 2차(리서치 집계 업체). 두 직원 수가 서로 충돌하는데 페이지가 조정하지 않는다. 원 기사(The Information)는 404 였다 |
 
-Lovable 행에서 직원 수는 두 기사 사이에 3배를 넘게 달라졌다. 두 기사의 집계 기준이 같은지는 확인되지 않는다. "소수 인원"이라는 표현은 **어느 시점의 숫자인지에 따라 성립 여부가 달라진다.**
+Lovable 의 직원 수는 두 기사 사이에 3배 넘게 늘었다. 두 기사 모두 정규직이라고 적었다. "소수 인원"이라는 표현은 **어느 시점의 숫자인지에 따라 성립 여부가 달라진다.**
 
 Cursor 도 시점에 따라 등급이 다르다. 2025-11 수치는 자사 블로그지만, 이후의 20억 달러([TechCrunch](https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue), 2026-03-02)와 40억 달러([Dealroom](https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue/), 2026-06-09)는 각각 Bloomberg 의 익명 소스, "a person familiar with the matter" 를 출처로 한 보도다. 후자 기사에는 총 직원 수가 없다.
 
@@ -51,7 +82,7 @@ Cursor 도 시점에 따라 등급이 다르다. 2025-11 수치는 자사 블로
 
 ### Shopify — 채용 금지가 아니라 요청 전의 증명 책임
 
-[Shopify 채용 사이트의 AI 사용 가이드](https://www.shopify.com/careers/candidate-guide/ai-usage)에 CEO Tobi Lütke 의 사내 메일이 실려 있다(1차). 페이지에는 "internal email, March 2025" 라고만 적혀 있고, 외부에는 2025-04-07 에 알려졌다([Canadian Press/CTV 보도](https://www.ctvnews.ca/business/article/ai-now-an-expectation-at-shopify-will-factor-into-performance-reviews-hiring-ceo/), 2025-04-07). 원문에서 이 글에 필요한 문장은 셋이다.
+[Shopify 채용 사이트의 AI 사용 가이드](https://www.shopify.com/careers/candidate-guide/ai-usage)에 CEO Tobi Lütke 의 사내 메일이 실려 있다(1차). 페이지는 2025년 3월에 전 직원에게 보낸 메일의 전문이라고만 소개하고, 외부에는 2025-04-07 에 알려졌다([Canadian Press/CTV 보도](https://www.ctvnews.ca/business/article/ai-now-an-expectation-at-shopify-will-factor-into-performance-reviews-hiring-ceo/), 2025-04-07). 원문에서 이 글에 필요한 문장은 셋이다.
 
 - "Reflexive AI usage is now a baseline expectation at Shopify." — AI 를 습관처럼 쓰는 것이 이제 Shopify 의 기본 기대치다
 - "We will add AI usage questions to our performance and peer review questionnaire." — 성과 평가와 동료 평가 설문에 AI 사용 문항을 넣는다
@@ -87,10 +118,10 @@ Brynjolfsson, Chandar, Chen 의 [Canaries in the Coal Mine?](https://digitalecon
 
 - 22~25세 노동자의 AI 노출 직군 고용은 덜 노출된 또래와 같은 속도로 늘었을 경우보다 19% 낮다. 경력 노동자에게는 비슷한 격차가 없다
 - 경로는 "primarily through reduced hiring of young workers rather than increased separations" — 이직·해고 증가가 아니라 청년층 신규 채용 감소로 나타난다
-- 수준으로 보면 2022-11 부터 2026-06 사이 노출 상위 2분위의 22~25세 고용은 약 11% 줄었고, 노출 하위 3분위의 같은 연령대는 약 10% 늘었다
+- 수준으로 보면 2022-11 부터 2026-06 사이 22~25세 고용은 노출이 가장 높은 두 분위(5분위 중 위쪽 2개)에서 약 11% 줄었고, 나머지 세 분위에서 약 10% 늘었다
 - "no evidence of widespread, economy-wide job displacement" — 경제 전체에 걸친 광범위한 일자리 대체의 증거는 없다
 
-### 13·16·19% 는 정의가 다른 수치다
+### 13%·16% 와 19% 는 정의가 다른 수치다
 
 헤드라인 수치가 판마다 바뀌었다. 논문의 설명은 이렇다. 초기 판은 기업 수준 충격을 통제한 회귀 추정치를 앞세웠고(2025-07 데이터에서 13%, 2025-09 데이터에서 16%), 이 판은 모델링 선택이 필요 없는 단순 기술적 격차를 앞세운다.
 
@@ -101,9 +132,9 @@ Brynjolfsson, Chandar, Chen 의 [Canaries in the Coal Mine?](https://digitalecon
 | 2025-07 | 15% | 단순 기술적 격차 |
 | 2026-06 | 19% | 단순 기술적 격차 |
 
-13%, 16%, 19% 를 한 줄로 이어 쓰면 정의가 다른 수치를 잇게 된다. **같은 기준으로 비교할 수 있는 것은 15%(2025-07 데이터)에서 19%(2026-06 데이터)다.** 2025-11 판의 원문 URL 을 요청하니 2026-08 판과 같은 파일이 와서, 이전 판 수치는 2026-08 판의 서술로만 확인했다.
+13%, 16%, 19% 를 한 줄로 이어 쓰면 정의가 다른 수치를 잇게 된다. **회귀 추정은 13%와 16%끼리, 단순 격차는 15%와 19%끼리만 비교한다.** 2025-07 데이터부터 2026-06 데이터까지의 변화를 말하려면 15%에서 19%를 쓴다. 2025-11 판의 원문 URL 을 요청하니 2026-08 판과 같은 파일이 와서, 이전 판 수치는 2026-08 판의 서술로만 확인했다.
 
-회귀 추정이 데이터 처리에 민감하다는 것은 논문 부록 L 에도 있다. 2025-08 판의 가장 노출된 5분위 추정치는 -11.7 log points(로그 척도의 변화량, p=0.02)였는데, 같은 필터를 현재 데이터에 적용하면 -5.3 log points(p=0.26)로 줄고 "no longer statistically significant" 가 된다.
+회귀 추정이 데이터 처리에 민감하다는 것은 논문 부록 L 에도 있다. 2025-08 판의 가장 노출된 5분위 추정치는 -11.7 log points(로그 척도의 변화량, p=0.02)였는데, 같은 필터를 현재 데이터에 적용하면 -5.3 log points(p=0.26)로 줄고 "no longer statistically significant" 가 된다. 같은 조건에서 두 번째로 노출이 높은 분위는 -10.5(p=0.02)에서 -12.8 log points(p=0.02)로 유의한 채 남았다.
 
 ### 저자들이 적은 한계
 
@@ -128,11 +159,11 @@ Google Cloud 가 운영하는 DORA 연구 프로그램의 [2025 보고서 페이
 
 이 결론대로라면 "적은 인원으로 높은 성과"가 AI 효과인지 그 조직이 원래 가진 강점인지는 도입 전 상태와 비교해야 갈린다. 앞의 사례들에는 도입 전 비교 수치가 열어본 자료 안에 없다.
 
-## 내 관찰 — 검토 없이 입력으로 쓰는 사람이 생기면 방식이 바뀐다
+## 내 기준으로 보면 자료에 빠진 것이 있다
 
-내가 쓴 [AI 자동화가 일하는 방식을 바꿨는지 판단하는 기준](/AI/Claude/도구인가-일하는-방식이-바뀐-것인가.html)에서, 도구와 일하는 방식의 변화를 가른 것은 기능의 양이 아니었다. **그 결과물을 믿고 자기 일을 시작하는 두 번째 사람이 생기는 순간**이었다. 그 사람이 검토하지 않고 다음 단계로 넘어가면 결과물은 참고 자료가 아니라 입력이 된다. 내 경우 두 번째 사람은 밤사이 루프가 고친 코드 위에서 작업을 시작하는 다음 날 아침의 나였다.
+나는 자동화를 [껐을 때 그동안의 판단을 이어받을 수 있는가](/AI/Claude/도구인가-일하는-방식이-바뀐-것인가.html)로 나눈다. 이어받을 수 없으면 일하는 방식이 바뀐 것이다. 결과물을 검토하지 않고 자기 일의 입력으로 쓰는 사람이 생겼다면 그쪽으로 넘어갔다는 징후다. 자동매매 루프 하나를 운영하며 세운 기준이라 조직에 맞는지는 확인하지 못했다.
 
-이 편의 사례에서 확인되는 것은 평가 설문, 충원 요청 절차, 계약직 사용 방침 같은 규칙의 변화다. 그 규칙 아래에서 AI 산출물을 누가 검토하고 누가 검토 없이 입력으로 쓰는지는 어느 자료에도 없다. 내 기준대로 읽으면 방식이 실제로 바뀌었는지는 인원수보다 그 지점에서 갈린다. 다만 이건 자동매매 루프 하나에서 나온 관찰이고, 조직에서 확인된 것이 아니다.
+이 편의 자료에는 평가 설문, 충원 요청 절차, 계약직 방침 같은 규칙만 나온다. AI 결과물을 누가 검토하는지는 어디에도 없다. 그래서 위 표의 마지막 질문을 넣었다.
 
 ## 그럼 사람 수는 줄어드나
 
@@ -152,24 +183,17 @@ Google Cloud 가 운영하는 DORA 연구 프로그램의 [2025 보고서 페이
 - Gamma 보도자료와 회사 블로그(HTTP 403), Midjourney 의 The Information 원 기사(404)
 - Base44 직원 수 — 8명(Wix 확인)이 근거이고, 6명이라고 쓴 매체가 있다는 검색 결과는 해당 기사를 열지 않아 확인하지 못했다
 - Stanford 2025-08·2025-11 판 원문 — 이전 판 수치는 2026-08 판의 서술로만 안다
-- Shopify 같은 페이지의 AI 에이전트 사용량·PR 머지 비율 수치 — 원문 인용을 받지 못해 쓰지 않았다
-- 원문을 열지 못한 조직 구성 비교 보고서와 분석가 보고서는 인용하지 않았다
-- 영문 인용은 조사 도구가 따옴표로 돌려준 문장이다. 긴 원문은 요약으로 받았으므로, 이 글의 문구를 다시 인용하려면 원문과 대조해야 한다
 
-Stanford 대시보드는 매달 갱신된다고 적혀 있다. 수치는 이 글을 읽는 시점에 바뀌었을 수 있다.
+Stanford 논문의 핵심 결과(AI 노출도별·연령별 고용)는 [Canaries Dashboard](https://digitaleconomy.stanford.edu/project/indicators/canaries-dashboard/)에서 매달 갱신된다. 이 글의 수치는 2026-08 판 기준이다.
 
 ## 정리
 
 - 기대치·절차의 변화는 Shopify(1차)와 Duolingo(2차 보도 기준)에서 확인된다. 그 뒤 채용이 실제로 줄었는지는 두 자료 모두 측정하지 않았다
 - 소규모 팀 고매출 수치는 직원 수와 매출을 1차로 함께 확인한 곳이 Cursor 하나다. 나머지는 대부분 자기 보고를 옮긴 보도이며 일부는 원출처가 불분명하고, Lovable 처럼 직원 수가 시점마다 달라진다
-- Stanford 지표는 노출 직군 청년층의 신규 채용 감소를 보여주지만 묘사적 지표다. 13%·16%·19% 는 정의가 다르고, 같은 기준으로는 15%에서 19%다
+- Stanford 지표는 노출 직군 청년층의 신규 채용 감소를 보여주지만 묘사적 지표다. 13%·16% 는 회귀 추정, 15%·19% 는 단순 격차라 서로 이어 쓰지 않는다
 - DORA 2025 는 AI 를 증폭기로 보고, 표본과 방법은 확인하지 못했다
 
-이런 주장을 만나면 세 가지를 먼저 본다.
-
-- 누가 어느 시점에 말했나 — 회사 1차 문서, 언론 재인용, 익명 소스는 등급이 다르다
-- 수치에 측정 방법이 있나 — 없으면 검증되지 않은 주장으로 읽고, 회사가 직접 낸 수치인지도 구분한다
-- 인과인가 묘사인가 — 원인이 AI 라는 문장은 저자가 그렇게 적었을 때만 옮긴다
+앞의 세 질문(누가, 언제, 어떻게)에 연구 자료라면 하나를 더한다. **인과인가 묘사인가.** 원인이 AI 라는 문장은 저자가 그렇게 적었을 때만 옮긴다.
 
 ### 연재 목록
 

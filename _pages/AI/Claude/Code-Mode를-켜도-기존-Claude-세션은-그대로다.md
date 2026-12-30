@@ -10,7 +10,7 @@ tags:
   - 에이전트 세션 관리
 
 date: 2026-12-09
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 ---
 ## 결론부터
 
@@ -57,7 +57,11 @@ Code Mode (experimental) is on · this session can be resumed only with Code Mod
 Code Mode (experimental) will be on after you quit and start Claude Code again the same way. This session uses the ordinary tools.
 ```
 
-`Code Mode (experimental) isn't available` 로 시작하면 요구 조건이 맞지 않는 것이다. 이유가 같은 줄에 나오고 `/status` 에서도 볼 수 있다. 문서의 요구 조건은 버전 2.1.323 이상, 지원 모델, 네이티브 설치 등이다.
+`Code Mode (experimental) isn't available` 로 시작하면 요구 조건이 맞지 않는 것이다. 이유가 같은 줄에 나오고 `/status` 에서도 볼 수 있다. 자주 걸리는 요구 조건은 아래와 같다([전체 목록](https://code.claude.com/docs/en/code-mode#requirements), 2026-12-30 확인).
+
+- **실행 위치** — 터미널에서 연 대화형 `claude` 세션이어야 한다. VS Code 패널, 데스크톱 앱, 클라우드 세션에서는 켜지지 않는다
+- **버전** — 2.1.323 이상. Amazon Bedrock 같은 클라우드 제공자를 거치면 2.1.331 이상이 필요하고, 게이트웨이를 거치면 쓸 수 없다
+- **모델과 설치** — 지원 모델과 네이티브 설치본이 필요하다
 
 ## 겪은 일: 설정은 켜져 있는데 일반 모드인 세션이 있었다
 

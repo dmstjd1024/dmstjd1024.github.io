@@ -23,6 +23,7 @@ layout: default
     <p class="hero__links">
       <a href="https://github.com/dmstjd1024">GitHub</a>
       <a href="/글/">블로그 글</a>
+      <a href="mailto:{{ site.email }}">이메일</a>
     </p>
   </header>
 
@@ -431,8 +432,8 @@ layout: default
         <p class="sec__note">AI가 만든 결과는 따로 검토한 뒤 반영합니다.</p>
         <ul class="how__list">
           <li>
-            조직 재배정 엑셀 업로드 기능을 만들 때 AI가 쓴 명세를 <b>새 세션에서 다시 검토</b>하게 해,
-            빠진 조건을 코드 작성 전에 찾아 고쳤습니다.
+            조직 재배정 엑셀 업로드 기능을 만들 때 AI가 쓴 명세를 <b>코드 작성 전에 두 번 고쳐</b>,
+            기존 화면을 건드리는 구조를 없앴습니다. 구현 뒤 수정 6건의 원인도 추적했습니다.
           </li>
           <li>
             여러 에이전트로 메모리 누수 후보 51건을 찾고, 별도로 코드 경로를 확인해
@@ -445,7 +446,7 @@ layout: default
         </ul>
         <p class="case__src">
           <a href="/AI/Claude/무인-루프에서-완료-판정은-누가-하나.html">팀에서 쓰는 무인 코딩 루프의 완료 판정 구조</a>
-          <a href="/AI/Claude/ai에게-스펙을-쓰게-하고-자기검토를-시키고-구현하기.html">명세 작성과 검토를 분리한 과정</a>
+          <a href="/AI/Claude/ai에게-스펙을-쓰게-하고-자기검토를-시키고-구현하기.html">AI가 쓴 명세와 계획에서 고친 것과 놓친 것</a>
           <a href="/AI/Claude/에이전트-72개-메모리-누수-감사.html">메모리 누수 후보의 독립 검증</a>
           <a href="/AI/Claude/ai가-쓴-커밋-메시지가-거짓말을-했다.html">커밋 메시지와 실제 변경 내용의 불일치</a>
         </p>
