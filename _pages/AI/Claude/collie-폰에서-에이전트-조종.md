@@ -177,7 +177,14 @@ if (!this.cfg.vapidPublic || !this.cfg.vapidPrivate) {
 
 `tailscale status --json` 에 나오는 내 로그인 이름을 Collie 의 `.env` 에 넣고 다시 띄웠다. 파일만 고치면 도는 프로세스는 부팅 때 읽은 값을 계속 들고 있다.
 
-1.9.0 소스를 보면 `herdr plugin config-dir herdr.collie` 가 출력하는 폴더에 `.env` 가 있을 때는 그 파일을 읽고 `~/.config/collie/.env` 는 무시한다. 그 폴더를 먼저 보고, 있으면 그 파일을 고친다. `HERDR_PLUGIN_CONFIG_DIR` 환경변수가 설정돼 있으면 `.env` 가 있든 없든 그 값이 가리키는 폴더만 쓰므로, 그때는 거기에 만든다. 환경변수도 없고 그 폴더에 `.env` 도 없으면 `~/.config/collie/.env` 를 만든다.
+1.9.0 소스는 아래 순서로 폴더를 찾고, 먼저 맞은 곳의 `.env` 하나만 읽는다.
+
+1. `HERDR_PLUGIN_CONFIG_DIR` 환경변수가 가리키는 폴더. `.env` 가 없어도 여기로 정해진다
+2. `herdr plugin config-dir herdr.collie` 가 출력하는 폴더. `.env` 가 있을 때만
+3. `~/.config/herdr/plugins/config/herdr.collie`. `.env` 가 있을 때만
+4. `~/.config/collie`
+
+1번이면 그 폴더의 `.env` 를 고치거나 만든다. 아니면 2번과 3번에서 `.env` 를 찾아 고치고, 둘 다 없을 때만 `~/.config/collie/.env` 를 만든다. 앞 순서에 `.env` 가 있으면 뒤쪽 파일은 무시된다.
 
 ```bash
 COLLIE_TRUSTED_USER=<내-계정>@github
