@@ -8,6 +8,7 @@ categories:
 tags:
 
 date: 2026-12-30 05:04
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/lca_thumbnail.png"
 ---
 ## 결론부터
@@ -179,6 +180,8 @@ CREATE TABLE exchange (
 ```python
 def included(masses: list[float], limit: float) -> int:
     total, running = sum(masses), 0.0
+    if total <= 0:
+        raise ValueError("총질량이 0 이면 비율을 판정할 수 없다")
     for count, mass in enumerate(sorted(masses, reverse=True), start=1):
         running += mass
         if running / total >= limit - 1e-9:  # 실수 계산의 오차를 허용한다
@@ -245,7 +248,7 @@ WHERE id = ?;
 ```python
 assert included([50, 28, 15, 7], 0.8) == 3               # 93%
 assert included([50, 30, 20], 0.8) == 2                  # 정확히 80% 면 다음 항목은 넣지 않는다
-assert included([0.7, 0.2, 0.1], 0.9) == 2               # 실수 오차가 있어도 2개
+assert included([0.7, 0.2, 0.05, 0.05], 0.9) == 2        # 실수 오차가 있어도 2개
 assert included([500, 280, 150, 40, 20, 10], 0.95) == 4  # 앞의 재료 표: 고무까지
 ```
 

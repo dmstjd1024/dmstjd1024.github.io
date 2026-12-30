@@ -14,7 +14,7 @@ last_modified_at: 2026-12-30
 ---
 ## 한 줄로
 
-한국투자증권(KIS) API 에서 토큰은 발급되는데 계좌 조회나 주문이 아래 문구로 거절되면, 앱키 값이 아니라 **앱키와 계좌의 짝**을 의심한다.
+한국투자증권(KIS) API 에서 토큰은 발급되는데 계좌 조회나 주문이 아래 문구로 거절되면, 먼저 도메인·TR ID·계좌번호 형식을 보고, 맞다면 **앱키와 계좌의 짝**을 의심한다. 아래 스크립트가 주문 없이 이 단계까지 확인한다.
 
 ```text
 모의투자 처리계좌의 ID와 사용자정보가 상이하여 처리 불가능 합니다.
@@ -36,28 +36,56 @@ APTR0058 처리계좌의 ID와 사용자정보가 상이
 
 뒤의 두 오류는 이틀 뒤 실전 계좌에서 만났다. 과정은 [9편](/Develop/KIS-웹소켓이-26종목-중-3종목만-받아줬다.html)에 있다.
 
-## 토큰 발급 성공이 뜻하는 것
+## 주문 없이 짝을 확인하는 요청
 
-토큰이 나왔다면 앱키와 시크릿 값은 정상이다. **계좌가 맞는지는 아직 확인되지 않은 상태다.** 계좌번호는 조회나 주문을 호출할 때 처음 검사된다.
+토큰이 나왔다면 앱키와 시크릿 값은 정상이다. **계좌가 맞는지는 아직 확인되지 않은 상태다.** 계좌번호는 조회나 주문을 호출할 때 처음 검사된다. 그래서 토큰을 받은 뒤 매수가능조회를 한 번 부른다.
 
-그래서 확인 순서를 이렇게 나눈다.
+[공식 예제](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_psbl_order/inquire_psbl_order.py)를 줄인 것이다. KIS 서버에는 보내지 않았고, 응답을 흉내 낸 로컬 서버로 정상과 거절이 갈리는 것만 확인했다.
 
-1. 토큰 발급 — 앱키·시크릿 값 확인
-2. 잔고나 매수가능수량 조회 — 앱키와 계좌의 짝 확인
-3. 지정가 주문 후 취소 — 주문 권한 확인. 평일 장중에만 할 수 있다
+```python
+# check_account.py — 모의 앱키와 계좌의 짝을 매수가능조회로 확인한다. 주문은 내지 않는다
+import os
+import requests
 
-## 계좌번호 두 개를 넣어 본 결과
+BASE = "https://openapivts.koreainvestment.com:29443"   # 모의투자 도메인
+KEY = {"appkey": os.environ["KIS_APP_KEY"], "appsecret": os.environ["KIS_APP_SECRET"]}
+cano, product = os.environ["KIS_ACCOUNT"].split("-")    # 12345678-01 처럼 8자리-2자리
 
-모의 계좌번호 두 개를 차례로 넣었다.
+token = requests.post(f"{BASE}/oauth2/tokenP", timeout=10,
+                      json={"grant_type": "client_credentials", **KEY}).json()
+if "access_token" not in token:
+    raise SystemExit(f"토큰 발급 실패: {token}")
 
-- **홈페이지 모의투자 대회 계좌** — `INVALID_CHECK_ACNO` 로 거절됐다. 이 계좌는 API 앱키와 연결돼 있지 않았다
-- **API 신청 화면에 표시된 모의 계좌** — 계좌번호 검사는 지났지만 `ID와 사용자정보가 상이` 로 거절됐다
+body = requests.get(
+    f"{BASE}/uapi/domestic-stock/v1/trading/inquire-psbl-order", timeout=10,
+    headers={**KEY, "authorization": f"Bearer {token['access_token']}",
+             "tr_id": "VTTC8908R", "custtype": "P"},     # 실전은 TTTC8908R
+    params={"CANO": cano, "ACNT_PRDT_CD": product, "PDNO": "005930",
+            "ORD_UNPR": "55000", "ORD_DVSN": "01",       # 01 = 시장가
+            "CMA_EVLU_AMT_ICLD_YN": "N", "OVRS_ICLD_YN": "N"},
+).json()
+print(body.get("rt_cd"), body.get("msg_cd"), body.get("msg1"))   # 거절 사유가 여기 온다
+raise SystemExit(body.get("rt_cd") != "0")
+```
 
-앱에 연결된 모의 계좌번호는 [KIS Developers](https://apiportal.koreainvestment.com/intro) 에 로그인해 API 신청 화면에서 확인한다. 두 번째 계좌는 그 화면의 번호와 일치했다.
+```bash
+# KIS_APP_KEY, KIS_APP_SECRET, KIS_ACCOUNT 는 환경변수로 미리 넣는다
+python check_account.py
+```
+
+이 스크립트는 돌릴 때마다 토큰 발급을 요청한다. KIS [공식 저장소 README](https://github.com/koreainvestment/open-trading-api/blob/main/README.md)는 토큰 재발급이 1분당 1회라고 적는다. 값을 바꿔 다시 돌릴 때는 1분을 기다린다. 그 전에 돌려 나온 `토큰 발급 실패` 는 앱키 문제가 아니라 이 제한 때문일 수 있다.
+
+| 값 | 모의 | 실전 |
+|---|---|---|
+| 도메인 | `openapivts.koreainvestment.com:29443` | `openapi.koreainvestment.com:9443` |
+| 매수가능조회 TR ID | `VTTC8908R` | `TTTC8908R` |
+| 계좌번호 | 앞 8자리 `CANO`, 뒤 2자리 `ACNT_PRDT_CD` | 같다 |
+
+`rt_cd` 가 `"0"` 이면 앱키와 계좌의 짝이 맞는 것이고, 아니면 `msg1` 에 거절 사유가 온다. 조회가 통과해도 주문까지 된다는 뜻은 아니다. 주문 권한은 평일 장중에 지정가 주문을 내고 취소해 확인한다.
 
 ## 계좌가 맞는데도 거절될 때
 
-첫날 남긴 원인 후보는 두 가지다.
+위 요청의 값이 모두 맞는데도 거절되면 아래 둘을 본다. 첫날 남긴 원인 후보다. 앱에 연결된 모의 계좌번호는 [KIS Developers](https://apiportal.koreainvestment.com/intro) 의 API 신청 화면에서 확인한다. 홈페이지 모의투자 대회 계좌는 API 앱키와 연결돼 있지 않았다.
 
 - **앱키가 다른 신청에서 나온 키다** — 신청 화면에서 앱키를 복사해 설정 파일의 값과 앞자리를 대조한다. 모의 계좌를 여러 번 신청했다면 옛 키가 남아 있을 수 있다
 - **신청이 아직 반영되지 않았다** — 신청한 날이 토요일이었다. 반영에 시간이 걸리는지는 확인하지 못했다

@@ -8,6 +8,7 @@ categories:
 tags:
 
 date: 2026-12-30 05:08
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/lca_thumbnail.png"
 ---
 ## 결론부터
@@ -180,7 +181,7 @@ f 가 무엇이든 `A s = f` 의 답이 하나로 정해지려면 A 는 행과 �
 
 두 단계마다 모자란 양이 5분의 1로 줄어든다. 전기 1 kWh 에 강철 0.1 kg 이 들고 그 강철에 다시 전기 0.2 kWh 가 들어, 순환을 한 바퀴 돌 때 0.2배가 되기 때문이다.
 
-급수가 수렴하고 투입, 배출, 특성화 인자가 모두 0 이상이면 도중에 멈춘 값은 정답을 넘지 않는다. 프로그램에서 무한 반복을 막으려고 이미 지나온 공정을 건너뛰어도 마찬가지로 모자란다. 이 예제에서는 1,989.6 에서 멈춰 19.2% 적게 나온다.
+급수가 수렴하고 투입, 배출, 특성화 인자가 모두 0 이상이면 도중에 멈춘 값은 정답을 넘지 않는다. 프로그램에서 무한 반복을 막으려고 현재 경로에서 이미 지나온 공정을 건너뛰어도 마찬가지로 모자란다. 이 예제에서는 1,989.6 에서 멈춰 19.2% 적게 나온다.
 
 수렴에는 조건이 있다. 한 바퀴 돌 때의 배수가 1보다 작아야 한다. 발전 1회에 드는 강철을 100 kg 대신 다른 값으로 바꾸면 이렇다.
 
@@ -236,7 +237,7 @@ f 가 무엇이든 `A s = f` 의 답이 하나로 정해지려면 A 는 행과 �
 - 맥락: 경계([2편](/LCA/LCA-기능단위-기준흐름-시스템-경계.html) 결정 2)와 할당 기준([5편](/LCA/LCA-공동제품과-반제품의-할당.html) 결정 1)을 바꿀 때마다 행렬이 달라진다. 행렬에는 이 연구에 속하고 경계에 넣은 단계의 공정만 들어간다
 - 결정: 교환을 읽는 `load_rows`, A 와 B 를 만드는 `matrices`, 풀어서 `run_emission` 에 저장하는 `calculate` 로 나눈다. `load_rows` 는 2편의 `study_process` 와 `boundary_item` 에서 연구에 속한 공정과 경계를 읽고, 상태가 known 인 교환만 3편의 단위 환산 함수 `convert` 로 기준 단위로 바꾼다. 같은 실행을 다시 계산하면 먼저 지우므로 값이 쌓이지 않는다
 
-세 함수를 옮긴 코드다.
+세 함수와, 이 실행이 고른 할당 기준의 계수를 읽는 `load_shares` 다. `convert` 는 [3편](/LCA/LCA-목록분석의-단위공정-흐름-단위-환산.html) 결정 2 의 함수이고, 조회하는 표는 [10편](/LCA/LCA-정밀검토-환경성적표지-EU-규제.html)의 "연재의 표를 만드는 순서" 로 먼저 만든다.
 
 ```python
 import numpy as np
@@ -246,9 +247,14 @@ def load_rows(db, run_id):
              FROM run r JOIN study_process sp ON sp.study_id = r.study_id
              JOIN boundary_item b ON b.study_id = sp.study_id AND b.stage = sp.stage AND b.included = 1
              JOIN exchange e ON e.process_id = sp.process_id JOIN flow f ON f.id = e.flow_id
-             WHERE r.id = ? AND e.status = 'known'"""
+             WHERE r.id = ? AND e.status = 'known' ORDER BY e.id"""
     return [(i, p, f, d, convert(db, amount, unit, base), kind)
             for i, p, f, d, amount, unit, base, kind in db.execute(sql, (run_id,))]
+
+def load_shares(db, run_id):
+    sql = """SELECT a.process_id, a.flow_id, a.factor
+             FROM run r JOIN allocation_factor a ON a.scheme_id = r.scheme_id WHERE r.id = ?"""
+    return {(p, f): factor for p, f, factor in db.execute(sql, (run_id,))}
 
 def matrices(rows, shares):                              # shares: {(공정, 제품): 할당 계수}
     outputs = [(p, f) for _, p, f, d, _, kind in rows if kind == "product" and d == "out"]
@@ -299,7 +305,7 @@ def calculate(db, run_id):
 
 `matrices` 의 마지막 검사는 값이 있는 교환을 가졌는데 만드는 제품이 없는 공정을 찾는다. 그런 공정은 열이 없어 배출이 합계에서 빠지기 때문이다([5편](/LCA/LCA-공동제품과-반제품의-할당.html) 결정 3 의 폐기물 처리).
 
-코드에서 두 부분은 줄였다. `load_shares` 는 이 실행이 고른 할당 방식의 계수를 5편의 `allocation_factor` 에서 읽는 조회이고, 모르는 항목 수를 `run` 에 남기는 갱신은 [4편](/LCA/LCA-제외-기준과-빠진-데이터-처리.html)에서 다룬다. `load_rows` 와 `matrices` 사이에는 6편과 9편에서 한 줄씩 더한다.
+모르는 항목 수를 `run` 에 남기는 갱신은 코드에서 뺐고 [4편](/LCA/LCA-제외-기준과-빠진-데이터-처리.html)에서 다룬다. `load_rows` 와 `matrices` 사이에는 6편과 9편에서 한 줄씩 더한다.
 
 만드는 양을 양수, 쓰는 양을 음수로 넣는 것은 A 의 규칙이다. B 에는 자연에서 들어온 것과 나간 것을 모두 0 이상의 값으로 넣는다. CO₂ 흡수처럼 빼야 하는 것을 다루는 방법은 [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html) 결정 4 에 있다.
 
@@ -355,7 +361,7 @@ API 와 화면은 만들지 않은 제안이다. 큐로 쓰는 `run`, `run_group
 
 ### 물병 예제로 확인한다
 
-질량 할당으로 실행하면 앞의 3행 3열에 슬래그의 행과 열이 더해져 4행 4열이 된다. 슬래그 열에는 전기 −500 kWh 와 슬래그 250 kg 이 들어간다. 답은 s = (2, 0.5, 0, 1), 배출은 CO₂ 1,900 kg 과 메탄 20 kg 이다. 슬래그의 0 을 빼면 앞에서 구한 답과 같다. 지표는 [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html)의 조회로 구했다.
+질량 할당으로 실행하면 앞의 3행 3열에 슬래그의 행과 열이 더해져 4행 4열이 된다. 슬래그 열에는 전기 −500 kWh 와 슬래그 250 kg 이 들어간다. 답은 발전(전기) 2, 제강(강철) 0.5, 제강(슬래그) 0, 물병 제조 1 이고, 배출은 CO₂ 1,900 kg 과 메탄 20 kg 이다. 슬래그의 0 을 빼면 앞에서 구한 답과 같다. 지표는 [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html)의 조회로 구했다.
 
 | 시험 | 결과 |
 |---|---|
@@ -368,7 +374,26 @@ API 와 화면은 만들지 않은 제안이다. 큐로 쓰는 `run`, `run_group
 
 ### PostgreSQL 로 확인한다
 
-결정 4 의 잠금은 SQLite 에 없어 시험용 PostgreSQL 16 에서 확인했다. 한 건짜리 실행은 이렇게 잡는다. 묶음은 두 곳의 `run` 을 `run_group` 으로 바꾸고 `group_id IS NULL` 조건을 뺀다.
+결정 4 의 잠금은 SQLite 에 없어 시험용 PostgreSQL 16 에서 확인했다. `run` 에는 이런 열을 더한다. `run_group` 에도 `group_id` 를 뺀 같은 열을 둔다. `started_at` 은 오래 멈춘 일을 대기로 되돌릴 때 본다.
+
+```sql
+BEGIN;
+ALTER TABLE run
+  ADD COLUMN group_id   INTEGER REFERENCES run_group(id),  -- 한 건짜리 실행은 비운다
+  ADD COLUMN status     TEXT NOT NULL DEFAULT 'queued'
+                        CHECK (status IN ('queued', 'running', 'done', 'failed')),
+  ADD COLUMN error      TEXT,                              -- 실패 이유
+  ADD COLUMN attempt    INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN started_at TIMESTAMPTZ;
+-- 이미 계산한 실행은 끝남으로 둔다
+UPDATE run SET status = 'done'
+WHERE unknown_count IS NOT NULL OR id IN (SELECT run_id FROM run_emission);
+COMMIT;
+```
+
+열을 더하면 이미 있던 행도 모두 기본값 `queued` 가 된다. 그대로 두면 워커가 예전 실행을 다시 잡아 지금 입력으로 결과를 덮어쓴다. 그래서 같은 트랜잭션에서 상태를 바꾸고, 워커는 그 뒤에 켠다. 모르는 값만 있던 실행은 배출량 행이 없으므로, 계산 끝에 적는 `unknown_count` 도 함께 본다.
+
+한 건짜리 실행은 이렇게 잡는다. 묶음은 두 곳의 `run` 을 `run_group` 으로 바꾸고 `group_id IS NULL` 조건을 뺀다.
 
 ```sql
 UPDATE run SET status = 'running', attempt = attempt + 1, started_at = now()
@@ -379,14 +404,22 @@ WHERE id = (SELECT id FROM run
 RETURNING id, attempt;
 ```
 
+커밋한 뒤 계산할 트랜잭션을 새로 열고, 받은 `id` 와 `attempt` 로 자기 차례인지 먼저 확인한다.
+
+```sql
+SELECT 1 FROM run WHERE id = $1 AND status = 'running' AND attempt = $2 FOR UPDATE;
+```
+
+행이 없으면 아무것도 쓰지 않고 끝낸다. 있으면 같은 트랜잭션에서 배출량을 쓰고 `status` 를 `done` 으로 바꾼다.
+
 잠금이나 확인을 뺀 경우도 함께 돌려, 시험이 문제를 찾아내는지 봤다.
 
 | 시험 | 결과 |
 |---|---|
 | 워커 8개가 실행 300건을 나눠 계산(세 번 반복) | 두 번 잡힌 실행 0건, 합계 모두 정답 |
 | 같은 300건을 잠금 없이 | 33건이 두 번 잡혔고 33건의 합계가 틀렸다. 건수는 돌릴 때마다 다르다 |
-| 늦은 워커와 새 워커가 같은 실행을 계산, 시도 번호를 확인하지 않음 | 4,924.0. 정답 2,462.0 의 두 배다 |
-| 위와 같고 시도 번호를 확인함 | 2,462.0. 늦은 워커는 쓰지 않는다 |
+| 늦은 워커와 새 워커가 같은 실행을 계산, 위의 확인 조회를 통째로 뺌(행 잠금도 없음) | 4,924.0. 정답 2,462.0 의 두 배다 |
+| 위와 같고 확인 조회를 함 | 2,462.0. 늦은 워커는 쓰지 않는다 |
 | 묶음의 실행 6개를 두 워커가 `run` 행으로 잡음 | 서로 상대가 잠근 행을 기다리는 교착 상태가 되어 PostgreSQL 이 한쪽을 중단했다 |
 | 같은 묶음을 `run_group` 행으로 잡음 | 한 워커가 6개를 모두 잡는다 |
 | 워커 하나가 일을 잡은 직후 죽음 | 2초 뒤 대기로 되돌리자 다른 워커가 끝냈다. 2초는 시험용 값이다 |
@@ -404,7 +437,7 @@ RETURNING id, attempt;
 | 모르는 값이 빠졌다 | 계산 끝 | `unknown_count` | [4편](/LCA/LCA-제외-기준과-빠진-데이터-처리.html) |
 | 할당 행을 일부만 넣었거나 만들지 않는 제품에 넣었다 | 계산 전 | 없음 | [5편](/LCA/LCA-공동제품과-반제품의-할당.html) |
 | 공동제품의 산출량을 고치고 `basis` 는 그대로 두었다 | 계산 전 | 없음 | [5편](/LCA/LCA-공동제품과-반제품의-할당.html), [9편](/LCA/LCA-기여도-민감도-데이터-품질-해석.html) |
-| 배경 연결을 빠뜨렸거나 이은 데이터셋에 배출 행이 없는데 같은 제품을 만드는 공정이 연구에 있다. 또는 다른 버전의 데이터셋을 이었다 | 계산 전 | 없음 | [6편](/LCA/LCA-LCI-데이터베이스와-재활용-처리-방식.html) |
+| 배경 연결을 빠뜨렸는데 같은 제품을 만드는 공정이 연구에 있다 | 계산 전 | 없음 | [6편](/LCA/LCA-LCI-데이터베이스와-재활용-처리-방식.html) |
 | 계수가 없는 배출물이 있다 | 결과를 볼 때 | 계수가 없는 배출물 조회 | [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html) |
 | 흡수를 배출과 같은 흐름에 투입으로 넣었다 | 계산 전 | 없음 | [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html) |
 | 비어 있거나 0 인 값에 배수를 걸었다 | 계산 전 | 없음 | [9편](/LCA/LCA-기여도-민감도-데이터-품질-해석.html) |

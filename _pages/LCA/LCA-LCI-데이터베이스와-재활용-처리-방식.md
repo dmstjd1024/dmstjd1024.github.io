@@ -8,6 +8,7 @@ categories:
 tags:
 
 date: 2026-12-30 05:06
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/lca_thumbnail.png"
 ---
 ## 결론부터
@@ -160,7 +161,7 @@ CFF 의 A 는 결과를 보고 고르는 값이 아니다. PEF 방법은 재활�
 - 맥락: 같은 데이터셋 코드도 데이터베이스의 버전과 시스템 모델에 따라 값이 다르다. 새 버전을 받은 뒤에도 예전 결과를 같은 값으로 다시 계산할 수 있어야 한다
 - 결정: 배경 데이터의 버전을 끝까지 구분한다
   - 데이터베이스와 데이터셋 — 데이터베이스는 이름, 버전, 시스템 모델의 조합으로 구분하고, 데이터셋은 데이터베이스 안의 코드로 구분한다(`UNIQUE (db_id, code)`)
-  - 연결 — 투입과 데이터셋을 잇는 `dataset_link` 도 연구와 버전마다 따로 두고, 지역·시간·기술이 맞는다고 본 근거(`reason`)를 반드시 적는다
+  - 연결 — 투입과 데이터셋을 잇는 `dataset_link` 도 연구와 버전마다 따로 두고, 지역·시간·기술이 맞는다고 본 근거(`reason`)를 반드시 적는다. 데이터셋을 `(dataset_id, db_id)` 짝으로 가리키므로 다른 버전의 데이터셋은 이을 수 없다
   - 실행 — 계산 실행을 저장하는 [1편](/LCA/LCA-전과정평가의-정의와-ISO-14040-네-단계.html) 결정 1 의 `run` 표에 어느 버전을 골랐는지 적는 `db_id` 열을 더한다. 이 열을 1편이 아니라 이 편에서 `ALTER TABLE` 로 더하는 것은, 외래 키(다른 표의 행을 가리키는 열) 검사를 켠 SQLite 연결에서는 외래 키가 가리키는 표가 없으면 `run` 에 행을 넣지 못하기 때문이다
 
 흐름(`flow`)과 교환(`exchange`)은 [3편](/LCA/LCA-목록분석의-단위공정-흐름-단위-환산.html)의 표다. 교환은 공정에 들어가거나 나온 것 하나를 적은 행이다. 아래는 배경 데이터를 담는 네 표와 `run` 에 더하는 열이다.
@@ -179,7 +180,8 @@ CREATE TABLE dataset (
   code     TEXT NOT NULL,
   flow_id  INTEGER NOT NULL REFERENCES flow(id),   -- 이 데이터셋이 1단위를 만드는 제품
   location TEXT NOT NULL,
-  UNIQUE (db_id, code)                             -- 같은 코드도 버전이 다르면 다른 행이다
+  UNIQUE (db_id, code),                            -- 같은 코드도 버전이 다르면 다른 행이다
+  UNIQUE (id, db_id)                               -- dataset_link 가 버전까지 함께 가리키게 한다
 );
 CREATE TABLE dataset_emission (
   dataset_id INTEGER NOT NULL REFERENCES dataset(id),
@@ -191,9 +193,10 @@ CREATE TABLE dataset_link (
   study_id    INTEGER NOT NULL REFERENCES study(id),        -- 연결은 연구마다 따로 한다
   exchange_id INTEGER NOT NULL REFERENCES exchange(id),
   db_id       INTEGER NOT NULL REFERENCES background_db(id),
-  dataset_id  INTEGER NOT NULL REFERENCES dataset(id),
+  dataset_id  INTEGER NOT NULL,
   reason      TEXT NOT NULL CHECK (TRIM(reason) <> ''),  -- 지역, 시간, 기술이 맞는다고 본 근거
-  PRIMARY KEY (study_id, exchange_id, db_id)
+  PRIMARY KEY (study_id, exchange_id, db_id),
+  FOREIGN KEY (dataset_id, db_id) REFERENCES dataset(id, db_id)  -- 다른 버전의 데이터셋을 막는다
 );
 ALTER TABLE run ADD COLUMN db_id INTEGER REFERENCES background_db(id);  -- 배경 데이터를 쓰지 않으면 비운다
 ```
@@ -224,7 +227,7 @@ ALTER TABLE run ADD COLUMN db_id INTEGER REFERENCES background_db(id);  -- 배�
 
 - 대가: 행이 배출물 수만큼 늘어난다. 지표값만 있는 데이터는 이 표에 넣지 않고 아래처럼 따로 다룬다
 
-공급사가 주는 제품 탄소발자국은 보통 지표값만 있다. 공급사와 값을 주고받는 규격인 [PACT](https://docs.carbon-transparency.org/tr/data-exchange-protocol/latest/) 는 선언단위당 kg CO₂e 와 계산에 쓴 IPCC 보고서의 판을 필수로 두고, 기체별 양은 싣지 않는다. 판을 적는 항목에는 AR6 처럼 보고서 번호만 들어가므로, 본문 값인지 정오표 값인지는 공급사에 따로 묻는다([7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html)). 이런 값은 배경 데이터가 아니라 공정 한 행으로 넣는다. 판 이름을 붙인 CO₂e 흐름을 하나 만들어 그 공정의 배출로 적고, 같은 판의 방법에만 계수 1 을 둔다. 아래는 공급사가 강철 1 kg 에 3.995 kg CO₂e 를 준 경우다(가상의 값).
+공급사가 주는 제품 탄소발자국은 보통 지표값만 있다. 공급사와 값을 주고받는 규격인 [PACT](https://docs.carbon-transparency.org/tr/data-exchange-protocol/latest/) 는 선언단위당 kg CO₂e 와 계산에 쓴 IPCC 보고서의 판을 필수로 두고, 기체별 양은 싣지 않는다. 판을 적는 항목에는 AR6 처럼 보고서 번호만 들어가므로, 본문 값인지 정오표 값인지는 공급사에 따로 묻는다([7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html)). 이런 값은 배경 데이터가 아니라 공정 한 행으로 넣는다. 판 이름을 붙인 CO₂e 흐름을 하나 만들어 그 공정의 배출로 적고, 같은 판의 방법에만 계수 1 을 둔다. 아래는 공급사가 강철 1 kg 에 3.995 kg CO₂e 를 준 경우다(가상의 값). 7편의 표에 본문 판 방법과 그 지표(2번)를 먼저 넣어 두어야 실행된다.
 
 ```sql
 INSERT INTO flow VALUES (11,'CO2e (AR6 GWP100 본문), 공급사','elementary','kg');
@@ -239,7 +242,7 @@ INSERT INTO exchange (id, process_id, flow_id, direction, amount, unit) VALUES
 ### 결정 3. 배경 데이터에 연결한 투입은 행렬에 넣지 않고 '사용량 × 1단위당 배출' 줄로 바꿔 계산에 끼운다
 
 - 맥락: 내 공정 표에 배경 공정까지 넣으면 직접 조사한 것과 가져온 것이 섞인다. 발전과 제강을 직접 입력한 연구에서 같은 투입을 배경 데이터에도 이으면 두 번 셀 수 있다
-- 결정: [8편](/LCA/LCA-행렬로-푸는-LCA-계산.html) 결정 2 의 `load_rows` 와 `matrices` 사이에서 `use_background` 가 연결한 투입 한 줄을 배출 줄들로 바꾼다. 데이터셋이 만드는 제품이 투입과 다르면 오류로 멈춘다. 배출 행이 하나도 없는 데이터셋은 이 검사를 거치지 않는다(정하지 않은 것)
+- 결정: [8편](/LCA/LCA-행렬로-푸는-LCA-계산.html) 결정 2 의 `load_rows` 와 `matrices` 사이에서 `use_background` 가 연결한 투입 한 줄을 배출 줄들로 바꾼다. 데이터셋이 만드는 제품이 투입과 다르면 오류로 멈춘다. 이은 데이터셋에 배출 행이 하나도 없어도 멈춘다
 
 `rows` 는 8편의 `load_rows` 가 읽은 교환이고, 양은 이미 흐름의 기준 단위로 바뀌어 있다. 아래 함수가 연결한 투입을 배출 줄로 바꾼다. 물병 제조의 전기 투입 1,000 kWh 한 줄은 CO₂ 825 kg 과 메탄 12.5 kg 두 줄이 된다.
 
@@ -248,7 +251,7 @@ def use_background(db, run_id, rows):
     sql = """SELECT d.flow_id, de.flow_id, de.amount
              FROM run r JOIN dataset_link l ON l.study_id = r.study_id AND l.db_id = r.db_id AND l.exchange_id = ?
              JOIN dataset d ON d.id = l.dataset_id
-             JOIN dataset_emission de ON de.dataset_id = d.id WHERE r.id = ?"""
+             LEFT JOIN dataset_emission de ON de.dataset_id = d.id WHERE r.id = ?"""
     result = []
     for row in rows:
         i, process, flow, direction, amount, _ = row
@@ -258,6 +261,8 @@ def use_background(db, run_id, rows):
         for product, emission, per_unit in linked:
             if product != flow or direction != "in":
                 raise ValueError(f"교환 {i} 가 투입이 아니거나 데이터셋의 제품과 다르다")
+            if emission is None:
+                raise ValueError(f"교환 {i} 에 이은 데이터셋에 배출 행이 없다")
             result.append((i, process, emission, "out", amount * per_unit, "elementary"))
     return result
 ```
@@ -306,7 +311,7 @@ def use_background(db, run_id, rows):
 | 물병 제조 | 2 | 2,337.0 |
 | 물병 제조 | 비움 | 오류: 흐름 1 를 만드는 공정이 없다 (흐름 1 은 전기) |
 
-버전 1 의 배출은 CO₂ 1,900 kg 과 메탄 20 kg 으로 1편의 목록과 같다. 버전 2 로 계산한 뒤 버전 1 로 다시 계산해도 2,462.0 이다. 전기 투입에 강철 데이터셋을 이으면 계산이 오류로 멈추고, 버전 1 에 같은 코드를 한 번 더 넣으면 저장이 거부된다.
+버전 1 의 배출은 CO₂ 1,900 kg 과 메탄 20 kg 으로 1편의 목록과 같다. 버전 2 로 계산한 뒤 버전 1 로 다시 계산해도 2,462.0 이다. 전기 투입에 강철 데이터셋이나 배출 행이 없는 데이터셋을 이으면 계산이 오류로 멈춘다. 버전 1 에 같은 코드를 한 번 더 넣거나, 버전 2 의 연결에 버전 1 의 데이터셋을 적으면 저장이 거부된다.
 
 연결이 다른 연구에 번지지 않는지도 본다. 세 공정을 모두 넣고 아무것도 잇지 않은 연구를 하나 더 만들고, 제강의 CO₂ 를 2,000 kg 에서 3,000 kg 으로 바꾼다.
 
@@ -315,7 +320,7 @@ def use_background(db, run_id, rows):
 | 연결하지 않은 연구 | 1 | 2,862.0. 직접 조사한 제강 값을 쓴다 |
 | 전기와 강철을 이은 연구 | 1 | 2,462.0. 배경 데이터를 쓴다 |
 
-공급사 강철은 물병 제조의 전기만 버전 1 에 잇고 두 방법으로 계산했다.
+공급사 강철은 물병 제조와 공급사 강철 두 공정만 넣은 연구로 확인한다. 전기만 버전 1 에 잇고 두 방법으로 계산했다.
 
 | 방법 | 합계 (kg CO₂e) | 계수가 없는 배출물 |
 |---|---|---|
@@ -324,7 +329,7 @@ def use_background(db, run_id, rows):
 
 ### 정하지 않은 것
 
-- 잘못된 연결을 모두 막기 — 발전과 제강까지 입력한 연구에서 강철의 연결을 빠뜨리면 오류 없이 입력한 제강 공정으로 계산한다. 연결했어도 그 데이터셋에 배출 행이 하나도 없으면 마찬가지다. 연결의 `db_id` 와 데이터셋의 `db_id` 가 달라도 저장되고, 버전 2 를 고른 실행이 버전 1 의 값을 쓴다. 계산 전에 이런 경우를 찾는 조회가 더 필요하다
+- 빠뜨린 연결 찾기 — 발전과 제강까지 입력한 연구에서 강철의 연결을 빠뜨리면 오류 없이 입력한 제강 공정으로 계산한다. 계산 전에 이런 투입을 찾는 조회가 더 필요하다
 - 데이터셋 안쪽 바꾸기 — 앞 공정이 쓴 전기를 재생에너지로 바꿔 보려면 배경 데이터도 단위공정으로 저장하고 8편 결정 1 처럼 전경과 함께 행렬로 풀어야 한다
 - 내 제품의 재활용 계산 — 배경 데이터에는 시스템 모델의 규칙이 이미 적용돼 있지만, 내 제품의 재활용률이나 CFF 의 A 를 넣을 자리는 없다. 재활용 처리 방식을 계산할 때 고르는 조건으로 더하고, 앞의 비교에 쓴 비율과 1 kg 당 배출을 입력으로 받아야 한다
 

@@ -16,10 +16,10 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 ## 전환 자체는 하루였다
 
 - 내용: JWT 기반 인증 → Redis 기반 Spring Session
-- 삭제: `JwtFilter`, `JwtProvider` 등 클래스 6개, 374줄
-- 커밋 하나로 종료
+- 삭제: `JwtFilter`, `JwtProvider` 등 JWT 관련 파일 7개, 325줄
+- 같은 날 커밋 두 개로 종료
 
-- 정작 내용이 있는 구간: 그다음 3주
+- 정작 내용이 있는 구간: 그다음 일주일
 - 이 글의 주제: 세션 전환 후 드러난 문제들
 
 ## (a) API 호출을 세션 갱신 신호로 쓰기
@@ -96,7 +96,7 @@ card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 
 ### 어떤 키를 지워야 하나
 
-사용자 이름으로 세션을 찾으려면 `RedisIndexedSessionRepository` 를 쓴다. Spring Boot 3 의 기본 저장소에는 이 인덱스가 없으므로 `spring.session.redis.repository-type=indexed` 를 켜야 한다. 이 저장소는 세션 하나를 [여러 키에 나눠 둔다](https://docs.spring.io/spring-session/reference/api.html). 기본 네임스페이스 기준이다.
+사용자 이름으로 세션을 찾으려면 `RedisIndexedSessionRepository` 를 쓴다. Spring Boot 3 의 기본 저장소에는 이 인덱스가 없으므로 `spring.session.redis.repository-type=indexed` 를 켜야 한다. 현재 문서(Spring Boot 4)의 속성 이름은 `spring.session.data.redis.repository-type` 이다. 이 저장소는 세션 하나를 [여러 키에 나눠 둔다](https://docs.spring.io/spring-session/reference/api.html). 기본 네임스페이스 기준이다.
 
 | 키 | 담긴 것 | 읽을 때 역직렬화 |
 |---|---|---|
@@ -192,4 +192,4 @@ JWT에서 세션으로 옮기는 건 흔히 "상태를 서버로 되가져오는
 - JWT — 검증이 자족적이라 이런 질문이 적음. 대신 무효화가 어려움
 - 세션 — 무효화가 쉬움. 대신 저장소가 단일 장애점, 직렬화가 배포와 결합, 갱신 정책을 직접 결정
 
-- 3주 동안 확인한 것: 어느 쪽이 낫다기보다 **비용이 나타나는 위치가 다르다**
+- 이 과정에서 확인한 것: 어느 쪽이 낫다기보다 **비용이 나타나는 위치가 다르다**

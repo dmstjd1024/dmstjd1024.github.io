@@ -69,11 +69,14 @@ ssh-keygen -lf ./authorized_keys
 접속할 때는 다른 키나 비밀번호가 대신 쓰이지 않게 막는다. `IdentitiesOnly` 만으로는 부족하다. `~/.ssh/config` 에 적힌 `IdentityFile` 은 그대로 함께 시도하고, 이미 열린 연결을 재사용하는 설정이 있으면 키를 확인하지 않고 붙는다.
 
 ```bash
+ssh-keygen -y -f ./my-key > /dev/null &&
 ssh -F /dev/null -i ./my-key \
   -o IdentitiesOnly=yes -o IdentityAgent=none \
   -o PreferredAuthentications=publickey \
   user@<서버 주소> true
 ```
+
+첫 줄은 개인키가 읽히는지 본다. `-i` 에 적은 파일이 없으면 `ssh` 는 경고만 내고 `~/.ssh` 의 기본 키들을 시도한다. 그 키로 붙으면 확인하려던 키가 통한 것처럼 보인다.
 
 `-F /dev/null` 은 SSH 설정 파일을 읽지 않게 한다. 설정에 적어 둔 별칭을 쓸 수 없으므로 실제 주소를 넣고, 기본 포트가 아니면 `-p` 로 지정한다.
 
@@ -83,9 +86,9 @@ ssh -F /dev/null -i ./my-key \
 
 | 키페어 | 콘솔 지문 | 로컬에서 같은 값을 만드는 명령 |
 |---|---|---|
-| RSA, AWS 가 생성 | SHA-1 | `openssl pkcs8 -in KEY -inform PEM -outform DER -topk8 -nocrypt \| openssl sha1 -c` |
-| RSA, import (PEM 형식) | MD5 | `openssl rsa -in KEY -pubout -outform DER \| openssl md5 -c` |
-| RSA, import (OpenSSH 형식) | MD5 | `ssh-keygen -ef KEY -m PEM \| openssl rsa -RSAPublicKey_in -outform DER \| openssl md5 -c` |
+| RSA, AWS 가 생성 | SHA-1 | `openssl pkcs8 -in KEY -inform PEM -outform DER -topk8 -nocrypt | openssl sha1 -c` |
+| RSA, import (PEM 형식) | MD5 | `openssl rsa -in KEY -pubout -outform DER | openssl md5 -c` |
+| RSA, import (OpenSSH 형식) | MD5 | `ssh-keygen -ef KEY -m PEM | openssl rsa -RSAPublicKey_in -outform DER | openssl md5 -c` |
 | ED25519 | SHA-256 | `ssh-keygen -lf KEY` |
 
 - PEM 과 OpenSSH 형식은 개인키 첫 줄로 가른다. `BEGIN OPENSSH PRIVATE KEY` 면 OpenSSH 형식이다

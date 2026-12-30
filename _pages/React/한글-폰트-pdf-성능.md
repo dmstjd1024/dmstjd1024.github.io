@@ -54,7 +54,7 @@ thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 
 - 전환된 목표: 텍스트 layout 고속화가 아니라 **텍스트 layout 자체를 제거**
 
-- 방식 — 화면에 이미 렌더링된 콕핏 DOM을 `html2canvas`로 캡처
+- 방식 — 화면에 이미 렌더링된 결과 리포트 DOM을 `html2canvas`로 캡처
 - 그다음 — 그 이미지를 `jsPDF`로 감싸 이미지 PDF 생성
 - 원리 — PDF 안에 텍스트 객체가 0개이므로 layout할 대상 자체가 없음
 
@@ -71,9 +71,10 @@ const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
   import('jspdf'),
 ]);
 
+// node: 캡처할 DOM 요소. 아래 훅에서는 captureRef.current
 const canvas = await html2canvas(node, {
   scale: CAPTURE_SCALE,
-  backgroundColor: TOSS_BG,
+  backgroundColor: '#ffffff', // 화면 배경색에 맞춘다
   useCORS: true,
   logging: false,
   ignoreElements: isSubPixelBackground, // 두 달 뒤에 넣었다. 아래 "CSS 를 다시 그리다 생긴 문제"
@@ -135,7 +136,7 @@ pdf.save('report.pdf');
 
 | 문제 | 고친 방법 |
 |---|---|
-| 카드가 두 장에 걸쳐 잘림 | 캡처할 때 카드의 위·아래 좌표를 함께 재고, 걸치는 카드는 통째로 다음 장으로 넘김 |
+| 카드가 두 장에 걸쳐 잘림 | 캡처할 때 카드의 위·아래 좌표를 함께 재고, 걸치는 카드는 통째로 다음 장으로 넘김. 페이지 맨 앞쪽에서 시작하는 카드는 예외 |
 | 한 장보다 긴 표는 넘길 곳이 없음 | 그 표만 행 경계로 자름 |
 | 표의 둘째 장부터 컬럼 이름이 없음 | 헤더 부분을 이미지에서 오려 이어지는 장 위에 다시 그림 |
 | 다음 장으로 넘긴 카드가 앞 장 아래에도 보임 | 전체 이미지를 밀어 그리지 않고, 장마다 그 구간만 오려서 그림 |
@@ -158,7 +159,11 @@ function pageCuts(blocks: Block[], imgH: number, pageH: number): number[] {
 }
 ```
 
-`pageH` 가 100이고 카드가 0~60, 60~130, 130~220 이면 고정 간격은 100과 200에서 자르고, 이 함수는 60과 130에서 자른다. 15% 조건이 없으면 나란히 놓인 카드들의 위쪽 좌표가 조금씩 다를 때 내용이 거의 없는 장이 줄줄이 생긴다. 각 장에는 `cuts[i]` 부터 다음 값까지만 오려 넣는다.
+`pageH` 가 100이고 카드가 0~60, 60~130, 130~220 이면 고정 간격은 100과 200에서 자르고, 이 함수는 60과 130에서 자른다. 15% 조건이 없으면 나란히 놓인 카드들의 위쪽 좌표가 조금씩 다를 때 내용이 거의 없는 장이 줄줄이 생긴다. 대신 페이지 앞쪽 15% 안에서 시작한 카드는 한 장에 들어가는 크기여도 잘릴 수 있다. 10~105 카드는 100에서 잘린다.
+
+나란히 놓인 카드의 높이가 다르면 옆 카드가 잘릴 수 있다. 왼쪽이 40~95, 오른쪽이 60~130 이면 60에서 자르므로 왼쪽 카드가 잘린다. 이때는 같은 줄의 카드를 40~130 한 블록으로 묶어 넘긴다.
+
+반환값은 각 장의 시작 위치다. 각 장에는 `cuts[i]` 부터 다음 값까지만 오려 넣고, 마지막 장은 `imgH` 까지 넣는다.
 
 ### CSS 를 다시 그리다 생긴 문제도 같이 고쳤다
 
@@ -191,7 +196,7 @@ function isSubPixelBackground(el: Element): boolean {
 
 ```ts
 const { pdfLoading, trigger, captureRef } = usePdfDownload();
-// <div ref={captureRef}> ...콕핏... </div>
+// <div ref={captureRef}> ...결과 리포트... </div>
 // <Button onClick={() => trigger(productName)} disabled={pdfLoading} />
 ```
 

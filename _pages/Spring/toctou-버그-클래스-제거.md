@@ -161,10 +161,13 @@ int markInstalling(@Param("id") String id);
 if (networkRepository.markInstalling(id) == 0) {
     return;
 }
-install(id);
+install(id);   // 실패하거나 예외가 나면 상태를 ERROR 로 바꾼다. 이유는 아래에 있다
 ```
 
 - DB가 UPDATE의 원자성을 보장 → 별도 락 불필요
+- 선점한 상태는 풀어 줘야 한다. 설치 도중 서버가 재시작되면 `INSTALLING` 이 그대로 남아, 다음 선점과 아래의 생성 검사를 계속 막는다
+  - 설치 실패 — 상태를 `ERROR` 로 바꾼다. `install` 이 예외를 던져도 바뀌게 한다
+  - 서버 재시작 — 앱이 뜰 때 진행 중 상태로 남은 네트워크를 찾아 실제 상태를 조회한다. 같은 날 뒤이은 수정에서 넣었고, 클러스터가 정상이면 완료로 바꾼다. 정상이 아니면 그대로 두고 사람이 처리한다
 
 **검증-저장 구간의 TOCTOU → 비관락**
 

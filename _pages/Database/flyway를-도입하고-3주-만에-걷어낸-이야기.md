@@ -1,7 +1,7 @@
 ---
 title:  "Flyway 제거 후 스키마 덤프로 로컬 DB 구성"
-subtitle: "Flyway 도입 22일 만에 사용을 중단하고 기준 환경의 스키마 덤프로 로컬 DB를 구성했다"
-description: "Flyway 도입 22일 만에 사용을 중단하고 기준 환경의 스키마 덤프로 로컬 DB를 구성했다"
+subtitle: "Flyway 를 도입 14일 뒤에 끄고 22일 뒤에 코드를 지웠다. 로컬 DB 는 기준 환경의 스키마 덤프로 구성했다"
+description: "Flyway 를 도입 14일 뒤에 끄고 22일 뒤에 코드를 지웠다. 로컬 DB 는 기준 환경의 스키마 덤프로 구성했다"
 categories:
   - Database
 tags:
@@ -18,7 +18,7 @@ last_modified_at: 2026-12-30
 - **기준점** — 기존 스키마가 어느 버전인지 [baseline](https://documentation.red-gate.com/fd/baselines-273973441.html) 으로 표시한다
 - **실행 순서** — 모듈이 여럿이어도 Flyway 인스턴스는 하나로 두고, `spring.flyway.locations` 에 [경로를 쉼표로 나열한다](https://docs.spring.io/spring-boot/how-to/data-initialization.html)
 
-우리는 모듈마다 인스턴스를 나눴다가 실행 순서가 깨졌다. 순서를 맞추는 코드를 직접 만들며 버티다가 22일 만에 걷어냈다.
+우리는 모듈마다 인스턴스를 나눴다가 실행 순서가 깨졌다. 순서를 맞추는 코드까지 직접 만들었지만, 같은 날 Flyway 실행을 껐다. 도입한 지 14일 만이다.
 
 ## 기존 DB 에 붙이는 최소 설정
 
@@ -44,12 +44,12 @@ spring:
 - baseline 은 기존 스키마가 `V1` 과 같은지 비교하지 않는다. 먼저 직접 확인한다
 - `baseline-on-migrate` 를 켜 두면 접속 주소를 잘못 적었을 때 엉뚱한 DB 에도 기준점을 찍는다. 기존 DB 에 한 번 적용한 뒤에는 끈다
 
-## 도입과 철수 사이 22일
+## 도입부터 삭제까지
 
 - 도입 — 2026년 5월 13일
-- 철수 — 6월 4일
-- 기간 — 22일
-- 그 사이 FlywayConfig — 221줄까지 성장 후 통째로 삭제
+- 모듈별 분리 — 5월 19일
+- 실행 중단 — 5월 27일. 설정 클래스를 `spring.flyway.enabled=true` 일 때만 켜지게 바꿨고, 기본값은 `false` 였다
+- 코드 삭제 — 6월 4일. 221줄까지 커진 FlywayConfig 를 지웠다
 
 ## 왜 도입했나
 
@@ -125,7 +125,8 @@ UPDATE orders SET code = old_code;
 
 - 발단 — 한 마이그레이션이 테이블을 `utf8mb4_unicode_ci`로 변환
 - 결과 — 다른 마이그레이션의 `UPDATE ... JOIN` 비교에서 1267 (Illegal mix of collations) 발생
-- 수습 — 다수(381개 컬럼)에 맞춰 소수(13개)를 변환하는 마이그레이션을 out-of-order 슬롯에 삽입
+- 처음 고른 방법 — 다수(381개 컬럼)에 맞춰 소수(13개)를 변환하는 마이그레이션을 추가
+- 최종 — 같은 날 그 마이그레이션을 지우고, 로컬 DB 의 기본 collation 을 `utf8mb4_unicode_ci` 로 바꿨다
 
 ### 4. FK 이름이 환경마다 달랐다
 
@@ -148,7 +149,7 @@ UPDATE orders SET code = old_code;
 
 ## 걷어낸 뒤
 
-철수 시점에 정리한 것:
+코드를 지운 날 정리한 것:
 
 - FlywayConfig 221줄 — 삭제
 - Gradle 의존성, yml 설정 — 주석 처리
@@ -167,15 +168,12 @@ UPDATE orders SET code = old_code;
 
 ### 스키마만 덤프해 빈 DB 에 넣는 방법
 
-당시 쓴 명령은 기록에 남아 있지 않다. 아래는 같은 일을 하는 일반 예시이고, MySQL 8.4 컨테이너에서 테이블·뷰·트리거·프로시저가 옮겨지고 행은 옮겨지지 않는 것을 확인했다.
+당시 쓴 명령은 기록에 남아 있지 않다. 아래는 같은 일을 하는 일반 예시이고, MySQL 8.4 컨테이너에서 테이블·뷰·트리거·프로시저가 옮겨지고 행은 옮겨지지 않는 것을 확인했다. 기준 DB 에서 구조만 뽑고, 덤프가 성공하면 로컬에 새 DB 를 만들어 넣는다. 같은 이름이 이미 있으면 생성이 실패하고 복원도 하지 않는다. 비밀번호는 `-p` 뒤에 붙이지 않고 물어볼 때 입력한다.
 
 ```bash
-# 1. 기준 DB 에서 구조만 뽑는다. 비밀번호는 -p 뒤에 붙이지 않고 물어볼 때 입력한다
 mysqldump -h <기준 DB> -u <계정> -p --no-data --routines --triggers \
   --single-transaction --skip-comments app > schema.sql &&
-
-# 2. 덤프가 성공하면 로컬에 새 DB 를 만들어 넣는다. 같은 이름이 이미 있으면 생성이 실패하고 복원도 하지 않는다
-mysql -u root -p -e 'CREATE DATABASE app_new' &&
+  mysql -u root -p -e 'CREATE DATABASE app_new' &&
   mysql -u root -p app_new < schema.sql
 ```
 
@@ -195,4 +193,4 @@ Flyway가 나쁜 도구여서가 아니다. **"멀티모듈 + 이미 존재하�
 
 - 신호 발생 시점: FlywayConfig에 커스텀 로직이 붙기 시작한 때 (모듈별 분리 시점)
 - 그때 했어야 할 질문: "이 도구가 이 구조에 맞는가"
-- 실제 선택: 문제가 생길 때마다 설정 클래스를 키우는 방향으로 3주 경과
+- 실제 선택: 모듈을 나눈 뒤 8일 동안 문제가 생길 때마다 설정 클래스를 키웠다

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 214" role="img" aria-labelledby="crd--schema-workaround-title" aria-describedby="crd--schema-workaround-desc">
-  <title id="crd--schema-workaround-title">오퍼레이터가 필수 필드 없이 상태값만 보내 API 서버가 거부하고, 배포 성공이 기록되지 않는 구조</title>
-  <desc id="crd--schema-workaround-desc">오퍼레이터가 필수 필드 없이 상태값만 보내 API 서버가 거부하고, 배포 성공이 기록되지 않는 구조</desc>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 240" role="img" aria-labelledby="crd--schema-workaround-title" aria-describedby="crd--schema-workaround-desc">
+  <title id="crd--schema-workaround-title">CRD 를 고치지 않으면 message 가 바뀌며 3회차까지 이어져 RUNNING 이 되고, 필수 필드를 풀면 2회차에서 바뀐 것이 없어 FAILED 로 멈춘다</title>
+  <desc id="crd--schema-workaround-desc">CRD 를 고치지 않으면 message 가 바뀌며 3회차까지 이어져 RUNNING 이 되고, 필수 필드를 풀면 2회차에서 바뀐 것이 없어 FAILED 로 멈춘다</desc>
 
   <defs>
     <marker id="crd--schema-workaround-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -8,27 +8,36 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="158" y="56" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="213" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오퍼레이터</text>
-  <text class="dg-s" x="213" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">status 갱신 시도</text>
-  <rect class="dg-item" x="284" y="56" width="137" height="52" rx="6"/>
-  <text class="dg-t" x="352" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">required 필드 누락</text>
-  <text class="dg-s" x="352" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">conditions · message</text>
-  <rect class="dg-item" x="437" y="56" width="124" height="52" rx="6"/>
-  <text class="dg-t" x="499" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">검증 거부</text>
-  <text class="dg-s" x="499" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">status 가 안 바뀐다</text>
-  <rect class="dg-item" x="121" y="122" width="230" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">성공이 기록되지 않는다</text>
-  <text class="dg-s" x="236" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파드는 떠 있는데 STATUS 는 다르다</text>
-  <rect class="dg-item" x="367" y="122" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="483" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CRD 의 required 를 푼다</text>
-  <text class="dg-s" x="483" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">버그가 고쳐진 버전에서는 되돌린다</text>
+  <rect class="dg-zone" x="16" y="24" width="688" height="92" rx="8"/>
+  <rect class="dg-mask" x="32" y="17" width="120" height="14" rx="2"/>
+  <text class="dg-s" x="38" y="27" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CRD 를 고치지 않음</text>
+  <rect class="dg-item" x="32" y="46" width="212" height="52" rx="6"/>
+  <text class="dg-t" x="138" y="68" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1회차 · FAILED</text>
+  <text class="dg-s" x="138" y="85" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Deployment 생성, message 에 거부 오류</text>
+  <path class="dg-arw" d="M244,72 H253" marker-end="url(#crd--schema-workaround-arw-w)"/>
+  <rect class="dg-item" x="254" y="46" width="212" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="68" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2회차 · FAILED</text>
+  <text class="dg-s" x="360" y="85" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Service 생성, message 가 지워짐</text>
+  <path class="dg-arw" d="M466,72 H475" marker-end="url(#crd--schema-workaround-arw-w)"/>
+  <rect class="dg-item" x="476" y="46" width="212" height="52" rx="6"/>
+  <text class="dg-t" x="582" y="68" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3회차 · RUNNING</text>
+  <text class="dg-s" x="582" y="85" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">변경이 있어 한 번 더 돈다</text>
+  <rect class="dg-zone" x="16" y="136" width="688" height="92" rx="8"/>
+  <rect class="dg-mask" x="32" y="129" width="120" height="14" rx="2"/>
+  <text class="dg-s" x="38" y="139" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">필수 필드를 푼 CRD</text>
+  <rect class="dg-item" x="32" y="158" width="212" height="52" rx="6"/>
+  <text class="dg-t" x="138" y="180" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1회차 · FAILED</text>
+  <text class="dg-s" x="138" y="197" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Deployment 생성, message 는 빔</text>
+  <path class="dg-arw" d="M244,184 H253" marker-end="url(#crd--schema-workaround-arw-w)"/>
+  <rect class="dg-item" x="254" y="158" width="212" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="180" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2회차 · FAILED</text>
+  <text class="dg-s" x="360" y="197" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Service 생성, 적은 내용이 같음</text>
+  <path class="dg-arw" d="M466,184 H475" marker-end="url(#crd--schema-workaround-arw-w)"/>
+  <rect class="dg-hl" x="476" y="158" width="212" height="52" rx="6"/>
+  <text class="dg-n" x="582" y="180" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FAILED 에서 멈춤</text>
+  <text class="dg-s" x="582" y="197" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">변경이 없어 다음 회차가 없다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 346" role="img" aria-labelledby="crd--schema-workaround-title" aria-describedby="crd--schema-workaround-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 530" role="img" aria-labelledby="crd--schema-workaround-title" aria-describedby="crd--schema-workaround-desc">
 
   <defs>
     <marker id="crd--schema-workaround-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -36,23 +45,32 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="298" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="48" y="56" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="103" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오퍼레이터</text>
-  <text class="dg-s" x="103" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">status 갱신 시도</text>
-  <rect class="dg-item" x="174" y="56" width="137" height="52" rx="6"/>
-  <text class="dg-t" x="242" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">required 필드 누락</text>
-  <text class="dg-s" x="242" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">conditions · message</text>
-  <rect class="dg-item" x="118" y="122" width="124" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">검증 거부</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">status 가 안 바뀐다</text>
-  <rect class="dg-item" x="65" y="188" width="230" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">성공이 기록되지 않는다</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파드는 떠 있는데 STATUS 는 다르다</text>
-  <rect class="dg-item" x="64" y="254" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CRD 의 required 를 푼다</text>
-  <text class="dg-s" x="180" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">버그가 고쳐진 버전에서는 되돌린다</text>
+  <rect class="dg-zone" x="24" y="24" width="312" height="236" rx="8"/>
+  <rect class="dg-mask" x="40" y="17" width="120" height="14" rx="2"/>
+  <text class="dg-s" x="46" y="27" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">CRD 를 고치지 않음</text>
+  <rect class="dg-item" x="60" y="44" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="66" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1회차 · FAILED</text>
+  <text class="dg-s" x="180" y="83" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Deployment 생성, message 에 거부 오류</text>
+  <path class="dg-arw" d="M180,96 V114" marker-end="url(#crd--schema-workaround-arw-n)"/>
+  <rect class="dg-item" x="60" y="116" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="138" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2회차 · FAILED</text>
+  <text class="dg-s" x="180" y="155" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Service 생성, message 가 지워짐</text>
+  <path class="dg-arw" d="M180,168 V186" marker-end="url(#crd--schema-workaround-arw-n)"/>
+  <rect class="dg-item" x="60" y="188" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3회차 · RUNNING</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">변경이 있어 한 번 더 돈다</text>
+  <rect class="dg-zone" x="24" y="280" width="312" height="236" rx="8"/>
+  <rect class="dg-mask" x="40" y="273" width="120" height="14" rx="2"/>
+  <text class="dg-s" x="46" y="283" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">필수 필드를 푼 CRD</text>
+  <rect class="dg-item" x="60" y="300" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="322" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1회차 · FAILED</text>
+  <text class="dg-s" x="180" y="339" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Deployment 생성, message 는 빔</text>
+  <path class="dg-arw" d="M180,352 V370" marker-end="url(#crd--schema-workaround-arw-n)"/>
+  <rect class="dg-item" x="60" y="372" width="240" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="394" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2회차 · FAILED</text>
+  <text class="dg-s" x="180" y="411" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Service 생성, 적은 내용이 같음</text>
+  <path class="dg-arw" d="M180,424 V442" marker-end="url(#crd--schema-workaround-arw-n)"/>
+  <rect class="dg-hl" x="60" y="444" width="240" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="466" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">FAILED 에서 멈춤</text>
+  <text class="dg-s" x="180" y="483" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">변경이 없어 다음 회차가 없다</text>
 </svg>

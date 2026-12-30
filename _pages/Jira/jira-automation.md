@@ -21,7 +21,7 @@ ORDER BY updated ASC
 
 `updated` 만 보면 댓글 하나에도 갱신돼서 놓친다. **상태가 언제 바뀌었는지는 `CHANGED` 로 묻는다.** 이 쿼리를 예약 자동화 규칙에 넣으면 매일 알림으로 받을 수 있다.
 
-JQL(Jira Query Language)은 이슈를 조건으로 거르는 검색 문법이다. 검색창을 **JQL** 모드로 바꾸면 직접 입력할 수 있다. Jira Cloud 를 기준으로 썼다.
+JQL(Jira Query Language)은 이슈를 조건으로 거르는 검색 문법이다. 검색창을 **JQL** 모드로 바꾸면 직접 입력할 수 있다. Jira Cloud 를 기준으로 썼다. 지금 [공식 문서](https://support.atlassian.com/cloud-automation/docs/jira-automation-triggers/)는 이슈를 *work item*, 자동화 규칙을 *flow*, 프로젝트를 *space* 로 부른다. 이 글은 익숙한 이슈·규칙·프로젝트로 쓴다.
 
 ## 기본 구조
 
@@ -141,8 +141,7 @@ assignee IN membersOf("backend-team") AND duedate >= startOfDay() AND duedate <=
 
 ## 자동화 규칙으로 만들기
 
-반복 작업은 자동화(Automation) 규칙으로 옮긴다. 메뉴 이름은 Jira 버전에 따라 조금씩 다르다.
-
+반복 작업은 자동화(Automation) 규칙으로 옮긴다. 프로젝트 설정의 *Automation* 에서 [*Create flow*](https://support.atlassian.com/cloud-automation/docs/create-and-edit-jira-automation-rules/) 로 만든다.
 ### 규칙의 3단 구조
 
 <div class="diagram" role="img" aria-label="자동화 규칙이 트리거, 조건, 액션 세 단계로 흐르는 구조">
@@ -160,12 +159,12 @@ assignee IN membersOf("backend-team") AND duedate >= startOfDay() AND duedate <=
 
 | 트리거 | 언제 실행되나 |
 |---|---|
-| 이슈 생성됨(Issue created) | 새 이슈가 만들어질 때 |
-| 이슈 전환됨(Issue transitioned) | 상태가 바뀔 때 |
+| 이슈 생성됨(Work item created) | 새 이슈가 만들어질 때 |
+| 이슈 전환됨(Work item transitioned) | 상태가 바뀔 때 |
 | 필드 값 변경됨(Field value changed) | 특정 필드가 수정될 때 |
 | 예약(Scheduled) | 정해진 시각·주기마다 |
-| 이슈에 댓글 달림 | 댓글이 추가될 때 |
-| 수동 트리거(Manual) | 사용자가 버튼을 눌렀을 때 |
+| 이슈에 댓글 달림(Work item commented) | 댓글이 추가될 때 |
+| 수동 트리거(Manual trigger from work item) | 사용자가 버튼을 눌렀을 때 |
 
 **예약 트리거**는 JQL과 함께 쓴다. "매일 9시에 이 JQL에 걸리는 이슈들에 대해 실행" 형태다.
 

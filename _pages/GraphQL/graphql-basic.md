@@ -299,7 +299,51 @@ public class UserController {
 - `id`, `name`, `title` 처럼 객체에 이미 있는 필드는 리졸버를 안 짜도 된다. 게터나 record 접근자로 자동 매핑된다
 
 ## 3. 확인하기
-예제를 Spring Boot 3.5.6 에서 띄우고 `curl` 로 보낸 요청과 응답이다. 저장소는 메모리 목록으로 대신했다. 위 코드의 `user.id()` 가 record 접근자다. 일반 클래스라면 `getId()` 로 바꾼다.
+예제를 Spring Boot 3.5.6 에서 띄우고 `curl` 로 보낸 요청과 응답이다. 저장소는 아래처럼 메모리 목록으로 대신했다. 위 코드의 `user.id()` 가 record 접근자다. 일반 클래스라면 `getId()` 로 바꾼다.
+
+```java
+@Service
+public class UserService {
+    private final List<User> users =
+        List.of(new User("1", "kim"), new User("2", "lee"), new User("3", "park"));
+
+    public User findById(String id) {
+        return users.stream().filter(u -> u.id().equals(id)).findFirst().orElse(null);
+    }
+
+    public List<User> findAll() {
+        System.out.println("QUERY findAllUsers()");
+        return users;
+    }
+}
+```
+
+```java
+@Service
+public class PostService {
+    private final List<Post> posts = new CopyOnWriteArrayList<>(List.of(
+        new Post("1", "첫 글", "본문", "1"),
+        new Post("2", "둘째 글", "본문", "1"),
+        new Post("3", "셋째 글", "본문", "2")));
+
+    public List<Post> findByUserId(String userId) {
+        System.out.println("QUERY findByUserId(" + userId + ")");
+        return posts.stream().filter(p -> p.userId().equals(userId)).toList();
+    }
+
+    public List<Post> findByUserIdIn(List<String> userIds) {
+        System.out.println("QUERY findByUserIdIn(" + userIds + ")");
+        return posts.stream().filter(p -> userIds.contains(p.userId())).toList();
+    }
+
+    // 로그인 기능이 없는 예제라 작성자는 1번 사용자로 고정했다
+    public Post create(String title, String content) {
+        Post post = new Post(UUID.randomUUID().toString(), title, content, "1");
+        posts.add(post);
+        return post;
+    }
+}
+```
 
 ```bash
 curl -s localhost:8080/graphql -H 'Content-Type: application/json' \
@@ -387,9 +431,34 @@ query {
   user(id: "1") { posts { author { posts { author { posts { ... } } } } } }
 }
 ```
+- 위 쿼리는 [처음 본 스키마](#스키마와-타입)처럼 `Post.author` 가 있을 때의 예다. Spring 예제의 `Post` 에는 `author` 가 없어 깊이를 재기 전에 검증 오류가 난다
 - 서로를 참조하는 타입에서는 매우 깊게 중첩한 유한 쿼리를 만들 수 있다. 실제 쿼리가 무한한 것은 아니며, 위 `...`는 중첩 생략을 나타낸 의사 코드다
-- 그래서 **최대 깊이(depth)** 와 **복잡도(complexity)** 제한을 걸어둔다. 스프링에서는 `MaxQueryDepthInstrumentation` 등을 등록한다
-- REST 에는 없던 종류의 보안 고려사항이다
+- 그래서 **최대 깊이(depth)** 와 **복잡도(complexity)** 제한을 걸어둔다. 스프링에서는 graphql-java 의 `MaxQueryDepthInstrumentation` 을 빈으로 등록하면 깊이가 제한된다. 복잡도 제한은 별도 클래스인 `MaxQueryComplexityInstrumentation` 이 맡고, 아래 예시에는 넣지 않았다
+
+```java
+@Configuration
+public class GraphQlLimitConfig {
+
+    // 깊이가 15를 넘는 쿼리는 리졸버를 부르기 전에 거부한다
+    @Bean
+    public MaxQueryDepthInstrumentation maxQueryDepth() {
+        return new MaxQueryDepthInstrumentation(15);
+    }
+}
+```
+
+- Spring 예제에서는 스키마를 조회하는 `__schema` 쿼리를 깊게 중첩해 확인했다. 아래 쿼리는 `__schema`, `types`, `ofType` 13개, `name` 을 합쳐 16단계다. 보내면 `maximum query depth exceeded 16 > 15` 오류가 오고, `ofType` 을 하나 빼면 통과한다
+
+```graphql
+{ __schema { types {
+  ofType { ofType { ofType { ofType { ofType { ofType { ofType {
+  ofType { ofType { ofType { ofType { ofType { ofType { name }
+  } } } } } }
+  } } } } } }
+} } }
+```
+
+- 너무 낮추면 GraphiQL 이 스키마를 읽지 못한다. 스키마를 읽는 쿼리부터 깊어서, 10 으로 두면 거부된다
 
 ## 에러 처리
 HTTP 상태 코드와 응답 본문의 errors를 함께 확인한다.

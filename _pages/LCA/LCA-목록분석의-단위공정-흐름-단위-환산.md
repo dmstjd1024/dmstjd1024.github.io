@@ -8,6 +8,7 @@ categories:
 tags:
 
 date: 2026-12-30 05:03
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/lca_thumbnail.png"
 ---
 ## 결론부터
@@ -150,7 +151,7 @@ ISO 14044 4.3.2.2 는 사용하는 단위의 목록을 만드는 일도 데이�
 | 산출 | 버린 불량품 | 적지 않음 | 14 kg |
 | 산출 ÷ 투입 | | 190 ÷ 204 = 93.1% | 204 ÷ 204 = 100% |
 
-처음 값에서는 14 kg 이 비었다. 불량품을 폐기물로 적지 않은 것이 원인이었다고 하자. 빠진 폐기물의 처리 배출도 함께 빠져 있었다는 뜻이다.
+처음 값에서는 14 kg 이 비었다. 불량품을 폐기물로 적지 않은 것이 원인이었다고 하자. 이럴 때는 폐기물의 처리 배출도 함께 빠졌는지 확인한다.
 
 질량수지를 볼 때 주의할 점이 두 가지 있다.
 
@@ -285,24 +286,42 @@ GROUP BY p.id;
 
 ### 물병 예제로 확인한다
 
-앞의 공정 표를 네 표에 넣는다. 넣는 `INSERT` 문은 싣지 않았고, 뒤 편에서도 쓰는 번호만 적는다.
+앞의 공정 표를 네 표에 넣는다. 단위는 이렇게 넣는다.
 
-- 흐름 — 1 전기, 2 강철, 3 물병, 4 슬래그, 5 CO₂, 6 화석 메탄
-- 공정 — 1 발전, 2 제강, 3 물병 제조
-- 교환 — 모두 12행이다. 1~4번이 발전, 5~8번이 제강, 9~12번이 물병 제조다
+```sql
+INSERT INTO unit VALUES
+  ('kg','mass',1), ('t','mass',1000), ('kWh','energy',1), ('MWh','energy',1000), ('MJ','energy',1.0/3.6),
+  ('m³','volume',1), ('L','volume',0.001), ('Nm³','gas_volume_0c_1atm',1),
+  ('t·km','transport',1), ('ea','count',1), ('kg_treated','waste_treatment',1);
+```
 
-`exchange` 에 들어가는 제강의 네 행은 이렇다. 공정과 흐름 칸에는 실제로 이름 대신 번호가 들어간다.
+나머지 세 표는 이렇게 넣는다. 번호는 뒤 편에서도 그대로 쓴다. 값이 모두 가상이라 사업장과 기간도 예로 정했고 `source` 는 `estimated` 로 적었다.
 
-| id | 공정 | 흐름 | 방향 (`direction`) | 양 (`amount`) | 단위 (`unit`) |
-|---|---|---|---|---|---|
-| 5 | 제강 | 강철 | out | 1 | t |
-| 6 | 제강 | 슬래그 | out | 250 | kg |
-| 7 | 제강 | 전기 | in | 2.5 | MWh |
-| 8 | 제강 | CO₂ | out | 2,000 | kg |
+```sql
+INSERT INTO flow VALUES
+  (1,'전기','product','kWh'), (2,'강철','product','kg'), (3,'물병','product','ea'),
+  (4,'슬래그','product','kg'), (5,'CO₂','elementary','kg'), (6,'CH4, 화석','elementary','kg');
+INSERT INTO process VALUES
+  (1,'발전','가상 공장','2025-01-01','2025-12-31'),
+  (2,'제강','가상 공장','2025-01-01','2025-12-31'),
+  (3,'물병 제조','가상 공장','2025-01-01','2025-12-31');
+INSERT INTO exchange (id, process_id, flow_id, direction, amount, unit, source) VALUES
+  -- 발전: 전기, 강철, CO₂, 화석 메탄
+  (1,1,1,'out',1000,'kWh','estimated'), (2,1,2,'in',100,'kg','estimated'),
+  (3,1,5,'out',500,'kg','estimated'),   (4,1,6,'out',10,'kg','estimated'),
+  -- 제강: 강철, 슬래그, 전기, CO₂. 강철과 전기는 일부러 t 와 MWh 로 넣는다
+  (5,2,2,'out',1,'t','estimated'),      (6,2,4,'out',250,'kg','estimated'),
+  (7,2,1,'in',2.5,'MWh','estimated'),   (8,2,5,'out',2000,'kg','estimated'),
+  -- 물병 제조: 물병, 전기, 강철, CO₂
+  (9,3,3,'out',1000,'ea','estimated'),  (10,3,1,'in',1000,'kWh','estimated'),
+  (11,3,2,'in',300,'kg','estimated'),   (12,3,5,'out',100,'kg','estimated');
+```
 
-강철 1 t 과 전기 2.5 MWh 를 환산하면 앞의 표와 같은 1,000 kg, 2,500 kWh 가 나와야 한다. 기대값은 단위의 정의에서 가져온 값이다.
+제강의 강철 1 t 과 전기 2.5 MWh 를 환산하면 앞의 표와 같은 1,000 kg, 2,500 kWh 가 나와야 한다. 기대값은 단위의 정의에서 가져온 값이다.
 
 ```python
+import math
+
 assert convert(db, 1, "t", "kg") == 1000
 assert convert(db, 2.5, "MWh", "kWh") == 2500
 assert math.isclose(convert(db, 3.6, "MJ", "kWh"), 1)   # 정의: 1 kWh = 3.6 MJ

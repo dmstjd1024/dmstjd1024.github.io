@@ -8,6 +8,7 @@ categories:
 tags:
 
 date: 2026-12-30 05:01
+last_modified_at: 2026-12-30
 thumbnail: "/assets/img/thumbnail/lca_thumbnail.png"
 ---
 ## 결론부터
@@ -135,7 +136,7 @@ CO₂ 1,900(배출량) × 1(환산 계수) = 1,900 kg CO₂e
 합계 1,900 + 562 = 2,462 kg CO₂e
 ```
 
-CO₂e 는 여러 온실가스를 CO₂ 의 양으로 환산한 단위다. 28.1 은 기후변화에 관한 정부간 협의체(IPCC) 제6차 평가보고서의 [2025년 10월 정오표](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Errata.pdf)에 실린 값이다. 처음 발행된 보고서의 값은 29.8 이다. 어느 값을 쓰는지는 7편에서 다룬다.
+CO₂e 는 여러 온실가스를 CO₂ 의 양으로 환산한 단위다. 28.1 은 기후변화에 관한 정부간 협의체(IPCC) 제6차 평가보고서의 [2025년 10월 정오표](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Errata.pdf)에 실린 값이다. 처음 발행된 보고서의 값은 29.8 이다. 연료를 태울 때 나온 메탄에는 규칙에 따라 더 작은 비화석 값(25.3)을 쓰기도 한다. 이 예제는 단순하게 화석 값으로 두었다. 어느 값을 쓰는지는 7편에서 다룬다.
 
 ### 4단계 해석
 
@@ -308,13 +309,33 @@ CREATE TABLE run_emission (
 | 고정본을 지키는 트리거([10편](/LCA/LCA-정밀검토-환경성적표지-EU-규제.html) 결정 1) | 문법 오류 | 오류를 내는 함수와 그 함수를 부르는 트리거로 나눠 쓴다 |
 | 표 목록을 읽는 `sqlite_master`(10편의 `freeze`) | 그런 표가 없다 | `information_schema.tables` |
 
-이렇게 바꾸고 연구, 방법, 할당 기준, 배경 데이터, 배수를 바꾼 9가지 실행을 두 데이터베이스에서 계산했다. 합계의 차이는 모두 10⁻¹² kg CO₂e 보다 작았다. 여러 워커가 함께 계산하는 시험은 [8편](/LCA/LCA-행렬로-푸는-LCA-계산.html)에, 계산 도중 입력이 바뀌는 시험은 [9편](/LCA/LCA-기여도-민감도-데이터-품질-해석.html) 결정 3 에 있다.
+파이썬 코드는 쓰는 드라이버에도 맞춰야 한다. psycopg 3 이라면 자리표시자 `?` 를 `%s` 로 바꾸고, 연결 객체에는 `executemany` 가 없으므로 커서의 것을 부른다.
+
+이렇게 옮기고 연구, 방법, 할당 기준, 배경 데이터, 배수를 바꾼 9가지 실행을 두 데이터베이스에서 계산했다. 합계의 차이는 모두 10⁻¹² kg CO₂e 보다 작았다. 여러 워커가 함께 계산하는 시험은 [8편](/LCA/LCA-행렬로-푸는-LCA-계산.html)에, 계산 도중 입력이 바뀌는 시험은 [9편](/LCA/LCA-기여도-민감도-데이터-품질-해석.html) 결정 3 에 있다.
 
 ### 물병 예제로 확인한다
 
-계산 함수(8편)까지 붙이면 조건만 바꾼 실행을 두 개 만들어 본다. `new_run` 은 `run` 에 한 행을 넣고 8편의 계산 함수를 부르는 함수, `total` 은 7편의 조회로 지표의 합을 읽는 함수다. 짧은 함수라 코드는 싣지 않았다. 적지 않은 조건은 1번 연구, 1번 방법, 1번 할당 기준을 쓴다.
+계산 함수(8편)까지 붙이면 조건만 바꾼 실행을 두 개 만들어 본다. `new_run` 은 `run` 에 한 행을 넣고 [8편](/LCA/LCA-행렬로-푸는-LCA-계산.html) 결정 2 의 계산 함수 `calculate` 를 부르는 함수, `total` 은 [7편](/LCA/LCA-영향평가의-특성화와-GWP-값의-판.html) 결정 2 의 조회를 기후변화 지표로 좁혀 합을 읽는 함수다. `db` 는 연재의 표를 만들고 물병 예제를 넣은 SQLite 연결이다. 적지 않은 조건은 1번 연구, 1번 방법, 1번 할당 기준을 쓴다.
 
 ```python
+import numpy as np
+
+def new_run(db, study=1, method=1, scheme=1, note=None):
+    run_id = db.execute(
+        "INSERT INTO run (study_id, method_id, scheme_id, note) VALUES (?, ?, ?, ?)",
+        (study, method, scheme, note)).lastrowid
+    calculate(db, run_id)
+    return run_id
+
+def total(db, run_id):
+    sql = """SELECT SUM(e.amount * f.value)
+             FROM run r
+             JOIN indicator    i ON i.method_id = r.method_id AND i.name = '기후변화'
+             JOIN factor       f ON f.indicator_id = i.id
+             JOIN run_emission e ON e.run_id = r.id AND e.flow_id = f.flow_id
+             WHERE r.id = ?"""
+    return db.execute(sql, (run_id,)).fetchone()[0]
+
 base  = new_run(db, note="기본")                    # 할당 기준 1: 질량
 sales = new_run(db, scheme=2, note="매출로 할당")   # 할당 기준 2: 판매 금액
 

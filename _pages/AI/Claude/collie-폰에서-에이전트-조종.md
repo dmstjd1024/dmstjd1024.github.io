@@ -25,13 +25,15 @@ card_thumbnail: "/assets/img/thumbnail/collie_card.png"
 
 ## 설치부터 확인까지
 
-폰과 컴퓨터가 같은 tailnet(Tailscale 사설망)에 있고, 컴퓨터에 [Herdr](/AI/Claude/herdr란.html)·tmux·zellij 중 하나가 돌고 있어야 한다. 1.9.0 기준으로 tmux 와 zellij 는 실험 지원이다. 명령은 [설치 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/install.md)와 [명령 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/commands.md)에서 옮겼다.
+폰과 컴퓨터가 같은 tailnet(Tailscale 사설망)에 있고, 컴퓨터에 [Herdr](/AI/Claude/herdr란.html)·tmux·zellij 중 하나가 돌고 있어야 한다. [Tailscale 관리 화면의 DNS 메뉴](https://login.tailscale.com/admin/dns)에서 HTTPS 도 켜 둔다. 설치 문서는 이것이 꺼져 있으면 Collie 가 알리고 멈춘다고 적는다. 1.9.0 기준으로 tmux 와 zellij 는 실험 지원이다. 명령은 [설치 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/install.md)와 [명령 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/commands.md)에서 옮겼고 Herdr 기준이다. tmux 나 zellij 를 쓰면 2번의 `COLLIE_MUX` 값을 바꾸고 [멀티플렉서 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/multiplexers.md)의 훅 설정(Linux 전용)도 본다.
+
+2번 전에 `tailscale status` 로 tailnet 에 남의 기기가 없는지 본다. 2번에서 주소가 열리고 4번에서야 쓰기가 막힌다. 남의 기기가 있으면 1번 뒤에 [어느 `.env` 를 읽는지 먼저 확인하고](#막혔는지는-403-으로-확인한다), 그 파일에 `COLLIE_TRUSTED_USER=<내 Tailscale 로그인>` 을 적고 띄운다. 다른 로그인의 요청을 처음부터 거부한다. 이 순서는 문서와 소스로 확인했고, 나는 띄운 뒤에 걸었다. 대신 7번의 doctor 도 [같이 막힌다](#나는-이-관문을-다시-내렸다).
 
 ```bash
 # 1. 컴퓨터에 설치한다. 최신 안정판을 받고 sha256 을 확인한다
 curl -fsSL https://colliepwa.dev/install.sh | sh
 
-# 2. 띄운다. tailscale serve 까지 걸고 tailnet 주소를 출력한다
+# 2. 위 확인을 마치고 띄운다. tailscale serve 까지 걸고 tailnet 주소를 출력한다
 COLLIE_MUX=herdr collie start
 
 # 3. 폰으로 QR 을 찍어 연다. 홈 화면에 추가하고, 이후 단계는 추가한 앱에서 한다
@@ -40,12 +42,14 @@ collie qr
 # 4. 8자 코드를 받아 폰의 Settings → Paired devices 에 넣는다. 10분 동안 유효하다
 collie pair
 
-# 5. 푸시 키를 만들고 다시 띄운다. 그다음 폰의 Settings 에서 알림을 켠다
+# 5. 푸시 키를 만들고 다시 띄운다
 collie push-keys
 collie restart
+
+# 6. 폰의 Settings 에서 알림을 켠 뒤에 실행한다. 구독한 기기에만 보낸다
 collie push-test
 
-# 6. 진단한다
+# 7. 진단한다
 collie doctor
 ```
 
@@ -58,7 +62,7 @@ collie doctor
 | 기기가 짝지어졌나 | `collie devices list` | 내 폰만 있다 |
 | 푸시가 켜졌나 | `collie logs` | `[push] enabled` 가 찍힌다 |
 
-**한 대도 짝짓지 않은 상태에서는 쓰기 검사가 꺼져 있다.** 주소에 닿는 누구나 판에 키를 넣을 수 있다. 4번을 미루지 않는다.
+**한 대도 짝짓지 않은 상태에서는 쓰기 검사가 꺼져 있다.** 2번을 했으면 4번을 미루지 않는다.
 
 ## 무엇이 병목이었나
 
@@ -159,11 +163,21 @@ if (!this.cfg.vapidPublic || !this.cfg.vapidPrivate) {
 
 페어링만 하면 tailnet 안의 다른 기기나 같은 머신의 다른 계정이 판 출력을 읽을 수 있다. 판에는 소스와 환경변수가 찍힌다.
 
-기동 로그의 `COLLIE_TRUSTED_USER is empty — … gets full write access` 경고는 페어링을 해도 그대로 나왔다. 문서 설명은 이와 달리 페어링한 뒤에는 쓰기가 막힌다는 쪽이고, 짝짓지 않은 기기의 쓰기가 거부되는 것은 [6편](/Etc/설정은-고쳤는데-왜-안-먹지-프로세스-버전과-파일-버전은-다른-값이다.html)의 사례에서 봤다. 잃어버린 기기는 `collie devices revoke <이름>` 으로 회수한다. 재시작 없이 바로 적용된다.
+기동 로그의 `COLLIE_TRUSTED_USER is empty — … gets full write access` 경고는 페어링을 해도 그대로 나왔다. 문서 설명은 이와 달리 페어링한 뒤에는 쓰기가 막힌다는 쪽이고, 짝짓지 않은 기기의 쓰기가 거부되는 것은 [6편](/Etc/설정은-고쳤는데-왜-안-먹지-프로세스-버전과-파일-버전은-다른-값이다.html)의 사례에서 봤다.
+
+### 폰을 잃어버렸을 때
+
+**회수부터 하지 않는다.** 마지막 한 대를 `collie devices revoke` 로 회수하면 [쓰기 검사가 다시 꺼진다](https://github.com/AltanS/collie/blob/v1.9.0/docs/security.md#pair-a-device--the-write-credential). 짝지은 기기가 그 폰뿐이면, 주소에 닿는 누구나 판에 키를 넣을 수 있게 된다. 다른 기기가 남아 있어도 회수가 막는 것은 쓰기뿐이고 읽기는 남는다.
+
+1. Tailscale 관리 화면에서 그 폰을 tailnet 에서 뺀다. 바로 못 하면 `collie stop` 으로 브리지를 멈춰 두고, 뺀 뒤에만 다시 띄운다. 옛 폰의 토큰은 아직 살아 있다
+2. 새 폰을 `collie pair` 로 짝짓는다
+3. `collie devices revoke <옛 이름>` 으로 회수한다. 짝지은 다른 기기가 없으면 2번이 끝날 때까지 미룬다. 재시작 없이 바로 적용된다
 
 ### 막혔는지는 403 으로 확인한다
 
 `tailscale status --json` 에 나오는 내 로그인 이름을 Collie 의 `.env` 에 넣고 다시 띄웠다. 파일만 고치면 도는 프로세스는 부팅 때 읽은 값을 계속 들고 있다.
+
+1.9.0 소스를 보면 `herdr plugin config-dir herdr.collie` 가 출력하는 폴더에 `.env` 가 있을 때는 그 파일을 읽고 `~/.config/collie/.env` 는 무시한다. 그 폴더를 먼저 보고, 있으면 그 파일을 고친다. `HERDR_PLUGIN_CONFIG_DIR` 환경변수가 설정돼 있으면 `.env` 가 있든 없든 그 값이 가리키는 폴더만 쓰므로, 그때는 거기에 만든다. 환경변수도 없고 그 폴더에 `.env` 도 없으면 `~/.config/collie/.env` 를 만든다.
 
 ```bash
 COLLIE_TRUSTED_USER=<내-계정>@github
@@ -202,13 +216,13 @@ Collie 에는 여러 머신을 한 URL 뒤에 묶는 crew 기능이 있다. 맥 
 |---|---|---|
 | 판은 멀쩡한데 History 가 없다 | Herdr 훅을 깔기 전에 시작한 세션이다 | `collie doctor` 로 찾고 새 세션을 시작한다 |
 | 표나 대화상자가 깨져 보인다 | Herdr 가 이미 그려 낸 화면을 받아 폰에 다시 그린다 | 데스크톱에서 본다. 터미널 에뮬레이터를 넣지 않는 것은 [의도한 결정](https://github.com/AltanS/collie/tree/v1.9.0/.adr)(ADR 0008)이다 |
-| 화면 잠금이 있는데도 새로고침하면 열린다 | 클라이언트 상태일 뿐이다 | 보안장치로 치지 않는다(ADR 0007). 폰 자체의 잠금으로 막고, 잃어버렸으면 `collie devices revoke` 로 회수한다 |
+| 화면 잠금이 있는데도 새로고침하면 열린다 | 클라이언트 상태일 뿐이다 | 보안장치로 치지 않는다(ADR 0007). 폰 자체의 잠금으로 막고, 잃어버렸으면 [tailnet 에서 먼저 뺀다](#폰을-잃어버렸을-때). 하나뿐인 기기를 회수하면 쓰기 검사가 꺼진다 |
 | 설정을 고쳤는데 그대로다 | 도는 프로세스가 옛 값을 들고 있다 | `collie restart` |
 
 ## 정리
 
 - 에이전트 여러 개를 돌릴 때 내 병목은 승인 대기였다. 3일간 폰에서 보낸 키 전송 10번 중 8번이 승인 응답이었다
-- 설치하면 `serve` 로만 열고 **기기 페어링을 먼저 한다.** 문서상 페어링은 쓰기를 막고 읽기는 남긴다
+- tailnet 에 남의 기기가 없는지 보고 `serve` 로만 연 뒤 **바로 기기를 페어링한다.** 남의 기기가 있으면 `COLLIE_TRUSTED_USER` 를 먼저 건다. 문서상 페어링은 쓰기를 막고 읽기는 남긴다. 폰을 잃어버리면 회수보다 tailnet 에서 빼는 것이 먼저다
 - 폰 화면은 과거다. `promptBinding` 이 보낼 때의 프롬프트와 현재 화면을 대조하고, 옛 프롬프트가 사라졌거나 마지막 6줄 밖으로 밀려났으면 키를 넣지 않는다. 두 질문이 그 안에 함께 있으면 잘못 승인될 수 있다
 - 알림을 쓰려면 로그에서 `[push] enabled` 를 확인한다
 - 접근 차단은 경고가 사라졌는지가 아니라 **있는 엔드포인트가 403 을 주는지**로 확인한다

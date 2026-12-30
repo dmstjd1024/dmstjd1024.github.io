@@ -192,7 +192,7 @@ UTC 로 바꿔 `2026-12-16T15:00:00.000` 이라고 적어도 같다. Kafka 3.9.0
 
 ### 코드에서 시각으로 오프셋을 찾을 때
 
-애플리케이션 안에서 같은 일을 하려면 [KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)의 `offsetsForTimes` 로 시각에 해당하는 오프셋을 구한 뒤 `seek` 으로 옮긴다. `offsetsForTimes` 가 돌려주는 값은 "주어진 타임스탬프보다 크거나 같은 타임스탬프를 가진 가장 이른 오프셋" 이고, 찾지 못한 파티션은 `null` 이다. `offsetsForTimes` 는 그 파티션이 할당돼 있지 않아도 호출할 수 있지만, `seek` 은 할당된 파티션에만 쓸 수 있고 아니면 `IllegalStateException` 이 난다. 시각 기준이므로 앞에서 본 `CreateTime` / `LogAppendTime` 설정에 따라 결과가 달라진다.
+애플리케이션 안에서 시각으로 되감으려면 [KafkaConsumer](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)의 `offsetsForTimes` 로 시각에 해당하는 오프셋을 구한 뒤 `seek` 으로 옮긴다. 앞의 명령과 달리 `seek` 은 이 소비자가 다음에 읽을 위치만 바꾼다. 그룹의 커밋 오프셋은 다음 커밋 때 바뀐다. 자동 커밋(`enable.auto.commit`, 기본 true)이 켜져 있으면 이후 `poll` 을 부르는 동안 주기적으로 커밋되고, 꺼져 있으면 `commitSync` 같은 메서드로 직접 커밋해야 한다. 커밋되기 전에 재시작하면 예전 커밋 위치부터 읽는다. `offsetsForTimes` 가 돌려주는 값은 "주어진 타임스탬프보다 크거나 같은 타임스탬프를 가진 가장 이른 오프셋" 이고, 찾지 못한 파티션은 `null` 이다. `offsetsForTimes` 는 그 파티션이 할당돼 있지 않아도 호출할 수 있지만, `seek` 은 할당된 파티션에만 쓸 수 있고 아니면 `IllegalStateException` 이 난다. 시각 기준이므로 앞에서 본 `CreateTime` / `LogAppendTime` 설정에 따라 결과가 달라진다.
 
 ### 커밋 오프셋에도 보존 기간이 있다
 
@@ -204,9 +204,14 @@ UTC 로 바꿔 `2026-12-16T15:00:00.000` 이라고 적어도 같다. Kafka 3.9.0
 
 - 3.6.0 — 얼리 액세스. 운영 환경에는 권장하지 않는다고 업그레이드 노트에 적혀 있다
 - 3.9.0 — "Tiered storage is now a production ready feature." ([3.9 업그레이드 노트](https://kafka.apache.org/39/getting-started/upgrade/)). 토픽 단위 비활성화(KIP-950)와 복사·조회 쿼터(KIP-956)도 이때 추가됐다
-- 4.4.0 — `remote.copy.lag.ms` / `remote.copy.lag.bytes` 로 업로드를 늦춰, 로컬과 원격에 같은 데이터가 이중으로 있는 기간을 줄일 수 있다 (KIP-1241, 기본 0 은 즉시 업로드)
+- 4.4.0 — `remote.copy.lag.ms` / `remote.copy.lag.bytes` 로 업로드를 늦춰, 로컬과 원격에 같은 데이터가 이중으로 있는 기간을 줄일 수 있다 (KIP-1241). 기본값은 `remote.copy.lag.ms` 가 0(즉시 업로드), `remote.copy.lag.bytes` 가 -1(`local.retention.bytes` 를 따름)이다. 둘 중 하나만 만족해도 업로드하므로, 크기로 늦추려면 `remote.copy.lag.ms` 도 -1(`local.retention.ms` 를 따름)이나 양수로 바꾼다
 
-켜려면 브로커에 `remote.log.storage.system.enable=true`, 토픽에 `remote.storage.enable=true` 를 준다. 둘 다 기본값은 false 다. 보존 설정은 두 겹이 된다.
+켜려면 브로커와 토픽에 모두 설정이 필요하다.
+
+- 브로커 — `remote.log.storage.system.enable=true`(기본 false)를 주고, 원격 저장소 구현체를 `remote.log.storage.manager.class.name` 과 `remote.log.storage.manager.class.path` 로 지정한다. 기본 메타데이터 관리자를 쓰면 `remote.log.metadata.manager.listener.name` 도 필수다
+- 토픽 — `remote.storage.enable=true`(기본 false)를 준다
+
+보존 설정은 두 겹이 된다.
 
 ```properties
 # 토픽 설정 예: 전체(로컬+원격)는 30일, 브로커 로컬 디스크에는 1일만 둔다
@@ -239,12 +244,22 @@ local.retention.ms=86400000
 
 ### 계층별 동작
 
-- Connect — 기본 동작은 오류가 나면 바로 멈추는 것("fail fast")이다 ([Connect 사용자 가이드](https://kafka.apache.org/44/kafka-connect/user-guide/)). `errors.tolerance` 기본값은 `none` 이고, DLQ 토픽 이름도 기본은 비어 있어 아무것도 기록하지 않는다 ([Connect 설정](https://kafka.apache.org/44/configuration/kafka-connect-configs/))
-- Streams — 4.2.0 부터 이 설정을 주고 `DefaultProductionExceptionHandler` 를 쓰면 예외를 일으킨 레코드가 DLQ 토픽으로 간다. 다만 이 핸들러는 재시도할 수 없는 오류에서 [DLQ 레코드를 만들면서 `FAIL` 을 돌려주므로](https://github.com/apache/kafka/blob/4.4.0/streams/src/main/java/org/apache/kafka/streams/errors/DefaultProductionExceptionHandler.java) 처리는 멈춘다. 다음 메시지로 넘어가려면 `RESUME` 을 돌려주는 핸들러를 직접 만든다. 직접 만든 예외 핸들러를 쓰면 DLQ 레코드도 그 핸들러가 만든다 ([Streams 업그레이드 가이드](https://kafka.apache.org/44/streams/upgrade-guide/))
+- Connect — 기본 동작은 오류가 나면 바로 멈추는 것("fail fast")이다 ([Connect 사용자 가이드](https://kafka.apache.org/44/kafka-connect/user-guide/)). `errors.tolerance` 기본값은 `none` 이고, DLQ 토픽 이름도 기본은 비어 있어 아무것도 기록하지 않는다 ([Connect 설정](https://kafka.apache.org/44/configuration/kafka-connect-configs/)). DLQ 로 보내고 계속하려면 `errors.deadletterqueue.topic.name` 과 함께 `errors.tolerance=all` 을 준다. 토픽 이름만 주면 첫 오류에서 멈춘다
+- Streams — 4.2.0 부터 이 설정을 주면 내장 예외 핸들러가 DLQ 레코드를 만든다. 다음 메시지로 넘어갈지는 오류 종류별 핸들러가 정한다. 직접 만든 핸들러를 쓰면 DLQ 레코드도 그 핸들러가 만든다 ([Streams 업그레이드 가이드](https://kafka.apache.org/44/streams/upgrade-guide/))
+  - 역직렬화 오류와 처리 중 예외 — 기본 핸들러(`LogAndFail` 계열)는 멈춘다. 목록 아래 설정처럼 `LogAndContinue` 계열로 바꾸면 DLQ 로 보내고 계속한다
+  - 결과를 토픽에 쓰다가 난 오류 — 기본 `DefaultProductionExceptionHandler` 는 재시도할 수 없는 오류에서 [DLQ 레코드를 만들면서 `FAIL` 을 돌려주므로](https://github.com/apache/kafka/blob/4.4.0/streams/src/main/java/org/apache/kafka/streams/errors/DefaultProductionExceptionHandler.java) 멈춘다. 계속하려면 `RESUME` 을 돌려주는 핸들러를 직접 만든다
 - share group — 4.4.0 부터 최대 전달 횟수를 넘겨 해제됐거나 소비자가 거부한 레코드의 정보를 브로커가 DLQ 토픽에 쓴다. [기본값은 원본의 토픽·파티션·오프셋 같은 정보만 남기는 것](https://kafka.apache.org/44/operations/basic-kafka-operations/)이라, 원본이 보존 기간을 넘겨 지워지면 DLQ 만으로는 재처리할 수 없다. 키와 값까지 복사하려면 그룹에 `errors.deadletterqueue.copy.record.enable=true` 를 준다. DLQ 토픽 자동 생성도 기본으로 꺼져 있다. 직접 만든 토픽은 이름을 `dlq.`(기본 접두어)로 시작하게 하고 `errors.deadletterqueue.group.enable=true` 를 준다. 기능 버전 `share.version` 을 2 로 올려야 켜진다 ([4.4 업그레이드 노트](https://kafka.apache.org/44/getting-started/upgrade/)). 브로커가 DLQ 쓰기를 share group 상태 기록과 원자적으로 하지 않아서, 드물게 한 레코드에 대해 DLQ 레코드가 두 건 이상 생길 수 있다고 KIP-1191 이 적는다
 - Spring Kafka (Kafka 프로젝트 밖, 보조 출처) — [`DeadLetterPublishingRecoverer`](https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html)가 실패한 레코드를 기본적으로 `<원래 토픽>-dlt` 토픽의 **같은 파티션 번호**로 보낸다. 그래서 DLT(dead-letter topic, Spring Kafka 가 DLQ 토픽을 부르는 이름) 토픽의 파티션 수는 원래 토픽보다 적으면 안 된다. 이 recoverer 를 지정하지 않으면 기본 recoverer 는 재시도가 끝난 레코드를 로그로만 남긴다
 
-어느 쪽이든 DLQ 로 뺀 메시지는 원래 토픽에서 그 뒤에 있던 메시지보다 늦게 처리된다. 같은 키의 뒤 메시지가 먼저 처리된 상태에서 앞 메시지가 나중에 들어올 수 있으니, 재처리하는 쪽이 이 순서를 견디는지 따로 봐야 한다.
+Streams 에서 실패한 입력을 DLQ 로 보내고 계속하는 설정이다. 4.4.0 의 `TopologyTestDriver` 로 역직렬화 오류와 0 으로 나누는 예외를 하나씩 넣어 보니, 둘 다 `app-dlq` 에 한 건이 쌓이고 다음 레코드가 처리됐다.
+
+```properties
+errors.dead.letter.queue.topic.name=app-dlq
+deserialization.exception.handler=org.apache.kafka.streams.errors.LogAndContinueExceptionHandler
+processing.exception.handler=org.apache.kafka.streams.errors.LogAndContinueProcessingExceptionHandler
+```
+
+어느 계층에서 보내든 DLQ 로 뺀 메시지는 원래 토픽에서 그 뒤에 있던 메시지보다 늦게 처리된다. 같은 키의 뒤 메시지가 먼저 처리된 상태에서 앞 메시지가 나중에 들어올 수 있으니, 재처리하는 쪽이 이 순서를 견디는지 따로 봐야 한다.
 
 ## DB 저장과 Kafka 발행 사이의 유실은 아웃박스 패턴으로 막는다
 

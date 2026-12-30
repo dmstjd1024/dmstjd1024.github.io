@@ -85,6 +85,7 @@ onClickRowActionRef.current = onClickRowAction;
 
 - 셀 핸들러와 렌더러가 최신값을 ref로 읽음
 - 결과: `columnDefs` 의존성에서 이 넷을 제거 가능 → 재생성 없음
+- 주의: ref 를 바꿔도 이미 그려진 셀은 다시 그려지지 않는다. 클릭할 때만 읽는 값은 ref 로 충분하다. `updateMonth` 처럼 렌더러가 무엇을 보일지 정하는 값은, 바뀔 때 원인 2처럼 그 컬럼에 `refreshCells` 를 부르거나 의존성에 남긴다
 
 ## 원인 2: 체크박스 하나 누를 때마다 전체 배열을 remap했다
 

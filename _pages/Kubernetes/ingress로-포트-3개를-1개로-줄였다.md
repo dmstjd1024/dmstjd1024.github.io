@@ -71,16 +71,28 @@ Grafana 에 그런 경로는 없다. 404 다.
 여기서는 Ingress 가 떼는 쪽을 썼다.
 
 ```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
 metadata:
+  name: grafana
+  namespace: monitoring
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
+  ingressClassName: nginx
   rules:
   - http:
       paths:
       - path: /grafana(/|$)(.*)
         pathType: ImplementationSpecific
+        backend:
+          service:
+            name: grafana-svc
+            port:
+              number: 80
 ```
+
+이름과 네임스페이스는 예시다. Ingress 는 서비스와 같은 네임스페이스에 만든다. Prometheus 는 이름과 경로를 바꾸고 서비스를 `prometheus-svc`, 포트를 9090 으로 적은 Ingress 를 따로 만든다.
 
 정규식 괄호가 두 개다.
 
@@ -98,7 +110,7 @@ spec:
 `pathType: ImplementationSpecific` 인 이유도 여기 있다. 표준 타입인 `Prefix` 나 `Exact` 는
 **정규식을 해석하지 않는다.** 정규식을 쓰려면 "구현체(nginx)에 맡긴다" 고 선언해야 한다.
 
-## 겪은 이슈 ① — 양쪽이 경로를 다루면 무한 루프가 난다
+## 양쪽이 경로를 다루면 리다이렉트가 반복된다
 
 Prometheus 화면이 열리지 않고 리다이렉트만 반복됐다. `routePrefix=/prometheus` 설정과 Ingress 의 `rewrite-target: /$2` 가 충돌했다.
 
@@ -155,39 +167,28 @@ prometheus:
 **하위 경로에 앱을 붙일 때는 그 앱이 "자기 주소" 를 어떻게 아는지 확인해야 한다.**
 Prometheus 는 `externalUrl` 과 `routePrefix`, Grafana 는 `root_url` 이다.
 
-## 타임아웃을 1시간으로 늘렸다
+## WebSocket 제한 시간은 경로 위의 모든 프록시를 본다
 
-같은 설정에 이런 줄도 있다.
+Grafana 라이브 대시보드는 **WebSocket**(연결을 열어둔 채 서버가 값을 밀어주는 방식)으로 갱신된다. 이 연결이 끊겨서 프록시의 제한 시간을 1시간으로 늘렸다. Ingress 에는 이 두 줄을 넣었다.
 
 ```yaml
 nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
 nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
 ```
 
-이 값은 처음부터 이랬던 게 아니다. **실제로 겪고 나서 120초에서 올린 값**이다. Grafana 라이브 대시보드의 WebSocket 연결이 유휴 상태에서 끊겼다.
+Ingress 앞에 nginx 가 한 겹 더 있어서 두 곳을 함께 고쳤다. [`proxy_read_timeout`](https://nginx.org/en/docs/http/websocket.html) 은 백엔드에서 이 시간 동안 아무것도 오지 않으면 연결을 닫는 값이다. 프록시가 여러 겹이면 **가장 짧은 제한이 먼저 연결을 끊는다.**
 
-증상이 까다로운 종류였다. Grafana 라이브 대시보드는 **WebSocket**(연결을 열어둔 채 서버가
-값을 밀어주는 방식)으로 갱신된다. 그런데 값이 안 바뀌는 동안에는 **오가는 데이터가 거의 없다.**
+| 프록시 | 고치기 전 | 고친 뒤 |
+|---|---|---|
+| 앞단 nginx | 120초 | 3600초 |
+| Ingress | 지정하지 않음(기본 60초) | 3600초 |
 
-nginx 는 이를 "놀고 있는 연결" 로 보고 120초 뒤 끊었다. [기본 동작](https://nginx.org/en/docs/http/websocket.html)은 60초이고 `proxy_read_timeout` 으로 바꾼다.
+당시 수정 기록에는 유휴 연결이 끊긴다고 적었지만, **끊긴 정확한 원인은 확인하지 못했다.** Grafana Live 는 지표가 바뀌지 않아도 25초마다 핑을 보낸다. 당시 쓴 9.5.5 는 [핑 간격을 따로 정하지 않고](https://github.com/grafana/grafana/blob/v9.5.5/pkg/services/live/live.go#L285-L290), 라이브러리의 [기본값이 25초다](https://github.com/centrifugal/centrifuge/blob/v0.25.0/handler_websocket.go#L74-L78). 핑이 정상으로 오면 60초 제한도 차지 않는다.
 
-```
-사용자: 화면을 열어둠
-  ↓ 2분간 지표 변화 없음 → 데이터 오감 없음
-nginx: 유휴 연결로 판단 → 끊음
-사용자: 갱신이 멈췄는데 에러는 안 뜸
-```
+그래서 같은 증상이면 값을 늘리기 전에 두 가지를 먼저 본다.
 
-**에러 화면이 안 뜨는 게 진단을 어렵게 한다.** 페이지는 멀쩡히 떠 있고 숫자만 안 바뀐다.
-새로고침하면 잠깐 되살아나니 "가끔 이상하다" 로 넘어가기 쉽다.
-
-고친 방식은 타임아웃을 **1시간(3600초)** 으로 늘린 것이다. 근본 해법은 아니다 —
-WebSocket 을 유휴로 판정하지 않게 하거나 주기적으로 신호를 보내는 방법도 있다. 다만
-사내용 화면이고 연결 수가 많지 않아 **가장 단순한 쪽**을 택했다.
-
-한 가지 더 눈에 띄는 건 **두 군데를 같이 고쳤다**는 점이다. Ingress 애노테이션만 고치면
-안 됐다. 그 앞에 nginx 가 한 겹 더 있어서, **경로 위의 모든 프록시가 목표 유휴 시간을 허용해야**
-연결이 유지된다. 값이 서로 같아야 하는 것은 아니며, 가장 짧은 제한이 먼저 연결을 끊는다.
+- 각 프록시의 에러 로그에 `upstream timed out` 이 있는가 — 있으면 그 프록시의 제한 시간에 걸린 것이다
+- 브라우저 개발자 도구의 네트워크 탭에서 WebSocket 메시지가 25초 안팎으로 계속 오는가 — 오다가 멈췄다면 제한 시간보다 핑이 멈춘 이유를 찾는다
 
 ## HTTPS 로 뜨는 백엔드는 프로토콜을 따로 알려준다
 
@@ -200,7 +201,7 @@ nginx.ingress.kubernetes.io/rewrite-target: /$2
 
 자체 서명 인증서를 쓰는 백엔드여도 `proxy-ssl-verify` 의 기본값이 off 라서 연결은 된다. 검증까지 하려면 CA 를 함께 지정해야 한다.
 
-대시보드 로그인에는 ServiceAccount 의 토큰을 쓴다. **브라우저 주소가 `https://` 여야 로그인된다.** [HTTP 는 `localhost` 와 `127.0.0.1` 만 허용된다](https://github.com/kubernetes/dashboard/blob/v2.7.0/docs/user/accessing-dashboard/README.md#login-not-available). 위의 `backend-protocol` 은 Ingress 와 대시보드 사이에만 적용되므로, 서버 주소로 접속하려면 브라우저 쪽에도 TLS 가 필요하다. 이 글의 구성은 호스트 포트를 노드의 80번에 연결하므로 Ingress 에 TLS 를 설정해도 443번에 닿지 않는다. 앞단 nginx 에서 TLS 를 종료하고 80번으로 넘기거나, 호스트 포트를 노드의 443번에 연결하고 Ingress 에 TLS 를 설정한다. 어느 쪽이든 `externalUrl` 과 `root_url` 도 `https://` 주소로 맞춘다. 예제에 흔한 `cluster-admin` 은 시크릿 읽기와 삭제까지 되는 전권이다. 보기만 할 용도면 기본 역할 `view` 를 연결한다.
+대시보드 로그인에는 ServiceAccount 의 토큰을 쓴다. **브라우저 주소가 `https://` 여야 로그인된다.** [HTTP 는 `localhost` 와 `127.0.0.1` 만 허용된다](https://github.com/kubernetes/dashboard/blob/v2.7.0/docs/user/accessing-dashboard/README.md#login-not-available). 위의 `backend-protocol` 은 Ingress 와 대시보드 사이에만 적용되므로, 서버 주소로 접속하려면 브라우저 쪽에도 TLS 가 필요하다. 노드의 80번에 연결한 호스트 포트로는 TLS 가 되지 않는다. HTTPS 는 노드의 443번에 연결한 호스트 포트로 받고 Ingress 에 인증서를 설정한다. 이 프로젝트는 443번도 회사별 대역의 다른 포트에 연결해 두었다(클러스터 글의 설정 예시에는 이 줄을 생략했다). 앞단 nginx 에서 TLS 를 종료하고 80번으로 넘겨도 된다. 어느 쪽이든 `externalUrl` 과 `root_url` 도 실제로 접속하는 `https://` 주소와 포트로 맞춘다. 예제에 흔한 `cluster-admin` 은 시크릿 읽기와 삭제까지 되는 전권이다. 보기만 할 용도면 기본 역할 `view` 를 연결한다.
 
 ```bash
 kubectl -n kubernetes-dashboard create token <서비스 계정>
@@ -261,8 +262,8 @@ bash "$SCRIPT_DIR/12-install-ingress-controller.sh" ... || {
   정규식이 해석된다
 - ⚠️ **프록시가 넘기는 경로와 앱의 경로 설정이 맞아야 한다.** Ingress 와 Prometheus 가 둘 다 손대서
   **무한 리다이렉트**가 났다 (`routePrefix` 제거로 해결). 바깥 주소는 `externalUrl` 에 따로 적는다
-- 타임아웃 **120초 → 3600초** — Grafana 라이브 대시보드의 WebSocket 이 유휴로 판정돼
-  끊기던 문제. **경로 위의 모든 프록시**를 같이 고쳐야 했다
+- Grafana WebSocket 이 끊겨 **앞단 nginx 와 Ingress 의 제한 시간을 함께** 3600초로 늘렸다. 끊긴 정확한 원인은
+  확인하지 못했다. 같은 증상이면 프록시 로그와 WebSocket 메시지부터 본다
 - ⚠️ 실패해도 `ACTIVE` 다. 그런데 Ingress 는 **혼자 죽으면 셋이 같이 죽는다**
 
 같이 읽을 글:

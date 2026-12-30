@@ -131,12 +131,18 @@ void consume() {
             sinceCommit++;
         }
         if (sinceCommit >= 1000) {
-            consumer.commitSync(done);
-            sinceCommit = 0;
+            try {
+                consumer.commitSync(done);
+                sinceCommit = 0;
+            } catch (RebalanceInProgressException e) {
+                // 리밸런스 도중이다. 다음 poll() 로 리밸런스를 진행한 뒤 다시 커밋한다
+            }
         }
     }
 }
 ```
+
+`RebalanceInProgressException` 은 협력 할당기를 쓸 때 특히 잡아야 한다. 리밸런스 중에도 `poll()` 이 레코드를 돌려주므로([협력 리밸런싱 절](#eager-와-협력-리밸런싱의-차이)) 그 사이에 1000건이 차면 커밋이 거절된다. 4.4.0 에서 `CooperativeStickyAssignor` 로 처리하는 중에 두 번째 소비자를 넣자, `catch` 가 없는 루프는 이 예외로 끝났다. `catch` 를 넣은 루프는 소비자를 여덟 번 넣고 빼는 동안 예외를 다섯 번 받고도 계속 돌았고, 두 번 처리한 레코드는 없었다.
 
 `onPartitionsLost` 는 세션이 끊기는 등으로 파티션을 이미 잃었을 때 불린다. 기본 구현이 `onPartitionsRevoked` 를 부르므로 따로 재정의한다. 이 경우와 프로세스가 갑자기 죽은 경우의 중복은 남는다.
 
@@ -236,7 +242,7 @@ Javadoc 의 "Detecting Consumer Failures" 절은 두 종류의 장애를 나눈�
 eager 프로토콜은 리밸런스 전에 소비자가 가진 파티션을 모두 회수한다("always revokes all partitions before rebalancing"). 협력 리밸런싱([KIP-429](https://cwiki.apache.org/confluence/display/KAFKA/KIP-429%3A+Kafka+Consumer+Incremental+Rebalance+Protocol), 2.4.0)은 소비자가 리밸런스 동안 가진 파티션을 유지하고, 다른 소비자에게 옮겨야 할 파티션만 마지막에 회수한다. 회수한 소비자는 후속 리밸런스를 한 번 더 일으켜, 그 파티션이 새 주인에게 안전하게 넘어가게 한다.
 
 - 리밸런스 중에도 `poll()` 은 계속 가진 파티션의 데이터를 돌려줄 수 있다([3.0 문서에 실린 2.5.0 업그레이드 노트](https://kafka.apache.org/30/getting-started/upgrade/))
-- 협력 모드에서 `commitSync()` 는 `RebalanceInProgressException` 을 던질 수 있다. 치명적인 `CommitFailedException` 과 구분하려는 것이고, 리밸런스를 마친 뒤 아직 가진 파티션의 오프셋을 다시 커밋하라는 뜻이다(2.5.0)
+- 협력 모드에서 `commitSync()` 는 `RebalanceInProgressException` 을 던질 수 있다. 치명적인 `CommitFailedException` 과 구분하려는 것이고, 리밸런스를 마친 뒤 아직 가진 파티션의 오프셋을 다시 커밋하라는 뜻이다(2.5.0). 처리하는 코드는 [앞의 예시](#파티션을-넘기기-전에-onpartitionsrevoked-에서-커밋한다)에 있다
 - 협력 모드를 켜려면 그룹의 모든 소비자가 이 할당기를 써야 한다
 
 eager 프로토콜은 3.1 에서 deprecated 됐다(KAFKA-13439, [다운로드 페이지](https://kafka.apache.org/community/downloads/)의 3.1.0 항목).
