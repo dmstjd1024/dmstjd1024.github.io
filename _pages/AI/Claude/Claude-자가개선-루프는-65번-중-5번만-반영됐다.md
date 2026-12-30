@@ -56,7 +56,9 @@ AI 가 코드를 고치고 배포까지 하는 무인 루프라면 **권한을 P
 ```bash
 # 예시: 검증이 끝난 변경을 PR 로만 넘긴다
 set -e   # 한 단계라도 실패하면 멈춘다
-git diff --cached --quiet || { echo "스테이징된 변경이 남아 있거나 git 이 인덱스를 읽지 못했다. 확인하고 다시 돌린다" >&2; exit 1; }
+staged=0; git diff --cached --quiet || staged=$?   # 0 없음, 1 있음, 그 밖은 git 오류
+[ "$staged" -le 1 ] || { echo "git 이 스테이징 상태를 읽지 못했다" >&2; exit "$staged"; }
+[ "$staged" -eq 0 ] || { echo "앞 후보가 스테이징된 채 남아 있다. 정리하고 다시 돌린다" >&2; exit 1; }
 branch="auto-improve/$(date +%Y%m%d-%H%M%S)"
 git switch -c "$branch"
 trap 'git switch main' EXIT   # 끝나면 main 으로 돌아간다
