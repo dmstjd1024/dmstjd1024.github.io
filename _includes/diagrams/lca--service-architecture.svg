@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 312" role="img" aria-labelledby="lca--service-architecture-title" aria-describedby="lca--service-architecture-desc">
+  <title id="lca--service-architecture-title">제안: LCA 산정 서비스의 구성</title>
+  <desc id="lca--service-architecture-desc">화면의 요청을 API 서버가 받아 입력을 PostgreSQL 에 저장하고 조회한다. 계산 요청은 작업 큐에 넣고(처음에는 PostgreSQL 의 run 표가 큐를 겸한다), 계산 워커가 꺼내 PostgreSQL 에서 입력을 읽고 결과를 쓴다. 입력 고정도 워커가 계산과 함께 한다. 배경 데이터베이스의 새 판은 가져오기 배치가 PostgreSQL 에 추가한다</desc>
+  <defs>
+    <marker id="lca--service-architecture-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="40" width="176" height="64" rx="6"/>
+  <text class="dg-t" x="112" y="69" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">화면</text>
+  <text class="dg-s" x="112" y="87" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력하고 결과를 본다</text>
+  <rect class="dg-item" x="264" y="40" width="192" height="64" rx="6"/>
+  <text class="dg-t" x="360" y="69" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API 서버</text>
+  <text class="dg-s" x="360" y="87" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력 저장, 계산 요청, 조회</text>
+  <rect class="dg-item" x="520" y="40" width="176" height="64" rx="6"/>
+  <text class="dg-t" x="608" y="69" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">작업 큐</text>
+  <text class="dg-s" x="608" y="87" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">처음에는 run 표 (8편)</text>
+  <rect class="dg-item" x="24" y="224" width="176" height="64" rx="6"/>
+  <text class="dg-t" x="112" y="253" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가져오기 배치</text>
+  <text class="dg-s" x="112" y="271" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배경 DB 의 새 판 (6편)</text>
+  <rect class="dg-hl" x="264" y="224" width="192" height="64" rx="6"/>
+  <text class="dg-n" x="360" y="253" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL</text>
+  <text class="dg-n" x="360" y="271" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력·조건·실행·검토 표 (1편)</text>
+  <rect class="dg-item" x="520" y="224" width="176" height="64" rx="6"/>
+  <text class="dg-t" x="608" y="253" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산 워커</text>
+  <text class="dg-s" x="608" y="271" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행렬 계산, 입력 고정 (8·10편)</text>
+  <path class="dg-arw" d="M204,72 H260" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="232" y="64" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">요청</text>
+  <path class="dg-arw" d="M460,72 H516" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="488" y="64" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">넣는다</text>
+  <path class="dg-arw" d="M608,108 V220" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="616" y="168" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">꺼낸다</text>
+  <path class="dg-arw" d="M516,256 H460" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="488" y="248" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">읽기</text>
+  <text class="dg-s" x="488" y="276" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">쓰기</text>
+  <path class="dg-arw" d="M360,108 V220" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="368" y="168" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">저장, 조회</text>
+  <path class="dg-arw" d="M204,256 H260" marker-end="url(#lca--service-architecture-arw-w)"/>
+  <text class="dg-s" x="232" y="248" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">추가</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 564" role="img" aria-labelledby="lca--service-architecture-title" aria-describedby="lca--service-architecture-desc">
+  <defs>
+    <marker id="lca--service-architecture-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="64" y="24" width="272" height="56" rx="6"/>
+  <text class="dg-t" x="200" y="49" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">화면</text>
+  <text class="dg-s" x="200" y="67" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력하고 결과를 본다</text>
+  <rect class="dg-item" x="64" y="116" width="272" height="56" rx="6"/>
+  <text class="dg-t" x="200" y="141" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API 서버</text>
+  <text class="dg-s" x="200" y="159" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력 저장, 계산 요청, 조회</text>
+  <rect class="dg-item" x="64" y="208" width="272" height="56" rx="6"/>
+  <text class="dg-t" x="200" y="233" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">작업 큐</text>
+  <text class="dg-s" x="200" y="251" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">처음에는 run 표 (8편)</text>
+  <rect class="dg-item" x="64" y="300" width="272" height="56" rx="6"/>
+  <text class="dg-t" x="200" y="325" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산 워커</text>
+  <text class="dg-s" x="200" y="343" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">행렬 계산, 입력 고정 (8·10편)</text>
+  <rect class="dg-hl" x="64" y="392" width="272" height="56" rx="6"/>
+  <text class="dg-n" x="200" y="417" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PostgreSQL</text>
+  <text class="dg-n" x="200" y="435" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">입력·조건·실행·검토 표 (1편)</text>
+  <rect class="dg-item" x="64" y="484" width="272" height="56" rx="6"/>
+  <text class="dg-t" x="200" y="509" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가져오기 배치</text>
+  <text class="dg-s" x="200" y="527" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배경 DB 의 새 판 (6편)</text>
+  <path class="dg-arw" d="M200,84 V112" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="208" y="102" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">요청</text>
+  <path class="dg-arw" d="M200,176 V204" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="208" y="194" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산 요청을 넣는다</text>
+  <path class="dg-arw" d="M200,268 V296" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="208" y="286" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">꺼낸다</text>
+  <path class="dg-arw" d="M200,360 V388" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="208" y="378" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">입력 읽기, 결과 쓰기</text>
+  <path class="dg-arw" d="M200,480 V452" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="208" y="470" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">새 판 추가</text>
+  <path class="dg-arw" d="M60,144 H36 V420 H60" marker-end="url(#lca--service-architecture-arw-n)"/>
+  <text class="dg-s" x="50" y="282" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" transform="rotate(-90 50 282)">저장, 조회</text>
+</svg>

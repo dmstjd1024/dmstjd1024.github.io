@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 272" role="img" aria-labelledby="lca--process-loop-title" aria-describedby="lca--process-loop-desc">
+  <title id="lca--process-loop-title">물병 예제의 공정 사이 흐름</title>
+  <desc id="lca--process-loop-desc">발전은 제강과 물병 제조에 전기를 보내고, 제강은 발전과 물병 제조에 강철을 보낸다. 발전과 제강은 서로의 제품을 쓴다</desc>
+  <defs>
+    <marker id="lca--process-loop-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="40" width="232" height="64" rx="6"/>
+  <text class="dg-t" x="140" y="67" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전</text>
+  <text class="dg-s" x="140" y="87" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기를 만든다</text>
+  <rect class="dg-item" x="464" y="40" width="232" height="64" rx="6"/>
+  <text class="dg-t" x="580" y="67" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강</text>
+  <text class="dg-s" x="580" y="87" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철을 만든다</text>
+  <path class="dg-arw" d="M260,60 H460" marker-end="url(#lca--process-loop-arw-w)"/>
+  <text class="dg-s" x="360" y="50" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기: 강철 1 kg당 2 kWh</text>
+  <path class="dg-arw" d="M460,84 H260" marker-end="url(#lca--process-loop-arw-w)"/>
+  <text class="dg-s" x="360" y="102" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철: 전기 1 kWh당 0.1 kg</text>
+  <path class="dg-arw" d="M140,108 V208 H224" marker-end="url(#lca--process-loop-arw-w)"/>
+  <text class="dg-s" x="152" y="160" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기</text>
+  <path class="dg-arw" d="M580,108 V208 H496" marker-end="url(#lca--process-loop-arw-w)"/>
+  <text class="dg-s" x="568" y="160" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">강철</text>
+  <rect class="dg-hl" x="228" y="176" width="264" height="64" rx="6"/>
+  <text class="dg-n" x="360" y="203" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 제조 1,000개</text>
+  <text class="dg-n" x="360" y="223" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 1,000 kWh, 강철 300 kg 을 쓴다</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 368" role="img" aria-labelledby="lca--process-loop-title" aria-describedby="lca--process-loop-desc">
+  <defs>
+    <marker id="lca--process-loop-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="64" y="24" width="272" height="64" rx="6"/>
+  <text class="dg-t" x="200" y="51" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전</text>
+  <text class="dg-s" x="200" y="71" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기를 만든다</text>
+  <rect class="dg-item" x="64" y="152" width="272" height="64" rx="6"/>
+  <text class="dg-t" x="200" y="179" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강</text>
+  <text class="dg-s" x="200" y="199" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철을 만든다</text>
+  <path class="dg-arw" d="M88,92 V148" marker-end="url(#lca--process-loop-arw-n)"/>
+  <text class="dg-s" x="96" y="114" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기: 강철</text>
+  <text class="dg-s" x="96" y="130" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">1 kg당 2 kWh</text>
+  <path class="dg-arw" d="M216,148 V92" marker-end="url(#lca--process-loop-arw-n)"/>
+  <text class="dg-s" x="224" y="114" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">강철: 전기</text>
+  <text class="dg-s" x="224" y="130" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">1 kWh당 0.1 kg</text>
+  <path class="dg-arw" d="M60,56 H36 V312 H60" marker-end="url(#lca--process-loop-arw-n)"/>
+  <text class="dg-s" x="44" y="240" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기</text>
+  <path class="dg-arw" d="M200,220 V276" marker-end="url(#lca--process-loop-arw-n)"/>
+  <text class="dg-s" x="208" y="252" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">강철</text>
+  <rect class="dg-hl" x="64" y="280" width="272" height="64" rx="6"/>
+  <text class="dg-n" x="200" y="307" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 제조 1,000개</text>
+  <text class="dg-n" x="200" y="327" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 1,000 kWh, 강철 300 kg 을 쓴다</text>
+</svg>
