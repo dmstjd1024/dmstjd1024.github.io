@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 248" role="img" aria-labelledby="lca--system-boundary-title" aria-describedby="lca--system-boundary-desc">
+  <title id="lca--system-boundary-title">시스템 경계의 세 가지 범위</title>
+  <desc id="lca--system-boundary-desc">원료 채취, 소재 제조, 제품 제조, 유통, 사용, 폐기·재활용이 차례로 이어진다. 문에서 문까지는 제품 제조만, 요람에서 문까지는 원료 채취부터 제품 제조까지, 요람에서 무덤까지는 여섯 단계 전부를 포함한다</desc>
+  <defs>
+    <marker id="lca--system-boundary-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-t" x="70" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">원료 채취</text>
+  <path class="dg-arw" d="M118,60 H138" marker-end="url(#lca--system-boundary-arw-w)"/>
+  <rect class="dg-item" x="140" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-t" x="186" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">소재 제조</text>
+  <path class="dg-arw" d="M234,60 H254" marker-end="url(#lca--system-boundary-arw-w)"/>
+  <rect class="dg-hl" x="256" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-n" x="302" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제품 제조</text>
+  <path class="dg-arw" d="M350,60 H370" marker-end="url(#lca--system-boundary-arw-w)"/>
+  <rect class="dg-item" x="372" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-t" x="418" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">유통</text>
+  <path class="dg-arw" d="M466,60 H486" marker-end="url(#lca--system-boundary-arw-w)"/>
+  <rect class="dg-item" x="488" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-t" x="534" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용</text>
+  <path class="dg-arw" d="M582,60 H602" marker-end="url(#lca--system-boundary-arw-w)"/>
+  <rect class="dg-item" x="604" y="32" width="92" height="56" rx="6"/>
+  <text class="dg-t" x="650" y="65" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">폐기·재활용</text>
+  <rect class="dg-zone" x="256" y="112" width="92" height="32" rx="6"/>
+  <text class="dg-m" x="302" y="132.5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">문에서 문까지</text>
+  <rect class="dg-zone" x="24" y="152" width="324" height="32" rx="6"/>
+  <text class="dg-m" x="186" y="172.5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">요람에서 문까지</text>
+  <rect class="dg-zone" x="24" y="192" width="672" height="32" rx="6"/>
+  <text class="dg-m" x="360" y="212.5" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">요람에서 무덤까지</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 396" role="img" aria-labelledby="lca--system-boundary-title" aria-describedby="lca--system-boundary-desc">
+  <defs>
+    <marker id="lca--system-boundary-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="32" width="112" height="40" rx="6"/>
+  <text class="dg-t" x="80" y="56.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">원료 채취</text>
+  <path class="dg-arw" d="M80,74 V90" marker-end="url(#lca--system-boundary-arw-n)"/>
+  <rect class="dg-item" x="24" y="92" width="112" height="40" rx="6"/>
+  <text class="dg-t" x="80" y="116.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">소재 제조</text>
+  <path class="dg-arw" d="M80,134 V150" marker-end="url(#lca--system-boundary-arw-n)"/>
+  <rect class="dg-hl" x="24" y="152" width="112" height="40" rx="6"/>
+  <text class="dg-n" x="80" y="176.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제품 제조</text>
+  <path class="dg-arw" d="M80,194 V210" marker-end="url(#lca--system-boundary-arw-n)"/>
+  <rect class="dg-item" x="24" y="212" width="112" height="40" rx="6"/>
+  <text class="dg-t" x="80" y="236.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">유통</text>
+  <path class="dg-arw" d="M80,254 V270" marker-end="url(#lca--system-boundary-arw-n)"/>
+  <rect class="dg-item" x="24" y="272" width="112" height="40" rx="6"/>
+  <text class="dg-t" x="80" y="296.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용</text>
+  <path class="dg-arw" d="M80,314 V330" marker-end="url(#lca--system-boundary-arw-n)"/>
+  <rect class="dg-item" x="24" y="332" width="112" height="40" rx="6"/>
+  <text class="dg-t" x="80" y="356.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">폐기·재활용</text>
+  <rect class="dg-zone" x="152" y="152" width="56" height="40" rx="6"/>
+  <text class="dg-m" x="180" y="169" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">문에서</text>
+  <text class="dg-m" x="180" y="184" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">문까지</text>
+  <rect class="dg-zone" x="216" y="32" width="56" height="160" rx="6"/>
+  <text class="dg-m" x="244" y="109" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">요람에서</text>
+  <text class="dg-m" x="244" y="124" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">문까지</text>
+  <rect class="dg-zone" x="280" y="32" width="56" height="340" rx="6"/>
+  <text class="dg-m" x="308" y="199" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">요람에서</text>
+  <text class="dg-m" x="308" y="214" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">무덤까지</text>
+</svg>

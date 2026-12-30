@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 232" role="img" aria-labelledby="lca--characterization-title" aria-describedby="lca--characterization-desc">
+  <title id="lca--characterization-title">물병 예제의 목록이 영향 지표로 바뀌는 과정</title>
+  <desc id="lca--characterization-desc">CO₂ 1,900 kg 에 1, 화석 메탄 20 kg 에 28.1 을 곱해 더하면 기후변화 중간점 지표 2,462 kg CO₂e 가 된다. 종말점 지표는 여기서 인체건강과 생태계의 피해까지 추정한다</desc>
+  <defs>
+    <marker id="lca--characterization-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <text class="dg-s" x="110" y="28" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목록 결과</text>
+  <text class="dg-s" x="384" y="28" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간점 지표</text>
+  <text class="dg-s" x="622" y="28" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">종말점 지표</text>
+  <rect class="dg-item" x="24" y="44" width="172" height="64" rx="6"/>
+  <text class="dg-t" x="110" y="73" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CO₂ 1,900 kg</text>
+  <text class="dg-s" x="110" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전, 제강, 물병 제조</text>
+  <rect class="dg-item" x="24" y="136" width="172" height="64" rx="6"/>
+  <text class="dg-t" x="110" y="165" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">메탄 20 kg</text>
+  <text class="dg-s" x="110" y="184" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 (화석)</text>
+  <rect class="dg-hl" x="300" y="44" width="168" height="156" rx="6"/>
+  <text class="dg-n" x="384" y="119" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기후변화</text>
+  <text class="dg-n" x="384" y="138" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2,462 kg CO₂e</text>
+  <rect class="dg-item" x="548" y="44" width="148" height="64" rx="6"/>
+  <text class="dg-t" x="622" y="73" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인체건강</text>
+  <text class="dg-s" x="622" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">건강수명 손실</text>
+  <rect class="dg-item" x="548" y="136" width="148" height="64" rx="6"/>
+  <text class="dg-t" x="622" y="165" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생태계</text>
+  <text class="dg-s" x="622" y="184" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생물종 손실</text>
+  <path class="dg-arw" d="M200,76 H296" marker-end="url(#lca--characterization-arw-w)"/>
+  <path class="dg-arw" d="M200,168 H296" marker-end="url(#lca--characterization-arw-w)"/>
+  <path class="dg-arw" d="M472,76 H544" marker-end="url(#lca--characterization-arw-w)"/>
+  <path class="dg-arw" d="M472,168 H544" marker-end="url(#lca--characterization-arw-w)"/>
+  <text class="dg-s" x="248" y="68" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">× 1</text>
+  <text class="dg-s" x="248" y="160" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">× 28.1</text>
+  <text class="dg-s" x="508" y="68" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">피해 추정</text>
+  <text class="dg-s" x="508" y="160" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">피해 추정</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 372" role="img" aria-labelledby="lca--characterization-title" aria-describedby="lca--characterization-desc">
+  <defs>
+    <marker id="lca--characterization-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <text class="dg-s" x="180" y="20" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목록 결과</text>
+  <rect class="dg-item" x="24" y="32" width="144" height="64" rx="6"/>
+  <text class="dg-t" x="96" y="61" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CO₂ 1,900 kg</text>
+  <text class="dg-s" x="96" y="80" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전, 제강, 물병 제조</text>
+  <rect class="dg-item" x="192" y="32" width="144" height="64" rx="6"/>
+  <text class="dg-t" x="264" y="61" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">메탄 20 kg</text>
+  <text class="dg-s" x="264" y="80" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 (화석)</text>
+  <path class="dg-arw" d="M96,100 V148" marker-end="url(#lca--characterization-arw-n)"/>
+  <path class="dg-arw" d="M264,100 V148" marker-end="url(#lca--characterization-arw-n)"/>
+  <text class="dg-s" x="106" y="128" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">× 1</text>
+  <text class="dg-s" x="274" y="128" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">× 28.1</text>
+  <text class="dg-s" x="180" y="128" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중간점 지표</text>
+  <rect class="dg-hl" x="24" y="152" width="312" height="64" rx="6"/>
+  <text class="dg-n" x="180" y="181" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기후변화</text>
+  <text class="dg-n" x="180" y="200" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2,462 kg CO₂e</text>
+  <path class="dg-arw" d="M96,220 V268" marker-end="url(#lca--characterization-arw-n)"/>
+  <path class="dg-arw" d="M264,220 V268" marker-end="url(#lca--characterization-arw-n)"/>
+  <text class="dg-s" x="106" y="248" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">피해 추정</text>
+  <text class="dg-s" x="274" y="248" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">피해 추정</text>
+  <rect class="dg-item" x="24" y="272" width="144" height="64" rx="6"/>
+  <text class="dg-t" x="96" y="301" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인체건강</text>
+  <text class="dg-s" x="96" y="320" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">건강수명 손실</text>
+  <rect class="dg-item" x="192" y="272" width="144" height="64" rx="6"/>
+  <text class="dg-t" x="264" y="301" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생태계</text>
+  <text class="dg-s" x="264" y="320" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생물종 손실</text>
+  <text class="dg-s" x="180" y="360" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">종말점 지표</text>
+</svg>

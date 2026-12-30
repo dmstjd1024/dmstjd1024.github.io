@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 316" role="img" aria-labelledby="lca--process-amounts-title" aria-describedby="lca--process-amounts-desc">
+  <title id="lca--process-amounts-title">물병 1,000개를 만들 때 공정 사이에 오가는 양</title>
+  <desc id="lca--process-amounts-desc">발전 2회가 만든 전기 2,000 kWh 는 제강의 강철 몫과 물병 제조에 1,000 kWh 씩 간다. 제강 0.5회가 만든 강철 500 kg 은 발전에 200 kg, 물병 제조에 300 kg 이 간다. 배출은 발전이 CO₂ 1,000 kg 과 메탄 20 kg, 제강의 강철 몫이 CO₂ 800 kg, 물병 제조가 CO₂ 100 kg 이다</desc>
+  <defs>
+    <marker id="lca--process-amounts-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="24" width="232" height="84" rx="6"/>
+  <text class="dg-t" x="140" y="51" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 2회</text>
+  <text class="dg-s" x="140" y="72" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 2,000 kWh 를 만든다</text>
+  <text class="dg-s" x="140" y="91" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출 CO₂ 1,000 kg, 메탄 20 kg</text>
+  <rect class="dg-item" x="464" y="24" width="232" height="84" rx="6"/>
+  <text class="dg-t" x="580" y="51" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강 0.5회</text>
+  <text class="dg-s" x="580" y="72" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철 500 kg 을 만든다</text>
+  <text class="dg-s" x="580" y="91" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철 몫의 배출 CO₂ 800 kg</text>
+  <path class="dg-arw" d="M260,52 H460" marker-end="url(#lca--process-amounts-arw-w)"/>
+  <text class="dg-s" x="360" y="42" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 1,000 kWh (강철 몫)</text>
+  <path class="dg-arw" d="M460,80 H260" marker-end="url(#lca--process-amounts-arw-w)"/>
+  <text class="dg-s" x="360" y="98" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철 200 kg</text>
+  <path class="dg-arw" d="M140,112 V250 H224" marker-end="url(#lca--process-amounts-arw-w)"/>
+  <text class="dg-s" x="152" y="168" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기 1,000 kWh</text>
+  <path class="dg-arw" d="M580,112 V250 H496" marker-end="url(#lca--process-amounts-arw-w)"/>
+  <text class="dg-s" x="568" y="168" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="end">강철 300 kg</text>
+  <rect class="dg-hl" x="228" y="208" width="264" height="84" rx="6"/>
+  <text class="dg-n" x="360" y="235" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 제조 1회</text>
+  <text class="dg-n" x="360" y="256" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 1,000개를 만든다</text>
+  <text class="dg-n" x="360" y="275" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출 CO₂ 100 kg</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 428" role="img" aria-labelledby="lca--process-amounts-title" aria-describedby="lca--process-amounts-desc">
+  <defs>
+    <marker id="lca--process-amounts-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="64" y="24" width="272" height="84" rx="6"/>
+  <text class="dg-t" x="200" y="51" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 2회</text>
+  <text class="dg-s" x="200" y="72" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 2,000 kWh 를 만든다</text>
+  <text class="dg-s" x="200" y="91" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출 CO₂ 1,000 kg, 메탄 20 kg</text>
+  <rect class="dg-item" x="64" y="172" width="272" height="84" rx="6"/>
+  <text class="dg-t" x="200" y="199" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강 0.5회</text>
+  <text class="dg-s" x="200" y="220" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철 500 kg 을 만든다</text>
+  <text class="dg-s" x="200" y="239" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">강철 몫의 배출 CO₂ 800 kg</text>
+  <path class="dg-arw" d="M88,112 V168" marker-end="url(#lca--process-amounts-arw-n)"/>
+  <text class="dg-s" x="96" y="136" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기 1,000 kWh</text>
+  <text class="dg-s" x="96" y="152" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">(강철 몫)</text>
+  <path class="dg-arw" d="M232,168 V112" marker-end="url(#lca--process-amounts-arw-n)"/>
+  <text class="dg-s" x="240" y="144" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">강철 200 kg</text>
+  <path class="dg-arw" d="M60,66 H36 V362 H60" marker-end="url(#lca--process-amounts-arw-n)"/>
+  <text class="dg-s" x="44" y="292" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">전기 1,000 kWh</text>
+  <path class="dg-arw" d="M200,260 V316" marker-end="url(#lca--process-amounts-arw-n)"/>
+  <text class="dg-s" x="208" y="292" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">강철 300 kg</text>
+  <rect class="dg-hl" x="64" y="320" width="272" height="84" rx="6"/>
+  <text class="dg-n" x="200" y="347" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 제조 1회</text>
+  <text class="dg-n" x="200" y="368" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 1,000개를 만든다</text>
+  <text class="dg-n" x="200" y="387" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출 CO₂ 100 kg</text>
+</svg>

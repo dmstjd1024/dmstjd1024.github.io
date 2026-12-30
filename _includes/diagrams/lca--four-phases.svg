@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 312" role="img" aria-labelledby="lca--four-phases-title" aria-describedby="lca--four-phases-desc">
+  <title id="lca--four-phases-title">ISO 14040 의 LCA 네 단계</title>
+  <desc id="lca--four-phases-desc">목적 및 범위 정의, 전과정 목록분석, 전과정 영향평가가 위아래로 양방향 연결되고, 해석이 세 단계 각각과 양방향으로 연결된다</desc>
+  <defs>
+    <marker id="lca--four-phases-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="32" width="392" height="64" rx="6"/>
+  <text class="dg-t" x="220" y="59" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적 및 범위 정의</text>
+  <text class="dg-s" x="220" y="79" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">무엇을, 어디까지, 무슨 단위로</text>
+  <path class="dg-arw" d="M420,64 H532" marker-start="url(#lca--four-phases-arw-w)" marker-end="url(#lca--four-phases-arw-w)"/>
+  <path class="dg-arw" d="M220,100 V124" marker-start="url(#lca--four-phases-arw-w)" marker-end="url(#lca--four-phases-arw-w)"/>
+  <rect class="dg-item" x="24" y="128" width="392" height="64" rx="6"/>
+  <text class="dg-t" x="220" y="155" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전과정 목록분석</text>
+  <text class="dg-s" x="220" y="175" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">투입물과 배출물의 양</text>
+  <path class="dg-arw" d="M420,160 H532" marker-start="url(#lca--four-phases-arw-w)" marker-end="url(#lca--four-phases-arw-w)"/>
+  <path class="dg-arw" d="M220,196 V220" marker-start="url(#lca--four-phases-arw-w)" marker-end="url(#lca--four-phases-arw-w)"/>
+  <rect class="dg-item" x="24" y="224" width="392" height="64" rx="6"/>
+  <text class="dg-t" x="220" y="251" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전과정 영향평가</text>
+  <text class="dg-s" x="220" y="271" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출량을 영향 지표로 환산</text>
+  <path class="dg-arw" d="M420,256 H532" marker-start="url(#lca--four-phases-arw-w)" marker-end="url(#lca--four-phases-arw-w)"/>
+  <rect class="dg-hl" x="536" y="32" width="160" height="256" rx="6"/>
+  <text class="dg-n" x="616" y="156" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">해석</text>
+  <text class="dg-n" x="616" y="176" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결론과 한계</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 312" role="img" aria-labelledby="lca--four-phases-title" aria-describedby="lca--four-phases-desc">
+  <defs>
+    <marker id="lca--four-phases-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-item" x="24" y="32" width="196" height="64" rx="6"/>
+  <text class="dg-t" x="122" y="59" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적 및 범위 정의</text>
+  <text class="dg-s" x="122" y="79" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">무엇을, 어디까지, 무슨 단위로</text>
+  <path class="dg-arw" d="M224,64 H252" marker-start="url(#lca--four-phases-arw-n)" marker-end="url(#lca--four-phases-arw-n)"/>
+  <path class="dg-arw" d="M122,100 V124" marker-start="url(#lca--four-phases-arw-n)" marker-end="url(#lca--four-phases-arw-n)"/>
+  <rect class="dg-item" x="24" y="128" width="196" height="64" rx="6"/>
+  <text class="dg-t" x="122" y="155" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전과정 목록분석</text>
+  <text class="dg-s" x="122" y="175" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">투입물과 배출물의 양</text>
+  <path class="dg-arw" d="M224,160 H252" marker-start="url(#lca--four-phases-arw-n)" marker-end="url(#lca--four-phases-arw-n)"/>
+  <path class="dg-arw" d="M122,196 V220" marker-start="url(#lca--four-phases-arw-n)" marker-end="url(#lca--four-phases-arw-n)"/>
+  <rect class="dg-item" x="24" y="224" width="196" height="64" rx="6"/>
+  <text class="dg-t" x="122" y="251" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전과정 영향평가</text>
+  <text class="dg-s" x="122" y="271" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출량을 영향 지표로 환산</text>
+  <path class="dg-arw" d="M224,256 H252" marker-start="url(#lca--four-phases-arw-n)" marker-end="url(#lca--four-phases-arw-n)"/>
+  <rect class="dg-hl" x="256" y="32" width="80" height="256" rx="6"/>
+  <text class="dg-n" x="296" y="156" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">해석</text>
+  <text class="dg-n" x="296" y="176" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">결론과 한계</text>
+</svg>

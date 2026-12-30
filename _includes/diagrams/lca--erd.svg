@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 576" role="img" aria-labelledby="lca--erd-title" aria-describedby="lca--erd-desc">
+  <title id="lca--erd-title">연재에서 만든 표 23개의 관계</title>
+  <desc id="lca--erd-desc">run 이 가운데에서 연구(study), 할당 기준(allocation_scheme), 영향평가 방법(method), 배경 데이터 버전(background_db)을 가리킨다. 결과 run_emission 과 배수 run_override, 고정본 run_snapshot 이 run 을 가리키고, 검토 review 는 고정본을 가리킨다. 각 상자 안에 그 표의 외래 키가 가리키는 표를 적었다</desc>
+  <defs>
+    <marker id="lca--erd-arw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="8" width="212" height="220" rx="8"/>
+  <text class="dg-s" x="36" y="25" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">무엇을 계산하는가 (2편)</text>
+  <rect class="dg-item" x="34" y="34" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="52" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">functional_unit</text>
+  <rect class="dg-item" x="34" y="70" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="88" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">study</text>
+  <text class="dg-s" x="44" y="104" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ functional_unit, flow</text>
+  <rect class="dg-item" x="34" y="122" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="140" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">boundary_item</text>
+  <text class="dg-s" x="44" y="156" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study</text>
+  <rect class="dg-item" x="34" y="174" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="192" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">study_process</text>
+  <text class="dg-s" x="44" y="208" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ boundary_item, process</text>
+  <text class="dg-s" x="217" y="52" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">기능단위</text>
+  <text class="dg-s" x="217" y="88" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">연구</text>
+  <text class="dg-s" x="217" y="140" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">경계 단계</text>
+  <text class="dg-s" x="217" y="192" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">연구의 공정</text>
+  <rect class="dg-zone" x="24" y="242" width="212" height="204" rx="8"/>
+  <text class="dg-s" x="36" y="259" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">무엇이 드나드는가 (3·4편)</text>
+  <rect class="dg-item" x="34" y="268" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="286" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">unit</text>
+  <rect class="dg-item" x="34" y="304" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="322" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">flow</text>
+  <text class="dg-s" x="44" y="338" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ unit</text>
+  <rect class="dg-item" x="34" y="356" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="374" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">process</text>
+  <rect class="dg-item" x="34" y="392" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="410" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">exchange</text>
+  <text class="dg-s" x="44" y="426" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ process, flow, unit</text>
+  <text class="dg-s" x="217" y="286" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">단위</text>
+  <text class="dg-s" x="217" y="322" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">흐름</text>
+  <text class="dg-s" x="217" y="374" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">공정</text>
+  <text class="dg-s" x="217" y="410" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">투입과 배출</text>
+  <rect class="dg-zone" x="254" y="8" width="212" height="212" rx="8"/>
+  <text class="dg-s" x="266" y="25" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">계산 실행 (1·9편)</text>
+  <rect class="dg-hl" x="264" y="34" width="192" height="72" rx="5"/>
+  <text class="dg-n" x="274" y="52" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run</text>
+  <text class="dg-s" x="274" y="68" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study, method,</text>
+  <text class="dg-s" x="287" y="82" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">allocation_scheme,</text>
+  <text class="dg-s" x="287" y="96" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">background_db</text>
+  <rect class="dg-item" x="264" y="114" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="274" y="132" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_override</text>
+  <text class="dg-s" x="274" y="148" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run, exchange</text>
+  <rect class="dg-item" x="264" y="166" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="274" y="184" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_emission</text>
+  <text class="dg-s" x="274" y="200" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run, process, flow</text>
+  <text class="dg-n" x="447" y="52" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">계산 실행</text>
+  <text class="dg-s" x="447" y="132" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">바꿔 본 배수</text>
+  <text class="dg-s" x="447" y="184" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">실행 결과</text>
+  <rect class="dg-zone" x="254" y="234" width="212" height="184" rx="8"/>
+  <text class="dg-s" x="266" y="251" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">고정과 검토 (10편)</text>
+  <rect class="dg-item" x="264" y="260" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="274" y="278" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_snapshot</text>
+  <text class="dg-s" x="274" y="294" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run</text>
+  <rect class="dg-item" x="264" y="312" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="274" y="330" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">review</text>
+  <text class="dg-s" x="274" y="346" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run_snapshot</text>
+  <rect class="dg-item" x="264" y="364" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="274" y="382" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">review_comment</text>
+  <text class="dg-s" x="274" y="398" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ review</text>
+  <text class="dg-s" x="447" y="278" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">고정본</text>
+  <text class="dg-s" x="447" y="330" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">검토</text>
+  <text class="dg-s" x="447" y="382" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">검토 지적</text>
+  <rect class="dg-zone" x="484" y="8" width="212" height="130" rx="8"/>
+  <text class="dg-s" x="496" y="25" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">할당 (5편)</text>
+  <rect class="dg-item" x="494" y="34" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="504" y="52" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">allocation_scheme</text>
+  <rect class="dg-item" x="494" y="70" width="192" height="58" rx="5"/>
+  <text class="dg-t" x="504" y="88" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">allocation_share</text>
+  <text class="dg-s" x="504" y="104" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ allocation_scheme,</text>
+  <text class="dg-s" x="517" y="118" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">process, flow</text>
+  <text class="dg-s" x="677" y="52" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">할당 기준</text>
+  <text class="dg-s" x="677" y="88" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">나누는 값</text>
+  <rect class="dg-zone" x="484" y="152" width="212" height="168" rx="8"/>
+  <text class="dg-s" x="496" y="169" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">지표 (7편)</text>
+  <rect class="dg-item" x="494" y="178" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="504" y="196" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">method</text>
+  <rect class="dg-item" x="494" y="214" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="504" y="232" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">indicator</text>
+  <text class="dg-s" x="504" y="248" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ method</text>
+  <rect class="dg-item" x="494" y="266" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="504" y="284" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">factor</text>
+  <text class="dg-s" x="504" y="300" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ indicator, flow</text>
+  <text class="dg-s" x="677" y="196" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">평가 방법</text>
+  <text class="dg-s" x="677" y="232" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">지표</text>
+  <text class="dg-s" x="677" y="284" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">계수</text>
+  <rect class="dg-zone" x="484" y="334" width="212" height="234" rx="8"/>
+  <text class="dg-s" x="496" y="351" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">배경 데이터 (6편)</text>
+  <rect class="dg-item" x="494" y="360" width="192" height="28" rx="5"/>
+  <text class="dg-t" x="504" y="378" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">background_db</text>
+  <rect class="dg-item" x="494" y="396" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="504" y="414" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset</text>
+  <text class="dg-s" x="504" y="430" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ background_db, flow</text>
+  <rect class="dg-item" x="494" y="448" width="192" height="44" rx="5"/>
+  <text class="dg-t" x="504" y="466" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset_emission</text>
+  <text class="dg-s" x="504" y="482" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ dataset, flow</text>
+  <rect class="dg-item" x="494" y="500" width="192" height="58" rx="5"/>
+  <text class="dg-t" x="504" y="518" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset_link</text>
+  <text class="dg-s" x="504" y="534" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study, exchange,</text>
+  <text class="dg-s" x="517" y="548" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">background_db, dataset</text>
+  <text class="dg-s" x="677" y="378" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">DB 버전</text>
+  <text class="dg-s" x="677" y="414" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">데이터셋</text>
+  <text class="dg-s" x="677" y="466" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">1단위당 배출</text>
+  <text class="dg-s" x="677" y="518" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">투입 연결</text>
+  <path class="dg-arw" d="M264,64 H245 V85 H229" marker-end="url(#lca--erd-arw)"/>
+  <path class="dg-arw" d="M456,64 H475 V48 H491" marker-end="url(#lca--erd-arw)"/>
+  <path class="dg-arw" d="M456,64 H475 V192 H491" marker-end="url(#lca--erd-arw)"/>
+  <path class="dg-arw" d="M456,64 H475 V374 H491" marker-end="url(#lca--erd-arw)"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 1452" role="img" aria-labelledby="lca--erd-title" aria-describedby="lca--erd-desc">
+  <rect class="dg-zone" x="24" y="8" width="312" height="212" rx="8"/>
+  <text class="dg-s" x="36" y="25" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">계산 실행 (1·9편)</text>
+  <rect class="dg-hl" x="34" y="34" width="292" height="72" rx="5"/>
+  <text class="dg-n" x="44" y="52" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run</text>
+  <text class="dg-s" x="44" y="68" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study, method,</text>
+  <text class="dg-s" x="57" y="82" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">allocation_scheme,</text>
+  <text class="dg-s" x="57" y="96" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">background_db</text>
+  <rect class="dg-item" x="34" y="114" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="132" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_override</text>
+  <text class="dg-s" x="44" y="148" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run, exchange</text>
+  <rect class="dg-item" x="34" y="166" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="184" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_emission</text>
+  <text class="dg-s" x="44" y="200" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run, process, flow</text>
+  <text class="dg-n" x="317" y="52" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">계산 실행</text>
+  <text class="dg-s" x="317" y="132" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">바꿔 본 배수</text>
+  <text class="dg-s" x="317" y="184" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">실행 결과</text>
+  <rect class="dg-zone" x="24" y="234" width="312" height="220" rx="8"/>
+  <text class="dg-s" x="36" y="251" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">무엇을 계산하는가 (2편)</text>
+  <rect class="dg-item" x="34" y="260" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="278" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">functional_unit</text>
+  <rect class="dg-item" x="34" y="296" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="314" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">study</text>
+  <text class="dg-s" x="44" y="330" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ functional_unit, flow</text>
+  <rect class="dg-item" x="34" y="348" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="366" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">boundary_item</text>
+  <text class="dg-s" x="44" y="382" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study</text>
+  <rect class="dg-item" x="34" y="400" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="418" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">study_process</text>
+  <text class="dg-s" x="44" y="434" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ boundary_item, process</text>
+  <text class="dg-s" x="317" y="278" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">기능단위</text>
+  <text class="dg-s" x="317" y="314" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">연구</text>
+  <text class="dg-s" x="317" y="366" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">경계 단계</text>
+  <text class="dg-s" x="317" y="418" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">연구의 공정</text>
+  <rect class="dg-zone" x="24" y="468" width="312" height="204" rx="8"/>
+  <text class="dg-s" x="36" y="485" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">무엇이 드나드는가 (3·4편)</text>
+  <rect class="dg-item" x="34" y="494" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="512" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">unit</text>
+  <rect class="dg-item" x="34" y="530" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="548" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">flow</text>
+  <text class="dg-s" x="44" y="564" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ unit</text>
+  <rect class="dg-item" x="34" y="582" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="600" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">process</text>
+  <rect class="dg-item" x="34" y="618" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="636" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">exchange</text>
+  <text class="dg-s" x="44" y="652" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ process, flow, unit</text>
+  <text class="dg-s" x="317" y="512" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">단위</text>
+  <text class="dg-s" x="317" y="548" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">흐름</text>
+  <text class="dg-s" x="317" y="600" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">공정</text>
+  <text class="dg-s" x="317" y="636" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">투입과 배출</text>
+  <rect class="dg-zone" x="24" y="686" width="312" height="130" rx="8"/>
+  <text class="dg-s" x="36" y="703" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">할당 (5편)</text>
+  <rect class="dg-item" x="34" y="712" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="730" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">allocation_scheme</text>
+  <rect class="dg-item" x="34" y="748" width="292" height="58" rx="5"/>
+  <text class="dg-t" x="44" y="766" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">allocation_share</text>
+  <text class="dg-s" x="44" y="782" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ allocation_scheme,</text>
+  <text class="dg-s" x="57" y="796" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">process, flow</text>
+  <text class="dg-s" x="317" y="730" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">할당 기준</text>
+  <text class="dg-s" x="317" y="766" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">나누는 값</text>
+  <rect class="dg-zone" x="24" y="830" width="312" height="168" rx="8"/>
+  <text class="dg-s" x="36" y="847" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">지표 (7편)</text>
+  <rect class="dg-item" x="34" y="856" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="874" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">method</text>
+  <rect class="dg-item" x="34" y="892" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="910" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">indicator</text>
+  <text class="dg-s" x="44" y="926" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ method</text>
+  <rect class="dg-item" x="34" y="944" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="962" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">factor</text>
+  <text class="dg-s" x="44" y="978" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ indicator, flow</text>
+  <text class="dg-s" x="317" y="874" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">평가 방법</text>
+  <text class="dg-s" x="317" y="910" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">지표</text>
+  <text class="dg-s" x="317" y="962" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">계수</text>
+  <rect class="dg-zone" x="24" y="1012" width="312" height="234" rx="8"/>
+  <text class="dg-s" x="36" y="1029" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">배경 데이터 (6편)</text>
+  <rect class="dg-item" x="34" y="1038" width="292" height="28" rx="5"/>
+  <text class="dg-t" x="44" y="1056" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">background_db</text>
+  <rect class="dg-item" x="34" y="1074" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="1092" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset</text>
+  <text class="dg-s" x="44" y="1108" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ background_db, flow</text>
+  <rect class="dg-item" x="34" y="1126" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="1144" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset_emission</text>
+  <text class="dg-s" x="44" y="1160" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ dataset, flow</text>
+  <rect class="dg-item" x="34" y="1178" width="292" height="58" rx="5"/>
+  <text class="dg-t" x="44" y="1196" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">dataset_link</text>
+  <text class="dg-s" x="44" y="1212" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ study, exchange,</text>
+  <text class="dg-s" x="57" y="1226" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">background_db, dataset</text>
+  <text class="dg-s" x="317" y="1056" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">DB 버전</text>
+  <text class="dg-s" x="317" y="1092" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">데이터셋</text>
+  <text class="dg-s" x="317" y="1144" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">1단위당 배출</text>
+  <text class="dg-s" x="317" y="1196" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">투입 연결</text>
+  <rect class="dg-zone" x="24" y="1260" width="312" height="184" rx="8"/>
+  <text class="dg-s" x="36" y="1277" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif">고정과 검토 (10편)</text>
+  <rect class="dg-item" x="34" y="1286" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="1304" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">run_snapshot</text>
+  <text class="dg-s" x="44" y="1320" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run</text>
+  <rect class="dg-item" x="34" y="1338" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="1356" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">review</text>
+  <text class="dg-s" x="44" y="1372" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ run_snapshot</text>
+  <rect class="dg-item" x="34" y="1390" width="292" height="44" rx="5"/>
+  <text class="dg-t" x="44" y="1408" font-size="12" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace">review_comment</text>
+  <text class="dg-s" x="44" y="1424" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ review</text>
+  <text class="dg-s" x="317" y="1304" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">고정본</text>
+  <text class="dg-s" x="317" y="1356" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">검토</text>
+  <text class="dg-s" x="317" y="1408" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="end">검토 지적</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 510" role="img" aria-labelledby="lca--design-map-title" aria-describedby="lca--design-map-desc">
+  <title id="lca--design-map-title">LCA 산정 프로그램이 저장하는 값의 네 묶음</title>
+  <desc id="lca--design-map-desc">입력(계산 대상과 범위, 공정마다 드나드는 양)과 고르는 조건(할당 기준, 배경 데이터, 영향평가 계수)을 정해 새로 계산하면 실행이 한 건 생긴다. 실행마다 조건과 결과를 기록하고, 바꿔 본 값이 있으면 함께 기록한다. 검토는 보고할 실행을 확인받은 기록이고, 계산할 때 입력을 고정해 둔 실행에만 붙인다</desc>
+  <defs>
+    <marker id="lca--design-map-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="324" height="198" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="40" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">입력</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">직접 조사하거나 정해서 적는 값</text>
+  <rect class="dg-item" x="36" y="56" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="186" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산 대상과 범위 (2편)</text>
+  <text class="dg-s" x="186" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 1,000개를 세 공정으로 계산한다</text>
+  <rect class="dg-item" x="36" y="110" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="186" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공정마다 드나드는 양 (3·4편)</text>
+  <text class="dg-s" x="186" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 1회에 전기 1,000 kWh, CO₂ 500 kg</text>
+  <rect class="dg-zone" x="372" y="24" width="324" height="198" rx="8"/>
+  <rect class="dg-mask" x="384" y="15" width="92" height="18" rx="0"/>
+  <text class="dg-t" x="390" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">고르는 조건</text>
+  <text class="dg-s" x="384" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">같은 입력에 바꿔 끼우는 계산 방식</text>
+  <rect class="dg-item" x="384" y="56" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="534" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">할당 기준 (5편)</text>
+  <text class="dg-s" x="534" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강의 배출을 강철 80%, 슬래그 20% 로</text>
+  <rect class="dg-item" x="384" y="110" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="534" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배경 데이터 (6편)</text>
+  <text class="dg-s" x="534" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">직접 조사하지 않은 전기·강철의 값</text>
+  <rect class="dg-item" x="384" y="164" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="534" y="183" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">영향평가 계수 (7편)</text>
+  <text class="dg-s" x="534" y="200" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">메탄 1 kg 을 CO₂ 28.1 kg 으로</text>
+  <path class="dg-arw" d="M186,226 V260" marker-end="url(#lca--design-map-arw-w)"/>
+  <path class="dg-arw" d="M534,226 V260" marker-end="url(#lca--design-map-arw-w)"/>
+  <rect class="dg-zone-a" x="24" y="266" width="672" height="90" rx="8"/>
+  <rect class="dg-mask" x="36" y="257" width="79" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="270.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산 실행</text>
+  <text class="dg-s" x="36" y="290" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">새로 계산할 때마다 실행이 한 건 생긴다</text>
+  <rect class="dg-item" x="36" y="298" width="210" height="46" rx="6"/>
+  <text class="dg-t" x="141" y="317" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 조건 (1편)</text>
+  <text class="dg-s" x="141" y="334" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">어느 기준과 계수로 계산했나</text>
+  <rect class="dg-item" x="254" y="298" width="210" height="46" rx="6"/>
+  <text class="dg-t" x="359" y="317" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 결과 (1·8편)</text>
+  <text class="dg-s" x="359" y="334" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CO₂ 1,900 kg, 메탄 20 kg</text>
+  <rect class="dg-item" x="472" y="298" width="210" height="46" rx="6"/>
+  <text class="dg-t" x="577" y="317" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바꿔 본 값 (9편)</text>
+  <text class="dg-s" x="577" y="334" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강의 전기를 10% 늘려 본다</text>
+  <path class="dg-arw" d="M360,360 V390" marker-end="url(#lca--design-map-arw-w)"/>
+  <rect class="dg-zone" x="24" y="396" width="672" height="90" rx="8"/>
+  <rect class="dg-mask" x="36" y="387" width="40" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="400.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">검토</text>
+  <text class="dg-s" x="36" y="420" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">보고할 실행을 골라 확인받은 기록</text>
+  <rect class="dg-item" x="36" y="428" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="196" y="447" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고정한 입력 (10편)</text>
+  <text class="dg-s" x="196" y="464" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산에 쓴 입력을 그대로 보관한다</text>
+  <rect class="dg-item" x="364" y="428" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="524" y="447" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">검토 기록 (10편)</text>
+  <text class="dg-s" x="524" y="464" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">누가 검토했고 어떤 의견이 나왔나</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 840" role="img" aria-labelledby="lca--design-map-title" aria-describedby="lca--design-map-desc">
+  <defs>
+    <marker id="lca--design-map-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="312" height="144" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="40" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">입력</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">직접 조사하거나 정해서 적는 값</text>
+  <rect class="dg-item" x="36" y="56" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산 대상과 범위 (2편)</text>
+  <text class="dg-s" x="180" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">물병 1,000개를 세 공정으로 계산한다</text>
+  <rect class="dg-item" x="36" y="110" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공정마다 드나드는 양 (3·4편)</text>
+  <text class="dg-s" x="180" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">발전 1회에 전기 1,000 kWh, CO₂ 500 kg</text>
+  <rect class="dg-zone" x="24" y="196" width="312" height="198" rx="8"/>
+  <rect class="dg-mask" x="36" y="187" width="92" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="200.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">고르는 조건</text>
+  <text class="dg-s" x="36" y="220" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">같은 입력에 바꿔 끼우는 계산 방식</text>
+  <rect class="dg-item" x="36" y="228" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="247" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">할당 기준 (5편)</text>
+  <text class="dg-s" x="180" y="264" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강의 배출을 강철 80%, 슬래그 20% 로</text>
+  <rect class="dg-item" x="36" y="282" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="301" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배경 데이터 (6편)</text>
+  <text class="dg-s" x="180" y="318" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">직접 조사하지 않은 전기·강철의 값</text>
+  <rect class="dg-item" x="36" y="336" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="355" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">영향평가 계수 (7편)</text>
+  <text class="dg-s" x="180" y="372" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">메탄 1 kg 을 CO₂ 28.1 kg 으로</text>
+  <path class="dg-arw" d="M180,398 V428" marker-end="url(#lca--design-map-arw-n)"/>
+  <rect class="dg-zone-a" x="24" y="434" width="312" height="198" rx="8"/>
+  <rect class="dg-mask" x="36" y="425" width="79" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="438.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산 실행</text>
+  <text class="dg-s" x="36" y="458" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">새로 계산할 때마다 실행이 한 건 생긴다</text>
+  <rect class="dg-item" x="36" y="466" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="485" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 조건 (1편)</text>
+  <text class="dg-s" x="180" y="502" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">어느 기준과 계수로 계산했나</text>
+  <rect class="dg-item" x="36" y="520" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="539" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 결과 (1·8편)</text>
+  <text class="dg-s" x="180" y="556" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CO₂ 1,900 kg, 메탄 20 kg</text>
+  <rect class="dg-item" x="36" y="574" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="593" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바꿔 본 값 (9편)</text>
+  <text class="dg-s" x="180" y="610" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제강의 전기를 10% 늘려 본다</text>
+  <path class="dg-arw" d="M180,636 V666" marker-end="url(#lca--design-map-arw-n)"/>
+  <rect class="dg-zone" x="24" y="672" width="312" height="144" rx="8"/>
+  <rect class="dg-mask" x="36" y="663" width="40" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="676.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">검토</text>
+  <text class="dg-s" x="36" y="696" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">보고할 실행을 골라 확인받은 기록</text>
+  <rect class="dg-item" x="36" y="704" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="723" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">고정한 입력 (10편)</text>
+  <text class="dg-s" x="180" y="740" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계산에 쓴 입력을 그대로 보관한다</text>
+  <rect class="dg-item" x="36" y="758" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="777" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">검토 기록 (10편)</text>
+  <text class="dg-s" x="180" y="794" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">누가 검토했고 어떤 의견이 나왔나</text>
+</svg>
