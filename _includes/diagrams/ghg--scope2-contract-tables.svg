@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="ghg--scope2-contract-tables-title" aria-describedby="ghg--scope2-contract-tables-desc">
+  <title id="ghg--scope2-contract-tables-title">계약과 사용량을 나눠 저장하고 두 결과를 조회하는 구성</title>
+  <desc id="ghg--scope2-contract-tables-desc">활동자료와 계약을 따로 저장하고 배분으로 잇는다. 기준마다 계약을 인정하는지 적고, 지역 기반과 시장 기반은 조회할 때 계산한다.</desc>
+
+  <defs>
+    <marker id="ghg--scope2-contract-tables-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 저장하는 것 -->
+  <rect class="dg-zone-a" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="55" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">저장하는 것</text>
+  <rect class="dg-hl" x="197" y="56" width="101" height="52" rx="6"/>
+  <text class="dg-n" x="247" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">활동자료</text>
+  <text class="dg-n" x="247" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">activity (1편)</text>
+  <rect class="dg-hl" x="314" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="362" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배분</text>
+  <text class="dg-n" x="362" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">allocation</text>
+  <rect class="dg-hl" x="426" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="474" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약</text>
+  <text class="dg-n" x="474" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">contract</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--scope2-contract-tables-arw-w)"/>
+
+  <!-- 기준마다 정하는 것 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="84" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기준마다 정하는 것</text>
+  <rect class="dg-item" x="294" y="200" width="131" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약을 인정하는가</text>
+  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">contract_acceptance</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--scope2-contract-tables-arw-w)"/>
+
+  <!-- 조회할 때 계산하는 것 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="97" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조회할 때 계산하는 것</text>
+  <rect class="dg-item" x="228" y="344" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="287" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지역 기반</text>
+  <text class="dg-s" x="287" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배분을 읽지 않는다</text>
+  <rect class="dg-item" x="363" y="344" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="427" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시장 기반</text>
+  <text class="dg-s" x="427" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">인정한 배분만 읽는다</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 502" role="img" aria-labelledby="ghg--scope2-contract-tables-title" aria-describedby="ghg--scope2-contract-tables-desc">
+
+  <defs>
+    <marker id="ghg--scope2-contract-tables-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 저장하는 것 -->
+  <rect class="dg-zone-a" x="24" y="32" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="55" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">저장하는 것</text>
+  <rect class="dg-hl" x="73" y="56" width="101" height="52" rx="6"/>
+  <text class="dg-n" x="123" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">활동자료</text>
+  <text class="dg-n" x="123" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">activity (1편)</text>
+  <rect class="dg-hl" x="190" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="238" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배분</text>
+  <text class="dg-n" x="238" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">allocation</text>
+  <rect class="dg-hl" x="132" y="122" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약</text>
+  <text class="dg-n" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">contract</text>
+  <path class="dg-arw" d="M180,198 V236" marker-end="url(#ghg--scope2-contract-tables-arw-n)"/>
+
+  <!-- 기준마다 정하는 것 -->
+  <rect class="dg-zone" x="24" y="242" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="236" width="84" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">기준마다 정하는 것</text>
+  <rect class="dg-item" x="114" y="266" width="131" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약을 인정하는가</text>
+  <text class="dg-s" x="179" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">contract_acceptance</text>
+  <path class="dg-arw" d="M180,342 V380" marker-end="url(#ghg--scope2-contract-tables-arw-n)"/>
+
+  <!-- 조회할 때 계산하는 것 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="97" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조회할 때 계산하는 것</text>
+  <rect class="dg-item" x="48" y="410" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="107" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지역 기반</text>
+  <text class="dg-s" x="107" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배분을 읽지 않는다</text>
+  <rect class="dg-item" x="183" y="410" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="247" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시장 기반</text>
+  <text class="dg-s" x="247" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">인정한 배분만 읽는다</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="ghg--boundary-snapshot-title" aria-describedby="ghg--boundary-snapshot-desc">
+  <title id="ghg--boundary-snapshot-title">경계를 저장하는 표와 실행에 남기는 값</title>
+  <desc id="ghg--boundary-snapshot-desc">지분율, 운영 통제, Scope 는 지금의 값을 고칠 수 있는 표에 두고, 실행할 때 방식과 Scope, 비율을 실행 쪽 표에 복사한다. 합계는 실행 쪽 표만 읽어 계산한다.</desc>
+
+  <defs>
+    <marker id="ghg--boundary-snapshot-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 고칠 수 있는 지금의 값 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="102" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">고칠 수 있는 지금의 값</text>
+  <rect class="dg-item" x="84" y="56" width="141" height="52" rx="6"/>
+  <text class="dg-t" x="154" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ownership</text>
+  <text class="dg-s" x="154" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">지분율, 재무 통제, 기간</text>
+  <rect class="dg-item" x="241" y="56" width="142" height="52" rx="6"/>
+  <text class="dg-t" x="312" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">operational_control</text>
+  <text class="dg-s" x="312" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">운영 통제, 기간</text>
+  <rect class="dg-item" x="399" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="447" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">source</text>
+  <text class="dg-s" x="447" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기본 Scope</text>
+  <rect class="dg-item" x="511" y="56" width="124" height="52" rx="6"/>
+  <text class="dg-t" x="573" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">scope_exception</text>
+  <text class="dg-s" x="573" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">방식마다 다른 Scope</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--boundary-snapshot-arw-w)"/>
+
+  <!-- 실행 한 건에 남기는 값 -->
+  <rect class="dg-zone-a" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="102" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">실행 한 건에 남기는 값</text>
+  <rect class="dg-hl" x="161" y="200" width="106" height="52" rx="6"/>
+  <text class="dg-n" x="214" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run</text>
+  <text class="dg-n" x="214" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">보고 회사, 방식</text>
+  <rect class="dg-hl" x="283" y="200" width="128" height="52" rx="6"/>
+  <text class="dg-n" x="347" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run_line</text>
+  <text class="dg-n" x="347" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">그때의 Scope 와 비율</text>
+  <rect class="dg-hl" x="427" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-n" x="493" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run_emission</text>
+  <text class="dg-n" x="493" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100% 기준 가스별 질량</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--boundary-snapshot-arw-w)"/>
+
+  <!-- 저장하지 않고 조회하는 값 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="113" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">저장하지 않고 조회하는 값</text>
+  <rect class="dg-item" x="302" y="344" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 별 합계</text>
+  <text class="dg-s" x="359" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">질량 × GWP × 비율</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 634" role="img" aria-labelledby="ghg--boundary-snapshot-title" aria-describedby="ghg--boundary-snapshot-desc">
+
+  <defs>
+    <marker id="ghg--boundary-snapshot-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 고칠 수 있는 지금의 값 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="232" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="102" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">고칠 수 있는 지금의 값</text>
+  <rect class="dg-item" x="109" y="56" width="141" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ownership</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">지분율, 재무 통제, 기간</text>
+  <rect class="dg-item" x="53" y="122" width="142" height="52" rx="6"/>
+  <text class="dg-t" x="124" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">operational_control</text>
+  <text class="dg-s" x="124" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">운영 통제, 기간</text>
+  <rect class="dg-item" x="211" y="122" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="259" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">source</text>
+  <text class="dg-s" x="259" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기본 Scope</text>
+  <rect class="dg-item" x="118" y="188" width="124" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">scope_exception</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">방식마다 다른 Scope</text>
+  <path class="dg-arw" d="M180,264 V302" marker-end="url(#ghg--boundary-snapshot-arw-n)"/>
+
+  <!-- 실행 한 건에 남기는 값 -->
+  <rect class="dg-zone-a" x="24" y="308" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="302" width="102" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="311" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">실행 한 건에 남기는 값</text>
+  <rect class="dg-hl" x="55" y="332" width="106" height="52" rx="6"/>
+  <text class="dg-n" x="108" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run</text>
+  <text class="dg-n" x="108" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">보고 회사, 방식</text>
+  <rect class="dg-hl" x="177" y="332" width="128" height="52" rx="6"/>
+  <text class="dg-n" x="241" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run_line</text>
+  <text class="dg-n" x="241" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">그때의 Scope 와 비율</text>
+  <rect class="dg-hl" x="114" y="398" width="132" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="420" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">run_emission</text>
+  <text class="dg-n" x="180" y="437" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">100% 기준 가스별 질량</text>
+  <path class="dg-arw" d="M180,474 V512" marker-end="url(#ghg--boundary-snapshot-arw-n)"/>
+
+  <!-- 저장하지 않고 조회하는 값 -->
+  <rect class="dg-zone" x="24" y="518" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="512" width="113" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="521" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">저장하지 않고 조회하는 값</text>
+  <rect class="dg-item" x="122" y="542" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="564" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 별 합계</text>
+  <text class="dg-s" x="179" y="581" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">질량 × GWP × 비율</text>
+</svg>

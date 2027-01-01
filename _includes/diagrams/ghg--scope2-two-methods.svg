@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 580" role="img" aria-labelledby="ghg--scope2-two-methods-title" aria-describedby="ghg--scope2-two-methods-desc">
+  <title id="ghg--scope2-two-methods-title">같은 사용량을 두 방법으로 계산하는 흐름</title>
+  <desc id="ghg--scope2-two-methods-desc">전기 1,500 MWh 를 지역 기반은 전부 전력망 평균 계수로 계산해 625.9 t, 시장 기반은 계약한 300 MWh 에 0, 나머지 1,200 MWh 에 전력망 평균 계수를 곱해 500.7 t 이 된다.</desc>
+
+  <defs>
+    <marker id="ghg--scope2-two-methods-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 같은 전기 사용량 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">같은 전기 사용량</text>
+  <rect class="dg-item" x="256" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="304" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장</text>
+  <text class="dg-s" x="304" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1,000 MWh</text>
+  <rect class="dg-item" x="368" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="416" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제2공장</text>
+  <text class="dg-s" x="416" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">500 MWh</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--scope2-two-methods-arw-w)"/>
+
+  <!-- 지역 기반 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지역 기반</text>
+  <rect class="dg-item" x="166" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="225" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1,500 MWh 전부</text>
+  <text class="dg-s" x="225" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계약은 보지 않는다</text>
+  <path class="dg-arw" d="M285,226 H298" marker-end="url(#ghg--scope2-two-methods-arw-w)"/>
+  <rect class="dg-item" x="301" y="200" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="364" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전력망 평균 계수</text>
+  <text class="dg-s" x="364" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">417.3 kg CO₂e/MWh</text>
+  <path class="dg-arw" d="M427,226 H440" marker-end="url(#ghg--scope2-two-methods-arw-w)"/>
+  <rect class="dg-item" x="443" y="200" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="498" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">625.9 t CO₂e</text>
+
+  <!-- 시장 기반 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">시장 기반</text>
+  <rect class="dg-item" x="231" y="344" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="288" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약한 300 MWh</text>
+  <text class="dg-s" x="288" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계약의 계수 0</text>
+  <rect class="dg-item" x="362" y="344" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="425" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">나머지 1,200 MWh</text>
+  <text class="dg-s" x="425" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">417.3 kg CO₂e/MWh</text>
+  <path class="dg-arw" d="M360,420 V458" marker-end="url(#ghg--scope2-two-methods-arw-w)"/>
+
+  <!-- 시장 기반의 합계 -->
+  <rect class="dg-zone" x="24" y="464" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="458" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="467" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">시장 기반의 합계</text>
+  <rect class="dg-item" x="305" y="488" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="519" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">500.7 t CO₂e</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 646" role="img" aria-labelledby="ghg--scope2-two-methods-title" aria-describedby="ghg--scope2-two-methods-desc">
+
+  <defs>
+    <marker id="ghg--scope2-two-methods-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 같은 전기 사용량 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">같은 전기 사용량</text>
+  <rect class="dg-item" x="76" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="124" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장</text>
+  <text class="dg-s" x="124" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1,000 MWh</text>
+  <rect class="dg-item" x="188" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제2공장</text>
+  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">500 MWh</text>
+  <path class="dg-arw" d="M180,132 V170" marker-end="url(#ghg--scope2-two-methods-arw-n)"/>
+
+  <!-- 지역 기반 -->
+  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">지역 기반</text>
+  <rect class="dg-item" x="49" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="108" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1,500 MWh 전부</text>
+  <text class="dg-s" x="108" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계약은 보지 않는다</text>
+  <path class="dg-arw" d="M168,226 H181" marker-end="url(#ghg--scope2-two-methods-arw-n)"/>
+  <rect class="dg-item" x="184" y="200" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="247" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전력망 평균 계수</text>
+  <text class="dg-s" x="247" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">417.3 kg CO₂e/MWh</text>
+  <path class="dg-arw" d="M247,252 V257 H180 V265" marker-end="url(#ghg--scope2-two-methods-arw-n)"/>
+  <rect class="dg-item" x="125" y="266" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">625.9 t CO₂e</text>
+
+  <!-- 시장 기반 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">시장 기반</text>
+  <rect class="dg-item" x="51" y="410" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="108" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">계약한 300 MWh</text>
+  <text class="dg-s" x="108" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계약의 계수 0</text>
+  <rect class="dg-item" x="182" y="410" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="245" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">나머지 1,200 MWh</text>
+  <text class="dg-s" x="245" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">417.3 kg CO₂e/MWh</text>
+  <path class="dg-arw" d="M180,486 V524" marker-end="url(#ghg--scope2-two-methods-arw-n)"/>
+
+  <!-- 시장 기반의 합계 -->
+  <rect class="dg-zone" x="24" y="530" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="524" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="533" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">시장 기반의 합계</text>
+  <rect class="dg-item" x="125" y="554" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="585" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">500.7 t CO₂e</text>
+</svg>

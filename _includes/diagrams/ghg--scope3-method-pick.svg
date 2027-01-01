@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 580" role="img" aria-labelledby="ghg--scope3-method-pick-title" aria-describedby="ghg--scope3-method-pick-desc">
+  <title id="ghg--scope3-method-pick-title">후보 값 가운데 하나를 고르는 순서</title>
+  <desc id="ghg--scope3-method-pick-desc">강판 구매 하나의 후보 다섯 개를 경계와 GWP 판으로 거른 뒤, 방법의 순서표에서 앞에 있는 공급자 값 330.0 t 을 결과로 고른다.</desc>
+
+  <defs>
+    <marker id="ghg--scope3-method-pick-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 후보 · 구매 하나에 여러 줄 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="121" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">후보 · 구매 하나에 여러 줄</text>
+  <rect class="dg-item" x="69" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="117" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지출 528.0</text>
+  <text class="dg-s" x="117" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">금액 × 계수</text>
+  <rect class="dg-item" x="181" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평균 400.0</text>
+  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">무게 × 평균 계수</text>
+  <rect class="dg-item" x="307" y="56" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 260.0</text>
+  <text class="dg-s" x="359" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">공급자 공장만</text>
+  <rect class="dg-item" x="427" y="56" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="479" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-s" x="479" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GWP 모름</text>
+  <rect class="dg-item" x="547" y="56" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="599" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-s" x="599" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">원료~출하, 5차</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+
+  <!-- 거르기 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="34" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">거르기</text>
+  <rect class="dg-item" x="199" y="200" width="148" height="52" rx="6"/>
+  <text class="dg-t" x="273" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">경계가 원료~출하인가</text>
+  <rect class="dg-item" x="363" y="200" width="158" height="52" rx="6"/>
+  <text class="dg-t" x="442" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GWP 판이 실행과 같은가</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+
+  <!-- 순서표 · 앞에 있는 방법을 고른다 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="145" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순서표 · 앞에 있는 방법을 고른다</text>
+  <rect class="dg-item" x="144" y="344" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="192" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자</text>
+  <path class="dg-arw" d="M240,370 H253" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+  <rect class="dg-item" x="256" y="344" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="304" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">혼합</text>
+  <path class="dg-arw" d="M352,370 H365" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+  <rect class="dg-item" x="368" y="344" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="416" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평균</text>
+  <path class="dg-arw" d="M464,370 H477" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+  <rect class="dg-item" x="480" y="344" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="528" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지출</text>
+  <path class="dg-arw" d="M360,420 V458" marker-end="url(#ghg--scope3-method-pick-arw-w)"/>
+
+  <!-- 결과 · 구매 하나에 한 줄 -->
+  <rect class="dg-zone-a" x="24" y="464" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="458" width="113" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="467" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">결과 · 구매 하나에 한 줄</text>
+  <rect class="dg-hl" x="308" y="488" width="104" height="52" rx="6"/>
+  <text class="dg-n" x="360" y="510" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-n" x="360" y="527" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">t CO2e</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 844" role="img" aria-labelledby="ghg--scope3-method-pick-title" aria-describedby="ghg--scope3-method-pick-desc">
+
+  <defs>
+    <marker id="ghg--scope3-method-pick-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 후보 · 구매 하나에 여러 줄 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="232" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="121" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">후보 · 구매 하나에 여러 줄</text>
+  <rect class="dg-item" x="69" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="117" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지출 528.0</text>
+  <text class="dg-s" x="117" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">금액 × 계수</text>
+  <rect class="dg-item" x="181" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평균 400.0</text>
+  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">무게 × 평균 계수</text>
+  <rect class="dg-item" x="68" y="122" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="120" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 260.0</text>
+  <text class="dg-s" x="120" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">공급자 공장만</text>
+  <rect class="dg-item" x="188" y="122" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="240" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-s" x="240" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GWP 모름</text>
+  <rect class="dg-item" x="128" y="188" width="104" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">원료~출하, 5차</text>
+  <path class="dg-arw" d="M180,264 V302" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+
+  <!-- 거르기 -->
+  <rect class="dg-zone" x="24" y="308" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="302" width="34" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="311" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">거르기</text>
+  <rect class="dg-item" x="106" y="332" width="148" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">경계가 원료~출하인가</text>
+  <rect class="dg-item" x="101" y="398" width="158" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="429" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GWP 판이 실행과 같은가</text>
+  <path class="dg-arw" d="M180,474 V512" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+
+  <!-- 순서표 · 앞에 있는 방법을 고른다 -->
+  <rect class="dg-zone" x="24" y="518" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="512" width="145" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="521" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순서표 · 앞에 있는 방법을 고른다</text>
+  <rect class="dg-item" x="76" y="542" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="124" y="573" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자</text>
+  <path class="dg-arw" d="M172,568 H185" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+  <rect class="dg-item" x="188" y="542" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="573" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">혼합</text>
+  <path class="dg-arw" d="M236,594 V599 H124 V607" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+  <rect class="dg-item" x="76" y="608" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="124" y="639" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">평균</text>
+  <path class="dg-arw" d="M172,634 H185" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+  <rect class="dg-item" x="188" y="608" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="639" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">지출</text>
+  <path class="dg-arw" d="M180,684 V722" marker-end="url(#ghg--scope3-method-pick-arw-n)"/>
+
+  <!-- 결과 · 구매 하나에 한 줄 -->
+  <rect class="dg-zone-a" x="24" y="728" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="722" width="113" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="731" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">결과 · 구매 하나에 한 줄</text>
+  <rect class="dg-hl" x="128" y="752" width="104" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="774" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">공급자 330.0</text>
+  <text class="dg-n" x="180" y="791" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">t CO2e</text>
+</svg>

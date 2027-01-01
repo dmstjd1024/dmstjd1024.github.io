@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="ghg--scope1-tables-title" aria-describedby="ghg--scope1-tables-desc">
+  <title id="ghg--scope1-tables-title">Scope 1 계산에 더한 표</title>
+  <desc id="ghg--scope1-tables-desc">사용량, 순발열량, TJ 기준 배출계수를 곱해 가스별 질량을 저장한다. 최소 산정등급과 따로 적을 배출은 조회할 때 적용한다</desc>
+
+  <defs>
+    <marker id="ghg--scope1-tables-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 입력과 기준값 -->
+  <rect class="dg-zone-a" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="63" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">입력과 기준값</text>
+  <rect class="dg-hl" x="162" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="210" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용량</text>
+  <text class="dg-n" x="210" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">activity</text>
+  <rect class="dg-hl" x="274" y="56" width="115" height="52" rx="6"/>
+  <text class="dg-n" x="331" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">순발열량의 판</text>
+  <text class="dg-n" x="331" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">heat_value (추가)</text>
+  <rect class="dg-hl" x="405" y="56" width="153" height="52" rx="6"/>
+  <text class="dg-n" x="481" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TJ 기준 배출계수의 판</text>
+  <text class="dg-n" x="481" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fuel_factor (추가)</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--scope1-tables-arw-w)"/>
+
+  <!-- 계산 결과 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">계산 결과</text>
+  <rect class="dg-item" x="310" y="200" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량</text>
+  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_emission</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--scope1-tables-arw-w)"/>
+
+  <!-- 볼 때 적용하는 기준 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="89" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">볼 때 적용하는 기준</text>
+  <rect class="dg-item" x="161" y="344" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="216" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">최소 산정등급</text>
+  <text class="dg-s" x="216" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tier_rule (추가)</text>
+  <rect class="dg-item" x="287" y="344" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="346" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시설 규모</text>
+  <text class="dg-s" x="346" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">source_size (추가)</text>
+  <rect class="dg-item" x="422" y="344" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="490" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">따로 적을 배출</text>
+  <text class="dg-s" x="490" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">report_separate (추가)</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="ghg--scope1-tables-title" aria-describedby="ghg--scope1-tables-desc">
+
+  <defs>
+    <marker id="ghg--scope1-tables-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 입력과 기준값 -->
+  <rect class="dg-zone-a" x="24" y="32" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="63" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">입력과 기준값</text>
+  <rect class="dg-hl" x="66" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="114" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용량</text>
+  <text class="dg-n" x="114" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">activity</text>
+  <rect class="dg-hl" x="178" y="56" width="115" height="52" rx="6"/>
+  <text class="dg-n" x="235" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">순발열량의 판</text>
+  <text class="dg-n" x="235" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">heat_value (추가)</text>
+  <rect class="dg-hl" x="103" y="122" width="153" height="52" rx="6"/>
+  <text class="dg-n" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">TJ 기준 배출계수의 판</text>
+  <text class="dg-n" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fuel_factor (추가)</text>
+  <path class="dg-arw" d="M180,198 V236" marker-end="url(#ghg--scope1-tables-arw-n)"/>
+
+  <!-- 계산 결과 -->
+  <rect class="dg-zone" x="24" y="242" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="236" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">계산 결과</text>
+  <rect class="dg-item" x="130" y="266" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량</text>
+  <text class="dg-s" x="179" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_emission</text>
+  <path class="dg-arw" d="M180,342 V380" marker-end="url(#ghg--scope1-tables-arw-n)"/>
+
+  <!-- 볼 때 적용하는 기준 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="89" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">볼 때 적용하는 기준</text>
+  <rect class="dg-item" x="57" y="410" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="112" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">최소 산정등급</text>
+  <text class="dg-s" x="112" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tier_rule (추가)</text>
+  <rect class="dg-item" x="183" y="410" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="242" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">시설 규모</text>
+  <text class="dg-s" x="242" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">source_size (추가)</text>
+  <rect class="dg-item" x="111" y="476" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">따로 적을 배출</text>
+  <text class="dg-s" x="179" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">report_separate (추가)</text>
+</svg>

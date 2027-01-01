@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="ghg--report-target-title" aria-describedby="ghg--report-target-desc">
+  <title id="ghg--report-target-title">실행, 보고서, 감축 목표의 관계</title>
+  <desc id="ghg--report-target-desc">실행 하나에서 보고서를 만들고, 감축 목표는 기준연도의 실행을 가리킨다. 검증, 제출, 인증 기록과 생산량은 따로 쌓는다</desc>
+
+  <defs>
+    <marker id="ghg--report-target-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 계산 · 1편의 표 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">계산 · 1편의 표</text>
+  <rect class="dg-item" x="232" y="56" width="141" height="52" rx="6"/>
+  <text class="dg-t" x="302" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 run</text>
+  <text class="dg-s" x="302" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026년, 계수 판, GWP 판</text>
+  <rect class="dg-item" x="389" y="56" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="438" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량</text>
+  <text class="dg-s" x="438" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_emission</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--report-target-arw-w)"/>
+
+  <!-- 이 편에서 더하는 표 · 실행을 가리킨다 -->
+  <rect class="dg-zone-a" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="166" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 편에서 더하는 표 · 실행을 가리킨다</text>
+  <rect class="dg-hl" x="213" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-n" x="279" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보고서 statement</text>
+  <text class="dg-n" x="279" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">만든 뒤 고치지 않는다</text>
+  <rect class="dg-hl" x="361" y="200" width="146" height="52" rx="6"/>
+  <text class="dg-n" x="434" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">감축 목표 target</text>
+  <text class="dg-n" x="434" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기준연도 실행을 가리킨다</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--report-target-arw-w)"/>
+
+  <!-- 이 편에서 더하는 표 · 나중에 쌓인다 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="158" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 편에서 더하는 표 · 나중에 쌓인다</text>
+  <rect class="dg-item" x="193" y="344" width="186" height="52" rx="6"/>
+  <text class="dg-t" x="286" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">진행 기록</text>
+  <text class="dg-s" x="286" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">statement_event: 검증, 제출, 인증</text>
+  <rect class="dg-item" x="395" y="344" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="461" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생산량</text>
+  <text class="dg-s" x="461" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">output: 원단위의 분모</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="ghg--report-target-title" aria-describedby="ghg--report-target-desc">
+
+  <defs>
+    <marker id="ghg--report-target-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 계산 · 1편의 표 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">계산 · 1편의 표</text>
+  <rect class="dg-item" x="52" y="56" width="141" height="52" rx="6"/>
+  <text class="dg-t" x="122" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 run</text>
+  <text class="dg-s" x="122" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2026년, 계수 판, GWP 판</text>
+  <rect class="dg-item" x="209" y="56" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="258" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량</text>
+  <text class="dg-s" x="258" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_emission</text>
+  <path class="dg-arw" d="M180,132 V170" marker-end="url(#ghg--report-target-arw-n)"/>
+
+  <!-- 이 편에서 더하는 표 · 실행을 가리킨다 -->
+  <rect class="dg-zone-a" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="166" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 편에서 더하는 표 · 실행을 가리킨다</text>
+  <rect class="dg-hl" x="114" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보고서 statement</text>
+  <text class="dg-n" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">만든 뒤 고치지 않는다</text>
+  <rect class="dg-hl" x="107" y="266" width="146" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">감축 목표 target</text>
+  <text class="dg-n" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기준연도 실행을 가리킨다</text>
+  <path class="dg-arw" d="M180,342 V380" marker-end="url(#ghg--report-target-arw-n)"/>
+
+  <!-- 이 편에서 더하는 표 · 나중에 쌓인다 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="158" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">이 편에서 더하는 표 · 나중에 쌓인다</text>
+  <rect class="dg-item" x="87" y="410" width="186" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">진행 기록</text>
+  <text class="dg-s" x="180" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">statement_event: 검증, 제출, 인증</text>
+  <rect class="dg-item" x="114" y="476" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">생산량</text>
+  <text class="dg-s" x="180" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">output: 원단위의 분모</text>
+</svg>

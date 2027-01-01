@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 580" role="img" aria-labelledby="ghg--ets-year-title" aria-describedby="ghg--ets-year-desc">
+  <title id="ghg--ets-year-title">2026년 배출량의 배출권거래제 일정</title>
+  <desc id="ghg--ets-year-desc">2026년에 배출한 양을 2027년 3월 31일까지 검증받은 명세서로 제출하고, 5월 31일까지 정부가 인증하며, 8월 31일까지 인증받은 양만큼 배출권을 제출한다</desc>
+
+  <defs>
+    <marker id="ghg--ets-year-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 2026년 · 이행연도 -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="86" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2026년 · 이행연도</text>
+  <rect class="dg-item" x="289" y="56" width="142" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">온실가스를 배출한다</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1월 1일 ~ 12월 31일</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ghg--ets-year-arw-w)"/>
+
+  <!-- 2027년 3월 31일까지 · 보고 -->
+  <rect class="dg-zone-a" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="128" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 3월 31일까지 · 보고</text>
+  <rect class="dg-hl" x="193" y="200" width="99" height="52" rx="6"/>
+  <text class="dg-n" x="242" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">명세서 작성</text>
+  <text class="dg-n" x="242" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">할당대상업체</text>
+  <path class="dg-arw" d="M292,226 H305" marker-end="url(#ghg--ets-year-arw-w)"/>
+  <rect class="dg-hl" x="308" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="356" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제3자 검증</text>
+  <text class="dg-n" x="356" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">검증기관</text>
+  <path class="dg-arw" d="M404,226 H417" marker-end="url(#ghg--ets-year-arw-w)"/>
+  <rect class="dg-hl" x="420" y="200" width="106" height="52" rx="6"/>
+  <text class="dg-n" x="473" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">명세서 제출</text>
+  <text class="dg-n" x="473" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">검증보고서 첨부</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ghg--ets-year-arw-w)"/>
+
+  <!-- 2027년 5월 31일까지 · 인증 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 5월 31일까지 · 인증</text>
+  <rect class="dg-item" x="175" y="344" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="224" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">적합성 평가</text>
+  <text class="dg-s" x="224" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">정부</text>
+  <path class="dg-arw" d="M274,370 H287" marker-end="url(#ghg--ets-year-arw-w)"/>
+  <rect class="dg-item" x="290" y="344" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="347" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">심의</text>
+  <text class="dg-s" x="347" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배출량 인증위원회</text>
+  <path class="dg-arw" d="M405,370 H418" marker-end="url(#ghg--ets-year-arw-w)"/>
+  <rect class="dg-item" x="421" y="344" width="124" height="52" rx="6"/>
+  <text class="dg-t" x="483" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인증 결과 통지</text>
+  <text class="dg-s" x="483" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배출권등록부에 등록</text>
+  <path class="dg-arw" d="M360,420 V458" marker-end="url(#ghg--ets-year-arw-w)"/>
+
+  <!-- 2027년 8월 31일까지 · 배출권 제출 -->
+  <rect class="dg-zone" x="24" y="464" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="458" width="157" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="467" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 8월 31일까지 · 배출권 제출</text>
+  <rect class="dg-item" x="286" y="488" width="148" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="510" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인증받은 양만큼 제출</text>
+  <text class="dg-s" x="360" y="527" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">할당대상업체</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 712" role="img" aria-labelledby="ghg--ets-year-title" aria-describedby="ghg--ets-year-desc">
+
+  <defs>
+    <marker id="ghg--ets-year-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+
+  <!-- 2026년 · 이행연도 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="86" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2026년 · 이행연도</text>
+  <rect class="dg-item" x="109" y="56" width="142" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">온실가스를 배출한다</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1월 1일 ~ 12월 31일</text>
+  <path class="dg-arw" d="M180,132 V170" marker-end="url(#ghg--ets-year-arw-n)"/>
+
+  <!-- 2027년 3월 31일까지 · 보고 -->
+  <rect class="dg-zone-a" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="128" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 3월 31일까지 · 보고</text>
+  <rect class="dg-hl" x="74" y="200" width="99" height="52" rx="6"/>
+  <text class="dg-n" x="123" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">명세서 작성</text>
+  <text class="dg-n" x="123" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">할당대상업체</text>
+  <path class="dg-arw" d="M173,226 H186" marker-end="url(#ghg--ets-year-arw-n)"/>
+  <rect class="dg-hl" x="189" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-n" x="237" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제3자 검증</text>
+  <text class="dg-n" x="237" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">검증기관</text>
+  <path class="dg-arw" d="M237,252 V257 H180 V265" marker-end="url(#ghg--ets-year-arw-n)"/>
+  <rect class="dg-hl" x="127" y="266" width="106" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">명세서 제출</text>
+  <text class="dg-n" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">검증보고서 첨부</text>
+  <path class="dg-arw" d="M180,342 V380" marker-end="url(#ghg--ets-year-arw-n)"/>
+
+  <!-- 2027년 5월 31일까지 · 인증 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 5월 31일까지 · 인증</text>
+  <rect class="dg-item" x="65" y="410" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="114" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">적합성 평가</text>
+  <text class="dg-s" x="114" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">정부</text>
+  <path class="dg-arw" d="M164,436 H177" marker-end="url(#ghg--ets-year-arw-n)"/>
+  <rect class="dg-item" x="180" y="410" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="237" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">심의</text>
+  <text class="dg-s" x="237" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배출량 인증위원회</text>
+  <path class="dg-arw" d="M238,462 V467 H180 V475" marker-end="url(#ghg--ets-year-arw-n)"/>
+  <rect class="dg-item" x="118" y="476" width="124" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인증 결과 통지</text>
+  <text class="dg-s" x="180" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">배출권등록부에 등록</text>
+  <path class="dg-arw" d="M180,552 V590" marker-end="url(#ghg--ets-year-arw-n)"/>
+
+  <!-- 2027년 8월 31일까지 · 배출권 제출 -->
+  <rect class="dg-zone" x="24" y="596" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="590" width="157" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="599" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2027년 8월 31일까지 · 배출권 제출</text>
+  <rect class="dg-item" x="106" y="620" width="148" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="642" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">인증받은 양만큼 제출</text>
+  <text class="dg-s" x="180" y="659" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">할당대상업체</text>
+</svg>
