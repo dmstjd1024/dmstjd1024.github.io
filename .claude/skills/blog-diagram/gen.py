@@ -108,12 +108,27 @@ def render(zones, focal_zone, W, arw="br-arw"):
                         f'  <text class="{ltcls}" x="{cx}" y="{ny+31}" font-size="12" font-weight="600" '
                         f'font-family="\'Geist\', system-ui, sans-serif" text-anchor="middle">{esc(n["t"])}</text>')
                 nx += n["w"] + NODE_GAP
+            # 순서가 있는 존이 다음 줄로 접히면 꺾인 화살표로 이어 준다.
+            # 없으면 세로본에서 순서가 통째로 사라져 나열처럼 보인다.
+            if z.get("seq") and row is not rows[-1]:
+                nxt = rows[rows.index(row) + 1]
+                last_cx = nx - NODE_GAP - row[-1]["w"] // 2
+                nxt_total = sum(n["w"] for n in nxt) + NODE_GAP * (len(nxt) - 1)
+                nxt_cx = (W - nxt_total) // 2 + nxt[0]["w"] // 2
+                bottom = ny + NODE_H
+                # 가운데가 1px 어긋난 것은 반올림 차이라 곧게 내린다
+                bend = "" if abs(last_cx - nxt_cx) <= 1 else f" V{bottom + 5} H{nxt_cx}"
+                body.append(
+                    f'  <path class="dg-arw" d="M{last_cx},{bottom}{bend} V{bottom+ROW_GAP-1}" '
+                    f'marker-end="url(#{arw})"/>')
             ny += NODE_H + ROW_GAP
 
         y += zone_h
         if zi < len(zones) - 1:
-            body.append(
-                f'  <path class="dg-arw" d="M{W//2},{y} V{y+ZONE_GAP-6}" marker-end="url(#{arw})"/>')
+            # 나란히 비교하는 존은 arrow_after=False 로 화살표를 뺀다
+            if z.get("arrow_after", True):
+                body.append(
+                    f'  <path class="dg-arw" d="M{W//2},{y} V{y+ZONE_GAP-6}" marker-end="url(#{arw})"/>')
             y += ZONE_GAP
 
     return body, y + 16

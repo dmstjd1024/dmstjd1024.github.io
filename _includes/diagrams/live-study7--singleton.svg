@@ -25,7 +25,8 @@
   <rect class="dg-mask" x="40" y="170" width="62" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">클래스 안쪽</text>
   <rect class="dg-item" x="158" y="200" width="202" height="52" rx="6"/>
-  <text class="dg-t" x="259" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">private static Singleton s =…</text>
+  <text class="dg-t" x="259" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">private static Singleton s</text>
+  <text class="dg-s" x="259" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">= new Singleton();</text>
   <rect class="dg-item" x="376" y="200" width="185" height="52" rx="6"/>
   <text class="dg-t" x="468" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">public static getInstance()</text>
 </svg>
@@ -54,7 +55,8 @@
   <rect class="dg-mask" x="40" y="236" width="62" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">클래스 안쪽</text>
   <rect class="dg-item" x="79" y="266" width="202" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">private static Singleton s =…</text>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">private static Singleton s</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">= new Singleton();</text>
   <rect class="dg-item" x="87" y="332" width="185" height="52" rx="6"/>
   <text class="dg-t" x="179" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">public static getInstance()</text>
 </svg>

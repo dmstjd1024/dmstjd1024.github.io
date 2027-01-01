@@ -8,31 +8,31 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 1 · 스레드 A 가 확인 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">확인과 생성 사이의 틈</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">stat 뒤 mkdir 전에 남이 먼저 만든다</text>
+  <rect class="dg-mask" x="40" y="26" width="99" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">1 · 스레드 A 가 확인</text>
+  <rect class="dg-item" x="296" y="56" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stat — 없네</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">없으니 만들자고 판단</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#toctou--race-window-arw-w)"/>
 
-  <!-- 스레드 A -->
+  <!-- 2 · 그 사이 스레드 B 가 생성 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">스레드 A</text>
-  <rect class="dg-item" x="245" y="200" width="104" height="52" rx="6"/>
-  <text class="dg-t" x="297" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stat — 없네</text>
-  <rect class="dg-item" x="365" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="420" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 실패</text>
+  <rect class="dg-mask" x="40" y="170" width="134" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2 · 그 사이 스레드 B 가 생성</text>
+  <rect class="dg-item" x="300" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 성공</text>
+  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">먼저 만들어 버렸다</text>
   <path class="dg-arw" d="M360,276 V314" marker-end="url(#toctou--race-window-arw-w)"/>
 
-  <!-- 스레드 B -->
-  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">스레드 B</text>
-  <rect class="dg-item" x="305" y="344" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 성공</text>
+  <!-- 3 · 스레드 A 가 생성 -->
+  <rect class="dg-zone-a" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="99" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">3 · 스레드 A 가 생성</text>
+  <rect class="dg-hl" x="300" y="344" width="119" height="52" rx="6"/>
+  <text class="dg-n" x="359" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 실패</text>
+  <text class="dg-n" x="359" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이미 있는 디렉토리</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 436" role="img" aria-labelledby="toctou--race-window-title" aria-describedby="toctou--race-window-desc">
 
@@ -42,29 +42,29 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 1 · 스레드 A 가 확인 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">확인과 생성 사이의 틈</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">stat 뒤 mkdir 전에 남이 먼저 만든다</text>
+  <rect class="dg-mask" x="40" y="26" width="99" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">1 · 스레드 A 가 확인</text>
+  <rect class="dg-item" x="116" y="56" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stat — 없네</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">없으니 만들자고 판단</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#toctou--race-window-arw-n)"/>
 
-  <!-- 스레드 A -->
+  <!-- 2 · 그 사이 스레드 B 가 생성 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">스레드 A</text>
-  <rect class="dg-item" x="65" y="200" width="104" height="52" rx="6"/>
-  <text class="dg-t" x="117" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stat — 없네</text>
-  <rect class="dg-item" x="185" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="240" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 실패</text>
+  <rect class="dg-mask" x="40" y="170" width="134" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">2 · 그 사이 스레드 B 가 생성</text>
+  <rect class="dg-item" x="120" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 성공</text>
+  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">먼저 만들어 버렸다</text>
   <path class="dg-arw" d="M180,276 V314" marker-end="url(#toctou--race-window-arw-n)"/>
 
-  <!-- 스레드 B -->
-  <rect class="dg-zone" x="24" y="320" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">스레드 B</text>
-  <rect class="dg-item" x="125" y="344" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 성공</text>
+  <!-- 3 · 스레드 A 가 생성 -->
+  <rect class="dg-zone-a" x="24" y="320" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="99" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">3 · 스레드 A 가 생성</text>
+  <rect class="dg-hl" x="120" y="344" width="119" height="52" rx="6"/>
+  <text class="dg-n" x="179" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">mkdir — 실패</text>
+  <text class="dg-n" x="179" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이미 있는 디렉토리</text>
 </svg>

@@ -8,19 +8,21 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 배포로 클래스 구조가 바뀌면 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="85" y="56" width="230" height="52" rx="6"/>
-  <text class="dg-t" x="200" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배포 전 버전</text>
-  <text class="dg-s" x="200" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션 객체를 직렬화해 · Redis 에 저장해 뒀다</text>
-  <rect class="dg-item" x="331" y="56" width="137" height="52" rx="6"/>
-  <text class="dg-t" x="399" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">새 버전</text>
-  <text class="dg-s" x="399" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스 구조가 바뀌었다</text>
-  <rect class="dg-item" x="484" y="56" width="150" height="52" rx="6"/>
-  <text class="dg-t" x="559" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">읽을 수 없다</text>
-  <text class="dg-s" x="559" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Serialization · Exception</text>
+  <rect class="dg-mask" x="40" y="26" width="121" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">배포로 클래스 구조가 바뀌면</text>
+  <rect class="dg-item" x="132" y="56" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="196" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배포 전 버전</text>
+  <text class="dg-s" x="196" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션을 직렬화해 저장</text>
+  <path class="dg-arw" d="M260,82 H273" marker-end="url(#session--deserialization-arw-w)"/>
+  <rect class="dg-item" x="276" y="56" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="344" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">새 버전 배포</text>
+  <text class="dg-s" x="344" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스 구조가 바뀌었다</text>
+  <path class="dg-arw" d="M413,82 H426" marker-end="url(#session--deserialization-arw-w)"/>
+  <rect class="dg-item" x="429" y="56" width="158" height="52" rx="6"/>
+  <text class="dg-t" x="508" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">옛 세션을 읽을 수 없다</text>
+  <text class="dg-s" x="508" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SerializationException</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 280" role="img" aria-labelledby="session--deserialization-title" aria-describedby="session--deserialization-desc">
 
@@ -30,17 +32,19 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 배포로 클래스 구조가 바뀌면 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="232" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="65" y="56" width="230" height="52" rx="6"/>
+  <rect class="dg-mask" x="40" y="26" width="121" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">배포로 클래스 구조가 바뀌면</text>
+  <rect class="dg-item" x="116" y="56" width="128" height="52" rx="6"/>
   <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배포 전 버전</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션 객체를 직렬화해 · Redis 에 저장해 뒀다</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션을 직렬화해 저장</text>
+  <path class="dg-arw" d="M180,108 V121" marker-end="url(#session--deserialization-arw-n)"/>
   <rect class="dg-item" x="111" y="122" width="137" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">새 버전</text>
+  <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">새 버전 배포</text>
   <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스 구조가 바뀌었다</text>
-  <rect class="dg-item" x="105" y="188" width="150" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">읽을 수 없다</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Serialization · Exception</text>
+  <path class="dg-arw" d="M180,174 V187" marker-end="url(#session--deserialization-arw-n)"/>
+  <rect class="dg-item" x="101" y="188" width="158" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">옛 세션을 읽을 수 없다</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SerializationException</text>
 </svg>

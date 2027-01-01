@@ -13,10 +13,10 @@
   <rect class="dg-mask" x="40" y="26" width="100" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">user_level 정수 하나</text>
   <rect class="dg-item" x="124" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="235" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">level 3 — 숫자가 클수록 많은 권…</text>
+  <text class="dg-t" x="235" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">level 3 — 숫자가 클수록 많은 권한</text>
   <rect class="dg-item" x="363" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="479" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"조회는 되는데 삭제는 안 되고</text>
-  <text class="dg-s" x="479" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다른 화면에선 승인은 된다" · 한 축으로는 못…</text>
+  <text class="dg-s" x="479" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다른 화면에선 승인 가능" · 한 축으론 표현 불가</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#perm--level-to-code-arw-w)"/>
 
   <!-- 권한 코드 기반 -->
@@ -43,10 +43,10 @@
   <rect class="dg-mask" x="40" y="26" width="100" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">user_level 정수 하나</text>
   <rect class="dg-item" x="68" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">level 3 — 숫자가 클수록 많은 권…</text>
+  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">level 3 — 숫자가 클수록 많은 권한</text>
   <rect class="dg-item" x="64" y="122" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"조회는 되는데 삭제는 안 되고</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다른 화면에선 승인은 된다" · 한 축으로는 못…</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다른 화면에선 승인 가능" · 한 축으론 표현 불가</text>
   <path class="dg-arw" d="M180,198 V236" marker-end="url(#perm--level-to-code-arw-n)"/>
 
   <!-- 권한 코드 기반 -->

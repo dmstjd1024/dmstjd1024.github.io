@@ -13,15 +13,20 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="140" y="56" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="246" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useCallback deps 를 [] → [row…</text>
+  <text class="dg-t" x="246" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useCallback deps [] → [rows]</text>
+  <text class="dg-s" x="246" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">undo 스냅샷을 찍으려고</text>
   <rect class="dg-item" x="368" y="56" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="474" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 매 keystroke 마다 handleRow…</text>
+  <text class="dg-t" x="474" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① handleRowUpdate 새로 생성</text>
+  <text class="dg-s" x="474" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매 keystroke 마다 identity 변경</text>
   <rect class="dg-item" x="142" y="122" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="248" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② emsColumn(useMemo) → colu…</text>
+  <text class="dg-t" x="248" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② useMemo 재계산으로 전파</text>
+  <text class="dg-s" x="248" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">emsColumn → columnDefs</text>
   <rect class="dg-item" x="370" y="122" width="207" height="52" rx="6"/>
-  <text class="dg-t" x="473" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ ag-grid 가 cellRenderer 재…</text>
+  <text class="dg-t" x="473" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ cellRenderer 재생성</text>
+  <text class="dg-s" x="473" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ag-grid 가 컬럼 정의 변경으로 인식</text>
   <rect class="dg-item" x="245" y="188" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="359" y="219" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 안의 &lt;input&gt; 언마운트·재마운트…</text>
+  <text class="dg-t" x="359" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ &lt;input&gt; 언마운트·재마운트</text>
+  <text class="dg-s" x="359" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">포커스 유실</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 412" role="img" aria-labelledby="domino--identity-chain-title" aria-describedby="domino--identity-chain-desc">
 
@@ -36,13 +41,18 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="74" y="56" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useCallback deps 를 [] → [row…</text>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">useCallback deps [] → [rows]</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">undo 스냅샷을 찍으려고</text>
   <rect class="dg-item" x="74" y="122" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 매 keystroke 마다 handleRow…</text>
+  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① handleRowUpdate 새로 생성</text>
+  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매 keystroke 마다 identity 변경</text>
   <rect class="dg-item" x="74" y="188" width="212" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="219" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② emsColumn(useMemo) → colu…</text>
+  <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② useMemo 재계산으로 전파</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">emsColumn → columnDefs</text>
   <rect class="dg-item" x="76" y="254" width="207" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="285" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ ag-grid 가 cellRenderer 재…</text>
+  <text class="dg-t" x="179" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ cellRenderer 재생성</text>
+  <text class="dg-s" x="179" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ag-grid 가 컬럼 정의 변경으로 인식</text>
   <rect class="dg-item" x="65" y="320" width="229" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="351" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 안의 &lt;input&gt; 언마운트·재마운트…</text>
+  <text class="dg-t" x="179" y="342" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ &lt;input&gt; 언마운트·재마운트</text>
+  <text class="dg-s" x="179" y="359" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">포커스 유실</text>
 </svg>

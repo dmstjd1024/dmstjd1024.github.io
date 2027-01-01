@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 214" role="img" aria-labelledby="dto--dto-vo-entity-title" aria-describedby="dto--dto-vo-entity-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="dto--dto-vo-entity-title" aria-describedby="dto--dto-vo-entity-desc">
   <title id="dto--dto-vo-entity-title">DTO, VO, Entity 를 목적과 같음의 기준으로 비교</title>
   <desc id="dto--dto-vo-entity-desc">DTO, VO, Entity 를 목적과 같음의 기준으로 비교</desc>
 
@@ -8,36 +8,40 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="67" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="115" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">DTO</text>
-  <rect class="dg-item" x="179" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="227" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VO</text>
-  <rect class="dg-item" x="291" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="339" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Entity</text>
-  <rect class="dg-item" x="403" y="56" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="469" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="469" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계층 사이 데이터 운반</text>
-  <rect class="dg-item" x="551" y="56" width="101" height="52" rx="6"/>
-  <text class="dg-t" x="601" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="601" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값 자체를 표현</text>
-  <rect class="dg-item" x="116" y="122" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="171" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="171" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB 테이블과 매핑</text>
-  <rect class="dg-item" x="242" y="122" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="291" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="291" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">따지지 않는다</text>
-  <rect class="dg-item" x="357" y="122" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="423" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="423" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">속성 값이 모두 같으면</text>
-  <rect class="dg-item" x="505" y="122" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="554" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="554" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">id 가 같으면</text>
+  <!-- DTO -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="25" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">DTO</text>
+  <rect class="dg-item" x="236" y="56" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="302" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="302" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계층 사이 데이터 운반</text>
+  <rect class="dg-item" x="384" y="56" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="433" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="433" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">따지지 않는다</text>
+
+  <!-- VO -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="20" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">VO</text>
+  <rect class="dg-item" x="235" y="200" width="101" height="52" rx="6"/>
+  <text class="dg-t" x="285" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="285" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값 자체를 표현</text>
+  <rect class="dg-item" x="352" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="418" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="418" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">속성 값이 모두 같으면</text>
+
+  <!-- Entity -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="41" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">Entity</text>
+  <rect class="dg-item" x="247" y="344" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="302" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="302" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB 테이블과 매핑</text>
+  <rect class="dg-item" x="373" y="344" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="422" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="422" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">id 가 같으면</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 412" role="img" aria-labelledby="dto--dto-vo-entity-title" aria-describedby="dto--dto-vo-entity-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 436" role="img" aria-labelledby="dto--dto-vo-entity-title" aria-describedby="dto--dto-vo-entity-desc">
 
   <defs>
     <marker id="dto--dto-vo-entity-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -45,32 +49,36 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="364" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="76" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">DTO</text>
-  <rect class="dg-item" x="188" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VO</text>
-  <rect class="dg-item" x="58" y="122" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="106" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Entity</text>
-  <rect class="dg-item" x="170" y="122" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="236" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계층 사이 데이터 운반</text>
-  <rect class="dg-item" x="66" y="188" width="101" height="52" rx="6"/>
-  <text class="dg-t" x="116" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="116" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값 자체를 표현</text>
-  <rect class="dg-item" x="183" y="188" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="238" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
-  <text class="dg-s" x="238" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB 테이블과 매핑</text>
-  <rect class="dg-item" x="56" y="254" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="105" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="105" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">따지지 않는다</text>
-  <rect class="dg-item" x="171" y="254" width="132" height="52" rx="6"/>
-  <text class="dg-t" x="237" y="276" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="237" y="293" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">속성 값이 모두 같으면</text>
-  <rect class="dg-item" x="130" y="320" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="342" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
-  <text class="dg-s" x="179" y="359" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">id 가 같으면</text>
+  <!-- DTO -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="25" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">DTO</text>
+  <rect class="dg-item" x="56" y="56" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="122" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="122" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">계층 사이 데이터 운반</text>
+  <rect class="dg-item" x="204" y="56" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="253" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="253" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">따지지 않는다</text>
+
+  <!-- VO -->
+  <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="20" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">VO</text>
+  <rect class="dg-item" x="55" y="200" width="101" height="52" rx="6"/>
+  <text class="dg-t" x="105" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="105" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값 자체를 표현</text>
+  <rect class="dg-item" x="172" y="200" width="132" height="52" rx="6"/>
+  <text class="dg-t" x="238" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="238" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">속성 값이 모두 같으면</text>
+
+  <!-- Entity -->
+  <rect class="dg-zone" x="24" y="320" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="41" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">Entity</text>
+  <rect class="dg-item" x="67" y="344" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="122" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">목적</text>
+  <text class="dg-s" x="122" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">DB 테이블과 매핑</text>
+  <rect class="dg-item" x="193" y="344" width="99" height="52" rx="6"/>
+  <text class="dg-t" x="242" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">같음의 기준</text>
+  <text class="dg-s" x="242" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">id 가 같으면</text>
 </svg>

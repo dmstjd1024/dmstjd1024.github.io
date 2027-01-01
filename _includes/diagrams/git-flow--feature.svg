@@ -13,8 +13,8 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">$ git flow feature start PROJ…</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이슈를 고르면 IntelliJ 가 이 명령을 대신 실…</text>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">$ git flow feature start PROJ-12</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이슈를 고르면 IntelliJ 가 실행해 브랜치 생성</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 148" role="img" aria-labelledby="git-flow--feature-title" aria-describedby="git-flow--feature-desc">
 
@@ -29,6 +29,6 @@
   <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">$ git flow feature start PROJ…</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이슈를 고르면 IntelliJ 가 이 명령을 대신 실…</text>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">$ git flow feature start PROJ-12</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이슈를 고르면 IntelliJ 가 실행해 브랜치 생성</text>
 </svg>

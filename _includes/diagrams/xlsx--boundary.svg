@@ -8,32 +8,34 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 순수 로직 — 그대로 둔다 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">도메인 규칙은 그대로</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기존 테스트도 절반 이상 그대로 살았다</text>
+  <rect class="dg-mask" x="40" y="26" width="110" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순수 로직 — 그대로 둔다</text>
+  <rect class="dg-item" x="234" y="56" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="297" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">resolveCellValue</text>
+  <text class="dg-s" x="297" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셀 값 해석</text>
+  <rect class="dg-item" x="376" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="431" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">buildSheetAoa</text>
+  <text class="dg-s" x="431" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2차원 배열 생성</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#xlsx--boundary-arw-w)"/>
 
-  <!-- 순수 로직 — 그대로 둔다 -->
+  <!-- 렌더부 — 여기만 교체 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="116" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순수 로직 — 그대로 둔다</text>
-  <rect class="dg-item" x="234" y="200" width="126" height="52" rx="6"/>
-  <text class="dg-t" x="297" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">resolveCellValue</text>
-  <rect class="dg-item" x="376" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="431" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">buildSheetAoa</text>
+  <rect class="dg-mask" x="40" y="170" width="97" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">렌더부 — 여기만 교체</text>
+  <rect class="dg-item" x="275" y="200" width="169" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배열을 워크북으로 만들어</text>
+  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파일로 내보낸다</text>
   <path class="dg-arw" d="M360,276 V314" marker-end="url(#xlsx--boundary-arw-w)"/>
 
-  <!-- 렌더부 — 여기만 교체 -->
+  <!-- 경계를 나눈 효과 -->
   <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">렌더부 — 여기만 교체</text>
-  <rect class="dg-item" x="275" y="344" width="169" height="52" rx="6"/>
-  <text class="dg-t" x="359" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배열을 워크북으로 만들어</text>
-  <text class="dg-s" x="359" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파일로 내보낸다</text>
+  <rect class="dg-mask" x="40" y="314" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">경계를 나눈 효과</text>
+  <rect class="dg-item" x="274" y="344" width="172" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">도메인 규칙은 그대로</text>
+  <text class="dg-s" x="360" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기존 테스트도 절반 이상 그대로</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 436" role="img" aria-labelledby="xlsx--boundary-title" aria-describedby="xlsx--boundary-desc">
 
@@ -43,30 +45,32 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 순수 로직 — 그대로 둔다 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">도메인 규칙은 그대로</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기존 테스트도 절반 이상 그대로 살았다</text>
+  <rect class="dg-mask" x="40" y="26" width="110" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순수 로직 — 그대로 둔다</text>
+  <rect class="dg-item" x="54" y="56" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="117" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">resolveCellValue</text>
+  <text class="dg-s" x="117" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셀 값 해석</text>
+  <rect class="dg-item" x="196" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="251" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">buildSheetAoa</text>
+  <text class="dg-s" x="251" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">2차원 배열 생성</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#xlsx--boundary-arw-n)"/>
 
-  <!-- 순수 로직 — 그대로 둔다 -->
+  <!-- 렌더부 — 여기만 교체 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="116" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">순수 로직 — 그대로 둔다</text>
-  <rect class="dg-item" x="54" y="200" width="126" height="52" rx="6"/>
-  <text class="dg-t" x="117" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">resolveCellValue</text>
-  <rect class="dg-item" x="196" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="251" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">buildSheetAoa</text>
+  <rect class="dg-mask" x="40" y="170" width="97" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">렌더부 — 여기만 교체</text>
+  <rect class="dg-item" x="95" y="200" width="169" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배열을 워크북으로 만들어</text>
+  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파일로 내보낸다</text>
   <path class="dg-arw" d="M180,276 V314" marker-end="url(#xlsx--boundary-arw-n)"/>
 
-  <!-- 렌더부 — 여기만 교체 -->
+  <!-- 경계를 나눈 효과 -->
   <rect class="dg-zone" x="24" y="320" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">렌더부 — 여기만 교체</text>
-  <rect class="dg-item" x="95" y="344" width="169" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배열을 워크북으로 만들어</text>
-  <text class="dg-s" x="179" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">파일로 내보낸다</text>
+  <rect class="dg-mask" x="40" y="314" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">경계를 나눈 효과</text>
+  <rect class="dg-item" x="94" y="344" width="172" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">도메인 규칙은 그대로</text>
+  <text class="dg-s" x="180" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">기존 테스트도 절반 이상 그대로</text>
 </svg>

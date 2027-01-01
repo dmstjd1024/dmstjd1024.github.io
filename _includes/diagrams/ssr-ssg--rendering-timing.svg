@@ -10,40 +10,45 @@
 
   <!-- CSR -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="28" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="25" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CSR</text>
-  <rect class="dg-item" x="183" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="231" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-  <rect class="dg-item" x="295" y="56" width="115" height="52" rx="6"/>
-  <text class="dg-t" x="352" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빈 div 만 보냄</text>
-  <rect class="dg-item" x="426" y="56" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="481" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
+  <rect class="dg-item" x="239" y="56" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="296" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빈 div 만 보냄</text>
+  <text class="dg-s" x="296" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M354,82 H367" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
+  <rect class="dg-item" x="370" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="425" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="425" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 
   <!-- SSR -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="28" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="25" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSR</text>
-  <rect class="dg-item" x="159" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="207" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-  <rect class="dg-item" x="271" y="200" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="326" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
-  <rect class="dg-item" x="397" y="200" width="164" height="52" rx="6"/>
-  <text class="dg-t" x="479" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
-  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
+  <rect class="dg-item" x="215" y="200" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="270" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="270" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M325,226 H338" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
+  <rect class="dg-item" x="341" y="200" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="423" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <text class="dg-s" x="423" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 
   <!-- SSG -->
   <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="28" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="314" width="25" height="12" rx="2"/>
   <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSG</text>
   <rect class="dg-item" x="152" y="344" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="207" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-t" x="207" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="207" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">빌드할 때</text>
+  <path class="dg-arw" d="M262,370 H275" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
   <rect class="dg-item" x="278" y="344" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="333" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일만 내려줌</text>
+  <text class="dg-t" x="333" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일만 내려줌</text>
+  <text class="dg-s" x="333" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M388,370 H401" marker-end="url(#ssr-ssg--rendering-timing-arw-w)"/>
   <rect class="dg-item" x="404" y="344" width="164" height="52" rx="6"/>
-  <text class="dg-t" x="486" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <text class="dg-t" x="486" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <text class="dg-s" x="486" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 634" role="img" aria-labelledby="ssr-ssg--rendering-timing-title" aria-describedby="ssr-ssg--rendering-timing-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="ssr-ssg--rendering-timing-title" aria-describedby="ssr-ssg--rendering-timing-desc">
 
   <defs>
     <marker id="ssr-ssg--rendering-timing-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -52,37 +57,42 @@
   </defs>
 
   <!-- CSR -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="28" height="12" rx="2"/>
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="25" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CSR</text>
-  <rect class="dg-item" x="66" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="114" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-  <rect class="dg-item" x="178" y="56" width="115" height="52" rx="6"/>
-  <text class="dg-t" x="235" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빈 div 만 보냄</text>
-  <rect class="dg-item" x="125" y="122" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-item" x="59" y="56" width="115" height="52" rx="6"/>
+  <text class="dg-t" x="116" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빈 div 만 보냄</text>
+  <text class="dg-s" x="116" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M174,82 H187" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-item" x="190" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="245" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="245" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 
   <!-- SSR -->
-  <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="28" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSR</text>
-  <rect class="dg-item" x="69" y="266" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="117" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">—</text>
-  <rect class="dg-item" x="181" y="266" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
-  <rect class="dg-item" x="98" y="332" width="164" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
-  <path class="dg-arw" d="M180,408 V446" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="25" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSR</text>
+  <rect class="dg-item" x="125" y="200" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M180,252 V265" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-item" x="98" y="266" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 
   <!-- SSG -->
-  <rect class="dg-zone" x="24" y="452" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="446" width="28" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="455" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSG</text>
-  <rect class="dg-item" x="62" y="476" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="117" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
-  <rect class="dg-item" x="188" y="476" width="110" height="52" rx="6"/>
-  <text class="dg-t" x="243" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일만 내려줌</text>
-  <rect class="dg-item" x="98" y="542" width="164" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="573" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="25" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SSG</text>
+  <rect class="dg-item" x="62" y="410" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="117" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">여기서 그린다</text>
+  <text class="dg-s" x="117" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">빌드할 때</text>
+  <path class="dg-arw" d="M172,436 H185" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-item" x="188" y="410" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="243" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일만 내려줌</text>
+  <text class="dg-s" x="243" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">요청이 올 때</text>
+  <path class="dg-arw" d="M243,462 V467 H180 V475" marker-end="url(#ssr-ssg--rendering-timing-arw-n)"/>
+  <rect class="dg-item" x="98" y="476" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="498" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">표시 · 선택적 동작 연결</text>
+  <text class="dg-s" x="180" y="515" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">브라우저에서</text>
 </svg>

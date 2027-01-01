@@ -14,7 +14,7 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="125" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="241" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">View</text>
-  <text class="dg-s" x="241" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">화면을 그린다 · 데이터가 어디서 · 왔는지 모른…</text>
+  <text class="dg-s" x="241" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">화면을 그린다 · 데이터 출처는 모른다</text>
   <rect class="dg-item" x="373" y="56" width="221" height="52" rx="6"/>
   <text class="dg-t" x="483" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Controller</text>
   <text class="dg-s" x="483" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이벤트에 반응한다 · View 와 1:1 로 붙는다</text>
@@ -36,7 +36,7 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">View</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">화면을 그린다 · 데이터가 어디서 · 왔는지 모른…</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">화면을 그린다 · 데이터 출처는 모른다</text>
   <rect class="dg-item" x="69" y="122" width="221" height="52" rx="6"/>
   <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Controller</text>
   <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">이벤트에 반응한다 · View 와 1:1 로 붙는다</text>

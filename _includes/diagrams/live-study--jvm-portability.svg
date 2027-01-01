@@ -10,27 +10,31 @@
 
   <!-- 일반 애플리케이션 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="79" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">일반 애플리케이션</text>
   <rect class="dg-item" x="196" y="56" width="104" height="52" rx="6"/>
   <text class="dg-t" x="248" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">애플리케이션</text>
+  <path class="dg-arw" d="M300,82 H313" marker-end="url(#live-study--jvm-portability-arw-w)"/>
   <rect class="dg-item" x="316" y="56" width="96" height="52" rx="6"/>
   <text class="dg-t" x="364" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OS</text>
+  <path class="dg-arw" d="M412,82 H425" marker-end="url(#live-study--jvm-portability-arw-w)"/>
   <rect class="dg-item" x="428" y="56" width="96" height="52" rx="6"/>
   <text class="dg-t" x="476" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">하드웨어</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study--jvm-portability-arw-w)"/>
 
   <!-- 자바 애플리케이션 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="79" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">자바 애플리케이션</text>
   <rect class="dg-item" x="119" y="200" width="104" height="52" rx="6"/>
   <text class="dg-t" x="171" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">애플리케이션</text>
+  <path class="dg-arw" d="M223,226 H236" marker-end="url(#live-study--jvm-portability-arw-w)"/>
   <rect class="dg-item" x="239" y="200" width="137" height="52" rx="6"/>
   <text class="dg-t" x="307" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM</text>
   <text class="dg-s" x="307" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OS 마다 다른 것을 쓴다</text>
+  <path class="dg-arw" d="M376,226 H389" marker-end="url(#live-study--jvm-portability-arw-w)"/>
   <rect class="dg-item" x="392" y="200" width="96" height="52" rx="6"/>
   <text class="dg-t" x="440" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OS</text>
+  <path class="dg-arw" d="M488,226 H501" marker-end="url(#live-study--jvm-portability-arw-w)"/>
   <rect class="dg-item" x="504" y="200" width="96" height="52" rx="6"/>
   <text class="dg-t" x="552" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">하드웨어</text>
 </svg>
@@ -44,27 +48,31 @@
 
   <!-- 일반 애플리케이션 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="79" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">일반 애플리케이션</text>
   <rect class="dg-item" x="72" y="56" width="104" height="52" rx="6"/>
   <text class="dg-t" x="124" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">애플리케이션</text>
+  <path class="dg-arw" d="M176,82 H189" marker-end="url(#live-study--jvm-portability-arw-n)"/>
   <rect class="dg-item" x="192" y="56" width="96" height="52" rx="6"/>
   <text class="dg-t" x="240" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OS</text>
+  <path class="dg-arw" d="M240,108 V113 H180 V121" marker-end="url(#live-study--jvm-portability-arw-n)"/>
   <rect class="dg-item" x="132" y="122" width="96" height="52" rx="6"/>
   <text class="dg-t" x="180" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">하드웨어</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#live-study--jvm-portability-arw-n)"/>
 
   <!-- 자바 애플리케이션 -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="236" width="79" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">자바 애플리케이션</text>
   <rect class="dg-item" x="51" y="266" width="104" height="52" rx="6"/>
   <text class="dg-t" x="103" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">애플리케이션</text>
+  <path class="dg-arw" d="M155,292 H168" marker-end="url(#live-study--jvm-portability-arw-n)"/>
   <rect class="dg-item" x="171" y="266" width="137" height="52" rx="6"/>
   <text class="dg-t" x="239" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM</text>
   <text class="dg-s" x="239" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OS 마다 다른 것을 쓴다</text>
+  <path class="dg-arw" d="M240,318 V323 H124 V331" marker-end="url(#live-study--jvm-portability-arw-n)"/>
   <rect class="dg-item" x="76" y="332" width="96" height="52" rx="6"/>
   <text class="dg-t" x="124" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">OS</text>
+  <path class="dg-arw" d="M172,358 H185" marker-end="url(#live-study--jvm-portability-arw-n)"/>
   <rect class="dg-item" x="188" y="332" width="96" height="52" rx="6"/>
   <text class="dg-t" x="236" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">하드웨어</text>
 </svg>

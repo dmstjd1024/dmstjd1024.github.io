@@ -8,32 +8,34 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 투입 — GROUP BY LCA 전역 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="129" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="240" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 공정마다 전액 계상</text>
-  <rect class="dg-item" x="368" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="479" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg</text>
+  <rect class="dg-mask" x="40" y="26" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">투입 — GROUP BY LCA 전역</text>
+  <rect class="dg-item" x="247" y="56" width="225" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">match_key 당 단 1 행 · 100kg</text>
+  <text class="dg-s" x="359" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UP3 가 실제로 소비한 양 · 공정 구분이 없다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#groupby--axis-mismatch-arw-w)"/>
 
-  <!-- 산출 — GROUP BY 공정 -->
+  <!-- LEFT JOIN — 산출은 GROUP BY 공정 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">산출 — GROUP BY 공정</text>
-  <rect class="dg-item" x="253" y="200" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="302" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP1 · 100kg</text>
-  <rect class="dg-item" x="368" y="200" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="417" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP2 · 100kg</text>
+  <rect class="dg-mask" x="40" y="170" width="167" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEFT JOIN — 산출은 GROUP BY 공정</text>
+  <rect class="dg-item" x="158" y="200" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="255" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP1 · 100kg 산출</text>
+  <text class="dg-s" x="255" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 투입 행이 붙어 100kg 전액 계상</text>
+  <rect class="dg-item" x="368" y="200" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="465" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP2 · 100kg 산출</text>
+  <text class="dg-s" x="465" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 투입 행이 붙어 100kg 전액 계상</text>
   <path class="dg-arw" d="M360,276 V314" marker-end="url(#groupby--axis-mismatch-arw-w)"/>
 
-  <!-- 투입 — GROUP BY LCA 전역 -->
+  <!-- 결과 -->
   <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="121" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">투입 — GROUP BY LCA 전역</text>
-  <rect class="dg-item" x="264" y="344" width="191" height="52" rx="6"/>
-  <text class="dg-t" x="359" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">match_key 당 단 1 행 · 100kg</text>
+  <rect class="dg-mask" x="40" y="314" width="26" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">결과</text>
+  <rect class="dg-item" x="291" y="344" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg</text>
+  <text class="dg-s" x="359" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">실제 소비 100kg 의 2배</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 502" role="img" aria-labelledby="groupby--axis-mismatch-title" aria-describedby="groupby--axis-mismatch-desc">
 
@@ -43,30 +45,32 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="68" y="56" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LEFT JOIN — 공정마다 전액 계상</text>
-  <rect class="dg-item" x="68" y="122" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg — 실제 소비 100kg</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#groupby--axis-mismatch-arw-n)"/>
+  <!-- 투입 — GROUP BY LCA 전역 -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">투입 — GROUP BY LCA 전역</text>
+  <rect class="dg-item" x="67" y="56" width="225" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">match_key 당 단 1 행 · 100kg</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UP3 가 실제로 소비한 양 · 공정 구분이 없다</text>
+  <path class="dg-arw" d="M180,132 V170" marker-end="url(#groupby--axis-mismatch-arw-n)"/>
 
-  <!-- 산출 — GROUP BY 공정 -->
-  <rect class="dg-zone" x="24" y="242" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="104" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">산출 — GROUP BY 공정</text>
-  <rect class="dg-item" x="73" y="266" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="122" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP1 · 100kg</text>
-  <rect class="dg-item" x="188" y="266" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="237" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP2 · 100kg</text>
+  <!-- LEFT JOIN — 산출은 GROUP BY 공정 -->
+  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="167" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEFT JOIN — 산출은 GROUP BY 공정</text>
+  <rect class="dg-item" x="83" y="200" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP1 · 100kg 산출</text>
+  <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 투입 행이 붙어 100kg 전액 계상</text>
+  <rect class="dg-item" x="83" y="266" width="194" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">UP2 · 100kg 산출</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">같은 투입 행이 붙어 100kg 전액 계상</text>
   <path class="dg-arw" d="M180,342 V380" marker-end="url(#groupby--axis-mismatch-arw-n)"/>
 
-  <!-- 투입 — GROUP BY LCA 전역 -->
+  <!-- 결과 -->
   <rect class="dg-zone" x="24" y="386" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="380" width="121" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">투입 — GROUP BY LCA 전역</text>
-  <rect class="dg-item" x="84" y="410" width="191" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="441" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">match_key 당 단 1 행 · 100kg</text>
+  <rect class="dg-mask" x="40" y="380" width="26" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">결과</text>
+  <rect class="dg-item" x="111" y="410" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">귀속 200kg</text>
+  <text class="dg-s" x="179" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">실제 소비 100kg 의 2배</text>
 </svg>

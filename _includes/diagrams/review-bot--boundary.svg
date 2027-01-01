@@ -10,18 +10,19 @@
 
   <!-- 코드만 보면 판정된다 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="100" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="92" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">코드만 보면 판정된다</text>
   <rect class="dg-item" x="264" y="56" width="191" height="52" rx="6"/>
-  <text class="dg-t" x="359" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일 하나 안에서 결론이 난다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#review-bot--boundary-arw-w)"/>
+  <text class="dg-t" x="359" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일 하나 안에서 결론이 난다</text>
+  <text class="dg-s" x="359" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">봇이 잘 잡는다</text>
 
   <!-- 그 밖을 봐야 안다 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="81" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">그 밖을 봐야 안다</text>
   <rect class="dg-item" x="262" y="200" width="196" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행하거나 업무를 알아야 한다</text>
+  <text class="dg-t" x="360" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행하거나 업무를 알아야 한다</text>
+  <text class="dg-s" x="360" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사람이 확인한다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 292" role="img" aria-labelledby="review-bot--boundary-title" aria-describedby="review-bot--boundary-desc">
 
@@ -33,16 +34,17 @@
 
   <!-- 코드만 보면 판정된다 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="100" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="92" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">코드만 보면 판정된다</text>
   <rect class="dg-item" x="84" y="56" width="191" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일 하나 안에서 결론이 난다</text>
-  <path class="dg-arw" d="M180,132 V170" marker-end="url(#review-bot--boundary-arw-n)"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">파일 하나 안에서 결론이 난다</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">봇이 잘 잡는다</text>
 
   <!-- 그 밖을 봐야 안다 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="81" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">그 밖을 봐야 안다</text>
   <rect class="dg-item" x="82" y="200" width="196" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행하거나 업무를 알아야 한다</text>
+  <text class="dg-t" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행하거나 업무를 알아야 한다</text>
+  <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사람이 확인한다</text>
 </svg>

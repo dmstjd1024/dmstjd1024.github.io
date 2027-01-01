@@ -10,20 +10,21 @@
 
   <!-- 생성자를 하나도 안 썼다 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="105" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">생성자를 하나도 안 썼다</text>
   <rect class="dg-item" x="169" y="56" width="148" height="52" rx="6"/>
   <text class="dg-t" x="243" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클래스에 생성자 없음</text>
+  <path class="dg-arw" d="M317,82 H330" marker-end="url(#live-study5--default-constructor-arw-w)"/>
   <rect class="dg-item" x="333" y="56" width="218" height="52" rx="6"/>
   <text class="dg-t" x="442" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컴파일러가 기본 생성자를 넣어준다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study5--default-constructor-arw-w)"/>
 
   <!-- 매개변수 있는 생성자만 썼다 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="129" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="121" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">매개변수 있는 생성자만 썼다</text>
   <rect class="dg-item" x="166" y="200" width="175" height="52" rx="6"/>
   <text class="dg-t" x="253" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Car(String color) 만 정의</text>
+  <path class="dg-arw" d="M341,226 H354" marker-end="url(#live-study5--default-constructor-arw-w)"/>
   <rect class="dg-item" x="357" y="200" width="196" height="52" rx="6"/>
   <text class="dg-t" x="455" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본 생성자는 추가되지 않는다</text>
 </svg>
@@ -37,20 +38,21 @@
 
   <!-- 생성자를 하나도 안 썼다 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="105" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">생성자를 하나도 안 썼다</text>
   <rect class="dg-item" x="106" y="56" width="148" height="52" rx="6"/>
   <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">클래스에 생성자 없음</text>
+  <path class="dg-arw" d="M180,108 V121" marker-end="url(#live-study5--default-constructor-arw-n)"/>
   <rect class="dg-item" x="71" y="122" width="218" height="52" rx="6"/>
   <text class="dg-t" x="180" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컴파일러가 기본 생성자를 넣어준다</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#live-study5--default-constructor-arw-n)"/>
 
   <!-- 매개변수 있는 생성자만 썼다 -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="129" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="236" width="121" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">매개변수 있는 생성자만 썼다</text>
   <rect class="dg-item" x="92" y="266" width="175" height="52" rx="6"/>
   <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Car(String color) 만 정의</text>
+  <path class="dg-arw" d="M180,318 V331" marker-end="url(#live-study5--default-constructor-arw-n)"/>
   <rect class="dg-item" x="82" y="332" width="196" height="52" rx="6"/>
   <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">기본 생성자는 추가되지 않는다</text>
 </svg>

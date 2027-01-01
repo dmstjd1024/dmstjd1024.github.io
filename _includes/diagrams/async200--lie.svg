@@ -8,31 +8,35 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 서버 응답 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="244" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실제로 벌어진 일</text>
-  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">설치가 3분째 진행 중인 네트워크에 삭제를 눌렀…</text>
+  <rect class="dg-mask" x="40" y="26" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">서버 응답</text>
+  <rect class="dg-item" x="276" y="56" width="168" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">200 success</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">설치 3분째에 삭제를 눌렀을 때</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#async200--lie-arw-w)"/>
 
-  <!-- 서버가 뜻한 것 -->
+  <!-- 같은 200 을 다르게 읽는다 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">서버가 뜻한 것</text>
-  <rect class="dg-item" x="267" y="200" width="185" height="52" rx="6"/>
-  <text class="dg-t" x="359" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">비동기 작업 등록에 성공했다</text>
-  <path class="dg-arw" d="M360,276 V314" marker-end="url(#async200--lie-arw-w)"/>
+  <rect class="dg-mask" x="40" y="170" width="118" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">같은 200 을 다르게 읽는다</text>
+  <rect class="dg-item" x="196" y="200" width="185" height="52" rx="6"/>
+  <text class="dg-t" x="288" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">비동기 작업 등록에 성공했다</text>
+  <text class="dg-s" x="288" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">서버가 뜻한 것</text>
+  <rect class="dg-item" x="397" y="200" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="460" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"삭제되었습니다"</text>
+  <text class="dg-s" x="460" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사용자가 읽은 것</text>
 
-  <!-- 사용자가 읽은 것 -->
+  <!-- 실제로 벌어진 일 -->
   <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="83" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">사용자가 읽은 것</text>
-  <rect class="dg-item" x="297" y="344" width="126" height="52" rx="6"/>
-  <text class="dg-t" x="360" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"삭제되었습니다"</text>
+  <rect class="dg-mask" x="40" y="314" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">실제로 벌어진 일</text>
+  <rect class="dg-item" x="291" y="344" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="359" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설치는 계속 진행됨</text>
+  <text class="dg-s" x="359" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">삭제는 일어나지 않았다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 436" role="img" aria-labelledby="async200--lie-title" aria-describedby="async200--lie-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 502" role="img" aria-labelledby="async200--lie-title" aria-describedby="async200--lie-desc">
 
   <defs>
     <marker id="async200--lie-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -40,27 +44,31 @@
     </marker>
   </defs>
 
-  <!--  -->
+  <!-- 서버 응답 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실제로 벌어진 일</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">설치가 3분째 진행 중인 네트워크에 삭제를 눌렀…</text>
+  <rect class="dg-mask" x="40" y="26" width="47" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">서버 응답</text>
+  <rect class="dg-item" x="96" y="56" width="168" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">200 success</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">설치 3분째에 삭제를 눌렀을 때</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#async200--lie-arw-n)"/>
 
-  <!-- 서버가 뜻한 것 -->
-  <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="74" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">서버가 뜻한 것</text>
+  <!-- 같은 200 을 다르게 읽는다 -->
+  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="118" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">같은 200 을 다르게 읽는다</text>
   <rect class="dg-item" x="87" y="200" width="185" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">비동기 작업 등록에 성공했다</text>
-  <path class="dg-arw" d="M180,276 V314" marker-end="url(#async200--lie-arw-n)"/>
+  <text class="dg-t" x="179" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">비동기 작업 등록에 성공했다</text>
+  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">서버가 뜻한 것</text>
+  <rect class="dg-item" x="117" y="266" width="126" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"삭제되었습니다"</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사용자가 읽은 것</text>
 
-  <!-- 사용자가 읽은 것 -->
-  <rect class="dg-zone" x="24" y="320" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="83" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">사용자가 읽은 것</text>
-  <rect class="dg-item" x="117" y="344" width="126" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">"삭제되었습니다"</text>
+  <!-- 실제로 벌어진 일 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="76" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">실제로 벌어진 일</text>
+  <rect class="dg-item" x="111" y="410" width="137" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설치는 계속 진행됨</text>
+  <text class="dg-s" x="179" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">삭제는 일어나지 않았다</text>
 </svg>

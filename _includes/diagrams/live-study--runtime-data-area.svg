@@ -10,26 +10,25 @@
 
   <!-- 모든 쓰레드가 함께 쓴다 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="105" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">모든 쓰레드가 함께 쓴다</text>
-  <rect class="dg-item" x="127" y="56" width="232" height="52" rx="6"/>
+  <rect class="dg-item" x="131" y="56" width="225" height="52" rx="6"/>
   <text class="dg-t" x="243" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Method Area</text>
-  <text class="dg-s" x="243" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스 · 인터페이스 · 메서드 · 필드 정보 · G…</text>
-  <rect class="dg-item" x="375" y="56" width="217" height="52" rx="6"/>
-  <text class="dg-t" x="483" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Heap</text>
-  <text class="dg-s" x="483" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">new 로 만든 인스턴스가 사는 곳 · GC 대상</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study--runtime-data-area-arw-w)"/>
+  <text class="dg-s" x="243" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스·필드·메서드 정보 · GC 정책은 구현별</text>
+  <rect class="dg-item" x="372" y="56" width="217" height="52" rx="6"/>
+  <text class="dg-t" x="480" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Heap</text>
+  <text class="dg-s" x="480" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">new 로 만든 인스턴스가 사는 곳 · GC 대상</text>
 
   <!-- 쓰레드마다 따로 갖는다 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="108" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="100" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">쓰레드마다 따로 갖는다</text>
-  <rect class="dg-item" x="120" y="200" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM Stacks</text>
-  <text class="dg-s" x="236" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매개변수 · 지역변수 같은 임시 데이터 · 메서드…</text>
-  <rect class="dg-item" x="368" y="200" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PC Registers</text>
-  <text class="dg-s" x="484" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">현재 실행 중인 JVM 명령 주소 · 쓰레드가 생길…</text>
+  <rect class="dg-item" x="127" y="200" width="217" height="52" rx="6"/>
+  <text class="dg-t" x="235" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM Stacks</text>
+  <text class="dg-s" x="235" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매개변수·지역변수 · 메서드가 끝나면 반환</text>
+  <rect class="dg-item" x="360" y="200" width="232" height="52" rx="6"/>
+  <text class="dg-t" x="476" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PC Registers</text>
+  <text class="dg-s" x="476" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">실행 중인 JVM 명령 주소 · 쓰레드와 함께 생성</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 424" role="img" aria-labelledby="live-study--runtime-data-area-title" aria-describedby="live-study--runtime-data-area-desc">
 
@@ -41,24 +40,23 @@
 
   <!-- 모든 쓰레드가 함께 쓴다 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="105" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">모든 쓰레드가 함께 쓴다</text>
-  <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Method Area</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스 · 인터페이스 · 메서드 · 필드 정보 · G…</text>
+  <rect class="dg-item" x="67" y="56" width="225" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Method Area</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">클래스·필드·메서드 정보 · GC 정책은 구현별</text>
   <rect class="dg-item" x="71" y="122" width="217" height="52" rx="6"/>
   <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Heap</text>
   <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">new 로 만든 인스턴스가 사는 곳 · GC 대상</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#live-study--runtime-data-area-arw-n)"/>
 
   <!-- 쓰레드마다 따로 갖는다 -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="108" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="236" width="100" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">쓰레드마다 따로 갖는다</text>
-  <rect class="dg-item" x="64" y="266" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM Stacks</text>
-  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매개변수 · 지역변수 같은 임시 데이터 · 메서드…</text>
+  <rect class="dg-item" x="71" y="266" width="217" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JVM Stacks</text>
+  <text class="dg-s" x="179" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">매개변수·지역변수 · 메서드가 끝나면 반환</text>
   <rect class="dg-item" x="64" y="332" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PC Registers</text>
-  <text class="dg-s" x="180" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">현재 실행 중인 JVM 명령 주소 · 쓰레드가 생길…</text>
+  <text class="dg-s" x="180" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">실행 중인 JVM 명령 주소 · 쓰레드와 함께 생성</text>
 </svg>

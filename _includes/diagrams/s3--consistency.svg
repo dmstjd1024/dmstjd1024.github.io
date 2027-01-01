@@ -10,22 +10,26 @@
 
   <!-- 객체 작업 (강한 일관성) -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="108" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">객체 작업 (강한 일관성)</text>
   <rect class="dg-item" x="254" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="302" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">객체 변경</text>
+  <text class="dg-t" x="302" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">객체 변경</text>
+  <text class="dg-s" x="302" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PUT · DELETE</text>
+  <path class="dg-arw" d="M350,82 H363" marker-end="url(#s3--consistency-arw-w)"/>
   <rect class="dg-item" x="366" y="56" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="415" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바로 읽힌다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#s3--consistency-arw-w)"/>
+  <text class="dg-t" x="415" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바로 읽힌다</text>
+  <text class="dg-s" x="415" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GET · LIST</text>
 
   <!-- 버킷 설정 변경 (최종 일관성) -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="133" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="129" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">버킷 설정 변경 (최종 일관성)</text>
-  <rect class="dg-item" x="227" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="275" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설정 변경</text>
-  <rect class="dg-item" x="339" y="200" width="153" height="52" rx="6"/>
-  <text class="dg-t" x="415" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">반영이 지연될 수 있다</text>
+  <rect class="dg-item" x="216" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="275" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설정 변경</text>
+  <text class="dg-s" x="275" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">버킷 삭제 · 버저닝</text>
+  <path class="dg-arw" d="M335,226 H348" marker-end="url(#s3--consistency-arw-w)"/>
+  <rect class="dg-item" x="351" y="200" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="427" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">반영이 지연될 수 있다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 358" role="img" aria-labelledby="s3--consistency-title" aria-describedby="s3--consistency-desc">
 
@@ -37,20 +41,24 @@
 
   <!-- 객체 작업 (강한 일관성) -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="112" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="108" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">객체 작업 (강한 일관성)</text>
   <rect class="dg-item" x="74" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="122" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">객체 변경</text>
+  <text class="dg-t" x="122" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">객체 변경</text>
+  <text class="dg-s" x="122" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PUT · DELETE</text>
+  <path class="dg-arw" d="M170,82 H183" marker-end="url(#s3--consistency-arw-n)"/>
   <rect class="dg-item" x="186" y="56" width="99" height="52" rx="6"/>
-  <text class="dg-t" x="235" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바로 읽힌다</text>
-  <path class="dg-arw" d="M180,132 V170" marker-end="url(#s3--consistency-arw-n)"/>
+  <text class="dg-t" x="235" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">바로 읽힌다</text>
+  <text class="dg-s" x="235" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GET · LIST</text>
 
   <!-- 버킷 설정 변경 (최종 일관성) -->
   <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="133" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="129" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">버킷 설정 변경 (최종 일관성)</text>
-  <rect class="dg-item" x="132" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설정 변경</text>
+  <rect class="dg-item" x="120" y="200" width="119" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">설정 변경</text>
+  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">버킷 삭제 · 버저닝</text>
+  <path class="dg-arw" d="M180,252 V265" marker-end="url(#s3--consistency-arw-n)"/>
   <rect class="dg-item" x="103" y="266" width="153" height="52" rx="6"/>
   <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">반영이 지연될 수 있다</text>
 </svg>

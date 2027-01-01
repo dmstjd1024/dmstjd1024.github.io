@@ -14,13 +14,13 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="123" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="239" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">온디맨드</text>
-  <text class="dg-s" x="239" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사용한 만큼만 지불 · 약정 없음 · 비용  높음…</text>
+  <text class="dg-s" x="239" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비용 높음 · 유연성 높음 · 예측 불가 트래픽</text>
   <rect class="dg-item" x="371" y="56" width="225" height="52" rx="6"/>
   <text class="dg-t" x="483" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">리저브드</text>
-  <text class="dg-s" x="483" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1년 / 3년 약정 · 조건부 크기 변경 · 비용…</text>
+  <text class="dg-s" x="483" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비용 낮음 · 유연성 낮음 · 꾸준히 도는 서버</text>
   <rect class="dg-item" x="244" y="122" width="232" height="52" rx="6"/>
   <text class="dg-t" x="360" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">스팟 인스턴스</text>
-  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남는 용량을 할인가로 · 회수될 수 있음 · 비용…</text>
+  <text class="dg-s" x="360" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남는 용량 할인가 · 회수 가능 · 끊겨도 되는 일</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 280" role="img" aria-labelledby="ec2--pricing-title" aria-describedby="ec2--pricing-desc">
 
@@ -36,11 +36,11 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
   <rect class="dg-item" x="64" y="56" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">온디맨드</text>
-  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">사용한 만큼만 지불 · 약정 없음 · 비용  높음…</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비용 높음 · 유연성 높음 · 예측 불가 트래픽</text>
   <rect class="dg-item" x="67" y="122" width="225" height="52" rx="6"/>
   <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">리저브드</text>
-  <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1년 / 3년 약정 · 조건부 크기 변경 · 비용…</text>
+  <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">비용 낮음 · 유연성 낮음 · 꾸준히 도는 서버</text>
   <rect class="dg-item" x="64" y="188" width="232" height="52" rx="6"/>
   <text class="dg-t" x="180" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">스팟 인스턴스</text>
-  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남는 용량을 할인가로 · 회수될 수 있음 · 비용…</text>
+  <text class="dg-s" x="180" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">남는 용량 할인가 · 회수 가능 · 끊겨도 되는 일</text>
 </svg>

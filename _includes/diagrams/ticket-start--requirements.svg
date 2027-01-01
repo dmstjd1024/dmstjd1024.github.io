@@ -27,7 +27,7 @@
   <rect class="dg-mask" x="40" y="170" width="104" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">그래서 풀어야 할 문제</text>
   <rect class="dg-item" x="139" y="200" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="250" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">동시 요청에 101매가 나가면 안 된…</text>
+  <text class="dg-t" x="250" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">동시 요청에 101매가 나가면 안 된다</text>
   <rect class="dg-item" x="378" y="200" width="202" height="52" rx="6"/>
   <text class="dg-t" x="479" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중복 신청을 어디서 막을 것인가</text>
   <rect class="dg-item" x="251" y="266" width="218" height="52" rx="6"/>
@@ -60,7 +60,7 @@
   <rect class="dg-mask" x="40" y="236" width="104" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">그래서 풀어야 할 문제</text>
   <rect class="dg-item" x="68" y="266" width="223" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">동시 요청에 101매가 나가면 안 된…</text>
+  <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">동시 요청에 101매가 나가면 안 된다</text>
   <rect class="dg-item" x="79" y="332" width="202" height="52" rx="6"/>
   <text class="dg-t" x="180" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">중복 신청을 어디서 막을 것인가</text>
   <rect class="dg-item" x="71" y="398" width="218" height="52" rx="6"/>

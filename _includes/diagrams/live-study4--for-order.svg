@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 214" role="img" aria-labelledby="live-study4--for-order-title" aria-describedby="live-study4--for-order-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 436" role="img" aria-labelledby="live-study4--for-order-title" aria-describedby="live-study4--for-order-desc">
   <title id="live-study4--for-order-title">for 문의 초기화, 조건식, 수행문, 증감식이 도는 순서</title>
   <desc id="live-study4--for-order-desc">for 문의 초기화, 조건식, 수행문, 증감식이 도는 순서</desc>
 
@@ -8,28 +8,39 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="672" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="99" y="56" width="185" height="52" rx="6"/>
-  <text class="dg-t" x="191" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">for(초기화; 조건식; 증감식)</text>
-  <rect class="dg-item" x="300" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="348" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
-  <text class="dg-s" x="348" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">초기화</text>
-  <rect class="dg-item" x="412" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="460" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
-  <text class="dg-s" x="460" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">조건식</text>
-  <rect class="dg-item" x="524" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="572" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
-  <text class="dg-s" x="572" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">수행문</text>
-  <rect class="dg-item" x="233" y="122" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="281" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
-  <text class="dg-s" x="281" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">증감식</text>
-  <rect class="dg-item" x="345" y="122" width="142" height="52" rx="6"/>
-  <text class="dg-t" x="416" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">거짓이면 빠져나온다</text>
+  <!-- for(초기화; 조건식; 증감식) -->
+  <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">for(초기화; 조건식; 증감식)</text>
+  <rect class="dg-item" x="312" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 초기화</text>
+  <text class="dg-s" x="360" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처음 한 번만</text>
+  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study4--for-order-arw-w)"/>
+
+  <!-- 조건식이 참인 동안 반복 -->
+  <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="105" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조건식이 참인 동안 반복</text>
+  <rect class="dg-item" x="197" y="200" width="101" height="52" rx="6"/>
+  <text class="dg-t" x="247" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② 조건식</text>
+  <text class="dg-s" x="247" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">참이면 ③ 으로</text>
+  <path class="dg-arw" d="M298,226 H311" marker-end="url(#live-study4--for-order-arw-w)"/>
+  <rect class="dg-item" x="314" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="362" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 수행문</text>
+  <path class="dg-arw" d="M410,226 H423" marker-end="url(#live-study4--for-order-arw-w)"/>
+  <rect class="dg-item" x="426" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="474" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 증감식</text>
+  <text class="dg-s" x="474" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다시 ② 로</text>
+  <path class="dg-arw" d="M360,276 V314" marker-end="url(#live-study4--for-order-arw-w)"/>
+
+  <!-- 조건식이 거짓이면 -->
+  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="79" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조건식이 거짓이면</text>
+  <rect class="dg-item" x="312" y="344" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="360" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빠져나온다</text>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 346" role="img" aria-labelledby="live-study4--for-order-title" aria-describedby="live-study4--for-order-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 502" role="img" aria-labelledby="live-study4--for-order-title" aria-describedby="live-study4--for-order-desc">
 
   <defs>
     <marker id="live-study4--for-order-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
@@ -37,24 +48,35 @@
     </marker>
   </defs>
 
-  <!--  -->
-  <rect class="dg-zone" x="24" y="32" width="312" height="298" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="16" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em"></text>
-  <rect class="dg-item" x="87" y="56" width="185" height="52" rx="6"/>
-  <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">for(초기화; 조건식; 증감식)</text>
-  <rect class="dg-item" x="76" y="122" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1</text>
-  <text class="dg-s" x="124" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">초기화</text>
-  <rect class="dg-item" x="188" y="122" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2</text>
-  <text class="dg-s" x="236" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">조건식</text>
-  <rect class="dg-item" x="76" y="188" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3</text>
-  <text class="dg-s" x="124" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">수행문</text>
-  <rect class="dg-item" x="188" y="188" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="210" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4</text>
-  <text class="dg-s" x="236" y="227" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">증감식</text>
-  <rect class="dg-item" x="109" y="254" width="142" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="285" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">거짓이면 빠져나온다</text>
+  <!-- for(초기화; 조건식; 증감식) -->
+  <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="26" width="128" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">for(초기화; 조건식; 증감식)</text>
+  <rect class="dg-item" x="132" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">① 초기화</text>
+  <text class="dg-s" x="180" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">처음 한 번만</text>
+  <path class="dg-arw" d="M180,132 V170" marker-end="url(#live-study4--for-order-arw-n)"/>
+
+  <!-- 조건식이 참인 동안 반복 -->
+  <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="170" width="105" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조건식이 참인 동안 반복</text>
+  <rect class="dg-item" x="73" y="200" width="101" height="52" rx="6"/>
+  <text class="dg-t" x="123" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">② 조건식</text>
+  <text class="dg-s" x="123" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">참이면 ③ 으로</text>
+  <path class="dg-arw" d="M174,226 H187" marker-end="url(#live-study4--for-order-arw-n)"/>
+  <rect class="dg-item" x="190" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="238" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">③ 수행문</text>
+  <path class="dg-arw" d="M238,252 V257 H180 V265" marker-end="url(#live-study4--for-order-arw-n)"/>
+  <rect class="dg-item" x="132" y="266" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="288" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">④ 증감식</text>
+  <text class="dg-s" x="180" y="305" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">다시 ② 로</text>
+  <path class="dg-arw" d="M180,342 V380" marker-end="url(#live-study4--for-order-arw-n)"/>
+
+  <!-- 조건식이 거짓이면 -->
+  <rect class="dg-zone" x="24" y="386" width="312" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="79" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">조건식이 거짓이면</text>
+  <rect class="dg-item" x="132" y="410" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="180" y="441" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">빠져나온다</text>
 </svg>

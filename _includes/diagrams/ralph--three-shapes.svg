@@ -10,34 +10,35 @@
 
   <!-- 원형 — bash -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="66" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="65" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">원형 — bash</text>
   <rect class="dg-item" x="229" y="56" width="131" height="52" rx="6"/>
   <text class="dg-t" x="294" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">while : 무한 반복</text>
+  <path class="dg-arw" d="M360,82 H373" marker-end="url(#ralph--three-shapes-arw-w)"/>
   <rect class="dg-item" x="376" y="56" width="115" height="52" rx="6"/>
   <text class="dg-t" x="433" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">멈춤 조건 없음</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#ralph--three-shapes-arw-w)"/>
 
   <!-- 공식 플러그인 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="70" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="63" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 플러그인</text>
-  <rect class="dg-item" x="159" y="200" width="232" height="52" rx="6"/>
+  <rect class="dg-item" x="178" y="200" width="194" height="52" rx="6"/>
   <text class="dg-t" x="275" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션 하나</text>
   <text class="dg-s" x="275" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 같은 지시문을 다시 넣는다</text>
-  <rect class="dg-item" x="407" y="200" width="153" height="52" rx="6"/>
-  <text class="dg-t" x="483" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">걸음 수가 계속 쌓인다</text>
-  <path class="dg-arw" d="M360,276 V314" marker-end="url(#ralph--three-shapes-arw-w)"/>
+  <path class="dg-arw" d="M372,226 H385" marker-end="url(#ralph--three-shapes-arw-w)"/>
+  <rect class="dg-item" x="388" y="200" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="464" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">걸음 수가 계속 쌓인다</text>
 
   <!-- 셸 드라이버 -->
-  <rect class="dg-zone" x="24" y="320" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="314" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
-  <rect class="dg-item" x="162" y="344" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="278" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
-  <text class="dg-s" x="278" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
-  <rect class="dg-item" x="410" y="344" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="484" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
+  <rect class="dg-zone-a" x="24" y="320" width="672" height="100" rx="8"/>
+  <rect class="dg-mask" x="40" y="314" width="55" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="323" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
+  <rect class="dg-hl" x="176" y="344" width="203" height="52" rx="6"/>
+  <text class="dg-n" x="277" y="366" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
+  <text class="dg-n" x="277" y="383" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
+  <path class="dg-arw" d="M379,370 H392" marker-end="url(#ralph--three-shapes-arw-w)"/>
+  <rect class="dg-hl" x="395" y="344" width="148" height="52" rx="6"/>
+  <text class="dg-n" x="469" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 568" role="img" aria-labelledby="ralph--three-shapes-title" aria-describedby="ralph--three-shapes-desc">
 
@@ -49,32 +50,33 @@
 
   <!-- 원형 — bash -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="66" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="65" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">원형 — bash</text>
   <rect class="dg-item" x="49" y="56" width="131" height="52" rx="6"/>
   <text class="dg-t" x="114" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">while : 무한 반복</text>
+  <path class="dg-arw" d="M180,82 H193" marker-end="url(#ralph--three-shapes-arw-n)"/>
   <rect class="dg-item" x="196" y="56" width="115" height="52" rx="6"/>
   <text class="dg-t" x="253" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">멈춤 조건 없음</text>
-  <path class="dg-arw" d="M180,132 V170" marker-end="url(#ralph--three-shapes-arw-n)"/>
 
   <!-- 공식 플러그인 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="70" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="63" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">공식 플러그인</text>
-  <rect class="dg-item" x="64" y="200" width="232" height="52" rx="6"/>
+  <rect class="dg-item" x="83" y="200" width="194" height="52" rx="6"/>
   <text class="dg-t" x="180" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션 하나</text>
   <text class="dg-s" x="180" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Stop 훅이 같은 지시문을 다시 넣는다</text>
+  <path class="dg-arw" d="M180,252 V265" marker-end="url(#ralph--three-shapes-arw-n)"/>
   <rect class="dg-item" x="103" y="266" width="153" height="52" rx="6"/>
   <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">걸음 수가 계속 쌓인다</text>
-  <path class="dg-arw" d="M180,342 V380" marker-end="url(#ralph--three-shapes-arw-n)"/>
 
   <!-- 셸 드라이버 -->
-  <rect class="dg-zone" x="24" y="386" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="380" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
-  <rect class="dg-item" x="64" y="410" width="232" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
-  <text class="dg-s" x="180" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
-  <rect class="dg-item" x="106" y="476" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
+  <rect class="dg-zone-a" x="24" y="386" width="312" height="166" rx="8"/>
+  <rect class="dg-mask" x="40" y="380" width="55" height="12" rx="2"/>
+  <text class="dg-n" x="44" y="389" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">셸 드라이버</text>
+  <rect class="dg-hl" x="78" y="410" width="203" height="52" rx="6"/>
+  <text class="dg-n" x="179" y="432" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">매번 새 프로세스</text>
+  <text class="dg-n" x="179" y="449" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">셸이 다시 띄우고 상태는 파일로 넘긴다</text>
+  <path class="dg-arw" d="M180,462 V475" marker-end="url(#ralph--three-shapes-arw-n)"/>
+  <rect class="dg-hl" x="106" y="476" width="148" height="52" rx="6"/>
+  <text class="dg-n" x="180" y="507" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">컨텍스트는 새로 시작</text>
 </svg>

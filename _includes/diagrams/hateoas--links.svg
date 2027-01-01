@@ -14,7 +14,7 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">일반 응답</text>
   <rect class="dg-item" x="249" y="56" width="221" height="52" rx="6"/>
   <text class="dg-t" x="359" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id</text>
-  <text class="dg-s" x="359" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 · name · test · email · test@email.co…</text>
+  <text class="dg-s" x="359" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">name · email 까지 데이터만 온다</text>
   <path class="dg-arw" d="M360,132 V170" marker-end="url(#hateoas--links-arw-w)"/>
 
   <!-- HATEOAS 응답 -->
@@ -23,7 +23,7 @@
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">HATEOAS 응답</text>
   <rect class="dg-item" x="249" y="200" width="221" height="52" rx="6"/>
   <text class="dg-t" x="359" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id · name · email</text>
-  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">_links · self  → /api/account/1 · prof…</text>
+  <text class="dg-s" x="359" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">_links 의 self, profile 주소도 함께 온다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 292" role="img" aria-labelledby="hateoas--links-title" aria-describedby="hateoas--links-desc">
 
@@ -39,7 +39,7 @@
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">일반 응답</text>
   <rect class="dg-item" x="69" y="56" width="221" height="52" rx="6"/>
   <text class="dg-t" x="179" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id</text>
-  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 · name · test · email · test@email.co…</text>
+  <text class="dg-s" x="179" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">name · email 까지 데이터만 온다</text>
   <path class="dg-arw" d="M180,132 V170" marker-end="url(#hateoas--links-arw-n)"/>
 
   <!-- HATEOAS 응답 -->
@@ -48,5 +48,5 @@
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">HATEOAS 응답</text>
   <rect class="dg-item" x="69" y="200" width="221" height="52" rx="6"/>
   <text class="dg-t" x="179" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">id · name · email</text>
-  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">_links · self  → /api/account/1 · prof…</text>
+  <text class="dg-s" x="179" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">_links 의 self, profile 주소도 함께 온다</text>
 </svg>

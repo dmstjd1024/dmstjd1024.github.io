@@ -8,22 +8,23 @@
     </marker>
   </defs>
 
-  <!-- ||  (OR) -->
+  <!-- || (OR) -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">||  (OR)</text>
+  <rect class="dg-mask" x="40" y="26" width="46" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">|| (OR)</text>
   <rect class="dg-item" x="218" y="56" width="99" height="52" rx="6"/>
   <text class="dg-t" x="267" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">왼쪽이 true</text>
+  <path class="dg-arw" d="M317,82 H330" marker-end="url(#live-study3--short-circuit-arw-w)"/>
   <rect class="dg-item" x="333" y="56" width="169" height="52" rx="6"/>
   <text class="dg-t" x="417" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오른쪽은 평가하지 않는다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study3--short-circuit-arw-w)"/>
 
-  <!-- &&  (AND) -->
+  <!-- && (AND) -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="53" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">&amp;&amp;  (AND)</text>
+  <rect class="dg-mask" x="40" y="170" width="51" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">&amp;&amp; (AND)</text>
   <rect class="dg-item" x="215" y="200" width="104" height="52" rx="6"/>
   <text class="dg-t" x="267" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">왼쪽이 false</text>
+  <path class="dg-arw" d="M319,226 H332" marker-end="url(#live-study3--short-circuit-arw-w)"/>
   <rect class="dg-item" x="335" y="200" width="169" height="52" rx="6"/>
   <text class="dg-t" x="419" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오른쪽은 평가하지 않는다</text>
 </svg>
@@ -35,22 +36,23 @@
     </marker>
   </defs>
 
-  <!-- ||  (OR) -->
+  <!-- || (OR) -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="49" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">||  (OR)</text>
+  <rect class="dg-mask" x="40" y="26" width="46" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">|| (OR)</text>
   <rect class="dg-item" x="130" y="56" width="99" height="52" rx="6"/>
   <text class="dg-t" x="179" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">왼쪽이 true</text>
+  <path class="dg-arw" d="M180,108 V121" marker-end="url(#live-study3--short-circuit-arw-n)"/>
   <rect class="dg-item" x="95" y="122" width="169" height="52" rx="6"/>
   <text class="dg-t" x="179" y="153" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오른쪽은 평가하지 않는다</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#live-study3--short-circuit-arw-n)"/>
 
-  <!-- &&  (AND) -->
+  <!-- && (AND) -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="53" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">&amp;&amp;  (AND)</text>
+  <rect class="dg-mask" x="40" y="236" width="51" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">&amp;&amp; (AND)</text>
   <rect class="dg-item" x="128" y="266" width="104" height="52" rx="6"/>
   <text class="dg-t" x="180" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">왼쪽이 false</text>
+  <path class="dg-arw" d="M180,318 V331" marker-end="url(#live-study3--short-circuit-arw-n)"/>
   <rect class="dg-item" x="95" y="332" width="169" height="52" rx="6"/>
   <text class="dg-t" x="179" y="363" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">오른쪽은 평가하지 않는다</text>
 </svg>

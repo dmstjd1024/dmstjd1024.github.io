@@ -8,24 +8,27 @@
     </marker>
   </defs>
 
-  <!-- int → long -->
+  <!-- 자동 형변환 (타입 프로모션) -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">int → long</text>
-  <rect class="dg-item" x="256" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="304" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
-  <rect class="dg-item" x="368" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="416" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#live-study2--casting-arw-w)"/>
+  <rect class="dg-mask" x="40" y="26" width="124" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">자동 형변환 (타입 프로모션)</text>
+  <rect class="dg-item" x="249" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="297" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <path class="dg-arw" d="M345,82 H358" marker-end="url(#live-study2--casting-arw-w)"/>
+  <rect class="dg-item" x="361" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="416" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
+  <text class="dg-s" x="416" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값이 다 들어간다</text>
 
-  <!-- long → int -->
+  <!-- 캐스팅을 직접 써야 한다 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">long → int</text>
-  <rect class="dg-item" x="256" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="304" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
-  <rect class="dg-item" x="368" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="416" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <rect class="dg-mask" x="40" y="170" width="105" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">캐스팅을 직접 써야 한다</text>
+  <rect class="dg-item" x="240" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="288" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
+  <path class="dg-arw" d="M336,226 H349" marker-end="url(#live-study2--casting-arw-w)"/>
+  <rect class="dg-item" x="352" y="200" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="416" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <text class="dg-s" x="416" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">넘치는 부분이 잘린다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 292" role="img" aria-labelledby="live-study2--casting-title" aria-describedby="live-study2--casting-desc">
 
@@ -35,22 +38,25 @@
     </marker>
   </defs>
 
-  <!-- int → long -->
+  <!-- 자동 형변환 (타입 프로모션) -->
   <rect class="dg-zone" x="24" y="32" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">int → long</text>
-  <rect class="dg-item" x="76" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
-  <rect class="dg-item" x="188" y="56" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
-  <path class="dg-arw" d="M180,132 V170" marker-end="url(#live-study2--casting-arw-n)"/>
+  <rect class="dg-mask" x="40" y="26" width="124" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">자동 형변환 (타입 프로모션)</text>
+  <rect class="dg-item" x="69" y="56" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="117" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <path class="dg-arw" d="M165,82 H178" marker-end="url(#live-study2--casting-arw-n)"/>
+  <rect class="dg-item" x="181" y="56" width="110" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
+  <text class="dg-s" x="236" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">값이 다 들어간다</text>
 
-  <!-- long → int -->
+  <!-- 캐스팅을 직접 써야 한다 -->
   <rect class="dg-zone" x="24" y="176" width="312" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="62" height="12" rx="2"/>
-  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">long → int</text>
-  <rect class="dg-item" x="76" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="124" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
-  <rect class="dg-item" x="188" y="200" width="96" height="52" rx="6"/>
-  <text class="dg-t" x="236" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <rect class="dg-mask" x="40" y="170" width="105" height="12" rx="2"/>
+  <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">캐스팅을 직접 써야 한다</text>
+  <rect class="dg-item" x="60" y="200" width="96" height="52" rx="6"/>
+  <text class="dg-t" x="108" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">long</text>
+  <path class="dg-arw" d="M156,226 H169" marker-end="url(#live-study2--casting-arw-n)"/>
+  <rect class="dg-item" x="172" y="200" width="128" height="52" rx="6"/>
+  <text class="dg-t" x="236" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">int</text>
+  <text class="dg-s" x="236" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">넘치는 부분이 잘린다</text>
 </svg>

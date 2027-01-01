@@ -10,24 +10,25 @@
 
   <!-- keep-alive 폴링 -->
   <rect class="dg-zone" x="24" y="32" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="79" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="83" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">keep-alive 폴링</text>
-  <rect class="dg-item" x="196" y="56" width="164" height="52" rx="6"/>
-  <text class="dg-t" x="278" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">일정 간격으로 갱신 요청</text>
-  <rect class="dg-item" x="376" y="56" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="450" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">탭만 열어둔 사용자도</text>
-  <text class="dg-s" x="450" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션이 계속 살아 있다</text>
-  <path class="dg-arw" d="M360,132 V170" marker-end="url(#session--renew-signal-arw-w)"/>
+  <rect class="dg-item" x="193" y="56" width="164" height="52" rx="6"/>
+  <text class="dg-t" x="275" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">일정 간격으로 갱신 요청</text>
+  <path class="dg-arw" d="M357,82 H370" marker-end="url(#session--renew-signal-arw-w)"/>
+  <rect class="dg-item" x="373" y="56" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="449" y="78" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션이 계속 살아 있다</text>
+  <text class="dg-s" x="449" y="95" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">탭만 열어 둔 사용자도</text>
 
   <!-- API 호출을 신호로 -->
   <rect class="dg-zone" x="24" y="176" width="672" height="100" rx="8"/>
-  <rect class="dg-mask" x="40" y="170" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="170" width="84" height="12" rx="2"/>
   <text class="dg-s" x="44" y="179" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">API 호출을 신호로</text>
-  <rect class="dg-item" x="190" y="200" width="175" height="52" rx="6"/>
-  <text class="dg-t" x="277" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">모든 응답에서 타이머 갱신</text>
-  <rect class="dg-item" x="381" y="200" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="455" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">쓰고 있으면 유지되고</text>
-  <text class="dg-s" x="455" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">안 쓰면 정상 만료된다</text>
+  <rect class="dg-item" x="188" y="200" width="175" height="52" rx="6"/>
+  <text class="dg-t" x="275" y="231" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">모든 응답에서 타이머 갱신</text>
+  <path class="dg-arw" d="M363,226 H376" marker-end="url(#session--renew-signal-arw-w)"/>
+  <rect class="dg-item" x="379" y="200" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="455" y="222" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">안 쓰면 정상 만료된다</text>
+  <text class="dg-s" x="455" y="239" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">쓰고 있으면 유지된다</text>
 </svg>
 <svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 424" role="img" aria-labelledby="session--renew-signal-title" aria-describedby="session--renew-signal-desc">
 
@@ -39,22 +40,23 @@
 
   <!-- keep-alive 폴링 -->
   <rect class="dg-zone" x="24" y="32" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="26" width="79" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="26" width="83" height="12" rx="2"/>
   <text class="dg-s" x="44" y="35" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">keep-alive 폴링</text>
   <rect class="dg-item" x="98" y="56" width="164" height="52" rx="6"/>
   <text class="dg-t" x="180" y="87" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">일정 간격으로 갱신 요청</text>
-  <rect class="dg-item" x="106" y="122" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">탭만 열어둔 사용자도</text>
-  <text class="dg-s" x="180" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">세션이 계속 살아 있다</text>
-  <path class="dg-arw" d="M180,198 V236" marker-end="url(#session--renew-signal-arw-n)"/>
+  <path class="dg-arw" d="M180,108 V121" marker-end="url(#session--renew-signal-arw-n)"/>
+  <rect class="dg-item" x="103" y="122" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="144" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">세션이 계속 살아 있다</text>
+  <text class="dg-s" x="179" y="161" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">탭만 열어 둔 사용자도</text>
 
   <!-- API 호출을 신호로 -->
   <rect class="dg-zone" x="24" y="242" width="312" height="166" rx="8"/>
-  <rect class="dg-mask" x="40" y="236" width="87" height="12" rx="2"/>
+  <rect class="dg-mask" x="40" y="236" width="84" height="12" rx="2"/>
   <text class="dg-s" x="44" y="245" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">API 호출을 신호로</text>
   <rect class="dg-item" x="92" y="266" width="175" height="52" rx="6"/>
   <text class="dg-t" x="179" y="297" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">모든 응답에서 타이머 갱신</text>
-  <rect class="dg-item" x="106" y="332" width="148" height="52" rx="6"/>
-  <text class="dg-t" x="180" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">쓰고 있으면 유지되고</text>
-  <text class="dg-s" x="180" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">안 쓰면 정상 만료된다</text>
+  <path class="dg-arw" d="M180,318 V331" marker-end="url(#session--renew-signal-arw-n)"/>
+  <rect class="dg-item" x="103" y="332" width="153" height="52" rx="6"/>
+  <text class="dg-t" x="179" y="354" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">안 쓰면 정상 만료된다</text>
+  <text class="dg-s" x="179" y="371" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">쓰고 있으면 유지된다</text>
 </svg>
