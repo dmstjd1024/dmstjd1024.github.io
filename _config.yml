@@ -1,7 +1,5 @@
 title: 전은성 Dev
 description: "Java·Spring, 데이터베이스, 쿠버네티스, AI 코딩 도구를 쓰면서 겪은 문제의 원인과 해결 과정을 기록하는 백엔드 개발 블로그"
-logo_img: "/assets/img/favicon.svg"
-profile_img: "/assets/img/profile.webp"
 # 글 머리말의 글쓴이 이름과 jekyll-seo-tag 의 author 메타·JSON-LD 가 쓴다
 author:
   name: 전은성
@@ -10,10 +8,6 @@ author:
 # Social Links
 email: dmstjd1024@naver.com
 github_username: dmstjd1024
-twitter_username:
-instagram_username:
-linkedin_username:
-facebook_username:
 
 # External API
 giscus_repo: "dmstjd1024/dmstjd1024.github.io"
@@ -21,7 +15,6 @@ giscus_repoId: "R_kgDOIsWKcQ"
 giscus_category: "Q&A"
 giscus_categoryId: "DIC_kwDOIsWKcc4Cqn3h"
 goatcounter_code: dmstjd1024
-google_analytics:
 # AdSense 게시자 ID(ca-pub-로 시작). 비워 두면 광고 스크립트와 ads.txt 내용이 나가지 않는다.
 # 넣으면 head 의 자동 광고 스크립트(심사용 사이트 확인 코드도 겸한다)와 /ads.txt 가 같이 켜진다.
 google_adsense: ca-pub-5509963413821245
@@ -57,9 +50,6 @@ exclude:
   - CLAUDE.md
   - README.md
   - LICENSE
-  - jekyll-theme-satellite.gemspec
-  - review-findings.json
-  - review_result.json
   - script/
   - scripts/
 
