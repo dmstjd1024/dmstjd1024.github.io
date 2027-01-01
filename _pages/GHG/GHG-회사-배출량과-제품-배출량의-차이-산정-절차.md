@@ -7,7 +7,7 @@ categories:
   - GHG
 tags:
 
-date: 2027-01-01 13:00
+date: 2027-01-01
 thumbnail: "/assets/img/thumbnail/ghg_thumbnail.jpg"
 ---
 ## 결론부터
