@@ -8,7 +8,7 @@ tags:
   - 외부 API 연동
 
 date: 2026-09-14
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/herdr_card.png"
 ---
@@ -59,7 +59,7 @@ schemas: error_response, event, request, subscription_event, success_response
 
 ```bash
 herdr api schema --json > schema.json
-# 275,126 bytes
+# 275,129 bytes
 ```
 
 ⚠️ `--json` 과 `--output` 은 **같이 못 쓴다.** 둘 다 주면

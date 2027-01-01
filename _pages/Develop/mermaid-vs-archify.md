@@ -8,7 +8,7 @@ tags:
   - 기술 문서화
 
 date: 2026-09-17
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 mermaid: true
 archify: true
 thumbnail: "/assets/img/thumbnail/claude_card.png"
@@ -176,7 +176,7 @@ node $ARCHIFY deliver  workflow install.workflow.json install.html --quality sho
      style="--archify-h: 560px">
 </div>
 
-`type` 이 `start` / `active` / `success` / `failure` 로 나뉜다.
+`type` 은 8종이고, 이 도식에는 `start` / `active` / `success` / `failure` 넷을 썼다.
 **`failure` 에서 활성 상태로 돌아가는 전이가 있어야 "복구 가능"으로 읽힌다** —
 빠뜨리면 막다른 길이 된다.
 

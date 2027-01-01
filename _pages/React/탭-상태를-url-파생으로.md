@@ -10,7 +10,7 @@ tags:
   - Next.js
 
 date: 2026-04-19
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
 ## 문제: 사이드 메뉴로 이동하면 탭이 안 바뀐다
@@ -146,7 +146,7 @@ const value = searchParams.get("tab") || initialValue;
 | 진실 공급원 | URL + useState (둘) | URL (하나) |
 | URL → 화면 | 마운트 시 1회 | 매 렌더 |
 | 화면 → URL | useEffect 부수효과 | setValue 직접 호출 |
-| 훅 라인 수 | 32줄 | 24줄 |
+| 훅 라인 수 | 32줄 | 25줄 |
 | 무한 replace 위험 | 있음 | 구조적으로 없음 |
 
 ## 남는 교훈

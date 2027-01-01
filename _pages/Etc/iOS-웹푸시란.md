@@ -9,7 +9,7 @@ tags:
   - 웹 푸시
 
 date: 2026-09-13
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 ---
 ## 한 줄로
 
@@ -21,10 +21,10 @@ iOS 의 웹 푸시는 사파리 탭에서 켤 수 없다. **홈 화면에 추가
 
 | 조건 | iOS 16.4 ~ 18 | iOS 26 이후 |
 |---|---|---|
-| 홈 화면 아이콘이 웹 앱으로 열린다 | manifest 의 `display` 가 `standalone` 또는 `fullscreen` 이어야 한다 | manifest 가 없어도 된다. 추가할 때 **Open as Web App** 이 켜져 있어야 한다 |
+| 홈 화면 아이콘이 웹 앱으로 열린다 | manifest 의 `display` 가 `standalone` 또는 `fullscreen` 이거나 `apple-mobile-web-app-capable` 메타 태그가 있어야 한다 | manifest 가 없어도 된다. 추가할 때 **Open as Web App** 이 켜져 있어야 한다 |
 | 권한 요청 | 사용자가 직접 누른 동작 안에서 | 같다 |
 
-[Safari 26.0 소개 글](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)에 따르면 iOS 26 은 홈 화면에 추가한 모든 사이트를 기본으로 웹 앱으로 연다. 사용자가 그 스위치를 끄면 북마크가 된다. 그 전 버전에서는 manifest 가 없거나 `display` 가 `browser` 면 북마크처럼 열렸다.
+[Safari 26.0 소개 글](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)에 따르면 iOS 26 은 홈 화면에 추가한 모든 사이트를 기본으로 웹 앱으로 연다. 사용자가 그 스위치를 끄면 북마크가 된다. 그 전 버전에서는 manifest 의 `display` 나 `apple-mobile-web-app-capable` 메타 태그로 웹 앱이라고 밝히지 않은 사이트가 북마크처럼 열렸다.
 
 두 범위를 모두 지원하려면 manifest 를 그대로 둔다. 이름과 아이콘도 여기서 정한다.
 
@@ -95,7 +95,7 @@ VAPID 키를 만들기 **전**에 찍힌 과거 기록이었다. 로그로 상�
 | 확인할 것 | 아니라면 |
 |---|---|
 | 홈 화면 아이콘으로 열었나 | 홈 화면에 추가하고 그 아이콘으로 다시 연다 |
-| 앱 안에 알림을 켜는 버튼이 보이고 권한 창이 뜨나 | iOS 16.4 이상인지, iOS 18 까지는 manifest 의 `display`, iOS 26 이후는 추가할 때의 Open as Web App 스위치, 그리고 클릭 안에서 요청하는지 본다 |
+| 앱 안에 알림을 켜는 버튼이 보이고 권한 창이 뜨나 | iOS 16.4 이상인지, iOS 18 까지는 manifest 의 `display` 나 `apple-mobile-web-app-capable` 메타 태그, iOS 26 이후는 추가할 때의 Open as Web App 스위치, 그리고 클릭 안에서 요청하는지 본다 |
 | 서버에 저장된 구독이 1개 이상인가 | 앱 안에서 알림을 다시 켜고, 구독을 서버로 보내는 요청을 확인한다 |
 | 시험 발송이 성공했나 | 서버의 VAPID 키와 재시작 뒤 로그를 본다 |
 | 발송한 알림이 폰에 뜨나 | 아이폰 설정의 알림 권한과 집중 모드를 본다 |

@@ -12,7 +12,7 @@ tags:
   - GitHub Actions
 
 date: 2026-08-06
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/github_card.png"
 ---
@@ -55,9 +55,9 @@ PR 이 저장한 캐시는 [그 PR 에서만 읽을 수 있다](/CI/캐시를-�
 
 ## 남은 5분: 테스트
 
-빌드는 줄였지만 테스트 5분은 그대로였다. 이건 캐시로 안 줄어든다.
+빌드는 줄였지만 테스트 5분은 이 변경의 대상이 아니었다. 당시에는 캐시로 안 줄어드는 시간이라고 봤다.
 
-- 대부분 — MySQL Testcontainers 기동과 스키마 로딩
+- 당시 판단 — 대부분 MySQL Testcontainers 기동과 스키마 로딩. 뒤에 캐시를 붙인 다른 PR 실행(CI 전체 4분 53초)의 로그를 보니 약 190초가 테스트 코드 재컴파일이었고, 이 부분은 [캐시 대상에 넣었다](/CI/캐시를-켰는데-캐시가-0개였다.html)
 - 줄이려면 — 테스트 코드 구조 변경
 - 판단 — 범위를 분리하고 커밋 메시지에 명시
 

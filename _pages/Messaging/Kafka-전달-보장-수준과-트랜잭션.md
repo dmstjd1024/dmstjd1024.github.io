@@ -11,7 +11,7 @@ tags:
   - 멱등성
 
 date: 2026-12-17 16:05
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -262,7 +262,7 @@ KIP-98 은 "we cannot guarantee that all the messages of a committed transaction
 | KIP | 바뀐 것 | 버전 |
 |---|---|---|
 | [KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging) | 멱등 프로듀서, 트랜잭션, 컨트롤 메시지 도입 | 0.11.0.0 |
-| [KIP-447](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics) | 소비자 그룹 메타데이터로 펜싱 | 2.6.0 (브로커 2.5 이상 필요) |
+| [KIP-447](https://cwiki.apache.org/confluence/display/KAFKA/KIP-447%3A+Producer+scalability+for+exactly+once+semantics) | 소비자 그룹 메타데이터로 펜싱 | 2.5.0 (브로커 2.5 이상 필요, Kafka Streams 적용은 2.6.0) |
 | [KIP-890](https://cwiki.apache.org/confluence/display/KAFKA/KIP-890%3A+Transactions+Server-Side+Defense) Part 1 | 트랜잭션에 추가되지 않은 파티션으로의 쓰기 검증 | 3.6.0 |
 | KIP-890 Part 2 | 트랜잭션마다 에포크 증가, 서버 쪽 파티션 추가 (트랜잭션 프로토콜 v2) | 4.0 |
 
@@ -270,7 +270,7 @@ KIP-98 은 "we cannot guarantee that all the messages of a committed transaction
 
 KIP-447 이전에는 트랜잭션 코디네이터가 소비자 그룹을 몰랐다. 소비자 그룹에서는 리밸런싱으로 파티션의 주인이 바뀌는데, KIP 원문은 트랜잭션 프로듀서 쪽은 할당이 고정돼 있다고 가정했다고 쓴다("assignments are assumed to be static"). 그래서 입력 파티션마다 프로듀서를 따로 두는 구조가 쓰였고, KIP 는 이것이 "does not scale well as the number of input partitions increases" 라고 쓴다.
 
-2.6.0 부터는 `sendOffsetsToTransaction(offsets, ConsumerGroupMetadata)` 로 그룹의 세대(generation) 정보까지 넘겨 펜싱한다. 설계 문서는 소비자 인스턴스 하나에 프로듀서 하나를 권한다. 이 펜싱은 오프셋을 Kafka 그룹 코디네이터에 저장할 때만 성립한다. KIP-447 은 펜싱을 위해 트랜잭션 오프셋을 다른 외부 시스템이 아니라 Kafka 에 저장해야 한다고 쓴다.
+2.5.0 부터는 `sendOffsetsToTransaction(offsets, ConsumerGroupMetadata)` 로 그룹의 세대(generation) 정보까지 넘겨 펜싱한다. 설계 문서는 소비자 인스턴스 하나에 프로듀서 하나를 권한다. 이 펜싱은 오프셋을 Kafka 그룹 코디네이터에 저장할 때만 성립한다. KIP-447 은 펜싱을 위해 트랜잭션 오프셋을 다른 외부 시스템이 아니라 Kafka 에 저장해야 한다고 쓴다.
 
 ### KIP-890: 끝나지 않는 트랜잭션을 막는다
 
@@ -358,7 +358,7 @@ Streams 도 경계는 같다. [Streams 설정 문서의 예외 핸들러 절](ht
 - 멱등 프로듀서는 생산자 재시도의 중복을 막는다. 범위는 한 프로듀서 세션·한 파티션이고, 애플리케이션이 직접 다시 보낸 것은 못 막는다. 기본값은 3.0(KIP-679)부터다
 - 트랜잭션은 `transactional.id` 로 세션을 넘고, 여러 파티션 쓰기와 입력 오프셋 커밋을 한 단위로 묶는다. 커밋 마커가 오프셋을 차지해 오프셋 번호가 건너뛴다
 - 소비자 기본값은 `read_uncommitted` 라 중단된 트랜잭션도 읽는다. `read_committed` 는 열린 트랜잭션 뒤의 메시지를 보류한다
-- 2.6.0(KIP-447)부터 그룹 메타데이터로 펜싱하고, 4.0(KIP-890 Part 2)부터 트랜잭션마다 에포크를 올린다
+- 2.5.0(KIP-447)부터 그룹 메타데이터로 펜싱하고, 4.0(KIP-890 Part 2)부터 새 트랜잭션 프로토콜을 쓰면 트랜잭션마다 에포크를 올린다
 - 이 보장은 Kafka 토픽 → 처리 → Kafka 토픽 구간이다. 외부 DB 는 오프셋을 조건부로 같이 저장해 그 위치에서 재개하거나 멱등 소비자로 따로 막는다
 
 ### 연재 목록

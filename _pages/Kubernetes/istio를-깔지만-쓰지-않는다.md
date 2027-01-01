@@ -9,13 +9,13 @@ tags:
   - 셸 스크립트
 
 date: 2026-08-28
-last_modified_at: 2026-12-29
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/istio_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/istio_card.png"
 ---
 ## 한 줄로
 
-`kubectl apply` 나 설치 CLI 가 0 으로 끝났다는 것은 **요청이 접수됐다는 뜻**이다. 다음 컴포넌트가 앞의 것에 기대고 있다면, 스크립트가 준비 상태를 직접 기다려야 한다.
+`kubectl apply` 가 0 으로 끝났다는 것은 **요청이 접수됐다는 뜻**이다. 설치 CLI 가 0 으로 끝나도 그 뒤에 만들어질 리소스까지 준비됐다는 뜻은 아니다. 다음 컴포넌트가 앞의 것에 기대고 있다면, 스크립트가 준비 상태를 직접 기다려야 한다.
 
 ```bash
 kubectl -n istio-system wait --for=create deployment/istiod --timeout=180s || exit 1
@@ -28,8 +28,8 @@ kubectl -n istio-system wait --for=condition=Ready pod --all --timeout=300s || e
 클러스터를 만들면 스크립트가 부가 컴포넌트를 순서대로 깔았다. Istio 다음이 Ingress 컨트롤러였다.
 
 ```
-istioctl operator init   → 바로 반환
-   ↓  (파드는 아직 뜨는 중)
+istioctl operator init   → 오퍼레이터만 준비되면 반환
+   ↓  (istiod 는 아직 없거나 뜨는 중)
 Ingress 설치 시작        → Istio 가 준비되지 않은 상태에서 진행
 ```
 
@@ -85,7 +85,7 @@ bash install-istio.sh || echo "non-critical, continuing..."
 
 ## 트래픽이 Istio 를 지나지 않아도 필드는 채워야 했다
 
-이 구성에서 Fabric 트래픽은 Istio 를 지나지 않았다. 그래도 피어 리소스의 `spec.istio.hosts` 와 `port` 는 비워 둘 수 없었다. hlf-operator 의 CRD 스키마가 요구하고, **앵커 피어**(조직을 대표해 다른 조직과 통신하는 피어)를 등록할 때 이 값에서 주소를 읽기 때문이다. 이름만 보고 안 쓰는 설정이라 여겨 지우면 앵커 피어 등록이 깨질 수 있다.
+이 구성에서 Fabric 트래픽은 Istio 를 지나지 않았다. 그래도 피어 리소스의 `spec.istio.hosts` 와 `port` 는 비워 둘 수 없었다. **앵커 피어**(조직을 대표해 다른 조직과 통신하는 피어)를 등록하는 hlf-operator CLI 의 `kubectl hlf channel addanchorpeer` 가 이 값에서 주소를 읽기 때문이다. 이름만 보고 안 쓰는 설정이라 여겨 지우면 앵커 피어 등록이 깨질 수 있다.
 
 ## istioctl operator init 은 이제 쓰지 않는다
 

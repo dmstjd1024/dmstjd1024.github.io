@@ -9,7 +9,7 @@ tags:
   - 스킬
 
 date: 2026-08-27
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
@@ -69,7 +69,7 @@ Reading and exploring are fine.
 
 "설계 문서를 승인받기 전에는 **아무것도 만들지 말라**" 는 것이다. 읽고 살펴보는 것은 괜찮다.
 
-7.0.0 에서 이 스킬이 다시 쓰이면서 예외가 생겼다. 6.3.0 의 게이트는 "간단해 보이든 말든 모든 프로젝트에 적용된다"였다. 지금은 이렇게 갈린다.
+7.0.0 에서 이 스킬이 다시 쓰이면서 예외가 생겼다. 6.3.0 의 게이트는 "절차는 일의 크기에 맞춰 줄여도 승인은 빼지 않는다"였다. 지금은 이렇게 갈린다.
 
 | 상황 | 7.0.2 가 시키는 것 |
 |---|---|
@@ -92,9 +92,9 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 brainstorming        설계를 캐묻고 승인받는다      ← 여기서 막힌다
       ↓
-using-git-worktrees  격리된 작업 공간을 만든다
-      ↓
 writing-plans        구현 계획을 잘게 쪼갠다
+      ↓
+using-git-worktrees  실행 직전에 격리된 작업 공간을 만든다
       ↓
 subagent-driven-development / executing-plans
       ↓
@@ -102,7 +102,7 @@ test-driven-development   RED → GREEN → REFACTOR
       ↓
 requesting-code-review    리뷰를 받는다
       ↓
-finishing-a-development-branch   병합·PR·보류·폐기 중 선택
+finishing-a-development-branch   병합·PR·보류 중 선택 (폐기는 직접 요청할 때만)
 ```
 
 계획을 쪼개는 단위도 정해져 있다. 7.0.2 의 `writing-plans` 는 작업 하나를 **따로 테스트하고 리뷰할 수 있는 가장 작은 단위**로 잡고, 그 안의 단계마다 결과를 확인할 수 있게 쓰라고 한다.

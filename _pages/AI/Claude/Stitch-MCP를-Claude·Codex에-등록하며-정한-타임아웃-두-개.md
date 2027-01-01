@@ -13,7 +13,7 @@ tags:
   - 셸 스크립트
 
 date: 2026-12-14
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
@@ -129,7 +129,7 @@ key="$(<"$tmp")"; rm -f "$tmp"
 - **키는 레포 밖에 있지만 머신에는 남는다.** `add-json` 에 JSON 을 인자로 넘기는 동안 키가 프로세스 인자에 보이고, 등록한 뒤에는 `~/.claude.json` 과 `~/.codex/config.toml` 에 저장된다. 다른 사람과 같이 쓰는 머신이라면 이 방식이 맞지 않는다
 - **Codex 쪽 멱등 검사는 섹션 이름만 본다.** `[mcp_servers.stitch]` 줄이 있으면 등록된 것으로 친다. Claude 쪽처럼 값을 보지 않으므로, 다른 `tool_timeout_sec` 로 들어간 설정이 있으면 고쳐지지 않는다
 - **키를 못 읽으면 이번 등록이나 갱신을 건너뛰고 다음 실행 때 다시 시도한다.** 그동안은 미등록이거나 옛 설정 그대로다. 알림은 `install.sh` 출력 한 줄뿐이다
-- **서비스 계정인데 `op` 가 왜 멈추는지는 아직 모른다.** 앞 글에서 남긴 질문이 그대로다. 이번 변경은 원인을 고친 것이 아니라 멈춰도 `install.sh` 전체가 막히지 않게 한 것이다. 다만 종료 신호를 보낸 뒤의 `wait` 에는 상한이 없어서, `op` 가 신호를 받고도 끝나지 않으면 여전히 멈춘다
+- **서비스 계정인데 `op` 가 왜 멈추는지는 아직 모른다.** 이번 변경은 원인을 고친 것이 아니라 멈춰도 `install.sh` 전체가 막히지 않게 한 것이다. 다만 종료 신호를 보낸 뒤의 `wait` 에는 상한이 없어서, `op` 가 신호를 받고도 끝나지 않으면 여전히 멈춘다
 
 ## 남는 교훈
 

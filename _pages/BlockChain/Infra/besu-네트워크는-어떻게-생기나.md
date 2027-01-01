@@ -10,7 +10,7 @@ tags:
   - 헬스체크·롤백
 
 date: 2026-08-28
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/besu_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/besu_card.png"
 ---
@@ -125,6 +125,9 @@ releases=$(helm list -a -q -n "$NAMESPACE")
 for release in $releases; do
   helm uninstall "$release" -n "$NAMESPACE"
 done
+
+# 설치 훅이 만든 Job 은 helm uninstall 이 지우지 않는다. 끝난 파드가 남으면 아래 대기가 시간 초과되므로 먼저 지운다
+kubectl delete job --all -n "$NAMESPACE"
 
 # 볼륨을 아직 쓰는 파드가 사라졌는지 먼저 본다
 kubectl wait --for=delete pod --all -n "$NAMESPACE" --timeout=120s

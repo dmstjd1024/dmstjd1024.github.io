@@ -63,13 +63,13 @@ layout: default
       <li>
         <a href="#p-blockchain">
           <b>블록체인 DevOps 플랫폼 — 신규 기관 환경 구성 자동화</b>
-          <code>운영자 수동 조작 약 157회 → 1회</code>
+          <code>운영자 단계별 수동 실행 → API 요청 1회</code>
         </a>
       </li>
       <li>
         <a href="/Database/gin-trigram-인덱스가-안-먹던-이유.html">
           <b>원격검침 시스템 — 검색 인덱스가 사용되도록 쿼리 수정</b>
-          <code>검색 조건 약 130곳 수정</code>
+          <code>검색 조건 164줄 수정</code>
         </a>
       </li>
     </ul>
@@ -289,15 +289,15 @@ layout: default
           <li>
             <h3>신규 기관 환경 구성을 API 요청 한 번으로 자동화</h3>
             <p>
-              신규 기관을 추가할 때 약 157회의 명령 실행과 설정 파일 5종 작성이 필요했습니다.
+              신규 기관을 추가할 때 운영자가 명령을 단계별로 실행하고 설정 파일을 작성해야 했습니다.
               각 단계가 끝날 때마다 운영자가 다음 명령을 실행하던 과정을 스크립트로 묶고,
-              애플리케이션 서버에서 SSH로 실행하게 했습니다. 20~43분이 걸리는 환경 구성은
+              애플리케이션 서버에서 SSH로 실행하게 했습니다. 오래 걸리는 환경 구성은
               <b>트랜잭션 커밋 후 비동기로 처리</b>해, HTTP 요청이 환경 구성이 끝나기를 기다리지 않게 했습니다.
               시작과 완료 상태는 DB에 기록해 화면에 생성 중과 완료로 표시했습니다.
             </p>
-            <p class="case__out"><code>운영자 수동 조작 약 157회 → 1회 · 정상 완료 시 추가 조작 불필요</code></p>
+            <p class="case__out"><code>운영자 단계별 수동 실행 → API 요청 1회 · 정상 완료 시 추가 조작 불필요</code></p>
             <p class="case__note">
-              환경 구성에는 자동화 후에도 20~43분이 걸립니다. 운영자는 시작 요청 후
+              환경 구성 자체에 걸리는 시간은 자동화 후에도 줄지 않았습니다. 운영자는 시작 요청 후
               각 단계를 지켜보며 다음 명령을 실행할 필요가 없어졌습니다.
             </p>
             <p class="case__src">
@@ -341,7 +341,7 @@ layout: default
         </ul>
         <p class="proj__scale">
           프로젝트 규모: 백엔드 655파일·63,828줄 &nbsp;/&nbsp; REST 컨트롤러 62개
-          &nbsp;/&nbsp; 프론트엔드 536파일 &nbsp;/&nbsp; 팀 전체 커밋 1,083개
+          &nbsp;/&nbsp; 프론트엔드 536파일 &nbsp;/&nbsp; 팀 전체 커밋 1,068개
           &nbsp;/&nbsp; 직접 작성한 인프라 셸 스크립트 49개·8,831줄
         </p>
       </div>
@@ -375,7 +375,7 @@ layout: default
               검색 컬럼에 적용한 <code>LOWER()</code>가 인덱스 정의와 달라,
               쿼리를 ILIKE로 바꿨습니다. 제조사 검색은 드롭다운으로 바꿔 부분일치 검색을 없앴습니다.
             </p>
-            <p class="case__out"><code>약 130곳 ILIKE 전환 · 실행 계획에서 인덱스 사용 확인</code></p>
+            <p class="case__out"><code>164줄 ILIKE 전환 · 별도 재현의 실행 계획에서 인덱스 사용 확인</code></p>
             <p class="case__src">
               <a href="/Database/gin-trigram-인덱스가-안-먹던-이유.html">검색 쿼리와 인덱스가 일치하지 않았던 원인</a>
               <a href="/Java/depth-10-방어-코드가-버그를-감추고-있었다.html">조직 트리 조회의 순환 감지와 깊이 제한 분리</a>
@@ -386,11 +386,12 @@ layout: default
     </details>
 
     <details class="fold proj">
-      <summary><span class="proj__title">자동매매 시스템 <em>개인</em></span><span class="proj__stack">Python · 증권사 API · Docker Compose · 실계좌 운용</span></summary>
+      <summary><span class="proj__title">자동매매 시스템 <em>개인</em></span><span class="proj__stack">Python · 증권사 API · Docker Compose · 실계좌 운용 후 모의 운영</span></summary>
       <div class="fold__body">
         <p class="proj__what">
           증권사 API로 주문과 체결을 처리하는 개인 프로젝트입니다. 직접 개발해 실계좌로
-          운용하며, 실제 체결 내역과 백테스트 결과로 계산과 전략을 검증하고 있습니다.
+          운용하며 실제 체결 내역과 백테스트 결과로 계산과 전략을 검증했고, 지금은 새 버전을
+          모의 계좌로 운영하고 있습니다.
         </p>
         <ul class="cases" role="list">
           <li>
@@ -413,7 +414,7 @@ layout: default
               과거 데이터로 학습하고 이후 기간을 평가하는 순차 검증에서도 효과가 확인되지 않아
               기본값을 비활성화로 유지했습니다.
             </p>
-            <p class="case__out"><code>A/B 비교·분류·회귀 실험 후 ML 비활성화 유지</code></p>
+            <p class="case__out"><code>A/B 비교·분류·회귀 실험 후 ML 기본값 비활성화 유지</code></p>
             <p class="case__src">
               <a href="/Etc/ML을-껐다-켜봤더니.html">ML 사용 여부를 판단한 검증 과정</a>
               <a href="/Etc/필터-기여도-계측으로-찾은-무거래-원인.html">매수 신호 이후 체결이 없었던 원인 분석</a>

@@ -1,14 +1,14 @@
 ---
 title:  "엑셀 내보내기 스타일을 맞추려고 xlsx를 ExcelJS로 교체했다"
-subtitle: "xlsx 커뮤니티 버전은 셀 스타일을 쓰지 못해 렌더부만 ExcelJS 로 바꿨다. 헤더 스타일과 다운로드 코드, async 로 바뀐 호출부의 실패 처리를 다룬다"
-description: "xlsx 커뮤니티 버전은 셀 스타일을 쓰지 못해 렌더부만 ExcelJS 로 바꿨다. 헤더 스타일과 다운로드 코드, async 로 바뀐 호출부의 실패 처리를 다룬다"
+subtitle: "xlsx 커뮤니티 버전은 셀 스타일을 쓰지 못해 렌더부만 ExcelJS 로 바꿨다. 헤더 스타일과 다운로드 코드, async 로 바뀐 내보내기 함수를 부르는 쪽의 실패 처리를 다룬다"
+description: "xlsx 커뮤니티 버전은 셀 스타일을 쓰지 못해 렌더부만 ExcelJS 로 바꿨다. 헤더 스타일과 다운로드 코드, async 로 바뀐 내보내기 함수를 부르는 쪽의 실패 처리를 다룬다"
 categories:
   - React
 tags:
   - 엑셀 처리
 
 date: 2026-07-16
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
 ## 문제
@@ -128,7 +128,7 @@ function computeColumnWidths(headers: string[]): number[] {
 onClick={() => void exportGridsAsExcel(...)}
 ```
 
-- 걸리는 규칙 — typescript-eslint의 `@typescript-eslint/no-floating-promises`
+- 관련 규칙 — typescript-eslint의 `@typescript-eslint/no-floating-promises`. 이 프로젝트에서는 켜져 있지 않았다. 켜면 `{ exportGridsAsExcel(...); }` 처럼 Promise 를 버리는 문장을 잡는다. `() => exportGridsAsExcel(...)` 처럼 그대로 돌려주는 핸들러는 `no-misused-promises` 가 잡는다
 - 조치 — 호출부 **8곳에 `void` 표기** 추가
 - 의미 — `await`하지 않는 게 의도임을 명시. `void`는 rejection을 처리하지 않는다
 

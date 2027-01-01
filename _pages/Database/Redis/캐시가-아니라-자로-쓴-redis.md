@@ -10,7 +10,7 @@ tags:
   - 동시성 제어
 
 date: 2026-08-26
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/redis_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/redis_card.png"
 ---
@@ -124,7 +124,7 @@ TTL    api:response-time:<오늘>        →  86400
 Redis 를 골랐지만 **캐시로 쓴 게 아니다.** 여기서 Redis 는 값을 빨리 돌려주는 저장소가 아니라
 샘플을 담아두는 자다. 읽는 쪽은 관리자 한 명이고, 쓰는 쪽이 매 요청이다. 캐시와 정반대 비율이다.
 
-자료구조는 List 를 썼다. 평균만 필요하면 합계와 개수 두 숫자를 `INCR` 로 굴려도 된다.
+자료구조는 List 를 썼다. 평균만 필요하면 합계는 `INCRBY`, 개수는 `INCR` 로 두 숫자만 굴려도 된다.
 그런데 그러면 나중에 **분포를 볼 수 없다.** p95 가 궁금해지는 순간 다시 만들어야 한다.
 샘플을 그대로 들고 있으면 평균이든 백분위든 나중에 정한다.
 

@@ -9,7 +9,7 @@ tags:
   - 훅
 
 date: 2026-09-10
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/herdr_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/herdr_card.png"
 ---
@@ -203,12 +203,12 @@ Herdr 도 똑같이 셋이다. 그리고 **설치 주체가 갈리는 것도 똑
 | 자리 | 실체 | 누가 설치하나 |
 |---|---|---|
 | CLI | `~/.local/bin/herdr` | Herdr 자신 |
-| 스킬 | `~/.claude/skills/herdr` → `~/.agents/skills/herdr` | Herdr 자신 |
+| 스킬 | `~/.claude/skills/herdr` → `~/.agents/skills/herdr` | `npx skills add herdrdev/herdr --skill herdr -g` |
 | 훅 | `~/.claude/hooks/herdr-agent-state.sh` | `herdr integration install claude` |
 
 스킬은 심링크인데 **dotfiles 가 아니라 `~/.agents/skills/` 를 가리킨다.**
 dotfiles 관리 밖이라는 뜻이고, 곧 **맥 4대에 자동으로 퍼지지 않는다**는 뜻이다.
-Herdr 를 깐 머신에만 있다.
+위 표의 `npx` 명령을 돌린 머신에만 있다.
 
 훅 파일은 첫 줄부터 못을 박아 뒀다.
 
@@ -221,7 +221,7 @@ Herdr 를 깐 머신에만 있다.
 **고치지 말고 옆에 새로 만들라**는 것이다. 업데이트하면 덮어쓰기 때문이다.
 내 `settings.json` 의 훅들과 달리 이 파일은 내가 관리하는 대상이 아니다.
 
-## 훅이 하는 일 — 세션을 추측하지 않게 만든다
+## 훅이 하는 일 — 세션 ID 를 알려준다
 
 훅을 열어보면 하는 일이 하나다. **Claude 세션이 시작될 때 "나 여기 있다"고 Herdr 에
 직접 알려준다.**
@@ -244,15 +244,15 @@ request = {
 유닉스 소켓(`$HERDR_SOCKET_PATH`)으로 이 JSON 한 줄을 던지고 끝난다.
 0.5초 타임아웃이고, 실패하면 조용히 넘어간다 — **훅이 죽어도 Claude 는 안 죽는다.**
 
-왜 이게 필요한가. 훅이 없으면 Herdr 는 **화면에 찍힌 글자를 보고 추측**해야 한다.
-그것도 되긴 하는데, 알려주는 편이 정확하다.
+왜 이게 필요한가. Herdr 는 에이전트가 있는지를 판의 프로세스로, `working`·`blocked` 같은 상태를 화면에 찍힌 글자로 알아낸다.
+Claude Code 의 상태는 훅을 깔아도 화면으로 판정한다. 훅이 더해 주는 것은 **어느 세션인지**이고, 서버를 다시 켠 뒤 그 세션을 이어 여는 데 쓴다.
 
 실제로 두 경로가 섞여 있는 게 데이터로 보인다. 아까 그 14개를 출처별로 세면:
 
 | 세션 인식 경로 | 개수 |
 |---|---:|
 | `herdr:claude` (훅이 알려줌) | 11 |
-| 출처 없음 (화면 보고 알아냄) | 3 |
+| 출처 없음 (프로세스로 알아냄) | 3 |
 
 3개는 훅을 깔기 전에 띄운 세션이다. **훅 없이도 인식은 된다.** 다만 세션 ID 와
 트랜스크립트 경로까지는 못 얻는다.
@@ -301,7 +301,7 @@ if is_subagent:
   리뷰를 시킬 수 있다
 - Task 서브에이전트와 달리 **일이 끝나도 판에 남는다.** 이어서 물어볼 수 있다
 - 붙는 자리는 셋(CLI·스킬·훅). 스킬은 **dotfiles 밖이라 다른 맥에 안 퍼진다**
-- 훅은 세션 인식을 **추측 대신 통보**로 바꾼다. 내 14개 중 11개가 훅 경로다
+- 훅은 **세션 ID 를 알려준다.** Claude Code 의 상태는 훅이 있어도 화면으로 판정한다. 내 14개 중 11개가 훅 경로다
 - `herdr server stop` 은 판의 프로세스까지 죽인다. 함부로 치지 않는다
 
 같이 읽을 글:

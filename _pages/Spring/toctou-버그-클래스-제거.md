@@ -9,7 +9,7 @@ tags:
   - 예외 처리
 
 date: 2026-05-10
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 ---
@@ -34,7 +34,7 @@ for (String dir : dirs) {
 - 전형적인 TOCTOU(Time-of-check to time-of-use)
 - `stat` 확인 시점과 `mkdir` 생성 시점 사이에 다른 스레드 진입 가능
 - 두 스레드가 함께 "없다"를 확인하면, 늦게 도착한 `mkdir` 은 이미 있는 디렉토리라 예외를 던지고 업로드가 실패한다
-- 원인은 이 코드 구조로 판단했다. 당시 예외는 결과에 남지 않았다 (이유는 다음 절)
+- 원인은 이 코드 구조로 판단했다. 당시 배포 로그에는 예외가 남지 않았다 (이유는 다음 절)
 
 <div class="diagram" role="img" aria-label="확인과 생성 사이의 틈에 다른 스레드가 끼어드는 구조">
 {% include diagrams/toctou--race-window.svg %}
@@ -46,8 +46,8 @@ for (String dir : dirs) {
 
 - `ScriptResult`에 `exception`은 담김
 - `errors` 리스트는 비어 있음
-- 로그로 올라오는 건 errors 쪽
-- 결과: 실패한 결과 객체를 받아도 **왜 실패했는지가 어디에도 남지 않음**
+- 배포 로그에 적는 건 errors 쪽
+- 결과: 배포 로그만 봐서는 **왜 실패했는지 알 수 없음**
 
 - 원인: `@Setter`가 붙은 평범한 필드 → 예외를 설정해도 아무 부수 효과 없음
 

@@ -11,7 +11,7 @@ tags:
   - 쿼리 최적화
 
 date: 2026-03-25
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/postgresql_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/postgresql_card.png"
 ---
@@ -122,8 +122,8 @@ LOWER(d.device_no) LIKE LOWER('%' || #{keyword} || '%')
 13일 뒤 커밋에서 일괄 전환.
 
 - 대상 패턴: `LOWER(...) LIKE LOWER(...)` → `ILIKE`
-- 변경 규모: 130개소 남짓
-- 조직 관련 매퍼 하나만 373줄 변경
+- 변경 규모: 조건절 164줄
+- 조직 관련 매퍼 하나의 diff 는 추가 186줄, 삭제 187줄(조건절이 아닌 줄 포함)
 
 - 기계적 치환처럼 보이나 함정 하나 존재
 

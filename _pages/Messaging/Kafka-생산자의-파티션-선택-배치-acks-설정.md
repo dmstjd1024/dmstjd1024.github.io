@@ -10,7 +10,7 @@ tags:
   - 멱등성
 
 date: 2026-12-17 16:02
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -94,9 +94,9 @@ KIP-794 는 KIP-480 방식의 결함을 고쳤다. 새 배치를 만들 때마�
 | `partitioner.adaptive.partitioning.enable` | `true` | 빠른 브로커의 파티션에 더 많이 보낸다 |
 | `partitioner.availability.timeout.ms` | `0` | 0 이면 꺼져 있다. 이 글에서는 동작을 다루지 않는다 |
 | `partitioner.ignore.keys` | `false` | `true` 면 키가 있어도 해시를 쓰지 않는다. 사용자 정의 파티셔너에는 효과가 없다 |
-| `partitioner.rack.aware` | `false` | 4.4.0 신규(KIP-1123, [KAFKA-19193](https://issues.apache.org/jira/browse/KAFKA-19193)). 같은 rack(브로커가 놓인 물리 위치·가용 영역 단위)에 리더가 있는 파티션을 우선한다. 하나도 없으면 사용 가능한 전체 파티션에서 고른다. `client.rack` 을 비워 두고 켜면 `ConfigException` 이 난다 |
+| `partitioner.rack.aware` | `false` | 4.4.0 신규(KIP-1123, [KAFKA-19193](https://issues.apache.org/jira/browse/KAFKA-19193)). 같은 rack(브로커가 놓인 물리 위치·가용 영역 단위)에 리더가 있는 파티션을 우선한다. 하나도 없으면 사용 가능한 전체 파티션에서 고른다. `client.rack` 을 비워 두고 켜면 프로듀서 생성 시 `KafkaException`(원인은 `ConfigException`)이 난다 |
 
-`partitioner.rack.aware` 의 적용 범위는 키도 파티션도 없거나 `partitioner.ignore.keys=true` 인 경우뿐이다. KIP-1123 은 프로듀서와 파티션 리더가 가용 영역(availability zone)마다 고르게 퍼져 있어야 불균형이 생기지 않는다는 전제를 단다.
+`partitioner.rack.aware` 는 앞의 선택 순서 표에서 4번에만 적용된다. 파티션을 직접 넣지 않았고 사용자 정의 파티셔너가 없으면서, 키가 없거나 `partitioner.ignore.keys=true` 인 경우다. KIP-1123 은 프로듀서와 파티션 리더가 가용 영역(availability zone)마다 고르게 퍼져 있어야 불균형이 생기지 않는다는 전제를 단다.
 
 예전의 `UniformStickyPartitioner` 처럼 키가 있어도 sticky 로 나누고 싶다면 KIP-794 가 대체 방법을 적어 두었다.
 
@@ -173,7 +173,7 @@ boolean sendable = full || expired || exhausted || closed || flushInProgress() |
 
 기본값은 3.0.0 에서 `1` 에서 `all` 로 바뀌었다([KIP-679](https://cwiki.apache.org/confluence/display/KAFKA/KIP-679%3A+Producer+will+enable+the+strongest+delivery+guarantee+by+default)). KIP 는 이전 기본값을 두고 "the data loss can happen if the partition leader shutdown" 이라고 적었다.
 
-`all` 이 기다리는 대상은 현재 ISR 이라서, ISR 이 줄면 기다리는 대상도 준다. 그 하한은 토픽 설정 `min.insync.replicas`(기본 1)가 정한다. 설계 문서의 관련 문장, [토픽 설정의 `min.insync.replicas` 설명](https://kafka.apache.org/44/configuration/topic-configs/)이 예로 드는 조합(복제 계수 3, `min.insync.replicas=2`, `acks=all`), 그 조합의 대가는 [4편](/Messaging/Kafka-복제-ISR-KRaft-와-내구성-설정.html)에서 다룬다.
+`all` 이 기다리는 대상은 현재 ISR 이라서, ISR 이 줄면 기다리는 대상도 준다. 그 하한은 토픽 설정 `min.insync.replicas`(기본 1)와 복제 계수 중 작은 값이다. 설계 문서의 관련 문장, [토픽 설정의 `min.insync.replicas` 설명](https://kafka.apache.org/44/configuration/topic-configs/)이 예로 드는 조합(복제 계수 3, `min.insync.replicas=2`, `acks=all`), 그 조합의 대가는 [4편](/Messaging/Kafka-복제-ISR-KRaft-와-내구성-설정.html)에서 다룬다.
 
 ## 실패하면 delivery.timeout.ms 안에서 재시도한다
 
@@ -345,7 +345,7 @@ To use the idempotent producer, max.in.flight.requests.per.connection must be se
 - 기본 설정에서 같은 키는 같은 파티션으로 간다. 파티션 수가 바뀌면 이 대응도 바뀔 수 있다
 - 키가 없으면 `batch.size` 단위로 파티션을 바꾸는 sticky 방식으로 나뉜다
 - 배치는 보통 `batch.size` 가 차거나 `linger.ms` 가 지나면 전송 대상이 되고, 압축은 그 배치 단위로 한다
-- `acks=all` 이 기다리는 대상은 현재 ISR 이다. 하한은 `min.insync.replicas`(기본 1)가 정한다
+- `acks=all` 이 기다리는 대상은 현재 ISR 이다. 하한은 `min.insync.replicas`(기본 1)와 복제 계수 중 작은 값이다
 - 멱등 프로듀서는 한 세션 안의 내부 재시도 중복만 막는다. `acks`·`retries` 를 바꿀 때는 `enable.idempotence=true` 를 같이 적어야, 충돌 시 조용히 꺼지는 대신 `ConfigException` 으로 드러난다. `max.in.flight.requests.per.connection` 은 4.0 부터 멱등을 명시하지 않아도 5 를 넘으면 `ConfigException` 이 난다
 
 ### 연재 목록

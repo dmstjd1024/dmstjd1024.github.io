@@ -8,7 +8,7 @@ tags:
   - JPA
 
 date: 2023-01-06
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/spring_thumbnail.webp"
 card_thumbnail: "/assets/img/thumbnail/spring_card.webp"
 redirect_from:
@@ -58,7 +58,7 @@ System.out.println(After.values()[saved]);  // GUEST
 
 이미 저장된 값의 뜻이 유지된다는 것과, 새 상수를 바로 저장할 수 있다는 것은 다르다. Hibernate 가 테이블을 만들었다면 열이 옛 상수 목록에 묶여 있을 수 있다. [Hibernate 6.2 마이그레이션 가이드](https://github.com/hibernate/hibernate-orm/blob/6.2/migration-guide.adoc)에 두 가지가 적혀 있다.
 
-- MySQL 에서는 enum 이 기본으로 `ENUM` 타입 열에 저장된다
+- MySQL 에서는 `STRING` 으로 매핑한 enum 이 기본으로 `ENUM` 타입 열에 저장된다
 - enum 매핑에 체크 제약(허용 값을 제한하는 규칙)이 생성된다
 
 어느 쪽이든 `GUEST` 를 추가한 코드만 배포하면 INSERT 가 거부된다. MySQL 8.4 에서 `ENUM('ADMIN','USER')` 열에 `'GUEST'` 를 넣으면 `ERROR 1265 Data truncated for column 'role'` 이 난다. 새 상수를 추가하기 전에 실제 열을 확인하고, 필요하면 DDL 을 먼저 배포한다.

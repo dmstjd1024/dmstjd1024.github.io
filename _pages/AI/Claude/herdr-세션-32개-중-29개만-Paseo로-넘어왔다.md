@@ -9,7 +9,7 @@ tags:
   - 에이전트 세션 관리
 
 date: 2026-11-25
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 ---
 ## 한 줄로
 
@@ -35,7 +35,7 @@ paseo daemon config set daemon.listen 127.0.0.1:6767
 paseo daemon restart
 ```
 
-`daemon.listen` 의 주소를 바꾸면 데몬을 재시작해야 반영된다([설정 문서](https://paseo.sh/docs/configuration)). 앱에 저장한 접속 주소도 데몬이 실제로 접속을 받는 주소여야 한다. 데몬이 `0.0.0.0` 으로 듣는다면 앱에는 그 머신의 실제 IP 를, 같은 머신이면 `localhost` 를 적는다.
+`daemon.listen` 의 첫 주소를 바꾸면 데몬을 재시작해야 반영된다([설정 문서](https://paseo.sh/docs/configuration)). 앱에 저장한 접속 주소도 데몬이 실제로 접속을 받는 주소여야 한다. 데몬이 `0.0.0.0` 으로 듣는다면 앱에는 그 머신의 실제 IP 를, 같은 머신이면 `localhost` 를 적는다.
 
 ## 다른 기기에서 붙는 방법은 세 가지다
 

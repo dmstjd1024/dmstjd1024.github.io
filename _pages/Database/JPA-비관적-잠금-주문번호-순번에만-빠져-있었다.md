@@ -1,7 +1,7 @@
 ---
 title:  "JPA 순번 조회에 비관적 잠금을 걸어 번호 중복 발급 막기"
-subtitle: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받는다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
-description: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받는다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
+subtitle: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받을 수 있다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
+description: "순번 행을 잠그지 않고 읽으면 두 트랜잭션이 같은 번호를 받을 수 있다. PESSIMISTIC_WRITE 로 같은 행을 잠그고, DB 를 함께 쓰는 다른 서비스도 같은 잠금을 쓰는지 확인한다"
 
 categories:
   - Database
@@ -12,7 +12,7 @@ tags:
   - MySQL
 
 date: 2026-12-15
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 ---
 ## 한 줄로
 
@@ -34,14 +34,14 @@ last_modified_at: 2026-12-30
 아래는 이 글을 위해 만든 예시다. MySQL 8.4 컨테이너에서 세션 두 개를 겹쳐 실행했다.
 
 ```sql
-CREATE TABLE sequence_number (type VARCHAR(20) PRIMARY KEY, value INT NOT NULL);
-INSERT INTO sequence_number VALUES ('ORDER', 1);
+CREATE TABLE number_counter (type VARCHAR(20) PRIMARY KEY, value INT NOT NULL);
+INSERT INTO number_counter VALUES ('ORDER', 1);
 
 -- 두 세션이 각각 실행한다
 START TRANSACTION;
-SELECT value INTO @v FROM sequence_number WHERE type = 'ORDER';            -- 잠금 없음
+SELECT value INTO @v FROM number_counter WHERE type = 'ORDER';            -- 잠금 없음
 SELECT SLEEP(1);
-UPDATE sequence_number SET value = @v + 1 WHERE type = 'ORDER';
+UPDATE number_counter SET value = @v + 1 WHERE type = 'ORDER';
 COMMIT;
 SELECT @v AS issued;
 ```
@@ -60,24 +60,24 @@ SELECT @v AS issued;
 잠그지 않던 서비스의 순번 조회에도 같은 잠금을 걸고, 번호 발급을 `REQUIRES_NEW` 트랜잭션으로 분리했다. 형태는 다음과 같다. 클래스 이름은 예시로 바꿨다.
 
 ```java
-public interface SequenceNumberRepository extends JpaRepository<SequenceNumber, Long> {
+public interface NumberCounterRepository extends JpaRepository<NumberCounter, String> {
 
     // MySQL 에서는 SELECT ... FOR UPDATE 로 나간다
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    Optional<SequenceNumber> findByType(String type);
+    Optional<NumberCounter> findByType(String type);
 }
 
 @Service
 @RequiredArgsConstructor
 public class OrderNumberService {
 
-    private final SequenceNumberRepository repository;
+    private final NumberCounterRepository repository;
 
     // 번호 발급만 따로 커밋해 잠금을 짧게 잡는다
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public long next(String type) {
-        SequenceNumber sequence = repository.findByType(type).orElseThrow();
-        return sequence.issueNext();   // 현재 값을 돌려주고 1 늘린다
+        NumberCounter counter = repository.findByType(type).orElseThrow();
+        return counter.issueNext();   // 현재 값을 돌려주고 1 늘린다
     }
 }
 ```

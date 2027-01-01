@@ -7,7 +7,7 @@ categories:
   - Infra
 
 date: 2026-11-26
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 ---
 ## 한 줄로
 
@@ -15,16 +15,16 @@ Paseo 데몬이 `getaddrinfo ENOTFOUND` 를 내며 죽거나 앱이 `Connecting`
 
 ```bash
 paseo daemon config set daemon.listen 127.0.0.1:6767
-paseo daemon restart
+paseo daemon restart   # 데몬이 이미 죽었으면 paseo daemon start
 ```
 
-데몬에 비밀번호를 걸어 뒀다면 앱에도 같은 비밀번호가 있어야 붙는다.
+데몬에 비밀번호를 걸어 뒀다면 주소로 직접 붙는 앱에도 같은 비밀번호가 있어야 한다.
 
 **쉼표로 여러 주소를 넣는 설정은 버전에 따라 다르다.** 0.17.4 에서는 데몬이 죽었고, 0.22.4 에서는 된다. 그 사이 어느 버전부터 되는지는 [변경 기록](https://raw.githubusercontent.com/getpaseo/paseo/main/CHANGELOG.md)에서 찾지 못했다.
 
 ## 여러 주소를 여는 방법 (0.22.4 에서 확인)
 
-같은 머신의 앱은 루프백으로, 다른 기기는 Tailscale(내 기기끼리만 통하는 사설망) 주소로 붙게 하려면 둘을 쉼표로 잇는다.
+루프백 주소와 Tailscale(내 기기끼리만 통하는 사설망) 주소를 함께 열려면 둘을 쉼표로 잇는다. 0.22.0 부터 같은 머신의 데스크톱 앱과 CLI 는 별도의 로컬 소켓으로 붙으므로, 루프백 주소는 `localhost` 로 직접 붙는 클라이언트가 쓴다.
 
 ```bash
 paseo --version                       # 버전부터 본다
@@ -57,9 +57,9 @@ extraListeners: [{"address":"127.0.0.1:17769","state":"listening"},
 
 | 보이는 증상 | 원인 | 확인·조치 |
 |---|---|---|
-| 앱이 `Connecting` 에서 멈춤 | 데몬이 루프백에서 듣지 않음 | `listen` 에 `127.0.0.1:6767` 이 있는지 본다 |
+| 앱이 `Connecting` 에서 멈춤 | 데몬이 루프백에서 듣지 않음 (0.22.0 전의 데스크톱 앱, `localhost` 로 직접 붙는 앱) | `listen` 에 `127.0.0.1:6767` 이 있는지 본다 |
 | `Password required(4401)` | 앱에 비밀번호가 없음 | 앱의 접속 설정에 비밀번호를 넣는다 |
-| 데몬이 `getaddrinfo ENOTFOUND` 로 종료 | 쉼표로 이은 값을 구버전이 못 읽음 | 주소를 하나만 남기고 재시작한다 |
+| 데몬이 `getaddrinfo ENOTFOUND` 로 종료 | 쉼표로 이은 값을 구버전이 못 읽음 | 주소를 하나만 남기고 `paseo daemon start` 로 띄운다 |
 | 추가 주소가 `waiting` | 그 주소가 아직 이 머신에 없음 | Tailscale 이 켜져 있는지, IP 가 맞는지 본다 |
 
 나는 위 두 개를 동시에 만났다. `listen` 을 고친 뒤에도 앱이 붙지 않았고, 비밀번호를 넣고서야 풀렸다. `Connecting` 이라는 증상 하나에 원인이 둘 있을 수 있다.

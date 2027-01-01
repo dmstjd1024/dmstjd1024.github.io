@@ -9,13 +9,13 @@ tags:
   - 설정 동기화
 
 date: 2026-08-28
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/docker_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/docker_card.png"
 ---
 ## 한 줄로
 
-호스트에서는 `localhost:5001` 로 push 가 되는데 kind 클러스터의 파드가 `ImagePullBackOff` 라면, **노드 안에서 `localhost` 가 노드 자신을 가리키기 때문**이다. 이미지 이름은 그대로 두고, 노드의 containerd 에 "`localhost:5001` 은 `kind-registry:5000` 으로 가라" 고 알려준다.
+호스트에서는 `localhost:5001` 로 push 가 되는데 kind 클러스터의 파드가 `ImagePullBackOff` 라면, **노드 안에서 `localhost` 가 노드 자신을 가리키는 문제**부터 의심한다. 이미지 이름은 그대로 두고, 노드의 containerd 에 "`localhost:5001` 은 `kind-registry:5000` 으로 가라" 고 알려준다.
 
 ```toml
 # 각 kind 노드의 /etc/containerd/certs.d/localhost:5001/hosts.toml
@@ -42,7 +42,9 @@ kind 는 Docker 컨테이너 하나를 Kubernetes 노드로 쓴다. 이미지를
 + server = "http://kind-registry:5000"
 ```
 
-**노드 안에서 다시 `localhost` 를 가리키고 있었다.** 이 상태에서도 클러스터는 정상으로 만들어진다. 문제는 나중에 파드가 뜰 때 이미지를 받지 못하는 모습으로 나타나서, 레지스트리 설정이 원인이라는 것을 알기 어렵다.
+**`server` 가 노드 안에서 다시 `localhost` 를 가리키고 있었다.** 다만 `server` 는 `[host]` 에 적은 주소가 모두 실패했을 때 쓰는 예비 주소이고([containerd 문서](https://github.com/containerd/containerd/blob/main/docs/hosts.md#server-field)), 당시 파일에도 `[host."http://kind-registry:5000"]` 는 있었다. 그래서 이 줄만으로 이미지를 못 받았다고 볼 수는 없고, 실제 원인은 확인하지 못했다.
+
+노드에서 레지스트리에 닿지 않아도 클러스터는 정상으로 만들어진다. 문제는 나중에 파드가 뜰 때 이미지를 받지 못하는 모습으로 나타나서, 레지스트리 설정이 원인이라는 것을 알기 어렵다.
 
 ## 설정하는 순서
 
@@ -84,7 +86,7 @@ docker network connect kind kind-registry
 
 이제 매니페스트에는 호스트와 같은 이름(`localhost:5001/my-app:v1`)을 쓰면 된다.
 
-내가 고칠 때는 `registry.mirrors` 설정에 두 이름을 모두 등록하는 방법도 함께 썼다. 다만 [containerd 문서](https://github.com/containerd/containerd/blob/main/docs/cri/registry.md)는 `registry.mirrors` 를 폐기 예정으로 표시한다. 새로 만든다면 `config_path` 와 `hosts.toml` 만 쓴다.
+처음 고칠 때는 `registry.mirrors` 설정에도 두 이름을 등록했다가 다음 날 뺐다. `config_path` 와 `registry.mirrors` 를 같이 넣으면 containerd 가 설정 오류로 보고 CRI 플러그인(Kubernetes 와 이어 주는 부분)을 띄우지 못한다. [containerd 문서](https://github.com/containerd/containerd/blob/main/docs/cri/registry.md)도 `registry.mirrors` 를 폐기 예정으로 표시한다. `config_path` 와 `hosts.toml` 만 쓴다.
 
 ## 설치할 때 바로 검사한다
 

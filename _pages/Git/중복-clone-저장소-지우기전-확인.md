@@ -7,7 +7,7 @@ categories:
   - Git
 
 date: 2026-09-09
-last_modified_at: 2026-12-29
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/github_card.png"
 ---
@@ -181,7 +181,7 @@ git -C <다른 clone 경로> cat-file -e <해시>^{commit} && echo 있음 || ech
 
 `-C` 로 조회할 clone 을 지정한다. 지울 clone 안에서 그냥 치면 그 커밋은 당연히 `있음` 으로 나온다.
 
-객체가 있다는 것만으로는 부족하다. 다른 clone에서 `git branch --all --contains <해시>`나 `git tag --contains <해시>`로 그 커밋을 보존하는 참조도 확인한다. 먼저 그 clone에서 `git fetch --all --prune`을 실행한다. 원격에서 이미 지워진 브랜치의 흔적만 남아 있으면 보존된 것으로 볼 수 없다. 참조가 없으면 먼저 브랜치나 태그를 만들어 보존한다. 없으면 아래로 간다.
+객체가 있다는 것만으로는 부족하다. 다른 clone에서 `git branch --all --contains <해시>`나 `git tag --contains <해시>`로 그 커밋을 보존하는 참조도 확인한다. 먼저 그 clone에서 `git fetch --all --prune`을 실행한다. 원격에서 이미 지워진 브랜치의 흔적만 남아 있으면 보존된 것으로 볼 수 없다. 참조가 없으면 먼저 브랜치나 태그를 만들어 보존한다. 다른 clone 에 커밋 자체가 없으면 아래로 간다.
 
 **4. 원격에 올린다**
 
@@ -205,7 +205,7 @@ push 출력이 아니라 원격의 답을 근거로 삼는다.
 git log HEAD --branches --not --remotes --oneline
 ```
 
-여기서 아무것도 안 나오는지 확인한다. 커밋되지 않은 변경·미추적 파일과 `git ls-files -v | grep '^[Sa-z]'` 에 나온 파일의 변경도 별도로 보존한 뒤 지운다.
+여기서 아무것도 안 나오는지 확인한다. 나온 커밋이 있으면, 3번에서 다른 clone 의 참조가 보존하고 있다고 확인한 것뿐인지 본다. 커밋되지 않은 변경·미추적 파일과 `git ls-files -v | grep '^[Sa-z]'` 에 나온 파일의 변경도 별도로 보존한 뒤 지운다.
 
 덧붙여, 스태시와 태그는 위 명령에 안 잡힌다. `git stash list` 와 `git tag` 도 같이 본다.
 각 명령의 옵션은 공식 문서의 [git log](https://git-scm.com/docs/git-log), [git cat-file](https://git-scm.com/docs/git-cat-file) 에서 확인할 수 있다.

@@ -10,7 +10,7 @@ tags:
   - 비동기 처리
 
 date: 2026-12-17 16:03
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -156,7 +156,7 @@ void consume() {
 
 ## 커밋 오프셋이 없으면 auto.offset.reset 이 시작 위치를 정한다
 
-[`auto.offset.reset`](https://kafka.apache.org/44/configuration/consumer-configs/)은 두 경우에 쓰인다. Kafka 에 처음 읽을 오프셋이 없을 때, 그리고 커밋 오프셋이 가리키는 데이터가 서버에서 지워졌을 때다.
+[`auto.offset.reset`](https://kafka.apache.org/44/configuration/consumer-configs/)은 두 경우에 쓰인다. Kafka 에 처음 읽을 오프셋이 없을 때, 그리고 커밋 오프셋이 서버에 남아 있는 범위를 벗어났을 때(보존 기간이 지나 지워진 경우 등)다.
 
 | 값 | 동작 |
 |---|---|
@@ -198,7 +198,7 @@ void consume() {
 - 구독 중인 토픽에 파티션이 추가된다
 - 정규식으로 구독할 때, 그 정규식에 맞는 새 토픽이 생긴다
 
-파티션과 토픽 추가는 소비자가 주기적으로 메타데이터를 갱신하면서 알아챈다.
+classic 프로토콜에서는 파티션과 토픽 추가를 소비자가 주기적으로 메타데이터를 갱신하면서 알아챈다. consumer 프로토콜에서는 새 파티션을 하트비트로 받는다.
 
 ### 장애 감지는 하트비트와 poll 간격 두 가지로 한다
 
@@ -303,7 +303,7 @@ group.protocol=consumer
 group.remote.assignor=uniform
 ```
 
-같은 문서에 실린 타임라인(KIP-1274)은 5.0 에서 소비자 기본값을 consumer 프로토콜로 바꾸고 classic 은 계속 지원하며, 6.0 에서는 consumer 프로토콜만 남긴다고 적는다.
+같은 문서에 실린 타임라인(KIP-1274)은 5.0 에서 소비자 기본값을 consumer 프로토콜로 바꾸고 classic 은 계속 지원하며, 6.0 에서는 `KafkaConsumer` 가 consumer 프로토콜만 지원하고 브로커는 하위 호환을 위해 classic 도 계속 지원한다고 적는다.
 
 consumer 프로토콜로 바꾸면 설정이 옮겨 간다.
 

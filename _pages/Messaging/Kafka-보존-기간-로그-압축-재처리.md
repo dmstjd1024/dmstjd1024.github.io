@@ -10,7 +10,7 @@ tags:
   - 아웃박스 패턴
 
 date: 2026-12-17 16:06
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -81,7 +81,7 @@ SLA(Service Level Agreement, 지켜야 할 수준을 약속한 값)라는 단어
 
 > Additionally, retention.ms configuration operates independently of "segment.ms" and "segment.bytes" configurations. Moreover, it triggers the rolling of new segment if the retention.ms condition is satisfied.
 
-보존 조건이 차면 활성 세그먼트도 롤링을 일으킨다는 뜻이다. `retention.bytes` 설명에도 0 으로 설정하면 롤링을 일으킨다는 문장이 있다. 3.7 이하 클러스터를 다룬다면 그 버전 문서를 따로 봐야 한다.
+보존 조건이 차면 활성 세그먼트도 롤링을 일으킨다는 뜻이다. `retention.bytes` 설명에도 0 으로 설정하면 롤링을 일으킨다는 문장이 있다. 다만 3.8 에서 동작이 바뀐 것은 아니다. 1.1.0·2.8.0·3.7.0 소스에서도 활성 세그먼트까지 보존 시간이 지나면 새 세그먼트로 롤링한 뒤 지운다.
 
 ### CreateTime 과 시간 기준 삭제
 
@@ -143,7 +143,7 @@ log cleaner 는 활성 세그먼트를 뺀 로그를 앞에서부터 다시 복�
 |---|---|---|
 | `delete` | 보존 기간·크기 안의 모든 메시지 | 이벤트 이력, 재처리 대상 |
 | `compact` | 키마다 마지막 값(이상) | 현재 상태, 설정값, 조회용 스냅숏 |
-| `delete,compact` | 보존 기간 안에서 키마다 마지막 값(이상) | 오래된 키는 버려도 되는 상태 데이터 |
+| `delete,compact` | 보존 기간·크기 안에서 키마다 마지막 값(이상) | 오래된 키는 버려도 되는 상태 데이터 |
 
 ## 다시 읽으려면 소비자 그룹의 오프셋을 되감는다
 
@@ -282,7 +282,7 @@ transaction log tailing 방식의 구현 하나로 Debezium 이 있다 ([Outbox 
 |---|---|
 | `id` (uuid) | 헤더. 중복 제거에 쓸 수 있다 |
 | `aggregatetype` | 토픽 이름의 일부 (기본 `outbox.event.<값>`) |
-| `aggregateid` | 메시지 키. 같은 키는 같은 파티션으로 가서 순서가 유지된다 |
+| `aggregateid` | 메시지 키. 파티션 수가 그대로면 같은 키는 같은 파티션으로 가서 순서가 유지된다 |
 | `payload` | 메시지 값. 기본 설정에서는 이 값만 들어간다 |
 | `type` | 기본으로는 전달되지 않는다. `transforms.outbox.table.fields.additional.placement=type:header` 를 주면 헤더로 간다 (`outbox` 는 SMT 에 붙인 이름) |
 
@@ -314,7 +314,7 @@ transaction log tailing 방식의 구현 하나로 Debezium 이 있다 ([Outbox 
 | `offsets.retention.minutes` | 7일 | 빈 그룹의 커밋 오프셋이 남는 기간 |
 | `local.retention.ms` | -2 (`retention.ms` 를 따름) | 티어드 스토리지에서 로컬 디스크에 두는 기간 |
 
-재처리할 수 있는지는 메시지가 로그에 남아 있는지, 그리고 그 토픽이 `delete` 정책인지로 갈린다. 보존 기간은 세그먼트 단위로 적용되므로 설정값보다 늦게 지워질 수 있고, 압축 토픽은 키마다 마지막 값만 보장한다. 다시 읽을 때는 소비자를 멈추고 `--reset-offsets` 를 `--dry-run` 으로 먼저 확인한 뒤 `--execute` 한다.
+재처리할 수 있는지는 메시지가 로그에 남아 있는지에 달려 있다. 중간 이벤트까지 모두 다시 처리해야 한다면 `compact` 없이 `delete` 정책을 쓴다. 보존 기간은 세그먼트 단위로 적용되므로 설정값보다 늦게 지워질 수 있고, 압축 토픽은 키마다 마지막 값만 보장한다. 다시 읽을 때는 소비자를 멈추고 `--reset-offsets` 를 `--dry-run` 으로 먼저 확인한 뒤 `--execute` 한다.
 
 계속 실패하는 메시지는 DLQ 토픽으로 빼는데, Connect·Streams·share group 은 설정으로 제공하고 일반 소비자 그룹은 애플리케이션이나 라이브러리가 만든다. Kafka 에 들어가기 전 DB 와 Kafka 사이의 유실은 아웃박스 패턴이 막는다. 재처리, DLQ 재투입, 아웃박스 릴레이 모두 같은 메시지를 두 번 보낼 수 있으므로 소비자는 멱등으로 만든다.
 

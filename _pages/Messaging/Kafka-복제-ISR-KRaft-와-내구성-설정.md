@@ -10,7 +10,7 @@ tags:
   - 고가용성
 
 date: 2026-12-17 16:04
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/kafka_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/kafka_card.png"
 ---
@@ -45,6 +45,8 @@ Kafka 는 과반 투표 대신 ISR 을 쓴다.
 
 > Instead of majority vote, Kafka dynamically maintains a set of in-sync replicas (ISR) that are caught-up to the leader. Only members of this set are eligible for election as leader. A write to a Kafka partition is not considered committed until all in-sync replicas have received the write.
 > — [설계 문서, Replication](https://kafka.apache.org/44/design/design/)
+
+ELR 을 켠 클러스터에서는 ISR 이 비었을 때 ISR 밖의 복제본도 리더가 될 수 있다. 아래 ELR 절에서 다룬다.
 
 설계 문서가 꼽는 "in sync" 의 조건은 둘이다.
 
@@ -275,7 +277,7 @@ ELR 을 켜면 `min.insync.replicas` 를 다루는 규칙도 바뀐다. 운영 �
 
 KIP-833 의 일정은 참고만 한다. KIP 스스로 타임라인을 "very rough and subject to change" 라고 적었다. 본문 안에서도 ZooKeeper deprecated 시점이 3.5 와 3.4 로 엇갈리게 적혀 있는데, 실제 릴리스는 3.5 였다.
 
-KRaft 로 오면서 없어진 설정도 있다. `zookeeper.*`, `inter.broker.protocol.version`(대신 `metadata.version` 을 `kafka-features.sh` 로 다룬다), `control.plane.listener.name`, `controlled.shutdown.*`, `leader.imbalance.per.broker.percentage` 등이다([ZooKeeper 와 KRaft 차이](https://kafka.apache.org/44/getting-started/zk2kraft/)).
+KRaft 로 오면서 없어진 설정도 있다. `zookeeper.*`, `inter.broker.protocol.version`(대신 `metadata.version` 을 `kafka-features.sh` 로 다룬다), `control.plane.listener.name`, `controlled.shutdown.max.retries`, `controlled.shutdown.retry.backoff.ms`, `leader.imbalance.per.broker.percentage` 등이다([ZooKeeper 와 KRaft 차이](https://kafka.apache.org/44/getting-started/zk2kraft/)).
 
 ## broker.rack 으로 복제본을 랙마다 나눠 둔다
 
@@ -340,11 +342,11 @@ log.flush.scheduler.interval.ms=9223372036854775807
 | 지표 | 의미 | 문서의 정상값 |
 |---|---|---|
 | `UnderReplicatedPartitions` | 복제가 덜 된 파티션 수 | 0 |
-| `UnderMinIsrPartitionCount` | ISR 이 `min.insync.replicas` 보다 작은 파티션 수 | 적혀 있지 않음 |
-| `AtMinIsrPartitionCount` | ISR 이 `min.insync.replicas` 와 같은 파티션 수 | 적혀 있지 않음 |
+| `UnderMinIsrPartitionCount` | ISR 이 실제 하한(`min.insync.replicas` 와 복제 계수 중 작은 값)보다 작은 파티션 수 | 0 |
+| `AtMinIsrPartitionCount` | ISR 이 실제 하한과 같은 파티션 수 | 0 |
 | `IsrShrinksPerSec` / `IsrExpandsPerSec` | ISR 이 줄고 느는 빈도 | 브로커가 내려간 때 말고는 0 |
 | `UncleanLeaderElectionsPerSec` | unclean 선출 빈도 | 0 |
-| `ElectionFromEligibleLeaderReplicasPerSec` | ELR 에서 리더를 고른 빈도 | 적혀 있지 않음 |
+| `ElectionFromEligibleLeaderReplicasPerSec` | ELR 에서 리더를 고른 빈도 | 0 |
 
 `UnderMinIsrPartitionCount` 가 0이 아니면 그 수만큼의 파티션이 `acks=all` 쓰기를 거부하는 상태이고, 3.7.0 이후로는 새 메시지가 소비자에게도 보이지 않는다. `AtMinIsrPartitionCount` 는 그 직전 상태다. 복제본 하나가 더 빠지면 거부가 시작된다.
 

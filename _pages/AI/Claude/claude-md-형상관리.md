@@ -8,7 +8,7 @@ tags:
   - 설정 동기화
 
 date: 2026-08-27
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/github_card.png"
 ---
@@ -52,7 +52,7 @@ for _swt in claude/settings.json git/.gitconfig; do
 done
 ```
 
-`install.sh` 주석에 이유가 적혀 있다.
+당시 `install.sh` 주석에 이유를 적어 두었다.
 
 ```
 skip-worktree 로 로컬 변경만 무시한다
@@ -83,7 +83,7 @@ git stash drop                               # 충돌하면 stash 가 남으므�
 
 `git add` 만 하고 플래그를 걸면 로컬 설정이 스테이징된 채로 남아 다음 커밋에 섞인다.
 
-2026-11 부터는 동기화 스크립트가 이 일을 대신한다. 원격이 이 파일들을 바꿨으면 `git merge-file` 로 3-way 병합하고, 같은 자리가 겹칠 때만 자동으로 합치지 않는다.
+2026-11 부터 2026-12-29 에 이 플래그를 걷어낼 때까지는 동기화 스크립트가 이 일을 대신했다. 원격이 이 파일들을 바꿨으면 `git merge-file` 로 3-way 병합하고, 같은 자리가 겹칠 때만 자동으로 합치지 않았다.
 
 주석에 함정도 같이 적어뒀다.
 
@@ -97,7 +97,7 @@ git stash drop                               # 충돌하면 stash 가 남으므�
 
 ### 머신마다 다른 Claude Code 설정은 합쳐서 만든다
 
-내 저장소는 머신별 값을 `~/.claude/settings.local.json` 에 연결해 두었다. **이 방법은 따라 하지 않는 것이 맞다.** [공식 문서](https://code.claude.com/docs/en/settings)에서 모든 프로젝트에 적용되는 사용자 파일은 `~/.claude/settings.json` 하나이고, `settings.local.json` 은 프로젝트의 `.claude/` 아래에 두는 파일이다.
+내 저장소는 2026-12-29 전까지 머신별 값을 `~/.claude/settings.local.json` 에 연결해 두었다. **이 방법은 따라 하지 않는 것이 맞다.** [공식 문서](https://code.claude.com/docs/en/settings)에서 모든 프로젝트에 적용되는 사용자 파일은 `~/.claude/settings.json` 하나이고, `settings.local.json` 은 프로젝트의 `.claude/` 아래에 두는 파일이다.
 
 임시 홈에 세션 시작 훅을 파일마다 넣고 Claude Code 2.1.354 로 확인했다.
 
@@ -151,7 +151,7 @@ git config --global include.path ~/dotfiles/git/.gitconfig
 git config --global user.email "<이 머신에서 쓸 이메일>"
 ```
 
-임시 홈 디렉터리에서 두 방식을 비교했다. 심링크일 때는 `--global` 이 공유 파일에 `[user]` 를 썼고, 바꾼 뒤에는 `~/.gitconfig` 에만 썼다. 내 저장소는 `settings.json` 과 `.gitconfig` 모두 아직 심링크와 `skip-worktree` 로 쓰고 있다.
+임시 홈 디렉터리에서 두 방식을 비교했다. 심링크일 때는 `--global` 이 공유 파일에 `[user]` 를 썼고, 바꾼 뒤에는 `~/.gitconfig` 에만 썼다. 내 저장소도 2026-12-29 에 `settings.json` 과 `.gitconfig` 를 심링크 대신 머신마다 실제 파일로 두도록 바꾸고, `skip-worktree` 를 거는 부분을 뺐다.
 
 ## pull 만으로는 부족하다
 

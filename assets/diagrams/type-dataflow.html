@@ -5219,10 +5219,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / 원본</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="1" x="231" y="46" width="168" height="240" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / 파싱</text>
+        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / 치환</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="2" x="446" y="46" width="168" height="240" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / 치환</text>
+        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / 변환</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="3" x="661" y="46" width="168" height="240" rx="10" class="c-lane" stroke-width="1"/>
         <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / 조립</text>
@@ -5231,9 +5231,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text x="960" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">05 / 산출</text>
 
         <!-- Flow paths -->
-        <path data-edge-from="md" data-edge-to="kramdown" data-edge-label="본문" data-edge-key="0" data-edge-id="f1" data-composition-points="156,157;259,157" d="M 156 157 L 259 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="kramdown" data-edge-to="liquid" data-edge-label="파싱 결과" data-edge-key="1" data-edge-id="f2" data-composition-points="371,157;474,157" d="M 371 157 L 474 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="liquid" data-edge-to="layout" data-edge-label="도식 삽입" data-edge-key="2" data-edge-id="f3" data-composition-points="586,157;689,157" d="M 586 157 L 689 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="md" data-edge-to="liquid" data-edge-label="본문" data-edge-key="0" data-edge-id="f1" data-composition-points="156,157;259,157" d="M 156 157 L 259 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="liquid" data-edge-to="kramdown" data-edge-label="도식 삽입" data-edge-key="1" data-edge-id="f2" data-composition-points="371,157;474,157" d="M 371 157 L 474 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="kramdown" data-edge-to="layout" data-edge-label="본문 HTML" data-edge-key="2" data-edge-id="f3" data-composition-points="586,157;689,157" d="M 586 157 L 689 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="layout" data-edge-to="html" data-edge-label="렌더" data-edge-key="3" data-edge-id="f4" data-composition-points="801,157;904,157" d="M 801 157 L 904 157" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
@@ -5249,27 +5249,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="100" y="165" class="t-muted" font-size="7" text-anchor="middle">_pages 의 .md</text>
         </g>
 
-        <g id="node-kramdown" data-node-id="kramdown" data-node-label="kramdown" tabindex="0" role="button" aria-label="Focus kramdown, GFM 파서, 02 / 파싱" aria-pressed="false" data-node-kind="backend" data-node-sublabel="GFM 파서" data-node-context="02 / 파싱">
-          <title>kramdown · GFM 파서 · 02 / 파싱</title>
+        <g id="node-liquid" data-node-id="liquid" data-node-label="Liquid" tabindex="0" role="button" aria-label="Focus Liquid, include 치환, 02 / 치환" aria-pressed="false" data-node-kind="backend" data-node-sublabel="include 치환" data-node-tag="archify.html" data-node-context="02 / 치환">
+          <title>Liquid · include 치환 · 02 / 치환 · archify.html</title>
           <rect x="259" y="128" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="259" y="128" width="112" height="58" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 134) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="315" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">kramdown</text>
-          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">GFM 파서</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Liquid</text>
+          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">include 치환</text>
+        <text data-detail="fine" x="315" y="175" class="t-backend" font-size="7" text-anchor="middle">archify.html</text>
         </g>
 
-        <g id="node-liquid" data-node-id="liquid" data-node-label="Liquid" tabindex="0" role="button" aria-label="Focus Liquid, include 치환, 03 / 치환" aria-pressed="false" data-node-kind="backend" data-node-sublabel="include 치환" data-node-tag="archify.html" data-node-context="03 / 치환">
-          <title>Liquid · include 치환 · 03 / 치환 · archify.html</title>
+        <g id="node-kramdown" data-node-id="kramdown" data-node-label="kramdown" tabindex="0" role="button" aria-label="Focus kramdown, GFM 파서, 03 / 변환" aria-pressed="false" data-node-kind="backend" data-node-sublabel="GFM 파서" data-node-context="03 / 변환">
+          <title>kramdown · GFM 파서 · 03 / 변환</title>
           <rect x="474" y="128" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="474" y="128" width="112" height="58" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(480 134) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Liquid</text>
-          <text data-detail="context" x="530" y="165" class="t-muted" font-size="7" text-anchor="middle">include 치환</text>
-        <text data-detail="fine" x="530" y="175" class="t-backend" font-size="7" text-anchor="middle">archify.html</text>
+          <text data-node-label="" data-detail-anchor="" x="530" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">kramdown</text>
+          <text data-detail="context" x="530" y="165" class="t-muted" font-size="7" text-anchor="middle">GFM 파서</text>
         </g>
 
         <g id="node-layout" data-node-id="layout" data-node-label="레이아웃" tabindex="0" role="button" aria-label="Focus 레이아웃, page.html, 04 / 조립" aria-pressed="false" data-node-kind="backend" data-node-sublabel="page.html" data-node-context="04 / 조립">
@@ -5296,17 +5296,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
 
         <!-- Flow labels -->
-        <g data-detail="context" data-edge-from="md" data-edge-to="kramdown" data-edge-label="본문" data-edge-key="0" data-edge-id="f1">
+        <g data-detail="context" data-edge-from="md" data-edge-to="liquid" data-edge-label="본문" data-edge-key="0" data-edge-id="f1">
           <rect x="190.5" y="136" width="34" height="16" rx="4" class="c-mask"/>
           <text x="207.5" y="147" class="t-backend" font-size="8" text-anchor="middle">본문</text>
         </g>
-        <g data-detail="context" data-edge-from="kramdown" data-edge-to="liquid" data-edge-label="파싱 결과" data-edge-key="1" data-edge-id="f2">
+        <g data-detail="context" data-edge-from="liquid" data-edge-to="kramdown" data-edge-label="도식 삽입" data-edge-key="1" data-edge-id="f2">
           <rect x="394.45" y="136" width="56.1" height="16" rx="4" class="c-mask"/>
-          <text x="422.5" y="147" class="t-backend" font-size="8" text-anchor="middle">파싱 결과</text>
+          <text x="422.5" y="147" class="t-backend" font-size="8" text-anchor="middle">도식 삽입</text>
         </g>
-        <g data-detail="context" data-edge-from="liquid" data-edge-to="layout" data-edge-label="도식 삽입" data-edge-key="2" data-edge-id="f3">
+        <g data-detail="context" data-edge-from="kramdown" data-edge-to="layout" data-edge-label="본문 HTML" data-edge-key="2" data-edge-id="f3">
           <rect x="609.45" y="136" width="56.1" height="16" rx="4" class="c-mask"/>
-          <text x="637.5" y="147" class="t-backend" font-size="8" text-anchor="middle">도식 삽입</text>
+          <text x="637.5" y="147" class="t-backend" font-size="8" text-anchor="middle">본문 HTML</text>
         </g>
         <g data-detail="context" data-edge-from="layout" data-edge-to="html" data-edge-label="렌더" data-edge-key="3" data-edge-id="f4">
           <rect x="835.5" y="136" width="34" height="16" rx="4" class="c-mask"/>

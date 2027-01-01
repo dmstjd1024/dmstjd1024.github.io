@@ -9,7 +9,7 @@ tags:
   - MCP
 
 date: 2026-08-27
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 redirect_from:
   - /AI/Claude/MCP-연결이란-방향이-있는-연결은-다시-붙여도-같은-문제를-풀지-못한다.html
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
@@ -26,7 +26,7 @@ card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 |---|---|---|
 | `aside exec` | Aside 의 에이전트 | 여러 단계의 일을 목표만 주고 맡길 때 |
 | `aside repl` | 코드를 쓴 나 | DOM·스크린샷처럼 증거를 직접 확인할 때 |
-| `aside mcp` | 연결한 에이전트(Claude Code 등) | 다른 에이전트가 작업 도중 브라우저를 쓸 때 |
+| `aside mcp` | 연결한 에이전트(Claude Code 등). `exec` 도구로 맡긴 일은 Aside 의 에이전트 | 다른 에이전트가 작업 도중 브라우저를 쓸 때 |
 
 **`repl` 과 `mcp` 는 외부 에이전트의 명령을 묻지 않고 실행한다.** `exec` 은 `Settings > Permissions` 의 규칙을 따르지만 이 둘은 그 규칙으로 제한되지 않는다. 그래서 [공식 문서](https://docs.aside.com/help/developers.md)는 로그인된 사이트를 맡겨도 되는 에이전트만 연결하라고 한다.
 
@@ -96,8 +96,9 @@ MCP 연결   Claude(판단) ──MCP──> Aside(브라우저 조작)     모�
 루틴       Aside(판단 + 브라우저 조작)                    모델 비용: Aside 크레딧
 ```
 
-MCP 는 한쪽이 다른 쪽을 도구로 부르는 연결이다. 부르는 쪽이 판단하고 모델 비용도 거기서 나간다.
-루틴은 Aside 가 자기 모델로 혼자 도는 일이라 Claude 가 관여하지 않는다. Claude 쪽 등록을 뺀 뒤에도 루틴은 계속 돌고 있었다.
+MCP 는 한쪽이 다른 쪽을 도구로 부르는 연결이다. 부르는 쪽이 `repl` 처럼 브라우저를 조작하는 도구만 쓰면 판단도 모델 비용도 부르는 쪽 몫이다.
+다만 지금 Aside MCP 에는 Aside 에이전트에게 일을 맡기는 `exec` 도구도 있고, 그 일은 Aside 에 설정한 모델로 돈다.
+멈췄을 때의 루틴은 Aside 가 자기 모델로 혼자 돌리는 일이라 Claude 가 관여하지 않았다. Claude 쪽 등록을 뺀 뒤에도 루틴은 계속 돌고 있었다.
 
 **멈춘 작업에서 어느 쪽이 모델을 부르는지를 먼저 보면, 어느 계정을 확인할지가 정해진다.**
 
@@ -107,7 +108,7 @@ MCP 는 한쪽이 다른 쪽을 도구로 부르는 연결이다. 부르는 쪽�
 2. `Settings > Models > Providers` 에서 자기 AI 구독·API 키·로컬 서버를 연결한다. 이렇게 돈 작업의 모델 추론은 Aside 플랜 크레딧을 쓰지 않는다
 3. 기억 추출이나 제목 생성 같은 배경 작업은 Aside 모델로 남아 있으면 여전히 크레딧을 쓴다
 
-근거는 [모델과 제공자 설정 문서](https://docs.aside.com/help/ai.md)다. 멈췄던 내 루틴을 이 방법으로 되살려 본 기록은 없다.
+근거는 [모델과 제공자 설정 문서](https://docs.aside.com/help/ai.md)다. 멈췄던 내 루틴은 2번으로 되살렸다. 앱의 기본 모델만 바꿨을 때는 이미 있던 루틴에 적용되지 않아, 루틴을 다시 만들어 Claude 구독으로 돌렸다.
 
 ## 설치 주체가 갈리면 "없다" 는 규칙이 틀린다
 

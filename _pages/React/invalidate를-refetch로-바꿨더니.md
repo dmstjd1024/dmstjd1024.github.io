@@ -9,7 +9,7 @@ tags:
   - 캐시 전략
 
 date: 2026-05-07
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/react_thumbnail.webp"
 ---
 ## 먼저 볼 것: 그 쿼리의 staleTime 과 refetchOnMount
@@ -27,7 +27,7 @@ mutation 이 성공했는데 화면이 그대로면, 무효화 코드보다 **�
 
 - 기본값이면 무효화를 빼먹어도 다시 들어갈 때 갱신된다. [기본 동작 문서](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)대로 캐시를 곧바로 stale(낡음)로 보고, 새로 마운트될 때 다시 받기 때문이다
 - `staleTime` 을 두면 무효화 누락이 드러난다. 시간이 지나기 전까지 옛 값이 나온다
-- `refetchOnMount: false` 면 무효화를 제대로 불러도 다시 들어갈 때 받지 않는다. stale 표시만 남고 재요청할 계기가 없다
+- `refetchOnMount: false` 면 무효화를 제대로 불러도 다시 들어갈 때 받지 않는다. stale 표시만 남고, 창 포커스나 네트워크 재연결 같은 다른 계기가 있을 때까지 옛 값이 보인다
 
 `invalidateQueries({ queryKey, refetchType: 'all' })` 도 비활성 쿼리까지 바로 받으므로 `refetchQueries` 열과 같은 결과가 나왔다.
 
@@ -37,7 +37,7 @@ mutation 이 성공했는데 화면이 그대로면, 무효화 코드보다 **�
 |---|---|---|
 | 다시 들어가면 바뀐다 | 비활성 쿼리의 정상 동작 | 바로 바뀌어야 할 때만 `refetchType: 'all'` 이나 `refetchQueries` |
 | 다시 들어가도 그대로인데, 몇 분 뒤에는 바뀐다 | `staleTime` 이 남았고 무효화가 그 쿼리에 닿지 않았다 | 쿼리 키, 핸들러의 조건 분기 |
-| 새로고침해야만 바뀐다 | `refetchOnMount: false` | 그 옵션을 지우거나, 바로 다시 받게 한다 |
+| 다시 들어가도 그대로인데, 새로고침하거나 창을 벗어났다 돌아오면 바뀐다. 5분(`gcTime` 기본값) 넘게 떠났다 들어가도 바뀐다 | `refetchOnMount: false` | 그 옵션을 지우거나, 바로 다시 받게 한다 |
 
 ## 문제: mutation 후 목록이 즉시 안 바뀐다
 
@@ -72,10 +72,10 @@ mutation 이 성공했는데 화면이 그대로면, 무효화 코드보다 **�
 
 | 방법 | 얻는 것 | 치르는 것 |
 |---|---|---|
-| `refetchQueries` | 옵션과 관계없이 지금 갱신된다 | 안 보는 목록까지 요청한다 |
+| `refetchQueries` | `staleTime`(`'static'` 제외)·`refetchOnMount` 와 관계없이 지금 갱신된다 | 안 보는 목록까지 요청한다 |
 | `refetchOnMount: false` 를 지운다 | `invalidateQueries` 만으로 충분해진다 | 쿼리마다 옵션을 붙인 이유를 확인해야 한다 |
 
-목록 규모가 작았고 QA 중이라 첫 번째를 골랐다. 지금 새로 짠다면 두 번째부터 본다. 재요청을 줄이려는 목적이면 `staleTime` 으로 충분하고, `staleTime` 은 무효화를 막지 않는다(`'static'` 은 예외다). [QueryClient 문서](https://tanstack.com/query/latest/docs/framework/react/reference/QueryClient)에 따르면 `refetchQueries` 도 `enabled: false` 쿼리와 `staleTime: 'static'` 쿼리는 다시 받지 않는다.
+목록 규모가 작았고 QA 중이라 첫 번째를 골랐다. 지금 새로 짠다면 두 번째부터 본다. 재요청을 줄이려는 목적이면 `staleTime` 으로 충분하고, `staleTime` 은 무효화를 막지 않는다(`'static'` 은 예외다). [QueryClient 문서](https://tanstack.com/query/latest/docs/framework/react/reference/QueryClient)에 따르면 `refetchQueries` 도 `enabled: false` 쿼리와 `staleTime: 'static'` 쿼리는 다시 받지 않는다. 돌려 보니 이 제외는 화면에 떠 있는 쿼리에만 적용됐다. 한 번 받은 적이 있는 비활성 쿼리는 두 옵션이 있어도 다시 받는다.
 
 ## 2차 수정: 상세는 핸들러의 조건 분기 때문에 건너뛰고 있었다
 
@@ -149,6 +149,6 @@ useEffect(() => {
 
 ## 남는 교훈
 
-- 갱신이 안 될 때는 무효화 호출보다 쿼리 옵션을 먼저 본다. `staleTime` 은 누락을 드러내고, `refetchOnMount: false` 는 제대로 부른 무효화도 막는다
+- 갱신이 안 될 때는 무효화 호출보다 쿼리 옵션을 먼저 본다. `staleTime` 은 누락을 드러내고, `refetchOnMount: false` 는 무효화를 제대로 불러도 다시 들어갈 때 받지 않게 한다
 - 비활성 쿼리를 지금 받을지 열 때 받을지는 화면 구조와 데이터 크기로 정한다. 탭이 많고 목록이 작으면 지금 받는 쪽이 간단하다
 - **공통 핸들러 안의 조건 분기는 거짓일 때 아무 흔적도 남기지 않는다.** 팩토리에는 항상 실행되는 것만 두고, 분기가 필요하면 팩토리를 둘로 나눈다

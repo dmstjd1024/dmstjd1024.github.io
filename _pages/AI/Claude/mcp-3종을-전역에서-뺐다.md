@@ -9,7 +9,7 @@ tags:
   - Claude Code
 
 date: 2026-10-07
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 ---
@@ -36,7 +36,7 @@ claude mcp add -s project chrome-devtools -- npx -y chrome-devtools-mcp@<버전>
 메뉴바의 RunCat 이 80% 를 가리키고 있었다. 25.5 / 32GB.
 
 먼저 확인한 건 이 숫자가 맞느냐였다. 맞았다. 다만 macOS 기준 **메모리 압박
-(memory pressure)은 49% 로 여유** 였다. 압박은 "압축·스왑까지 동원해 쥐어짜는
+(memory pressure)은 여유가 49%** 였다. 압박은 "압축·스왑까지 동원해 쥐어짜는
 정도"를 말하고, 사용량과 다른 값이다. 그래서 급한 불은 아니었다.
 
 급하진 않은데 범인은 알아야 했다. 프로세스 목록을 봤더니

@@ -8,7 +8,7 @@ tags:
   - MCP
 
 date: 2025-06-04
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/mcp_thumbnail.jpg"
 card_thumbnail: "/assets/img/thumbnail/mcp_card.jpg"
 redirect_from:
@@ -94,6 +94,9 @@ TOOL = {
 
 def handle(method, params):
     requested = params.get("_meta", {}).get(VERSION_FIELD)
+    if requested is None:  # 버전이 빠진 요청은 형식 오류다
+        return {"error": {"code": -32602, "message": "Invalid params",
+                          "data": {"supported": [VERSION]}}}
     if requested != VERSION:
         return {"error": {"code": -32022, "message": "Unsupported protocol version",
                           "data": {"supported": [VERSION], "requested": requested}}}
@@ -134,10 +137,10 @@ printf '%s\n' \
 ```text
 {"jsonrpc": "2.0", "id": 1, "result": {"resultType": "complete", "tools": [{"name": "add", "description": "두 정수를 더한다", "inputSchema": {"type": "object", "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}}, "required": ["a", "b"]}}], "ttlMs": 0, "cacheScope": "private"}}
 {"jsonrpc": "2.0", "id": 2, "result": {"resultType": "complete", "isError": false, "content": [{"type": "text", "text": "5"}]}}
-{"jsonrpc": "2.0", "id": 3, "error": {"code": -32022, "message": "Unsupported protocol version", "data": {"supported": ["2026-07-28"], "requested": null}}}
+{"jsonrpc": "2.0", "id": 3, "error": {"code": -32602, "message": "Invalid params", "data": {"supported": ["2026-07-28"]}}}
 ```
 
-앞의 두 줄이 도구 목록과 실행 결과 `5` 다. 마지막 줄은 이 서버가 `2026-07-28` 만 지원한다는 거절이다.
+앞의 두 줄이 도구 목록과 실행 결과 `5` 다. 마지막 줄은 요청의 `_meta` 에 버전이 없다는 거절이고, 이 서버가 지원하는 버전 `2026-07-28` 을 함께 알려 준다.
 
 이 예시는 새 규격만 안다. `initialize` 로 시작하는 예전 Client 에 등록하면 연결되지 않는다.
 

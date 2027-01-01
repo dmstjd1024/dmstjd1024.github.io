@@ -6,7 +6,7 @@ categories:
   - AI
 
 date: 2026-12-17 09:01
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/claude_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/claude_card.png"
 ---
@@ -75,7 +75,7 @@ CRV 의 AI-enabled 와 IBM 의 AI-augmented 는 이름이 다르지만 가리키
 
 **Intel Capital 은 AI-first 와 AI-native 를 프로세스가 바뀌는지로 가른다.**
 
-Intel Capital([An investor's search for an AI-native company](https://www.intelcapital.com/an-investor-search-for-an-ai-native-company/), 2025-07-23, Assaf Araki)은 회사를 네 단계로 나눈다. AI 가 거의 없는 전통 회사, AI-enabled, AI-first, AI-native 순서다. AI-first 와 AI-native 는 이렇게 가른다.
+Intel Capital([An Investor Search for an AI-Native Company](https://www.intelcapital.com/an-investor-search-for-an-ai-native-company/), 2025-07-23, Assaf Araki)은 회사를 네 단계로 나눈다. AI 가 거의 없는 전통 회사, AI-enabled, AI-first, AI-native 순서다. AI-first 와 AI-native 는 이렇게 가른다.
 
 > "while AI-First automates existing processes, AI-Native disrupts the process."
 
@@ -125,7 +125,7 @@ AI-first 하나에 네 가지 용법이 있다. 두 단어의 구분에 합의�
 
 **제거 기준이 가르는 것은 등급이 아니라 구조의 차이다.**
 
-단계로 읽기 쉬운 이유는 있다. Intel Capital 은 네 단계로 쓰고, CRV 는 세 용어를 "a spectrum of how deeply AI shapes a company's architecture and operations" 라고 부른다. AI 가 구조에 얼마나 깊이 들어가는지의 스펙트럼이라는 뜻이다. 그런데 CRV 페이지는 AI-enabled 가 더 낫다거나 못하다는 표현을 쓰지 않는다. 깊이를 말할 뿐 완성도를 말하지 않는다.
+단계로 읽기 쉬운 이유는 있다. Intel Capital 은 네 단계로 쓰고, CRV 는 세 용어를 "a spectrum of how deeply AI shapes a company's architecture and operations" 라고 부른다. AI 가 구조에 얼마나 깊이 들어가는지의 스펙트럼이라는 뜻이다. 그런데 CRV 가 세 용어를 정의한 문단은 깊이를 말할 뿐 낫다거나 못하다고 하지 않는다. 다만 같은 페이지의 맺음말은 AI-native 를 택하면 겉에만 AI 를 얹어서는 따라 할 수 없는 구조적 우위가 생긴다고 쓴다. 이것은 투자사의 평가다.
 
 깊이와 완성도는 다르다. AI 를 빼도 사는 제품은 AI 가 틀리거나 멈췄을 때 돌아갈 곳이 있다. AI 를 빼면 깨지는 제품은 그 대가로 돌아갈 곳이 없다. 앞의 내 글이 이 대가를 보여준다. 야간 루프에서는 테스트와 백테스트 지표로 배포 여부를 판정하는 게이트가 사람을 대신했다. 게이트가 틀렸을 때 잡아줄 것이 없었고, 그래서 게이트를 무엇으로 삼는지가 그 시스템의 실질적인 한계가 됐다. 돌아갈 곳을 없앤 쪽이 더 앞선 것이 아니라, 다른 위험을 진 것이다.
 
@@ -145,7 +145,7 @@ AI-first 하나에 네 가지 용법이 있다. 두 단어의 구분에 합의�
 - 이 글이 확인한 용례 중에서는 AI-first 가 AI-native 보다 이르고, 출처마다 다른 것을 가리킨다.
 - 같은 단어가 6G 네트워크, 사람, 회사 전략도 가리키므로, 읽을 때는 무엇의 정의인지를 먼저 본다.
 - Cursor Tab 처럼 두 기준의 답이 다른 제품이 있다. 어떤 기준과 어떤 범위로 판단했는지를 같이 적는다.
-- 제거 기준은 단계가 아니라 구조를 가른다.
+- 제거 기준이 가르는 것은 등급이 아니라 구조의 차이다.
 
 ### 연재 목록
 

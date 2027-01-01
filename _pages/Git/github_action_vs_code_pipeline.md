@@ -9,7 +9,7 @@ tags:
   - CI/CD
 
 date: 2025-05-27
-last_modified_at: 2026-12-29
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/github_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/github_card.png"
 ---
@@ -37,7 +37,7 @@ card_thumbnail: "/assets/img/thumbnail/github_card.png"
 {% include diagrams/gha--concepts.svg %}
 </div>
 
-GitHub Actions의 Job은 기본적으로 서로 의존하지 않고 병렬로 실행된다. 순서가 필요하면 `needs`로 묶는다. 한 Job 안의 Step은 같은 러너에서 차례대로 실행된다([GitHub Actions 이해하기](https://docs.github.com/en/actions/get-started/understand-github-actions)).
+GitHub Actions의 Job은 기본적으로 서로 의존하지 않고 병렬로 실행된다. 순서가 필요하면 `needs`로 묶는다. 한 Job 안의 Step은 같은 러너에서 기본적으로 차례대로 실행된다([GitHub Actions 이해하기](https://docs.github.com/en/actions/get-started/understand-github-actions)).
 
 다음은 push와 PR에서 Node.js 프로젝트를 빌드하는 최소 예시다.
 

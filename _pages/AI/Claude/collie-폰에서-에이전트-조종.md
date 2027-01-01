@@ -10,7 +10,7 @@ tags:
   - 보안 취약점
 
 date: 2026-09-14
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 thumbnail: "/assets/img/thumbnail/collie_thumbnail.png"
 card_thumbnail: "/assets/img/thumbnail/collie_card.png"
 ---
@@ -91,7 +91,7 @@ Collie 는 들어온 쓰기를 전부 `audit.log` 에 남긴다. 2026-09-10 ~ 09
 
 네 칸이지만 실제로 봐야 할 건 **페어링 관문 하나**다. 나머지는 통로다.
 
-Collie 는 에이전트를 새로 띄우지 않는다. **이미 돌고 있던 판에 붙는다.** 그래서 폰에서 보내는 것은 새 질문이 아니라 **아까 그 대화의 다음 줄**이다.
+승인에 답할 때 Collie 는 에이전트를 새로 띄우지 않는다. **이미 돌고 있던 판에 붙는다.** 그래서 폰에서 보내는 것은 새 질문이 아니라 **아까 그 대화의 다음 줄**이다.
 
 브리지는 `127.0.0.1` 에만 바인딩되고 `tailscale serve` 가 tailnet 쪽 문을 연다. [보안 문서](https://github.com/AltanS/collie/blob/v1.9.0/docs/security.md)는 `tailscale funnel` 을 절대 쓰지 말라고 적는다. `serve` 는 내 tailnet 안에서만 닿고 `funnel` 은 공개 인터넷으로 낸다. 명령 하나 차이로 **인터넷 전체에 셸을 열게 된다.**
 
@@ -182,7 +182,7 @@ if (!this.cfg.vapidPublic || !this.cfg.vapidPrivate) {
 1. `HERDR_PLUGIN_CONFIG_DIR` 환경변수가 가리키는 폴더. `.env` 가 없어도 여기로 정해진다
 2. `herdr plugin config-dir herdr.collie` 가 출력하는 폴더. `.env` 가 있을 때만
 3. `~/.config/herdr/plugins/config/herdr.collie`. `.env` 가 있을 때만
-4. `~/.config/collie`
+4. `~/.config/collie`. `.env` 가 있을 때만. 어디에도 `.env` 가 없으면 2번이 출력한 폴더로, 출력이 없으면 여기로 정해진다
 
 1번이면 그 폴더의 `.env` 를 고치거나 만든다. 아니면 2번과 3번에서 `.env` 를 찾아 고치고, 둘 다 없을 때만 `~/.config/collie/.env` 를 만든다. 앞 순서에 `.env` 가 있으면 뒤쪽 파일은 무시된다.
 

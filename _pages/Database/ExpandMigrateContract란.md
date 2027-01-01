@@ -12,7 +12,7 @@ tags:
   - MySQL
 
 date: 2026-09-28
-last_modified_at: 2026-12-30
+last_modified_at: 2027-01-01
 ---
 ## 한 줄로
 
@@ -131,7 +131,7 @@ DDL 파일에는 컬럼 추가·삭제라 테이블 재구성이 일어난다는
 ALTER TABLE attachment ALTER COLUMN data SET DEFAULT '', ALGORITHM=INSTANT;
 ```
 
-`TEXT`·`BLOB` 컬럼에는 이 기본값을 줄 수 없다(1101 오류). 그때는 재구성 시간을 감안해 `NULL` 을 허용한다.
+`TEXT`·`BLOB` 컬럼에는 이렇게 리터럴로 기본값을 줄 수 없다(1101 오류). MySQL 8.0.13 부터는 괄호로 감싼 식으로 기본값을 줄 수 있다. 다만 MySQL 9.6 에서 돌려 보니 `ALTER COLUMN data SET DEFAULT ('')` 는 같은 1101 오류가 났고, `MODIFY data TEXT NOT NULL DEFAULT (''), ALGORITHM=INSTANT` 처럼 컬럼 정의를 다시 적어야 들어갔다. 8.0.13 보다 낮은 버전이면 재구성 시간을 감안해 `NULL` 을 허용한다.
 
 ## 권고
 
