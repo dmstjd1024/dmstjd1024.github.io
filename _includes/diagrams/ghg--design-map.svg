@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 472" role="img" aria-labelledby="ghg--design-map-title" aria-describedby="ghg--design-map-desc">
+  <title id="ghg--design-map-title">온실가스 산정 프로그램이 저장하는 값의 묶음</title>
+  <desc id="ghg--design-map-desc">먼저 등록한 배출원과 사업장이 입력한 활동자료, 담당자가 관리하는 배출계수 판과 GWP 판으로 한 번 계산하면 실행이 한 건 생긴다. 실행에는 조건과 가스별 질량을 저장하고, CO₂e 합계는 조회할 때 계산한다</desc>
+  <defs>
+    <marker id="ghg--design-map-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="324" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="60" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">활동자료</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출원을 먼저 등록하고, 사업장이 사용량을 넣는다</text>
+  <rect class="dg-item" x="36" y="56" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="186" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출원 source</text>
+  <text class="dg-s" x="186" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장 보일러, 도시가스, Scope 1</text>
+  <rect class="dg-item" x="36" y="110" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="186" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">활동자료 activity</text>
+  <text class="dg-s" x="186" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026년 100,000 Nm³, 가스 고지서</text>
+  <rect class="dg-zone" x="372" y="24" width="324" height="148" rx="8"/>
+  <rect class="dg-mask" x="384" y="15" width="37" height="18" rx="0"/>
+  <text class="dg-t" x="390" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계수</text>
+  <text class="dg-s" x="384" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">판을 나눠 보관하는 값</text>
+  <rect class="dg-item" x="384" y="56" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="534" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출계수 판 factor_set, factor</text>
+  <text class="dg-s" x="534" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전력 2023년 CO₂ 414.9 kg/MWh</text>
+  <rect class="dg-item" x="384" y="110" width="300" height="46" rx="6"/>
+  <text class="dg-t" x="534" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GWP 판 gwp_set, gwp</text>
+  <text class="dg-s" x="534" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IPCC 5차: 메탄 28, 아산화질소 265</text>
+  <path class="dg-arw" d="M186,176 V206" marker-end="url(#ghg--design-map-arw-w)"/>
+  <path class="dg-arw" d="M534,176 V206" marker-end="url(#ghg--design-map-arw-w)"/>
+  <rect class="dg-zone-a" x="24" y="216" width="672" height="94" rx="8"/>
+  <rect class="dg-mask" x="36" y="207" width="67" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="220.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산 실행</text>
+  <text class="dg-s" x="36" y="240" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">한 번 계산할 때마다 한 건 생긴다</text>
+  <rect class="dg-item" x="36" y="248" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="196" y="267" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 조건 run</text>
+  <text class="dg-s" x="196" y="284" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026년, 배출계수 1번 판, GWP 1번 판</text>
+  <rect class="dg-item" x="364" y="248" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="524" y="267" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량 run_emission</text>
+  <text class="dg-s" x="524" y="284" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보일러 CO₂ 218,229 kg, 메탄 3.89 kg</text>
+  <path class="dg-arw" d="M360,314 V344" marker-end="url(#ghg--design-map-arw-w)"/>
+  <rect class="dg-zone" x="24" y="354" width="672" height="94" rx="8"/>
+  <rect class="dg-mask" x="36" y="345" width="37" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="358.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">조회</text>
+  <text class="dg-s" x="36" y="378" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">저장하지 않고 볼 때마다 계산하는 값</text>
+  <rect class="dg-item" x="36" y="386" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="196" y="405" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 별 합계</text>
+  <text class="dg-s" x="196" y="422" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1 은 244.9 t CO₂e</text>
+  <rect class="dg-item" x="364" y="386" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="524" y="405" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 GWP 판으로 환산</text>
+  <text class="dg-s" x="524" y="422" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2차 판으로 바꾸면 245.0 t CO₂e</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 756" role="img" aria-labelledby="ghg--design-map-title" aria-describedby="ghg--design-map-desc">
+  <defs>
+    <marker id="ghg--design-map-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="60" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">활동자료</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출원을 먼저 등록하고, 사업장이 사용량을 넣는다</text>
+  <rect class="dg-item" x="36" y="56" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출원 source</text>
+  <text class="dg-s" x="180" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장 보일러, 도시가스, Scope 1</text>
+  <rect class="dg-item" x="36" y="110" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">활동자료 activity</text>
+  <text class="dg-s" x="180" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026년 100,000 Nm³, 가스 고지서</text>
+  <rect class="dg-zone" x="24" y="200" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="191" width="37" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="204.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계수</text>
+  <text class="dg-s" x="36" y="224" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">판을 나눠 보관하는 값</text>
+  <rect class="dg-item" x="36" y="232" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="251" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">배출계수 판 factor_set, factor</text>
+  <text class="dg-s" x="180" y="268" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전력 2023년 CO₂ 414.9 kg/MWh</text>
+  <rect class="dg-item" x="36" y="286" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="305" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GWP 판 gwp_set, gwp</text>
+  <text class="dg-s" x="180" y="322" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">IPCC 5차: 메탄 28, 아산화질소 265</text>
+  <path class="dg-arw" d="M180,352 V382" marker-end="url(#ghg--design-map-arw-n)"/>
+  <rect class="dg-zone-a" x="24" y="392" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="383" width="67" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="396.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산 실행</text>
+  <text class="dg-s" x="36" y="416" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">한 번 계산할 때마다 한 건 생긴다</text>
+  <rect class="dg-item" x="36" y="424" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="443" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">실행 조건 run</text>
+  <text class="dg-s" x="180" y="460" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2026년, 배출계수 1번 판, GWP 1번 판</text>
+  <rect class="dg-item" x="36" y="478" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="497" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">가스별 질량 run_emission</text>
+  <text class="dg-s" x="180" y="514" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보일러 CO₂ 218,229 kg, 메탄 3.89 kg</text>
+  <path class="dg-arw" d="M180,544 V574" marker-end="url(#ghg--design-map-arw-n)"/>
+  <rect class="dg-zone" x="24" y="584" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="575" width="37" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="588.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">조회</text>
+  <text class="dg-s" x="36" y="608" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">저장하지 않고 볼 때마다 계산하는 값</text>
+  <rect class="dg-item" x="36" y="616" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="635" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 별 합계</text>
+  <text class="dg-s" x="180" y="652" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1 은 244.9 t CO₂e</text>
+  <rect class="dg-item" x="36" y="670" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="689" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">다른 GWP 판으로 환산</text>
+  <text class="dg-s" x="180" y="706" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2차 판으로 바꾸면 245.0 t CO₂e</text>
+</svg>

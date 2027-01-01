@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-wide" viewBox="0 0 720 418" role="img" aria-labelledby="ghg--procedure-title" aria-describedby="ghg--procedure-desc">
+  <title id="ghg--procedure-title">회사 온실가스 배출량의 산정 절차</title>
+  <desc id="ghg--procedure-desc">먼저 조직 경계와 운영 경계를 정한다. 그다음 배출원을 찾고, 계산 방법을 고르고, 활동자료와 배출계수를 모으고, 배출원마다 계산해, 회사 전체로 더한다</desc>
+  <defs>
+    <marker id="ghg--procedure-arw-w" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="672" height="94" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="67" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">경계 설정</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">무엇을 우리 회사의 배출로 볼지 정한다</text>
+  <rect class="dg-item" x="36" y="56" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="196" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직 경계 (2편)</text>
+  <text class="dg-s" x="196" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장과 제2공장을 포함한다</text>
+  <rect class="dg-item" x="364" y="56" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="524" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">운영 경계 (2편)</text>
+  <text class="dg-s" x="524" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1·2 와 구매한 강판을 계산한다</text>
+  <path class="dg-arw" d="M360,122 V152" marker-end="url(#ghg--procedure-arw-w)"/>
+  <rect class="dg-zone" x="24" y="162" width="672" height="94" rx="8"/>
+  <rect class="dg-mask" x="36" y="153" width="67" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="166.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">자료 준비</text>
+  <text class="dg-s" x="36" y="186" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출이 나오는 곳마다 사용량과 계수를 짝짓는다</text>
+  <rect class="dg-item" x="36" y="194" width="210.66666666666666" height="46" rx="6"/>
+  <text class="dg-t" x="141.33333333333331" y="213" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1. 배출원 찾기</text>
+  <text class="dg-s" x="141.33333333333331" y="230" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보일러, 트럭, 전기, 강판</text>
+  <rect class="dg-item" x="254.66666666666666" y="194" width="210.66666666666666" height="46" rx="6"/>
+  <text class="dg-t" x="360" y="213" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2. 계산 방법 고르기</text>
+  <text class="dg-s" x="360" y="230" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용량에 배출계수를 곱한다</text>
+  <rect class="dg-item" x="473.3333333333333" y="194" width="210.66666666666666" height="46" rx="6"/>
+  <text class="dg-t" x="578.6666666666666" y="213" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3. 활동자료와 계수 모으기</text>
+  <text class="dg-s" x="578.6666666666666" y="230" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 1,000 MWh 와 전력 계수</text>
+  <path class="dg-arw" d="M360,260 V290" marker-end="url(#ghg--procedure-arw-w)"/>
+  <rect class="dg-zone-a" x="24" y="300" width="672" height="94" rx="8"/>
+  <rect class="dg-mask" x="36" y="291" width="37" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="304.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산</text>
+  <text class="dg-s" x="36" y="324" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출원마다 계산한 뒤 회사 전체로 더한다</text>
+  <rect class="dg-item" x="36" y="332" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="196" y="351" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4. 배출원마다 계산하기</text>
+  <text class="dg-s" x="196" y="368" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장 전기 417.3 t CO₂e</text>
+  <rect class="dg-item" x="364" y="332" width="320" height="46" rx="6"/>
+  <text class="dg-t" x="524" y="351" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5. 회사 전체로 더하기</text>
+  <text class="dg-s" x="524" y="368" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1·2 합계 870.8 t CO₂e</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="dg-narrow" viewBox="0 0 360 634" role="img" aria-labelledby="ghg--procedure-title" aria-describedby="ghg--procedure-desc">
+  <defs>
+    <marker id="ghg--procedure-arw-n" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L8 3 L0 6 z"/>
+    </marker>
+  </defs>
+  <rect class="dg-zone" x="24" y="24" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="15" width="67" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="28.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">경계 설정</text>
+  <text class="dg-s" x="36" y="48" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">무엇을 우리 회사의 배출로 볼지 정한다</text>
+  <rect class="dg-item" x="36" y="56" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="75" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">조직 경계 (2편)</text>
+  <text class="dg-s" x="180" y="92" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장과 제2공장을 포함한다</text>
+  <rect class="dg-item" x="36" y="110" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="129" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">운영 경계 (2편)</text>
+  <text class="dg-s" x="180" y="146" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1·2 와 구매한 강판을 계산한다</text>
+  <path class="dg-arw" d="M180,176 V206" marker-end="url(#ghg--procedure-arw-n)"/>
+  <rect class="dg-zone" x="24" y="216" width="312" height="202" rx="8"/>
+  <rect class="dg-mask" x="36" y="207" width="67" height="18" rx="0"/>
+  <text class="dg-t" x="42" y="220.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">자료 준비</text>
+  <text class="dg-s" x="36" y="240" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출이 나오는 곳마다 사용량과 계수를 짝짓는다</text>
+  <rect class="dg-item" x="36" y="248" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="267" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1. 배출원 찾기</text>
+  <text class="dg-s" x="180" y="284" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">보일러, 트럭, 전기, 강판</text>
+  <rect class="dg-item" x="36" y="302" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="321" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2. 계산 방법 고르기</text>
+  <text class="dg-s" x="180" y="338" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">사용량에 배출계수를 곱한다</text>
+  <rect class="dg-item" x="36" y="356" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="375" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3. 활동자료와 계수 모으기</text>
+  <text class="dg-s" x="180" y="392" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">전기 1,000 MWh 와 전력 계수</text>
+  <path class="dg-arw" d="M180,422 V452" marker-end="url(#ghg--procedure-arw-n)"/>
+  <rect class="dg-zone-a" x="24" y="462" width="312" height="148" rx="8"/>
+  <rect class="dg-mask" x="36" y="453" width="37" height="18" rx="0"/>
+  <text class="dg-n" x="42" y="466.5" font-size="13" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="start">계산</text>
+  <text class="dg-s" x="36" y="486" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="start">배출원마다 계산한 뒤 회사 전체로 더한다</text>
+  <rect class="dg-item" x="36" y="494" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="513" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4. 배출원마다 계산하기</text>
+  <text class="dg-s" x="180" y="530" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">제1공장 전기 417.3 t CO₂e</text>
+  <rect class="dg-item" x="36" y="548" width="288" height="46" rx="6"/>
+  <text class="dg-t" x="180" y="567" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">5. 회사 전체로 더하기</text>
+  <text class="dg-s" x="180" y="584" font-size="10.5" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Scope 1·2 합계 870.8 t CO₂e</text>
+</svg>
